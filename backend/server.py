@@ -1,116 +1,147 @@
 import asyncio
-from contextlib import suppress
-from fastapi import FastAPI, APIRouter, Query
-from dotenv import load_dotenv
-from starlette.middleware.cors import CORSMiddleware
-from motor.motor_asyncio import AsyncIOMotorClient
-from pymongo import ASCENDING, DESCENDING, IndexModel
-import os
 import logging
+import os
+import re
+from contextlib import suppress
 from pathlib import Path
-from pydantic import BaseModel, Field, ConfigDict
-from typing import List
-import uuid
-from datetime import datetime, timezone
+from typing import List, Optional
 
+from dotenv import load_dotenv
+from fastapi import APIRouter, FastAPI, HTTPException, Query
+from motor.motor_asyncio import AsyncIOMotorClient
+from pydantic import BaseModel, ConfigDict
+from pymongo import ASCENDING, IndexModel, ReplaceOne
+from starlette.middleware.cors import CORSMiddleware
+
+from seed_data import CATEGORIES, REGIONS, build_entries
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-# MongoDB connection
-mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
+client = AsyncIOMotorClient(os.environ['MONGO_URL'])
 db = client[os.environ['DB_NAME']]
+logger = logging.getLogger(__name__)
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 
-# One entry per collection: every field a route filters, sorts or dedupes on. Add the index in the same edit as the query.
-INDEXES: dict[str, list[IndexModel]] = {
-    "status_checks": [
-        IndexModel([("id", ASCENDING)], name="id", unique=True),
-        IndexModel([("timestamp", DESCENDING)], name="timestamp_desc"),
+INDEXES = {
+    "entries": [
+        IndexModel([("slug", ASCENDING)], name="slug", unique=True),
+        IndexModel([("category", ASCENDING), ("order", ASCENDING)], name="cat_order"),
+        IndexModel([("region", ASCENDING)], name="region"),
     ],
 }
 
 
-async def ensure_indexes() -> None:
-    for collection, models in INDEXES.items():
-        for model in models:  # one at a time so a bad spec skips only itself
-            try:
-                await db[collection].create_indexes([model])
-            except Exception as exc:  # never block boot on an index; the log line names what to fix
-                logging.getLogger(__name__).error("ensure_indexes(%s.%s): %s", collection, model.document["name"], exc)
+class Entry(BaseModel):
+    model_config = ConfigDict(extra="allow")
+    slug: str
+    category: str
+    title: str
+    subtitle: str = ""
+    summary: str = ""
+    image: str = ""
+    sources: List[str] = []
+    verified: str = "oficial"
+    order: int = 0
 
-# Create the main app without a prefix
+    @classmethod
+    def from_mongo(cls, doc: dict) -> "Entry":
+        doc = dict(doc)
+        doc.pop("_id", None)
+        return cls(**doc)
+
+
+class SlugList(BaseModel):
+    slugs: List[str]
+
+
 app = FastAPI()
+api = APIRouter(prefix="/api")
+PUBLIC = {"_id": 0}
 
-# Create a router with the /api prefix
-api_router = APIRouter(prefix="/api")
+
+async def seed():
+    for col, models in INDEXES.items():
+        for m in models:
+            try:
+                await db[col].create_indexes([m])
+            except Exception as exc:
+                logger.error("index %s: %s", m.document["name"], exc)
+    entries = build_entries()
+    await db.entries.bulk_write([ReplaceOne({"slug": x["slug"]}, x, upsert=True) for x in entries])
+    logger.info("seeded %d entries", len(entries))
 
 
-# Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
-    
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+async def find(query: dict, limit: int = 500) -> List[Entry]:
+    docs = await db.entries.find(query, PUBLIC).sort("order", 1).to_list(limit)
+    return [Entry.from_mongo(d) for d in docs]
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
 
-# Add your routes to the router instead of directly to app
-@api_router.get("/")
+@api.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "Leonida Companion API"}
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
-    
-    # Convert to dict and serialize datetime to ISO string for MongoDB
-    doc = status_obj.model_dump()
-    doc['timestamp'] = doc['timestamp'].isoformat()
-    
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
 
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks(limit: int = Query(20, ge=1, le=100)):
-    # Exclude MongoDB's _id field from the query results
-    status_checks = await db.status_checks.find({}, {"_id": 0}).sort("timestamp", -1).limit(limit).to_list(limit)
-    
-    # Convert ISO string timestamps back to datetime objects
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
-    
-    return status_checks
+@api.get("/categories")
+async def categories():
+    pipeline = [{"$group": {"_id": "$category", "n": {"$sum": 1}}}]
+    counts = {c["_id"]: c["n"] async for c in db.entries.aggregate(pipeline)}
+    return [{**c, "count": counts.get(c["slug"], 0)} for c in CATEGORIES]
 
-# Include the router in the main app
-app.include_router(api_router)
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_credentials=True,
-    allow_origins=os.environ.get('CORS_ORIGINS', '*').split(','),
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+@api.get("/regions")
+async def regions():
+    pipeline = [{"$match": {"region": {"$ne": None}}}, {"$group": {"_id": {"r": "$region", "c": "$category"}, "n": {"$sum": 1}}}]
+    stats: dict = {}
+    async for s in db.entries.aggregate(pipeline):
+        stats.setdefault(s["_id"]["r"], {})[s["_id"]["c"]] = s["n"]
+    return [{**r, "counts": stats.get(r["slug"], {})} for r in REGIONS]
 
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
-logger = logging.getLogger(__name__)
+
+@api.get("/entries", response_model=List[Entry])
+async def entries(category: Optional[str] = None, region: Optional[str] = None):
+    q = {}
+    if category:
+        q["category"] = category
+    if region:
+        q["region"] = region
+    return await find(q)
+
+
+@api.post("/entries/batch", response_model=List[Entry])
+async def entries_batch(body: SlugList):
+    return await find({"slug": {"$in": body.slugs[:300]}})
+
+
+@api.get("/entries/{slug}", response_model=Entry)
+async def entry(slug: str):
+    doc = await db.entries.find_one({"slug": slug}, PUBLIC)
+    if not doc:
+        raise HTTPException(404, "Entrada não encontrada")
+    return Entry.from_mongo(doc)
+
+
+@api.get("/search", response_model=List[Entry])
+async def search(q: str = Query("", max_length=80)):
+    term = q.strip()
+    if len(term) < 2:
+        return []
+    rx = {"$regex": re.escape(term), "$options": "i"}
+    return await find({"$or": [{"title": rx}, {"subtitle": rx}, {"summary": rx}, {"items": rx}]}, 40)
+
+
+app.include_router(api)
+app.add_middleware(CORSMiddleware, allow_credentials=True, allow_origins=os.environ.get('CORS_ORIGINS', '*').split(','), allow_methods=["*"], allow_headers=["*"])
+
 
 @app.on_event("startup")
-async def start_index_build():
-    app.state.index_task = asyncio.create_task(ensure_indexes())  # background: a big index build must not block boot
+async def startup():
+    app.state.seed_task = asyncio.create_task(seed())
+
 
 @app.on_event("shutdown")
-async def shutdown_db_client():
-    app.state.index_task.cancel()  # stop a build still running before its client closes
+async def shutdown():
+    app.state.seed_task.cancel()
     with suppress(asyncio.CancelledError):
-        await app.state.index_task
+        await app.state.seed_task
     client.close()

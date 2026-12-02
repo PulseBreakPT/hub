@@ -1,57 +1,71 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-import { HOME } from "@/constants/testIds";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import { StoreProvider, useStore } from "./lib/store";
+import { Header, PromoBanner, Footer, MobileTabBar } from "./components/Chrome";
+import { SearchOverlay } from "./components/SearchOverlay";
+import Home from "./pages/Home";
+import Category from "./pages/Category";
+import EntryDetail from "./pages/EntryDetail";
+import MapPage from "./pages/MapPage";
+import ProgressPage from "./pages/ProgressPage";
+import NotFound from "./pages/NotFound";
+import { FavoritesPage, NewsPage, SearchPage } from "./pages/Misc";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+const CATS = ["personagens", "veiculos-armas", "missoes", "propriedades", "vestuario", "gangues", "fauna", "colecionaveis", "trofeus", "guias"];
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
+function AnimatedRoutes() {
+  const loc = useLocation();
+  useEffect(() => { window.scrollTo(0, 0); }, [loc.pathname]);
   return (
-    // The marker attribute below lets the platform probe detect the stock splash — remove it with this page
-    <div data-emergent-splash>
-      <header className="App-header">
-        <a
-          data-testid={HOME.emergentLink}
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
-
-function App() {
-  return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
+    <AnimatePresence mode="wait">
+      <motion.main key={loc.pathname} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>
+        <Routes location={loc}>
+          <Route path="/" element={<Home />} />
+          {CATS.map((c) => <Route key={c} path={`/${c}`} element={<Category slug={c} />} />)}
+          {CATS.map((c) => <Route key={c + "-d"} path={`/${c}/:slug`} element={<EntryDetail category={c} />} />)}
+          <Route path="/mapa" element={<MapPage />} />
+          <Route path="/mapa/:slug" element={<EntryDetail category="mapa" />} />
+          <Route path="/noticias" element={<NewsPage />} />
+          <Route path="/noticias/:slug" element={<EntryDetail category="noticias" />} />
+          <Route path="/progresso" element={<ProgressPage />} />
+          <Route path="/favoritos" element={<FavoritesPage />} />
+          <Route path="/pesquisa" element={<SearchPage />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
-      </BrowserRouter>
-    </div>
+      </motion.main>
+    </AnimatePresence>
   );
 }
 
-export default App;
+function Shell() {
+  const [search, setSearch] = useState(false);
+  const { motion: mo } = useStore();
+  useEffect(() => {
+    const k = (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setSearch(true); } };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, []);
+  return (
+    <MotionConfig reducedMotion={mo === "off" ? "always" : "user"}>
+      <div className="page-bg grain">
+        <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[80] btn btn-peach">Saltar para o conteúdo</a>
+        <PromoBanner />
+        <Header onSearch={() => setSearch(true)} />
+        <div id="conteudo"><AnimatedRoutes /></div>
+        <Footer />
+        <MobileTabBar />
+        <SearchOverlay open={search} onClose={() => setSearch(false)} />
+      </div>
+    </MotionConfig>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <StoreProvider><Shell /></StoreProvider>
+    </BrowserRouter>
+  );
+}

@@ -1,0 +1,212 @@
+{
+  "project_name": "GTA VI Companion Leonida Database",
+  "archetype": "Electric & Cinematic Vice Sunset Noir",
+  "language": "pt-PT",
+  "disclaimer": "Leonida Companion Hub — Projeto não oficial da comunidade para GTA VI. Não afiliado, endossado ou associado à Rockstar Games ou Take-Two Interactive.",
+  "theme": {
+    "mode": "dark",
+    "background_base": "#121124",
+    "background_gradient": "linear-gradient(180deg, #18162d 0%, #1c1b33 40%, #2b1b3a 75%, #3d1e3d 100%)",
+    "surface_cards": "rgba(43, 27, 58, 0.65)",
+    "surface_glass": "rgba(28, 27, 51, 0.75)",
+    "border_subtle": "rgba(244, 163, 196, 0.15)",
+    "border_active": "rgba(244, 163, 196, 0.55)",
+    "palette": {
+      "deep_navy": "#121124",
+      "indigo_night": "#1c1b33",
+      "plum_shadow": "#2b1b3a",
+      "violet_dusk": "#4a2a55",
+      "neon_pink": "#f4a3c4",
+      "sunset_coral": "#ff6b8b",
+      "cream_yellow": "#f5e7a0",
+      "peach_pill": "#ffd8b8",
+      "vice_lime": "#b7f944",
+      "vice_cyan": "#39d5ff",
+      "text_pure_white": "#ffffff",
+      "text_muted_lavender": "#d5cce6"
+    }
+  },
+  "typography": {
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap",
+    "display_font": "'Barlow Condensed', sans-serif",
+    "body_font": "'Plus Jakarta Sans', sans-serif",
+    "mono_font": "'JetBrains Mono', monospace",
+    "hierarchy": {
+      "hero_title": "font-['Barlow_Condensed'] font-black uppercase tracking-tight text-4xl sm:text-5xl lg:text-6xl text-[#f4a3c4]",
+      "section_title": "font-['Barlow_Condensed'] font-extrabold uppercase tracking-wide text-2xl sm:text-3xl lg:text-4xl text-[#f4a3c4]",
+      "subheading": "font-['Plus_Jakarta_Sans'] font-medium text-lg sm:text-xl text-[#f5e7a0]",
+      "eyebrow_banner": "font-['Barlow_Condensed'] font-bold uppercase tracking-[0.25em] text-xs sm:text-sm text-[#f5e7a0]",
+      "body_text": "font-['Plus_Jakarta_Sans'] text-sm sm:text-base text-[#d5cce6] leading-relaxed",
+      "badge_counter": "font-['JetBrains_Mono'] text-xs font-semibold px-2 py-0.5 rounded-full bg-[#f4a3c4]/20 text-[#f4a3c4] border border-[#f4a3c4]/30"
+    }
+  },
+  "layout_and_patterns": {
+    "header_style": "sticky top-0 z-50 backdrop-blur-xl bg-[#1c1b33]/85 border-b border-[#f4a3c4]/15 px-4 sm:px-8 py-3.5 flex items-center justify-between",
+    "pill_cta_buy": "px-4 py-1.5 rounded-full bg-[#f4a3c4] text-[#121124] font-['Barlow_Condensed'] font-black tracking-wider uppercase text-sm hover:bg-[#ffd8b8] transition-colors shadow-[0_0_15px_rgba(244,163,196,0.35)]",
+    "pill_cta_cream": "px-5 py-2 rounded-full bg-[#f5e7a0] text-[#1c1b33] font-['Barlow_Condensed'] font-extrabold tracking-wide uppercase text-sm hover:bg-white transition-colors",
+    "pill_cta_lime": "px-3.5 py-1.5 rounded-full bg-[#b7f944] text-[#121124] font-['Barlow_Condensed'] font-extrabold text-xs tracking-wider uppercase hover:opacity-90 transition-opacity",
+    "segmented_tabs": "inline-flex p-1 rounded-full bg-[#1c1b33]/90 border border-[#f4a3c4]/20 gap-1 backdrop-blur-md",
+    "segmented_tab_active": "rounded-full bg-[#f4a3c4] text-[#121124] font-bold px-4 py-1.5 text-xs sm:text-sm shadow-sm",
+    "segmented_tab_inactive": "rounded-full text-[#d5cce6] hover:text-white px-4 py-1.5 text-xs sm:text-sm transition-colors",
+    "card_translucent": "backdrop-blur-xl bg-[rgba(43,27,58,0.55)] border border-[#f4a3c4]/20 rounded-2xl p-5 sm:p-6 shadow-[0_8px_32px_rgba(0,0,0,0.37)] hover:border-[#f4a3c4]/45 transition-all duration-300",
+    "bottom_floating_bar": "fixed bottom-5 left-1/2 -translate-x-1/2 z-40 bg-[#18162d]/90 backdrop-blur-2xl border border-[#f4a3c4]/30 rounded-full px-3 py-2 shadow-2xl flex items-center gap-2 max-w-[94vw] overflow-x-auto"
+  },
+  "image_urls": {
+    "sunset_hero_backdrop": {
+      "category": "hero",
+      "url": "https://images.unsplash.com/photo-1611601147557-cdc89476ec4a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHw0fHxtaWFtaSUyMHN1bnNldCUyMHBhbG0lMjB0cmVlcyUyMG5lb258ZW58MHx8fHwxNzk2MjU1Mzg2fDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Leonida Vice City Sunset fronds against vibrant pink sky",
+      "usage": "Hero banner backdrop with gradient mask and palm silhouettes, evoking official Vice City key art"
+    },
+    "neon_vice_strip": {
+      "category": "locations",
+      "url": "https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwxfHxtaWFtaSUyMHN1bnNldCUyMHBhbG0lMjB0cmVlcyUyMG5lb258ZW58MHx8fHwxNzk2MjU1Mzg2fDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Ocean Drive neon hotel strip Leonida",
+      "usage": "Vice City district highlight, interactive map landmark and nightlife guide"
+    },
+    "ocean_drive_night": {
+      "category": "locations",
+      "url": "https://images.unsplash.com/photo-1589066724013-06f34f2cc17c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwzfHxtaWFtaSUyMHN1bnNldCUyMHBhbG0lMjB0cmVlcyUyMG5lb258ZW58MHx8fHwxNzk2MjU1Mzg2fDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Night traffic and art deco buildings Vice City",
+      "usage": "Propriedades e distritos de Leonida"
+    },
+    "supercar_night_station": {
+      "category": "vehicles",
+      "url": "https://images.unsplash.com/photo-1643036166260-887917ea9732?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHwxfHxzdXBlcmNhciUyMG1pYW1pJTIwbmlnaHR8ZW58MHx8fHwxNzk2MjU1Mzg2fDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Orange sports supercar parked in Vice City",
+      "usage": "Veículos desportivos e personalização de carros em Leonida"
+    },
+    "muscle_car_night": {
+      "category": "vehicles",
+      "url": "https://images.unsplash.com/photo-1643036165941-b5711747b864?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHwzfHxzdXBlcmNhciUyMG1pYW1pJTIwbmlnaHR8ZW58MHx8fHwxNzk2MjU1Mzg2fDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Blue muscle car tuned in Leonida garage",
+      "usage": "Seção de armas e garagens clandestinas"
+    },
+    "wildlife_alligator_grass": {
+      "category": "wildlife",
+      "url": "https://images.unsplash.com/photo-1649036853210-39256f4d8885?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2ODl8MHwxfHNlYXJjaHwxfHxldmVyZ2xhZGVzJTIwYWxsaWdhdG9yJTIwd2lsZGxpZmV8ZW58MHx8fHwxNzk2MjU1Mzg3fDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Alligator in Grassrivers Everglades Leonida",
+      "usage": "Animais e Vida Selvagem de Grassrivers e Pântanos de Ambrosia"
+    },
+    "wildlife_alligator_closeup": {
+      "category": "wildlife",
+      "url": "https://images.unsplash.com/photo-1605477895867-6d46ea237a30?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2ODl8MHwxfHNlYXJjaHwzfHxldmVyZ2xhZGVzJTIwYWxsaWdhdG9yJTIwd2lsZGxpZmV8ZW58MHx8fHwxNzk2MjU1Mzg2fDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Olho de réptil predador dos pântanos de Leonida",
+      "usage": "Detalhe de ficha de caça e colecionáveis da fauna"
+    }
+  },
+  "key_features_and_modules": [
+    {
+      "id": "homepage",
+      "title": "Homepage Leonida Portal",
+      "elements": [
+        "Hero com gradiente pôr do sol (rosa→laranja→lavanda) e skyline de Vice City",
+        "Banner superior GRAND THEFT AUTO VI / DISPONÍVEL 2025-2026",
+        "Acesso rápido aos 15 módulos do Companion",
+        "Feed de Notícias e Atualizações oficiais da Take-Two / Rockstar Newswire",
+        "Contadores com badges estilo oficial (Ex: 'Veículos 68', 'Missões 84', 'Troféus 52')",
+        "Barra flutuante inferior estilo oficial com filtros rápidos (Destaques, Veículos, Mapa, Missões)"
+      ]
+    },
+    {
+      "id": "interactive_map",
+      "title": "Mapa Interativo de Leonida",
+      "elements": [
+        "Filtros por categorias: Missões Principais, Colecionáveis, Garagens, Armarias, Lojas de Roupas, Fauna Lendária, Saltos Únicos",
+        "Visualizador estilizado do mapa de Leonida (Vice City, Port Gellhorn, Ambrosia, Kelly County, Keys)",
+        "Marcadores clicáveis com gaveta de detalhes, coordenadas e botão de 'Adicionar aos Favoritos' / 'Concluído'",
+        "Alternador de satélite/estilizado radar de GTA"
+      ]
+    },
+    {
+      "id": "characters",
+      "title": "Personagens (Lucia & Jason e Elenco Secundário)",
+      "elements": [
+        "Fichas detalhadas de Lucia Caminos e Jason Duval com bio, armas favoritas e habilidades",
+        "Galeria de contactos criminosos e afiliados policiais de Vice City",
+        "Gravação de notas de voz/áudios e perfil de relacionamento criminal"
+      ]
+    },
+    {
+      "id": "vehicles_weapons",
+      "title": "Veículos e Armas de Leonida",
+      "elements": [
+        "Catálogo completo de supercarros, muscle cars, lanchas marítimas, helicópteros e motos",
+        "Arsenal tático com estatísticas de Dano, Cadência, Precisão e Opções de Personalização",
+        "Comparador lado a lado de 2 veículos e filtro por classes"
+      ]
+    },
+    {
+      "id": "missions_walkthrough",
+      "title": "Missões e Assaltos",
+      "elements": [
+        "Guia passo-a-passo com requisitos de Medalha de Ouro / 100%",
+        "Checklist de progresso individual salva no localStorage",
+        "Filtros por Atos da Campanha e Atividades Secundárias"
+      ]
+    },
+    {
+      "id": "progression_100",
+      "title": "Progresso e Conclusão a 100%",
+      "elements": [
+        "Dashboard dinâmico com anel de progresso percentual",
+        "Checklists agrupadas: Missões de História (50%), Hobbies & Passatempos (10%), Estranhos & Doidos (10%), Eventos Aleatórios (15%), Diversos & Colecionáveis (15%)",
+        "Sincronização instantânea com localStorage do navegador"
+      ]
+    },
+    {
+      "id": "trophies_cheats",
+      "title": "Troféus & Códigos / Cheats",
+      "elements": [
+        "Lista de Conquistas PlayStation 5 e Xbox Series X|S com raridade e dicas",
+        "Lista de cheats clássicos com combinações de botões para comando e PC",
+        "Aviso de desativação de conquistas ao usar cheats"
+      ]
+    },
+    {
+      "id": "search_favorites_drawer",
+      "title": "Pesquisa Global (Ctrl+K) e Favoritos",
+      "elements": [
+        "Modal de busca rápida universal indexando todas as entidades",
+        "Aba de favoritos guardados em cache local com exportação/importação em JSON",
+        "Interface sem necessidade de registo/login"
+      ]
+    },
+    {
+      "id": "official_rockstar_menu",
+      "title": "Menu de Ecrã Inteiro Estilo Rockstar",
+      "elements": [
+        "Menu overlay em tom escuro profundo #121124 com tipografia Barlow Condensed alta em caixa alta",
+        "Itens principais em lavanda suave com item ativo em amarelo creme (#f5e7a0)",
+        "Botão de fechar circular com anel em tom creme",
+        "Pílula de ação no topo e barra de pesquisa direta"
+      ]
+    }
+  ],
+  "accessibility_and_testing": {
+    "data_testid_convention": "kebab-case obrigatório em todos os botões, inputs, cards e filtros",
+    "examples": [
+      "data-testid='btn-global-search'",
+      "data-testid='input-global-search'",
+      "data-testid='btn-open-menu'",
+      "data-testid='btn-close-menu'",
+      "data-testid='nav-link-homepage'",
+      "data-testid='nav-link-map'",
+      "data-testid='filter-pill-vehicles'",
+      "data-testid='card-vehicle-item'",
+      "data-testid='checkbox-mission-complete'",
+      "data-testid='btn-toggle-favorite'"
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Usa estritamente ficheiros .js e .jsx (NÃO criar ficheiros TypeScript .tsx)",
+    "Adiciona a importação das fontes Google 'Barlow Condensed' e 'Plus Jakarta Sans' no index.html ou topo de index.css",
+    "Aplica o esquema de cores exato capturado dos screenshots: Fundo roxo/índigo escuro (#1c1b33 a #2b1b3a), títulos rosa (#f4a3c4), subtítulos amarelo creme (#f5e7a0), botões pílula pêssego/creme/verde lima",
+    "Implementa navegação com cabeçalho sticky de vidro cristal escuro (backdrop-blur-xl bg-[#1c1b33]/85 com borda rosa subtil)",
+    "Implementa o menu de ecrã completo com o botão circular de fechar com anel creme, conforme as referências da Rockstar",
+    "Garante suporte a português de Portugal (pt-PT) em todos os textos",
+    "Inclui o aviso legal discreto de 'Leonida Companion não oficial' no rodapé e menu",
+    "Persiste favoritos e estado da conclusão 100% diretamente no localStorage",
+    "Todas as tags clicáveis e campos interativos têm de ter data-testid explicativos"
+  ]
+}
