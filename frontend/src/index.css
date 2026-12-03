@@ -4,21 +4,21 @@
 @tailwind utilities;
 
 :root {
-  --navy: #121124;
-  --indigo: #1c1b33;
-  --plum: #2b1b3a;
+  --navy: #0b0d1a;
+  --indigo: #1c1d36;
+  --plum: #392943;
   --violet: #4a2a55;
   --pink: #f4a3c4;
   --coral: #ff6b8b;
   --cream: #f5e7a0;
   --peach: #ffd8b8;
-  --lime: #d9f99d;
-  --lav: #c9bfee;
+  --lime: #e5ff98;
+  --lav: #ccc2f5;
   --muted: #b9b0d0;
   --line: rgba(244, 163, 196, 0.16);
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 body {
   margin: 0;
   background: var(--indigo);
@@ -36,10 +36,7 @@ body {
 .font-mono { font-family: 'JetBrains Mono', monospace; }
 
 .page-bg {
-  background:
-    radial-gradient(1200px 600px at 100% 0%, rgba(74, 42, 85, .45), transparent 60%),
-    radial-gradient(900px 700px at 0% 100%, rgba(74, 42, 85, .55), transparent 60%),
-    linear-gradient(180deg, #1c1b33 0%, #1d1a35 50%, #2a1b3c 100%);
+  background: #1c1d36;
   min-height: 100vh;
 }
 

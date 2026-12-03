@@ -50,7 +50,7 @@ function Shell() {
   return (
     <MotionConfig reducedMotion={mo === "off" ? "always" : "user"}>
       <div className="page-bg grain">
-        <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[80] btn btn-peach">Saltar para o conteúdo</a>
+        <a href="#conteudo" data-testid="skip-to-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[80] btn btn-peach">Saltar para o conteúdo</a>
         <PromoBanner />
         <Header onSearch={() => setSearch(true)} />
         <div id="conteudo"><AnimatedRoutes /></div>

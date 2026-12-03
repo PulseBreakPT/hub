@@ -26,24 +26,22 @@ export function PosterLayout({ list }) {
 
 function AccItem({ e, open, onToggle }) {
   return (
-    <motion.div layout className={`rounded-2xl overflow-hidden transition-colors duration-300 ${open ? "bg-[#fdf6f8] text-[#1c1b33]" : "card-glass"}`} data-testid={`acc-${e.slug}`}>
-      <button type="button" onClick={onToggle} aria-expanded={open} className="w-full flex items-center justify-between gap-4 px-5 md:px-6 py-5 text-left" data-testid={`acc-toggle-${e.slug}`}>
-        <span><span className="block text-base md:text-lg font-semibold">{e.title}</span>{!open && <span className="text-sm text-white/55">{e.subtitle}</span>}</span>
+    <motion.div layout className={`catalog-accordion overflow-hidden transition-colors duration-300 ${open ? "is-open" : ""}`} data-testid={`acc-${e.slug}`}>
+      <button type="button" onClick={onToggle} aria-expanded={open} aria-controls={`acc-panel-${e.slug}`} className="accordion-toggle w-full flex items-center justify-between gap-4 text-left" data-testid={`acc-toggle-${e.slug}`}>
+        <span><span className="block text-base md:text-lg font-semibold">{e.title}</span>{!open && <span className="text-sm text-white/65">{e.subtitle}</span>}</span>
         {open ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
       </button>
       <AnimatePresence initial={false}>
         {open && (
-          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35 }}>
-            <div className="px-5 md:px-6 pb-6 grid md:grid-cols-[1fr_320px] gap-5">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#a1557a]">{e.subtitle}</p>
-                <p className="mt-2 leading-relaxed text-[#2b2a44]">{e.summary}</p>
-                <div className="mt-5 flex items-center gap-3">
-                  <Link to={entryPath(e)} className="btn bg-[#1c1b33] text-white px-5 py-2.5 text-sm hover:bg-[#2b1b3a]" data-testid={`acc-open-${e.slug}`}>Ver ficha <ArrowUpRight size={15} /></Link>
-                  <FavButton slug={e.slug} className="!bg-[#1c1b33]/10 !text-[#1c1b33]" />
-                </div>
+          <motion.div id={`acc-panel-${e.slug}`} initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35 }}>
+            <div className="accordion-body">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#9c4d70]">{e.subtitle}</p>
+              <p className="mt-3 leading-relaxed text-[#2b2a44]" data-testid={`acc-summary-${e.slug}`}>{e.summary}</p>
+              <img src={img(e.image)} alt={`Ilustração original: ${e.title}`} loading="lazy" />
+              <div className="mt-5 flex items-center gap-3">
+                <Link to={entryPath(e)} className="btn bg-[#1c1b33] text-white px-5 py-2.5 text-sm hover:bg-[#2b1b3a]" data-testid={`acc-open-${e.slug}`}>Ver ficha <ArrowUpRight size={15} /></Link>
+                <FavButton slug={e.slug} className="!bg-[#1c1b33]/10 !text-[#1c1b33]" />
               </div>
-              <img src={img(e.image)} alt="" loading="lazy" className="w-full aspect-[16/9] object-cover rounded-xl border-4 border-[#f4c7d6]/50" />
             </div>
           </motion.div>
         )}
@@ -59,9 +57,9 @@ export function AccordionLayout({ list }) {
   const shown = list.filter((e) => e.sub_group === tab);
   const openSlug = open ?? shown[0]?.slug;
   return (
-    <div className="max-w-4xl">
+    <div className="accordion-layout">
       <Seg options={g} value={tab} onChange={(t) => { setTab(t); setOpen(null); }} testid="tabs" />
-      <h2 className="mt-10 mb-5 text-2xl font-semibold">{tab === "Armas" ? "Escolhe a tua arma" : "Escolhe o teu veículo"} <span className="badge-count ml-2 align-middle">{shown.length}</span></h2>
+      <h2 className="accordion-heading" data-testid="accordion-heading">{tab === "Armas" ? "Escolhe a tua arma" : "Escolhe o teu veículo"} <span className="badge-count ml-2 align-middle" data-testid="accordion-count">{shown.length}</span></h2>
       <motion.div layout className="space-y-3">
         {shown.map((e) => <AccItem key={e.slug} e={e} open={openSlug === e.slug} onToggle={() => setOpen(openSlug === e.slug ? "" : e.slug)} />)}
       </motion.div>
@@ -115,7 +113,7 @@ export function MediaLayout({ list }) {
         <AnimatePresence mode="popLayout">
           {shown.map((e) => (
             <motion.div layout key={e.slug} initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }}>
-              <MediaCard e={e}><div className="mt-3"><VerifiedTag v={e.verified} /></div></MediaCard>
+              <MediaCard e={e}><div className="mt-3"><VerifiedTag v={e.verified} testid={`verified-tag-${e.slug}`} /></div></MediaCard>
             </motion.div>
           ))}
         </AnimatePresence>
@@ -205,16 +203,19 @@ export const TrackRow = ({ e, n }) => {
   const { checks, toggleCheck } = useStore();
   const on = !!checks[e.slug];
   return (
-    <Link to={entryPath(e)} className="card-glass flex items-center gap-4 px-4 md:px-6 py-4" data-testid={`trophy-${e.slug}`}>
-      <span className="w-6 text-center font-mono text-sm text-white/50">{n}</span>
-      <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: TIER_C[e.tier] }} title={e.tier} />
-      <span className="flex-1 min-w-0">
-        <span className={`block font-semibold ${on ? "text-white/50 line-through" : ""}`}>{e.title}</span>
-        <span className="block text-sm text-white/60">{e.summary}</span>
-      </span>
-      <span className="hidden sm:inline text-xs font-semibold uppercase tracking-wider" style={{ color: TIER_C[e.tier] }}>{e.tier}</span>
+    <div className="trophy-row" data-testid={`trophy-${e.slug}`}>
+      <Link to={entryPath(e)} className="trophy-link" data-testid={`trophy-link-${e.slug}`}>
+        <span className="w-6 text-center font-mono text-sm text-white/60">{n}</span>
+        <span className="trophy-tier-dot w-2 h-2 rounded-full shrink-0" style={{ background: TIER_C[e.tier] }} title={e.tier} />
+        <span className="flex-1 min-w-0">
+          <span className={`trophy-name block font-semibold ${on ? "text-white/60 line-through" : ""}`}>{e.title}</span>
+          <span className="trophy-description block">{e.summary}</span>
+        </span>
+        <span className="hidden sm:inline text-[10px] font-semibold uppercase tracking-wider" style={{ color: TIER_C[e.tier] }}>{e.tier}</span>
+        <ArrowUpRight size={16} className="hidden sm:block text-white/60 shrink-0" />
+      </Link>
       <CheckBox checked={on} onChange={() => toggleCheck(e.slug)} label={`Marcar ${e.title}`} testid={`trophy-check-${e.slug}`} />
-    </Link>
+    </div>
   );
 };
 
@@ -227,7 +228,7 @@ export function TracklistLayout({ list }) {
   const visible = all || tab !== "Todos" ? shown : shown.slice(0, 12);
   const done = list.filter((e) => checks[e.slug]).length;
   return (
-    <div className="max-w-4xl">
+    <div className="trophy-list">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Seg options={g} value={tab} onChange={setTab} testid="tier-tabs" />
         <p className="font-mono text-sm text-white/70" data-testid="trophies-done">{done}/{list.length} obtidos</p>

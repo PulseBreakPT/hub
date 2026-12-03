@@ -6,7 +6,7 @@ import { img } from "../lib/images";
 import { useStore } from "../lib/store";
 import { PageHero, MediaCard } from "../components/Cards";
 import { CheatCode } from "../components/Layouts";
-import { CheckBox, Counter, FavButton, Reveal, Skeleton, Sources, VerifiedTag } from "../components/kit";
+import { Breadcrumb, CheckBox, Counter, FavButton, Reveal, Skeleton, Sources, VerifiedTag } from "../components/kit";
 import NotFound from "./NotFound";
 
 const REGION_NAME = { "mount-kalaga": "Mount Kalaga", "port-gellhorn": "Port Gellhorn", ambrosia: "Ambrosia", grassrivers: "Grassrivers", "vice-city": "Vice City", "leonida-keys": "Leonida Keys" };
@@ -51,6 +51,27 @@ export default function EntryDetail({ category }) {
   if (loading || !e) return <div className="max-w-5xl mx-auto px-5 pt-16 space-y-6"><Skeleton className="h-72" /><Skeleton className="h-10 w-2/3" /><Skeleton className="h-40" /></div>;
   const isNews = e.category === "noticias";
   const crumbs = [{ label: isNews ? "Notícias" : "Início", to: isNews ? "/noticias" : "/" }, { label: CAT_LABEL[e.category], to: CAT_ROUTES[e.category] }, { label: e.title }].filter((c, i) => !(isNews && i === 1));
+  if (isNews) return (
+    <article className="news-article" data-testid={`entry-page-${e.slug}`}>
+      <img src={img(e.image)} alt="Ilustração original de Leonida" className="editorial-art" data-testid="entry-artwork" />
+      <header className="editorial-heading" data-testid="entry-hero">
+        <Breadcrumb items={[{ label: "Notícias", to: "/noticias" }, { label: "Grand Theft Auto VI", to: "/" }, { label: "Atualizações" }]} />
+        <h1 className="page-hero-title" data-testid="page-title">{e.title}</h1>
+        <p className="page-hero-subtitle" data-testid="page-subtitle">{e.subtitle}</p>
+      </header>
+      <div className="article-content">
+        <div className="article-body">
+          <p className="text-sm text-white/70" data-testid="entry-date">{formatDate(e.date)}</p>
+          <p className="article-summary" data-testid="entry-summary">{e.summary}</p>
+          {e.items?.length > 0 && <Items e={e} />}
+          <Sources list={e.sources} />
+          <div className="article-tools" data-testid="article-tools"><FavButton slug={e.slug} /><span>Guarda esta notícia nos teus favoritos.</span></div>
+          <p className="mt-8 text-xs text-white/60 leading-relaxed" data-testid="article-disclaimer">Notícia apresentada pelo Leonida Companion, um projeto de fãs não afiliado à Rockstar Games. Consulta as fontes para informação oficial.</p>
+        </div>
+        <Related e={e} />
+      </div>
+    </article>
+  );
   return (
     <article data-testid={`entry-page-${e.slug}`}>
       <PageHero image={e.image} crumbs={crumbs} title={e.title} subtitle={e.subtitle} testid="entry-hero" />

@@ -10,9 +10,9 @@ export const Reveal = ({ children, delay = 0, className = "", y = 24 }) => (
 );
 
 export const SectionTitle = ({ title, count, to, testid, className = "" }) => (
-  <div className={`flex items-center justify-between gap-4 ${className}`}>
+  <div className={`section-title flex items-center justify-between gap-4 ${className}`}>
     <div className="flex items-center gap-3">
-      <h2 className="text-2xl md:text-3xl font-semibold tracking-tight">{title}</h2>
+      <h2 data-testid={`${testid}-title`}>{title}</h2>
       {count != null && <span className="badge-count" data-testid={`${testid}-count`}>{count}</span>}
     </div>
     {to && <Link to={to} className="btn-circle" aria-label={`Ver ${title}`} data-testid={`${testid}-link`}><ArrowRight size={18} /></Link>}
@@ -24,7 +24,7 @@ export const Breadcrumb = ({ items }) => (
     {items.map((it, i) => (
       <span key={it.label} className="flex items-center gap-3">
         {i > 0 && <span className="text-white/40 text-xl font-light -mt-0.5">/</span>}
-        {it.to ? <Link to={it.to} className="hover:text-[var(--pink)] transition-colors">{it.label}</Link> : <span className="text-white/60">{it.label}</span>}
+        {it.to ? <Link to={it.to} data-testid={`breadcrumb-link-${i}`} className="hover:text-[var(--pink)] transition-colors">{it.label}</Link> : <span className="text-white/60">{it.label}</span>}
       </span>
     ))}
   </nav>
@@ -80,8 +80,8 @@ export const Bar = ({ pct, tone = "var(--pink)" }) => (
   </div>
 );
 
-export const VerifiedTag = ({ v }) => (
-  <span className={`inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] px-2.5 py-1 rounded-full ${v === "oficial" ? "bg-[var(--lime)]/15 text-[var(--lime)]" : "bg-white/10 text-white/70"}`} data-testid="verified-tag">
+export const VerifiedTag = ({ v, testid = "verified-tag" }) => (
+  <span className={`inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] px-2.5 py-1 rounded-full ${v === "oficial" ? "bg-[var(--lime)]/15 text-[var(--lime)]" : "bg-white/10 text-white/70"}`} data-testid={testid}>
     {v === "oficial" ? <ShieldCheck size={13} /> : <Users size={13} />}
     {v === "oficial" ? "Fonte oficial" : "Fontes da comunidade"}
   </span>
@@ -91,8 +91,8 @@ export const Sources = ({ list }) => (
   <div className="mt-10 pt-6 border-t border-white/10" data-testid="sources">
     <p className="eyebrow text-[11px] text-white/50 mb-3">Fontes</p>
     <ul className="space-y-2">
-      {list.map((s) => (
-        <li key={s}><a href={s} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-[var(--lav)] hover:text-[var(--pink)] break-all transition-colors">{new URL(s).hostname.replace("www.", "")}<ExternalLink size={13} /></a></li>
+      {list.map((s, i) => (
+        <li key={s}><a href={s} target="_blank" rel="noopener noreferrer" data-testid={`source-link-${i}`} className="inline-flex items-center gap-2 text-sm text-[var(--lav)] hover:text-[var(--pink)] break-all transition-colors">{new URL(s).hostname.replace("www.", "")}<ExternalLink size={13} /></a></li>
       ))}
     </ul>
   </div>

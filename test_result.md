@@ -101,3 +101,46 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "Continua a copiar o design da rockstar games gta 6, enviei as prints"
+frontend:
+  - task: "Refinamento visual das cinco referências e regressão de todas as funcionalidades"
+    implemented: true
+    working: NA
+    file: "frontend/src/App.css, pages/Home.jsx, components/Chrome.jsx, Cards.jsx, Layouts.jsx, pages/EntryDetail.jsx"
+    stuck_count: 0
+    priority: high
+    needs_retesting: true
+    status_history:
+      - working: NA
+        agent: main
+        comment: "Novo cabeçalho VI e menu Radix acessível, hero cinematográfico, cards media, categorias, artigos editoriais, accordions creme/plum, tracklist e dock mobile. Preservadas rotas, pesquisa, favoritos e progresso. Stats deixou de existir e chamada remanescente corrigida para HomeNavigation após erro durante hot reload; verificar ausência de runtime errors."
+backend:
+  - task: "Regressão API de conteúdo existente"
+    implemented: true
+    working: NA
+    file: "backend/server.py"
+    priority: high
+    stuck_count: 0
+    needs_retesting: true
+    status_history:
+      - working: NA
+        agent: main
+        comment: "Sem alterações backend. Verificados upserts por slug e ausência de drops/deletes. Testar categories, entries, batch, regions, search e 404."
+metadata:
+  created_by: main_agent
+  version: "1.0"
+  test_sequence: 1
+  run_ui: true
+test_plan:
+  current_focus:
+    - "Home sem erro Stats is not defined; desktop e mobile sem overflow"
+    - "Menu, submenus, Escape/focus e movimento reduzido"
+    - "Pesquisa, favoritos, checklists, filtros, contadores e persistência"
+    - "Artigos/editorial, links e API"
+  stuck_tasks: []
+  test_all: true
+  test_priority: high_first
+agent_communication:
+  - agent: main
+    message: "Ainda não existem testes anteriores. Sem autenticação. Não modificar dados Mongo; conteúdo só de leitura. Favoritos/progresso locais. Referências privadas em /tmp/refs; não publicar. Confirmar acessibilidade, elementos cortados, data-testids e desktop/mobile."
