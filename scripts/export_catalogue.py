@@ -16,6 +16,10 @@ def main():
     assert len({e["path"] for e in public}) == len(public), "Duplicate public path"
     assert all(not e.get("retired") and e.get("checked_at") and e["path"].startswith("/") for e in public)
     assert all(e.get("verified") == "editorial" or e.get("sources") for e in public)
+    characters = [e for e in public if e["category"] == "personagens" and e.get("character_source")]
+    print("Character dossiers exported:", len(characters), "portraits:", sum(bool(e.get("character_photo")) for e in characters), "facts:", sum(len(e.get("facts", [])) for e in characters))
+    assert len(characters) >= 26, "Character snapshot unexpectedly incomplete"
+    assert len({e["character_source"] for e in characters}) == len(characters), "Duplicate character identity"
     counts = Counter(e["category"] for e in public)
     aliases = {"vestuario": ["vestuario", "style"], "fauna": ["fauna", "wildlife"], "colecionaveis": ["colecionaveis", "collectibles"]}
     categories = [{**c, "count": sum(counts[k] for k in aliases.get(c["slug"], [c["slug"]]))} for c in CATEGORIES]

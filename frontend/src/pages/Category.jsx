@@ -8,7 +8,9 @@ export default function Category({ page, entries }) {
  const [params,setParams]=useSearchParams(); const st=useStore();
  const q=params.get('q')||'', group=params.get('group')||'All', status=params.get('status')||'All', region=params.get('region')||'All', sort=params.get('sort')||'Featured', view=params.get('view')|| (page.layout==='editorial'||page.layout==='checklist'?'list':'grid');
  const update=(k,v)=>setParams(p=>{const n=new URLSearchParams(p);v&&v!=='All'?n.set(k,v):n.delete(k);return n;},{replace:true});
- const base=selectEntries(entries,page);
+ const all=selectEntries(entries,page);
+ const characterCatalogue=page.path==='/characters'||all.some(e=>e.category==='personagens')&&all.every(e=>e.category==='personagens');
+ const base=characterCatalogue&&!st.spoilers?all.filter(e=>!e.spoiler):all;
  const groups=['All',...[...new Set(base.map(e=>e.sub_group).filter(Boolean))].sort()];
  const regions=['All',...new Set(base.map(e=>e.region).filter(Boolean))];
  let shown=base.filter(e=>(group==='All'||e.sub_group===group)&&(region==='All'||e.region===region)&&(status==='All'||(status==='Saved'?st.favorites.includes(e.slug):e.verified===status))&&`${e.spoiler&&!st.spoilers?'':e.title+' '+e.summary} ${e.subtitle}`.toLowerCase().includes(q.toLowerCase()));
@@ -29,7 +31,7 @@ export default function Category({ page, entries }) {
     <button className="reset-filters" data-testid="catalogue-reset" onClick={()=>setParams({})}>Reset filters</button>
     {(page.kind==='vehicles'||page.kind==='weapons')&&<Link to={`/garage/compare?kind=${page.kind}`} className="btn btn-peach" data-testid="catalogue-compare">Compare <ArrowUpRight size={15}/></Link>}
     <p>Last source review<br/><strong>December 3, 2026</strong><br/>Not a live game database.</p>
-   </aside><section><div className="result-heading"><span data-testid="catalogue-count">{shown.length} of {base.length} records</span><span>YOUR FIELD GUIDE</span></div>
+   </aside><section><div className="result-heading"><span data-testid="catalogue-count">{shown.length} of {base.length} records{characterCatalogue&&!st.spoilers&&all.length>base.length?` · ${all.length-base.length} story characters hidden`:''}</span><span>YOUR FIELD GUIDE</span></div>
     {shown.length?<div className={`entry-collection ${view==='list'?'list-view':''} ${page.kind==='vehicles'&&view!=='list'?'vehicle-grid':''}`}>{shown.map(e=><EntryCard e={e} key={e.slug} list={view==='list'} checkable={checkable}/>)}</div>:<div className="empty-directory" data-testid="catalogue-empty"><h2>{base.length?'No records match these filters.':'What the checked sources establish'}</h2><p>{base.length?'Try another term or reset your filters.':'Detailed records are not available in the material checked for this section. We do not replace missing evidence with invented entries. Read the methodology and explore related source-backed pages above.'}</p><button onClick={()=>setParams({})} data-testid="catalogue-empty-reset" className="btn btn-ghost">Reset filters</button><Link to="/methodology" data-testid="catalogue-methodology" className="btn btn-peach">Read our source policy</Link></div>}
    </section></div><ContentNotice/>
   </div>

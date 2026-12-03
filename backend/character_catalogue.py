@@ -35,7 +35,15 @@ def extend_characters(entries):
         photo=r.get("photo")
         if not isinstance(photo,str) or not photo.startswith("https://gtatown.com/"):photo=None
         sources=list(dict.fromkeys([r["url"]]+(old.get("sources",[]) if old else [])))
-        summary=r.get("summary") or (old.get("summary") if old and old.get("published") else None) or f"{title} is documented in the GTA VI character directory. Additional biographical details are not yet available in this record."
-        result[slug]={**(old or {}),"slug":slug,"path":route,"title":title,"category":"personagens","subtitle":group,"sub_group":group,"summary":summary,"image":"duo","character_photo":photo,"character_source":r["url"],"character_missions":r.get("missions",[]),"character_relationships":r.get("relationships",[]),"facts":[[k,str(v)] for k,v in facts.items() if v],"items":[],"sources":sources,"verified":old.get("verified","community") if old and old.get("published") else "community","published":True,"retired":False,"spoiler":bool(r.get("spoiler") or (old or {}).get("spoiler")),"checked_at":"2026-12-03","order":(old or {}).get("order",20000+i)}
+        summary=r.get("summary") or (old.get("summary") if old and old.get("published") else None)
+        if not summary:
+            # Assemble an original factual profile, without copying source biographies.
+            parts=[f"{title} is listed in the {group.lower()} of GTA VI."]
+            if facts.get("Voice actor"):parts.append(f"Voice performance: {facts['Voice actor']}.")
+            if facts.get("First mission"):parts.append(f"First documented mission: {facts['First mission']}.")
+            if facts.get("First documented location"):parts.append(f"Documented location: {facts['First documented location']}.")
+            if facts.get("Mission appearances"):parts.append(f"The source lists {facts['Mission appearances']} mission appearances.")
+            summary=" ".join(parts)
+        result[slug]={**(old or {}),"slug":slug,"path":route,"title":title,"category":"personagens","subtitle":group,"sub_group":group,"summary":summary,"image":"duo","character_photo":photo,"character_source":r["url"],"character_locations":r.get("locations",[]),"character_missions":r.get("missions",[]),"character_relationships":r.get("relationships",[]),"facts":[[k,str(v)] for k,v in facts.items() if v],"items":[],"sources":sources,"verified":old.get("verified","community") if old and old.get("published") else "community","published":True,"retired":False,"spoiler":bool(r.get("spoiler") or (old or {}).get("spoiler")),"checked_at":"2026-12-03","order":(old or {}).get("order",20000+i)}
         paths.add(route)
     return list(result.values())
