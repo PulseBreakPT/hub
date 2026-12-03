@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Search, ArrowUpRight, X, Trophy, Car, Gamepad2, CircleDollarSign, LockKeyhole, CheckCircle2, Diamond, Map, Flag, Users, Crosshair, Music2, Shirt, BookOpen, MapPin, FileText } from 'lucide-react';
+import { Search, ArrowUpRight, ChevronRight, X, Trophy, Car, Gamepad2, CircleDollarSign, LockKeyhole, CheckCircle2, Diamond, Map, Flag, Users, Crosshair, Music2, Shirt, BookOpen, MapPin, FileText } from 'lucide-react';
 import { api, entryPath, CAT_LABEL, useApi } from '../lib/api';
 import { img } from '../lib/images';
 import { WeaponPhoto } from './WeaponMedia';
@@ -67,6 +67,7 @@ export function SearchLink({item,onClick,compact=false,scope='shortcut'}) {
  return <Link to={item.to} onClick={onClick} className={'fs-search-row '+(compact?'fs-search-jump':'')} data-testid={'search-'+scope+'-'+pathId(item.to)}>
    <span className={'fs-search-icon '+(item.tone?'tone-'+item.tone:'')}><Icon size={22} strokeWidth={2}/></span>
    <span className="fs-search-copy"><strong>{item.title}</strong>{!compact&&item.category&&<small>{item.category}</small>}</span>
+   <ChevronRight className="fs-search-chevron" size={20} aria-hidden="true"/>
  </Link>;
 }
 export function findCheats(q) {
@@ -106,19 +107,22 @@ export function SearchOverlay({ open, onClose }) {
     <DialogTitle className="sr-only">Search Leonida Companion</DialogTitle><DialogDescription className="sr-only">Find pages, locations, vehicles, cheats and your recent visits.</DialogDescription>
     <div className="fs-search-shell">
      <header className="fs-search-top">
+      <div className="fs-search-identity"><span className="fs-search-brand brand-monogram" aria-hidden="true">VI</span><span className="fs-search-divider" aria-hidden="true"/><span>Search</span></div>
+      <button ref={close} type="button" onClick={onClose} className="fs-search-close" aria-label="Close search" data-testid="search-overlay-close"><X size={25} strokeWidth={2}/></button>
+     </header>
+     <div className="fs-search-controls">
       <form className="global-search-form fs-search-form" role="search" onSubmit={event=>{event.preventDefault();if(hasQuery){navigate('/search?q='+encodeURIComponent(q.trim()));onClose();}}}>
        <Search size={23} aria-hidden="true"/><input ref={input} aria-label="Search the companion" data-testid="search-input" placeholder="Search spots, cars, cheats" value={q} maxLength={80} onChange={event=>setQ(event.target.value)} autoComplete="off" autoCorrect="off" enterKeyHint="search"/>
        {q&&<button type="button" className="fs-search-reset" aria-label="Clear search" onClick={()=>{setQ('');input.current?.focus();}}><X size={17}/></button>}
       </form>
-      <button ref={close} type="button" onClick={onClose} className="fs-search-close" aria-label="Close search" data-testid="search-overlay-close"><X size={26}/></button>
-     </header>
+     </div>
      <div className={`fs-search-scroll ${hasQuery ? '' : 'fs-search-discovery'}`} ref={scroll}>
       {!hasQuery?<>{q.trim()&&<p className="fs-search-message">Enter at least two characters to search.</p>}
-       <section aria-label="Jump to"><h2 className="fs-search-heading">Jump to</h2>{JUMP.map(item=><SearchLink key={item.to} item={item} compact scope="jump" onClick={onClose}/>)}</section>
-       {history.length>0&&<section aria-label="Recent visits"><div className="fs-search-section-head"><h2 className="fs-search-heading">Recent</h2><button type="button" data-testid="search-clear-recent" onClick={()=>{clearVisits();setHistory([]);}}>Clear</button></div>{recent.map(item=><SearchLink key={item.to} item={item} scope="recent" onClick={onClose}/>)}{!recent.length&&<p className="fs-search-message">No available recent pages.</p>}</section>}
-       <section aria-label="Popular shortcuts"><h2 className="fs-search-heading">Popular</h2>{POPULAR.map(item=><SearchLink key={item.to} item={item} scope="popular" onClick={onClose}/>)}</section>
+       <section aria-label="Jump to"><h2 className="fs-search-heading">Jump to <span className="fs-search-count" aria-label={JUMP.length+" shortcuts"}>{JUMP.length}</span></h2>{JUMP.map(item=><SearchLink key={item.to} item={item} compact scope="jump" onClick={onClose}/>)}</section>
+       {history.length>0&&<section aria-label="Recent visits"><div className="fs-search-section-head"><h2 className="fs-search-heading">Recent <span className="fs-search-count" aria-label={recent.length+" available recent pages"}>{recent.length}</span></h2><button type="button" data-testid="search-clear-recent" onClick={()=>{clearVisits();setHistory([]);}}>Clear</button></div>{recent.map(item=><SearchLink key={item.to} item={item} scope="recent" onClick={onClose}/>)}{!recent.length&&<p className="fs-search-message">No available recent pages.</p>}</section>}
+       <section aria-label="Popular shortcuts"><h2 className="fs-search-heading">Popular <span className="fs-search-count" aria-label={POPULAR.length+" shortcuts"}>{POPULAR.length}</span></h2>{POPULAR.map(item=><SearchLink key={item.to} item={item} scope="popular" onClick={onClose}/>)}</section>
       </>:<>
-       <section aria-label="Search results"><h2 className="fs-search-heading">Results</h2>
+       <section aria-label="Search results"><h2 className="fs-search-heading">Results {!loading&&!error&&<span className="fs-search-count" aria-label={(pages.length+cheatResults.length+visibleRecords.length)+" matches across search groups"}>{pages.length+cheatResults.length+visibleRecords.length}</span>}</h2>
        {pages.slice(0,6).map(p=><SearchLink key={p.path} item={{to:p.path,title:pageLabel(p),category:p.group,icon:iconFor(p.path)}} onClick={onClose}/>)}
        {cheatResults.slice(0,6).map(item=><SearchLink key={item.to} item={item} onClick={onClose}/>)}
        {loading?<p data-testid="search-loading" role="status" className="fs-search-message">Searching records…</p>:visibleRecords.slice(0,18).map(e=><ResultRow key={e.slug} e={e} onClick={onClose} scope="overlay"/>)}
