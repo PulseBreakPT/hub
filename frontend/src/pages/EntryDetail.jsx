@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { useStore } from '../lib/store';
 import { entryPath, CAT_LABEL } from '../lib/api';
 import { img } from '../lib/images';
+import { CharacterPhoto } from '../components/CharacterMedia';
 import { VehiclePhoto, VehicleStats, VehiclePhotoCredit } from '../components/VehicleMedia';
 import { Breadcrumb, Counter, FavButton, Sources, VerifiedTag } from '../components/kit';
 import { ContentNotice, EntryCard, SpoilerGate } from '../components/Directory';
@@ -28,9 +29,9 @@ function Dossier({ e, entries }) {
  const editorial=['noticias','guias','patches','fixes','reviews','sales','answers'].includes(e.category);
  const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);toast.success('Link copied');}catch{toast.error('Copy the link from your address bar.');}};
  return <article className={`dossier ${editorial?'editorial-dossier':''}`} data-testid={`entry-page-${e.slug}`}>
-  <div className={`dossier-art ${e.kind==='vehicles'?'vehicle-dossier-photo':''}`}>{e.kind==='vehicles'?<VehiclePhoto e={e}/>:<img src={img(e.image)} alt="Original companion illustration — not an in-game screenshot"/>}{e.kind!=='vehicles'&&<span>ORIGINAL COMPANION ARTWORK</span>}</div>
+  <div className={`dossier-art ${e.kind==='vehicles'?'vehicle-dossier-photo':e.category==='personagens'?'character-dossier-photo':''}`}>{e.kind==='vehicles'?<VehiclePhoto e={e}/>:e.category==='personagens'?<CharacterPhoto e={e}/>:<img src={img(e.image)} alt="Original companion illustration — not an in-game screenshot"/>}{e.kind!=='vehicles'&&e.category!=='personagens'&&<span>ORIGINAL COMPANION ARTWORK</span>}</div>
   <div className="dossier-content"><Breadcrumb items={[{label:'Home',to:'/'},{label:CAT_LABEL[e.category]||e.category,to:'/sitemap'},{label:e.title}]}/>
-   <div className="dossier-title"><VerifiedTag v={e.verified}/><h1 data-testid="page-title">{e.title}</h1><p>{e.subtitle}</p>{e.kind==='vehicles'&&<VehiclePhotoCredit e={e}/>}</div>
+   <div className="dossier-title"><VerifiedTag v={e.verified}/><h1 data-testid="page-title">{e.title}</h1><p>{e.subtitle}</p></div>
    <div className="dossier-columns"><div className="dossier-main">
     {e.retired&&<ContentNotice text="This earlier record has been withdrawn from public listings because its claims were not verified. Your bookmark is preserved; it is not a published game fact."/>}
     <p className="dossier-summary" data-testid="entry-summary">{e.summary}</p>
@@ -40,6 +41,8 @@ function Dossier({ e, entries }) {
     {e.category==='missoes'&&<section className="dossier-section"><h2>Mission dossiers</h2>{entries.filter(x=>x.category==='story-missions'&&x.chapter===e.chapter).map(x=><Link className="text-link-row" key={x.slug} to={entryPath(x)} data-testid={`chapter-mission-${x.slug}`}>{x.title}<ArrowUpRight size={18}/></Link>)}<p className="muted">Only missions supported by the checked sources receive individual dossiers. The linked walkthrough contains the wider chapter guide.</p></section>}
     {e.category==='mapa'&&<section className="dossier-section"><h2>Explore this region</h2><Link className="btn btn-lime" to={`/map?region=${e.slug}`} data-testid="region-map-link">Open the illustrated map <MapPin size={16}/></Link><div className="linked-records">{entries.filter(x=>x.region===e.slug&&x.slug!==e.slug&&x.category!=='missoes').slice(0,8).map(x=><Link to={entryPath(x)} key={x.slug} data-testid={`location-record-${x.slug}`}>{x.title}<ArrowUpRight size={15}/></Link>)}</div></section>}
     {e.kind==='vehicles'&&e.vehicle_source&&<VehicleDetails e={e}/>}
+    {e.character_source&&<section className="dossier-section"><h2>Character connections</h2>{e.character_relationships?.length?e.character_relationships.map(r=><a className="text-link-row" href={r.url} key={r.url} target="_blank" rel="noreferrer">{r.name}<ArrowUpRight size={16}/></a>):<p className="muted">No additional relationships documented in this record.</p>}<h2>Mission appearances</h2>{e.character_missions?.length?e.character_missions.map(r=><a className="text-link-row" href={r.url} key={r.url} target="_blank" rel="noreferrer">{r.name}<ArrowUpRight size={16}/></a>):<p className="muted">No individual mission references documented yet.</p>}<p className="muted"><a href={e.character_source} target="_blank" rel="noreferrer">Data: GTA Town</a>{e.character_photo?' · Game image rights: respective owners':''}</p></section>}
+    {e.kind==='vehicles'&&<VehiclePhotoCredit e={e}/>}
     {e.sources?.length>0?<Sources list={e.sources}/>:<p className="source-date" data-testid="editorial-attribution">Original Leonida Companion guidance about the tools on this website. Not an official game guide.</p>}
     <div className="chapter-pagination">{previous&&<Link data-testid="previous-chapter" to={entryPath(previous)}>← Chapter {previous.chapter}</Link>}{next&&<Link data-testid="next-chapter" to={entryPath(next)}>Chapter {next.chapter} →</Link>}</div>
    </div><aside className="dossier-aside"><div className="dossier-factcard"><div className="entry-topline"><span>THE DOSSIER</span><FavButton slug={e.slug}/></div><dl>{[['Category',CAT_LABEL[e.category]||e.category],...(e.facts||[])].map(([k,v],i)=><div key={i}><dt>{k}</dt><dd data-testid={`detail-fact-${i}`}>{v}</dd></div>)}</dl>{e.total>0&&<Counter slug={e.slug} total={e.total} required={e.required}/>}{!e.total&&<button className={`btn ${st.checks[e.slug]?'btn-lime':'btn-ghost'} w-full mt-5`} data-testid="detail-complete" aria-pressed={!!st.checks[e.slug]} onClick={()=>st.toggleCheck(e.slug)}><Check size={16}/>{st.checks[e.slug]?'Marked complete':'Mark complete'}</button>}</div>

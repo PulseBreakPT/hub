@@ -28,6 +28,10 @@ jobs:
         run: python scripts/sync_vehicle_data.py
       - name: Match public vehicle photo references
         run: python scripts/sync_vehicle_photos.py
+      - name: Discover character dossiers and portraits
+        run: |
+          python -m pip install beautifulsoup4
+          python scripts/sync_characters.py
       - name: Export and validate public catalogue
         run: python scripts/export_catalogue.py
       - uses: actions/setup-node@v4

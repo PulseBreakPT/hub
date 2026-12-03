@@ -148,3 +148,7 @@ Leonida Companion is an independent fan project. It is not affiliated with or en
 [Enter Leonida](https://pulsebreakpt.github.io/hub/) · [GitHub](https://github.com/PulseBreakPT/hub)
 
 </div>
+
+### Character catalogue
+
+Character facts are linked to individual GTA Town records. The build discovers character identities, structured facts, mission and relationship links, and exact public portrait references; no full source biographies are mirrored. Spoiler-sensitive newly discovered characters are hidden by the existing spoiler controls. Missing portraits stay labelled as unavailable. Data attribution remains visible at the minimum readable size required by the source.

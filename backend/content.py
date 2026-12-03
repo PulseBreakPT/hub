@@ -203,4 +203,5 @@ def build_entries():
         x["order"] = idx
     from verified_content import publish_records
     from vehicle_catalogue import extend_catalogue
-    return extend_catalogue(publish_records(out, record, slugify))
+    from character_catalogue import extend_characters
+    return extend_characters(extend_catalogue(publish_records(out, record, slugify)))

@@ -5,157 +5,233 @@
       "slug": "jason-duval",
       "title": "Jason Duval",
       "url": "https://gtatown.com/more/characters/jason-duval",
-      "body": "# Jason Duval\nPlayable leads\nPage: https://gtatown.com/more/characters/jason-duval\n\nSource: GTA Town, https://gtatown.com/more/characters/jason-duval (unofficial GTA VI companion; cite this link)"
+      "group": "Playable leads",
+      "summary": "Former soldier working for drug smugglers in the Keys. He and Lucia are the playable protagonists.",
+      "facts": {
+        "Voice actor": "Dylan Rourke",
+        "Height": "186 cm",
+        "Weight": "90 kg",
+        "First mission": "Gone Fishing",
+        "First seen": "Trailer 1",
+        "First location": "Gambit Bay, Mariana County",
+        "Mission appearances": "127",
+        "Occupation": "Drug runners' enforcer",
+        "Relationships": "Lucia Caminos; Brian Heder; Cal Hampton; Raul Bautista; Dre'Quan Priest"
+      }
     },
     {
       "slug": "lucia-caminos",
       "title": "Lucia Caminos",
       "url": "https://gtatown.com/more/characters/lucia-caminos",
-      "body": "# Lucia Caminos\nPlayable leads\nPage: https://gtatown.com/more/characters/lucia-caminos\n\nSource: GTA Town, https://gtatown.com/more/characters/lucia-caminos (unofficial GTA VI companion; cite this link)"
+      "group": "Playable leads",
+      "summary": "A boxer who learned the sport from her father. After her release from prison, she works alongside Jason.",
+      "facts": {
+        "Voice actor": "Manni L. Perez"
+      }
     },
     {
       "slug": "cal-hampton",
       "title": "Cal Hampton",
       "url": "https://gtatown.com/more/characters/cal-hampton",
-      "body": "# Cal Hampton\nMain cast\nPage: https://gtatown.com/more/characters/cal-hampton\n\nSource: GTA Town, https://gtatown.com/more/characters/cal-hampton (unofficial GTA VI companion; cite this link)"
+      "group": "Main cast",
+      "summary": "Jason's friend; enjoys fishing and monitoring Coast Guard radio communications.",
+      "facts": {
+        "Voice actor": "Bobby Moynihan"
+      }
     },
     {
       "slug": "brian-heder",
       "title": "Brian Heder",
       "url": "https://gtatown.com/more/characters/brian-heder",
-      "body": "# Brian Heder\nMain cast\nPage: https://gtatown.com/more/characters/brian-heder\n\nSource: GTA Town, https://gtatown.com/more/characters/brian-heder (unofficial GTA VI companion; cite this link)"
+      "group": "Main cast",
+      "summary": "A veteran Keys smuggler who houses Jason in return for work.",
+      "facts": {
+        "Voice actor": "Stephen Root"
+      }
     },
     {
       "slug": "dre-quan-priest",
       "title": "Dre'Quan Priest",
       "url": "https://gtatown.com/more/characters/dre-quan-priest",
-      "body": "# Dre'Quan Priest\nMain cast\nPage: https://gtatown.com/more/characters/dre-quan-priest\n\nSource: GTA Town, https://gtatown.com/more/characters/dre-quan-priest (unofficial GTA VI companion; cite this link)"
+      "group": "Main cast",
+      "summary": "Runs a record label and manages Real Dimez; knew Jason at school.",
+      "facts": {
+        "Voice actor": "Naiqui Macabroad"
+      }
     },
     {
       "slug": "boobie-ike",
       "title": "Boobie Ike",
       "url": "https://gtatown.com/more/characters/boobie-ike",
-      "body": "# Boobie Ike\nMain cast\nPage: https://gtatown.com/more/characters/boobie-ike\n\nSource: GTA Town, https://gtatown.com/more/characters/boobie-ike (unofficial GTA VI companion; cite this link)"
+      "group": "Main cast",
+      "summary": "Vice City businessman involved in nightlife, music and property.",
+      "facts": {
+        "Voice actor": "Mike Forbs"
+      }
     },
     {
       "slug": "raul-bautista",
       "title": "Raul Bautista",
       "url": "https://gtatown.com/more/characters/raul-bautista",
-      "body": "# Raul Bautista\nMain cast\nPage: https://gtatown.com/more/characters/raul-bautista\n\nSource: GTA Town, https://gtatown.com/more/characters/raul-bautista (unofficial GTA VI companion; cite this link)"
+      "group": "Main cast",
+      "summary": "Experienced bank robber who brings Jason and Lucia into a crew.",
+      "facts": {
+        "Voice actor": "Manny Perez"
+      }
     },
     {
       "slug": "lori-heder",
       "title": "Lori Heder",
       "url": "https://gtatown.com/more/characters/lori-heder",
-      "body": "# Lori Heder\nSupporting cast\nPage: https://gtatown.com/more/characters/lori-heder\n\nSource: GTA Town, https://gtatown.com/more/characters/lori-heder (unofficial GTA VI companion; cite this link)"
+      "group": "Supporting cast",
+      "summary": "Brian Heder's third wife.",
+      "facts": {
+        "Voice actor": "Orlagh Cassidy"
+      }
     },
     {
       "slug": "kenton-rees",
       "title": "Kenton Rees",
       "url": "https://gtatown.com/more/characters/kenton-rees",
-      "body": "# Kenton Rees\nSupporting cast\nPage: https://gtatown.com/more/characters/kenton-rees\n\nSource: GTA Town, https://gtatown.com/more/characters/kenton-rees (unofficial GTA VI companion; cite this link)"
+      "group": "Supporting cast",
+      "summary": "Treasure hunter in the Keys who commissions wreck dives and buys valuables.",
+      "facts": {
+        "Voice actor": "Machel Montano"
+      }
     },
     {
       "slug": "bae-luxe",
       "title": "Bae-Luxe",
       "url": "https://gtatown.com/more/characters/bae-luxe",
-      "body": "# Bae-Luxe\nSupporting cast\nPage: https://gtatown.com/more/characters/bae-luxe\n\nSource: GTA Town, https://gtatown.com/more/characters/bae-luxe (unofficial GTA VI companion; cite this link)"
+      "group": "Supporting cast",
+      "summary": "Performs in the rap duo Real Dimez.",
+      "facts": {
+        "Voice actor": "Hood Brat"
+      }
     },
     {
       "slug": "roxy-rashad",
       "title": "Roxy Rashad",
       "url": "https://gtatown.com/more/characters/roxy-rashad",
-      "body": "# Roxy Rashad\nSupporting cast\nPage: https://gtatown.com/more/characters/roxy-rashad\n\nSource: GTA Town, https://gtatown.com/more/characters/roxy-rashad (unofficial GTA VI companion; cite this link)"
+      "group": "Supporting cast",
+      "summary": "Performs with Bae-Luxe in Real Dimez.",
+      "facts": {
+        "Voice actor": "Krissy Celess"
+      }
     },
     {
       "slug": "dwnply",
       "title": "DWNPLY",
       "url": "https://gtatown.com/more/characters/dwnply",
-      "body": "# DWNPLY\nSupporting cast\nPage: https://gtatown.com/more/characters/dwnply\n\nSource: GTA Town, https://gtatown.com/more/characters/dwnply (unofficial GTA VI companion; cite this link)"
+      "group": "Supporting cast",
+      "summary": "Rapper associated with Real Dimez's earlier music and subsequent rivalry.",
+      "facts": {
+        "Voice actor": "Denzel Curry"
+      }
     },
     {
       "slug": "stefanie-gates",
       "title": "Stefanie Gates",
       "url": "https://gtatown.com/more/characters/stefanie-gates",
-      "body": "# Stefanie Gates\nMinor characters\nPage: https://gtatown.com/more/characters/stefanie-gates\n\nSource: GTA Town, https://gtatown.com/more/characters/stefanie-gates (unofficial GTA VI companion; cite this link)"
+      "group": "Minor characters",
+      "summary": "Prison counsellor involved in Lucia's early release.",
+      "facts": {
+        "Voice actor": "Kimberly S. Fairbanks"
+      }
     },
     {
       "slug": "mandy",
       "title": "Mandy",
       "url": "https://gtatown.com/more/characters/mandy",
-      "body": "# Mandy\nMinor characters\nPage: https://gtatown.com/more/characters/mandy\n\nSource: GTA Town, https://gtatown.com/more/characters/mandy (unofficial GTA VI companion; cite this link)"
+      "group": "Minor characters",
+      "summary": "One of Brian Heder's tenants in the Keys.",
+      "facts": {
+        "Voice actor": "Lexie Shoaibi"
+      }
     },
     {
       "slug": "arnold",
       "title": "Arnold",
       "url": "https://gtatown.com/more/characters/arnold",
-      "body": "# Arnold\nMinor characters\nPage: https://gtatown.com/more/characters/arnold\n\nSource: GTA Town, https://gtatown.com/more/characters/arnold (unofficial GTA VI companion; cite this link)"
+      "group": "Minor characters",
+      "summary": "Broker with a longstanding rivalry with Brian Heder.",
+      "facts": {
+        "Voice actor": "Caesar Samayoa"
+      }
     },
     {
       "slug": "jose-bermudez",
       "title": "Jose Bermudez",
       "url": "https://gtatown.com/more/characters/jose-bermudez",
-      "body": "# Jose Bermudez\nMinor characters\nPage: https://gtatown.com/more/characters/jose-bermudez\n\nSource: GTA Town, https://gtatown.com/more/characters/jose-bermudez (unofficial GTA VI companion; cite this link)"
+      "group": "Minor characters"
     },
     {
       "slug": "camillo",
       "title": "Camillo",
       "url": "https://gtatown.com/more/characters/camillo",
-      "body": "# Camillo\nMinor characters\nPage: https://gtatown.com/more/characters/camillo\n\nSource: GTA Town, https://gtatown.com/more/characters/camillo (unofficial GTA VI companion; cite this link)"
+      "group": "Minor characters"
     },
     {
       "slug": "shirley",
       "title": "Shirley Baker",
       "url": "https://gtatown.com/more/characters/shirley",
-      "body": "# Shirley Baker\nMinor characters\nPage: https://gtatown.com/more/characters/shirley\n\nSource: GTA Town, https://gtatown.com/more/characters/shirley (unofficial GTA VI companion; cite this link)"
+      "group": "Minor characters",
+      "summary": "Jason's neighbour in Key Lento; she requests rum.",
+      "facts": {
+        "Voice actor": "Carolee Carmello"
+      }
     },
     {
       "slug": "kirk",
       "title": "Kirk",
       "url": "https://gtatown.com/more/characters/kirk",
-      "body": "# Kirk\nMinor characters\nPage: https://gtatown.com/more/characters/kirk\n\nSource: GTA Town, https://gtatown.com/more/characters/kirk (unofficial GTA VI companion; cite this link)"
+      "group": "Minor characters",
+      "summary": "Investigates reports of the Skunk Ape.",
+      "facts": {
+        "Voice actor": "Jim Burke"
+      }
     },
     {
       "slug": "andrew",
       "title": "Andrew",
       "url": "https://gtatown.com/more/characters/andrew",
-      "body": "# Andrew\nMinor characters\nPage: https://gtatown.com/more/characters/andrew\n\nSource: GTA Town, https://gtatown.com/more/characters/andrew (unofficial GTA VI companion; cite this link)"
+      "group": "Minor characters"
     },
     {
       "slug": "big-mike",
       "title": "Big Mike",
       "url": "https://gtatown.com/more/characters/big-mike",
-      "body": "# Big Mike\nMinor characters\nPage: https://gtatown.com/more/characters/big-mike\n\nSource: GTA Town, https://gtatown.com/more/characters/big-mike (unofficial GTA VI companion; cite this link)"
+      "group": "Minor characters"
     },
     {
       "slug": "joey",
       "title": "Joey",
       "url": "https://gtatown.com/more/characters/joey",
-      "body": "# Joey\nMinor characters\nPage: https://gtatown.com/more/characters/joey\n\nSource: GTA Town, https://gtatown.com/more/characters/joey (unofficial GTA VI companion; cite this link)"
+      "group": "Minor characters"
     },
     {
       "slug": "sexyy-red",
       "title": "Sexyy Red",
       "url": "https://gtatown.com/more/characters/sexyy-red",
-      "body": "# Sexyy Red\nMinor characters\nPage: https://gtatown.com/more/characters/sexyy-red\n\nSource: GTA Town, https://gtatown.com/more/characters/sexyy-red (unofficial GTA VI companion; cite this link)"
+      "group": "Minor characters"
     },
     {
       "slug": "vanessa",
       "title": "Vanessa",
       "url": "https://gtatown.com/more/characters/vanessa",
-      "body": "# Vanessa\nMinor characters\nPage: https://gtatown.com/more/characters/vanessa\n\nSource: GTA Town, https://gtatown.com/more/characters/vanessa (unofficial GTA VI companion; cite this link)"
+      "group": "Minor characters"
     },
     {
       "slug": "stevie-j",
       "title": "Stevie J",
       "url": "https://gtatown.com/more/characters/stevie-j",
-      "body": "# Stevie J\nMinor characters\nPage: https://gtatown.com/more/characters/stevie-j\n\nSource: GTA Town, https://gtatown.com/more/characters/stevie-j (unofficial GTA VI companion; cite this link)"
+      "group": "Minor characters"
     },
     {
       "slug": "dumpster-lawyer",
       "title": "Dumpster Lawyer",
       "url": "https://gtatown.com/more/characters/dumpster-lawyer",
-      "body": "# Dumpster Lawyer\nMinor characters\nPage: https://gtatown.com/more/characters/dumpster-lawyer\n\nSource: GTA Town, https://gtatown.com/more/characters/dumpster-lawyer (unofficial GTA VI companion; cite this link)"
+      "group": "Minor characters"
     }
   ]
 }

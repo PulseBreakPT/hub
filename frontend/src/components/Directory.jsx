@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Eye, Info, Check } from 'lucide-react';
 import { img } from '../lib/images';
-import { VehiclePhoto, VehicleStats, VehiclePhotoCredit } from './VehicleMedia';
+import { VehiclePhoto, VehicleStats } from './VehicleMedia';
+import { CharacterPhoto } from './CharacterMedia';
 import { PAGES, pathId, LABELS } from '../lib/site';
 import { entryPath } from '../lib/api';
 import { useStore } from '../lib/store';
@@ -39,12 +40,14 @@ export function EntryCard({ e, list = false, checkable = false }) {
  const st=useStore();
  const hidden=e.spoiler&&!st.spoilers;
  const vehicle=e.kind==='vehicles';
- return <article className={`directory-card ${list?'is-list':''} ${vehicle?'vehicle-directory-card':''}`} data-testid={`entry-card-${e.slug}`}>
-  <Link to={entryPath(e)} className="directory-card-image" data-testid={`entry-image-${e.slug}`}>{vehicle?<VehiclePhoto e={e} hidden={hidden}/>:<img src={img(e.image)} alt="" loading="lazy"/>}<span className="round-arrow"><ArrowUpRight size={19}/></span></Link>
+ const character=e.category==='personagens';
+ return <article className={`directory-card ${list?'is-list':''} ${vehicle?'vehicle-directory-card':character?'character-directory-card':''}`} data-testid={`entry-card-${e.slug}`}>
+  <Link to={entryPath(e)} className="directory-card-image" data-testid={`entry-image-${e.slug}`}>{vehicle?<VehiclePhoto e={e} hidden={hidden}/>:character?<CharacterPhoto e={e} hidden={hidden}/>:<img src={img(e.image)} alt="" loading="lazy"/>}<span className="round-arrow"><ArrowUpRight size={19}/></span></Link>
   <div className="directory-card-copy">
    <div className="entry-topline"><span>{e.subtitle || LABELS[e.category]}{vehicle&&e.manufacturer?` · ${e.manufacturer}`:""}</span><FavButton slug={e.slug} size={15}/></div>
    <Link to={entryPath(e)} className="entry-title" data-testid={`entry-link-${e.slug}`}><SafeTitle e={e}/></Link>
-   {vehicle&&!hidden?<><VehicleStats e={e} compact/><VehiclePhotoCredit e={e}/>{e.vehicle_source&&<a className="vehicle-data-credit" href={e.vehicle_source} target="_blank" rel="noreferrer">Data: GTA Town</a>}{!e.vehicle_photo&&e.vehicle_source&&<a className="vehicle-photo-source" href={e.vehicle_source} target="_blank" rel="noreferrer">View vehicle at source <ArrowUpRight size={13}/></a>}</>:<p data-testid={`entry-summary-${e.slug}`}>{hidden?'Spoiler-protected research entry. Open to choose whether to reveal the details.':e.summary}</p>}
+   {vehicle&&!hidden?<><VehicleStats e={e} compact/></>:<p data-testid={`entry-summary-${e.slug}`}>{hidden?'Spoiler-protected research entry. Open to choose whether to reveal the details.':e.summary}</p>}
+   {!hidden&&(e.vehicle_source||e.character_source)&&<a className="compact-source-credit" href={e.vehicle_source||e.character_source} target="_blank" rel="noreferrer">Data: GTA Town</a>}
    <div className="entry-bottom"><VerifiedTag v={e.verified} testid={`entry-status-${e.slug}`}/>{checkable&&<button className={`check-pill ${st.checks[e.slug]?'checked':''}`} aria-pressed={!!st.checks[e.slug]} onClick={()=>st.toggleCheck(e.slug)} data-testid={`entry-check-${e.slug}`}><Check size={14}/>{st.checks[e.slug]?'Done':'Mark done'}</button>}</div>
    {e.total>0&&<div className="entry-counter"><Counter slug={e.slug} total={e.total} required={e.required}/></div>}
   </div>
