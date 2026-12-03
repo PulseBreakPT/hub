@@ -17,7 +17,7 @@ concurrency:
 jobs:
   frontend:
     name: Catalogue validation & frontend build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -59,6 +59,18 @@ jobs:
           test -s frontend/build/index.html
           test -s frontend/build/404.html
           grep -q '/${{ github.event.repository.name }}/static/' frontend/build/index.html
+      - name: Smoke-test vehicle and weapon dossiers in Chromium
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+          python scripts/test_dossier_browser.py
+      - name: Upload dossier test screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dossier-browser-screenshots
+          path: dossier-*.png
+          if-no-files-found: ignore
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3

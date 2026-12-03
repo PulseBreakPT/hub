@@ -3,13 +3,13 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Dialog, DialogPortal, DialogTitle } from "./ui/dialog";
-import { X, Search, Heart, ChevronRight, ArrowLeft, Globe, UserRound } from "lucide-react";
+import { X, Search, Heart, ChevronRight, ArrowLeft, Globe, UserRound, Eye, EyeOff, Map, CheckCircle2, Shirt, CarFront, BookOpen } from "lucide-react";
 import { useStore, computeProgress } from "../lib/store";
 import { useApi } from "../lib/api";
 import { buildMenuCounts } from "../lib/menuCounts.mjs";
 import cheats from "../data/cheats.json";
 import "./fullscreenMenu.css";
-import { PAGES, SIDEBAR_NAV, pathId } from '../lib/site';
+import { PAGES, SIDEBAR_NAV, pathId, PAGE_BY_PATH, canonicalPath } from '../lib/site';
 
 export const Logo = () => (
   <span className="hub-editorial-name">Leonida <span>Independent fan guide</span></span>
@@ -34,11 +34,14 @@ export const PromoBanner = () => (
 
 const QUICK_NAV = [{to:'/explore',label:'Explore'},{to:'/garage',label:'Garage'},{to:'/story',label:'Story'},{to:'/style',label:'Style'}];
 
+const weaponDetailPath=path=>{const p=canonicalPath(path.replace(/\/$/,'')||'/');return /^\/weapons\/[^/]+$/.test(p)&&!PAGE_BY_PATH[p];};
+
 export function Header({ onSearch }) {
   const [open, setOpen] = useState(false);
   const trigger = useRef(null);
-  const { favorites } = useStore();
+  const { favorites, spoilers, update } = useStore();
   const loc = useLocation();
+  const weaponDetail=weaponDetailPath(loc.pathname);
   useEffect(() => setOpen(false), [loc.pathname]);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -49,17 +52,20 @@ export function Header({ onSearch }) {
   }, []);
   return (
     <>
-      <header className={`site-header ${scrolled ? "is-scrolled" : ""}`} data-testid="site-header">
+      <header className={`site-header ${scrolled ? "is-scrolled" : ""} ${weaponDetail?"weapon-detail-header":""}`} data-testid="site-header">
         <div className="header-inner">
           <Link to="/" aria-label="Home" data-testid="logo-link"><span className="brand-lockup"><span className="brand-monogram" aria-hidden="true">VI</span></span></Link>
+          {weaponDetail&&<Link className="wd-header-context" to="/garage">Garage</Link>}
           <nav className="desktop-nav" aria-label="Main navigation">
             {QUICK_NAV.map((n) => <NavLink key={n.to} to={n.to} className={({ isActive }) => isActive ? "active" : ""} data-testid={`nav-${n.to.slice(1)}`}>{n.label}</NavLink>)}
           </nav>
           <div className="header-actions">
+            {weaponDetail&&<button className="header-icon wd-header-spoilers" aria-label="Toggle spoilers" aria-pressed={spoilers} onClick={()=>update("spoilers",!spoilers)}>{spoilers?<Eye size={21}/>:<EyeOff size={21}/>}<small>{spoilers?"On":"Off"}</small></button>}
             <button onClick={onSearch} className="header-icon" aria-label="Search" data-testid="search-open-btn"><Search size={20} /></button>
             <Link to="/favorites" className="header-icon header-favorites" aria-label={`Favorites: ${favorites.length}`} data-testid="header-favorites-link">
               <Heart size={20} />{favorites.length > 0 && <span className="favorite-count" data-testid="header-favorites-count">{favorites.length}</span>}
             </Link>
+            {weaponDetail&&<Link to="/workspace" className="header-icon wd-header-profile" aria-label="Your profile"><UserRound size={21}/></Link>}
             <Link to="/progress" className="btn btn-pink header-progress" data-testid="header-progress-btn">Progress</Link>
             <button ref={trigger} className="header-icon menu-trigger" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} aria-controls="site-menu" data-testid="menu-open-btn"><span /><span /></button>
           </div>
@@ -152,15 +158,14 @@ const TABS = [
   { to: '/notes', label: 'Notes' }, { to: '/favorites', label: 'Saved' },
 ];
 
-export const MobileTabBar = () => (
-  <nav className="mobile-dock" aria-label="Shortcuts" data-testid="mobile-tab-bar">
-    <div>
-      {TABS.map(({ to, label }) => (
-        <NavLink key={to} to={to} end={to === "/"} className={({ isActive }) => isActive ? "active" : ""} data-testid={`tab-${label.toLowerCase()}`}>{label}</NavLink>
-      ))}
-    </div>
-  </nav>
-);
+const WEAPON_TABS=[{to:'/map',label:'Map',icon:Map},{to:'/progress',label:'Progress',icon:CheckCircle2},{to:'/style',label:'Style',icon:Shirt},{to:'/garage',label:'Garage',icon:CarFront},{to:'/guides',label:'Guides',icon:BookOpen}];
+export const MobileTabBar = () => {
+ const {pathname}=useLocation();
+ if(weaponDetailPath(pathname))return <nav className="mobile-dock wd-dock" aria-label="Shortcuts" data-testid="mobile-tab-bar"><div>{WEAPON_TABS.map(({to,label,icon:Icon})=><Link key={to} to={to} className={label==='Garage'?'active':''} data-testid={'tab-'+label.toLowerCase()}><Icon size={20}/><span>{label}</span></Link>)}</div></nav>;
+ return <nav className="mobile-dock" aria-label="Shortcuts" data-testid="mobile-tab-bar">
+    <div>{TABS.map(({to,label})=><NavLink key={to} to={to} end={to==='/'} className={({isActive})=>isActive?'active':''} data-testid={'tab-'+label.toLowerCase()}>{label}</NavLink>)}</div>
+ </nav>;
+};
 
 export const Footer = () => (
   <footer className="relative mt-8 border-t border-white/5 bg-[#121124] pb-24 lg:pb-6" data-testid="site-footer">
