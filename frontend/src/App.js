@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Component, lazy, Suspense, useEffect, useState } from "react";
 import "@/App.css";
 import "@/vi.css";
 import "@/cinemaMotion.css";
@@ -12,8 +12,17 @@ import { SearchOverlay } from "./components/SearchOverlay";
 import Home from "./pages/Home";
 import { canonicalPath } from "./lib/site";
 import { recordVisit } from "./lib/recentVisits";
-import RoutePage from './pages/RoutePage';
+import { DataError, PageLoading } from './components/Directory';
+
 import { Toaster } from './components/ui/sonner';
+
+const RoutePage = lazy(() => import('./pages/RoutePage'));
+
+class RouteBoundary extends Component {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() { return this.state.failed ? <DataError /> : this.props.children; }
+}
 
 function AnimatedRoutes() {
   const loc = useLocation();
@@ -25,10 +34,10 @@ function AnimatedRoutes() {
   }, [loc.pathname]);
   return (
     <main key={loc.pathname} className={`hub-page-frame ${loc.pathname==="/" ? "hub-page-home" : ""}`} data-testid="hub-page-frame">
-      <Routes location={loc}>
+      <RouteBoundary><Suspense fallback={<PageLoading/>}><Routes location={loc}>
         <Route path="/" element={<Home />} />
         <Route path="*" element={<RoutePage />} />
-      </Routes>
+      </Routes></Suspense></RouteBoundary>
     </main>
   );
 }
@@ -43,7 +52,7 @@ function Shell() {
   }, []);
   return (
     <MotionConfig reducedMotion={mo === "off" ? "always" : "user"}>
-      <div className="page-bg grain" data-site-motion={mo}>
+      <div className="page-bg" data-site-motion={mo}>
         <a href="#conteudo" data-testid="skip-to-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[80] btn btn-peach">Skip to content</a>
         <Header onSearch={() => setSearch(true)} />
         {storageError && <div role="alert" className="storage-warning" data-testid="storage-warning">Your browser could not save the latest changes. Export your data from Progress before leaving.</div>}

@@ -2,8 +2,7 @@ import { useEffect } from 'react';
 import { Navigate, useLocation, Link } from 'react-router-dom';
 import { useApi } from '../lib/api';
 import { canonicalPath, PAGE_BY_PATH, PAGES } from '../lib/site';
-import { Skeleton } from '../components/kit';
-import { PageHeading, HubPage, DataError, DirectoryPage } from '../components/Directory';
+import { PageHeading, HubPage, DataError, DirectoryPage, PageLoading } from '../components/Directory';
 import { useStore } from '../lib/store';
 import Category from './Category';
 import RadioPage from './RadioPage';
@@ -20,7 +19,7 @@ import PersonalDashboard from './PersonalDashboard';
 
 function EarlierRecord({ path, entries }) {
  const parts=path.split('/');const slug=path.startsWith('/locations/')&&parts.length>3?parts.slice(2).join('-'):parts.pop();const {data,error,loading}=useApi('/entries/'+encodeURIComponent(slug));
- if(loading)return <div className="directory-body"><Skeleton className="h-72"/></div>;
+ if(loading)return <PageLoading/>;
  if(error)return error.response?.status===404?<NotFound/>:<DataError/>;
  if(!data)return <NotFound/>;
  const oldRouteAllowed=/^\/(archive|garage|missions|style|locations|characters|vehicles|weapons|properties|wildlife|trophies|guides|news|collectibles|gangs|radio)\//.test(path);
@@ -62,7 +61,7 @@ export default function RoutePage() {
  if(path!==loc.pathname)return <Navigate to={path+loc.search+loc.hash} replace/>;
  if(page?.type==='cheats')return <div data-testid="route-page-cheats"><PageHeading page={page} compact/><div className="directory-body"><CheatsPage/></div></div>;
  if(error)return <DataError/>;
- if(loading||!entries)return <div className="directory-body" data-testid="page-loading"><Skeleton className="h-72"/></div>;
+ if(loading||!entries)return <PageLoading/>;
  if(!page){if(entry)return <EntryDetail entry={entry} entries={entries}/>;const prefix=PAGES.some(p=>path.startsWith(p.path+'/'))||path.startsWith('/archive/');return prefix?<EarlierRecord path={path} entries={entries}/>:<NotFound/>;}
  if(page.type==='chapter'){const chapter=entries.find(e=>e.category==='missoes'&&e.chapter===page.chapter);return chapter?<EntryDetail entry={chapter} entries={entries}/>:<NotFound/>;}
  if(page.type==='hub')return <HubPage page={page}/>;

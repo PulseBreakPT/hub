@@ -1,21 +1,17 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Bookmark, Scale, Ellipsis, ChevronLeft, ChevronDown, ChevronRight, Crosshair, Check, Plus, Copy, MapPin, FilePenLine, ArrowUpRight, ImageOff } from 'lucide-react';
+import { Bookmark, Scale, Ellipsis, ChevronDown, ChevronRight, Crosshair, Check, Plus, Copy, MapPin, FilePenLine, ArrowUpRight } from 'lucide-react';
 import { toast } from 'sonner';
 import { useStore } from '../lib/store';
 import { entryPath } from '../lib/api';
-import { stillProps } from '../lib/images';
+import GuideHeading from '../components/GuideHeading';
+import { WeaponPhoto } from '../components/WeaponMedia';
 import { PAGE_BY_PATH, pageLabel, selectEntries } from '../lib/site';
 import { HUB_DESTINATIONS, uniqueRecords } from '../lib/routeProfiles.mjs';
 import { safeExternal } from '../lib/vehicleDossier.mjs';
 import { Sources, VerifiedTag } from '../components/kit';
 import './weaponDossier.css';
 
-export function WeaponPhoto({e,compact=false}){
- const path=safeExternal(e.weapon_photo?.path);
- const [failed,setFailed]=useState(null);
- return path&&failed!==path?<img className="wd-weapon-img" src={path} alt={e.title+' in GTA VI'} loading={compact?'lazy':'eager'} decoding="async" referrerPolicy="no-referrer" onError={()=>setFailed(path)}/>:<div className="wd-photo-placeholder"><ImageOff size={compact?20:36}/>{!compact&&<span>No exact weapon image documented</span>}</div>;
-}
 const metrics=['Damage','Accuracy','Range','Handling'];
 const metric=(e,key)=>{const n=e.stats?.[key+' rating / 10'];return typeof n==='number'&&Number.isFinite(n)&&n>=0&&n<=10?n:null;};
 const norm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -34,19 +30,21 @@ export default function WeaponDossier({e,entries}){
  const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);toast.success('Link copied');}catch{toast.error('Copy the link from your address bar.');}};
  const togglePlan=()=>{if(!planned&&st.loadout.length>=4){toast.error('Your personal plan already has four items.');return;}st.update('loadout',old=>planned?old.filter(x=>x!==e.slug):[...old,e.slug]);};
  return <article className="weapon-dossier" data-testid={'entry-page-'+e.slug}>
-  <div className="wd-hero"><img {...stillProps('car','100vw')} alt="" aria-hidden="true"/><small>Contextual GTA VI screenshot · Rockstar Games</small></div>
-  <div className="wd-container">
-   <Link className="wd-back" to="/weapons"><ChevronLeft size={17}/>Weapons</Link>
-   <h1 data-testid="page-title">{e.title}</h1>
+  <GuideHeading crumbs={[{label:'Home',to:'/'},{label:'Garage',to:'/garage'},{label:'Weapons',to:'/weapons'}]}
+    title={e.title} description={e.summary} summaryId="entry-summary"
+    meta={<><VerifiedTag v={e.verified}/>{e.sub_group && <span>{e.sub_group}</span>}</>}
+    media={e.weapon_photo?.path && <WeaponPhoto e={e}/>}
+    credit={e.weapon_photo && <a href={safeExternal(e.weapon_photo.source)} target="_blank" rel="noreferrer">{e.weapon_photo.credit}</a>}>
    <div className="wd-actions">
     <button className="wd-pill" aria-pressed={saved} onClick={()=>st.toggleFav(e.slug)} data-testid={'fav-btn-'+e.slug}><Bookmark size={20} fill={saved?'currentColor':'none'}/>{saved?'Saved':'Save'}</button>
     <Link className="wd-pill" data-testid="detail-compare" to={'/garage/compare?kind=weapons&ids='+encodeURIComponent(e.slug)}><Scale size={20}/>Compare</Link>
     <button className="wd-pill wd-more" aria-label="More weapon actions" aria-expanded={more} onClick={()=>setMore(v=>!v)}><Ellipsis size={23}/></button>
    </div>
    {more&&<div className="wd-more-panel"><button onClick={togglePlan} aria-pressed={planned}><Plus size={16}/>{planned?'Remove from plan':'Add to plan'}</button><button onClick={()=>st.toggleCheck(e.slug)} data-testid="detail-complete" aria-pressed={owned}><Check size={16}/>{owned?'Owned':'Own it'}</button><button onClick={copy} data-testid="detail-copy-link"><Copy size={16}/>Share</button><Link to={'/notes?entry='+encodeURIComponent(e.slug)} data-testid="detail-note"><FilePenLine size={16}/>Write a note</Link></div>}
-   <p className="wd-description" data-testid="entry-summary">{e.summary}</p>
+   {!e.weapon_photo?.path && <small className="guide-photo-note">No exact weapon image documented.</small>}
+  </GuideHeading>
+  <div className="wd-container">
    <details className="wd-garage-switch"><summary><span className="wd-garage-title"><Crosshair size={21}/><strong>Weapons</strong><span data-testid="weapon-count">{weapons.length}</span></span><span className="wd-garage-more">{garage.length} more in Garage <ChevronDown size={20}/></span></summary><nav aria-label="Garage sections"><Link to="/garage">Garage home <ChevronRight size={16}/></Link>{garage.map(path=>{const p=PAGE_BY_PATH[path];return <Link key={path} to={path}><span>{pageLabel(p)}{p.categories&&<small> {selectEntries(visible,p).length}</small>}</span><ChevronRight size={16}/></Link>;})}</nav></details>
-   <figure className="wd-photo"><WeaponPhoto e={e}/>{e.weapon_photo&&<figcaption><a href={safeExternal(e.weapon_photo.source)} target="_blank" rel="noreferrer">{e.weapon_photo.credit}</a></figcaption>}</figure>
    <Section id="weapon-stats" title="Stats">
     {metrics.some(key=>metric(e,key)!==null)?<div className="wd-stats">{metrics.map(key=>{const n=metric(e,key);return <div className="wd-stat" key={key}><span>{key}</span><div className="wd-track" {...(n!==null?{role:'meter','aria-label':key,'aria-valuemin':0,'aria-valuemax':10,'aria-valuenow':n}:{})}>{n!==null&&<i style={{width:n*10+'%'}}/>}</div><b>{n===null?'—':n.toFixed(1)}</b></div>;})}</div>:<p className="wd-muted">No numerical ratings documented.</p>}
     <p className="wd-muted">Community-reported game ratings, not independent measurements.</p>

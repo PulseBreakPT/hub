@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { motion } from "framer-motion";
+import { still, stillProps } from "../lib/images";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Dialog, DialogPortal, DialogTitle } from "./ui/dialog";
-import { X, Search, ChevronRight, ArrowLeft, Globe, UserRound, Eye, EyeOff, Map, CheckCircle2, Shirt, CarFront, BookOpen } from "lucide-react";
+import { X, Search, ChevronRight, ArrowLeft, Globe, UserRound, Eye, EyeOff, Map as MapIcon, CheckCircle2, Shirt, CarFront, BookOpen } from "lucide-react";
 import { useStore, computeProgress } from "../lib/store";
 import { useApi } from "../lib/api";
 import { buildMenuCounts } from "../lib/menuCounts.mjs";
@@ -46,12 +46,15 @@ export function Header({ onSearch }) {
       <header className="site-header unified-header" data-testid="site-header">
         <div className="header-inner">
           <div className="unified-identity">
-            <Link to="/" aria-label="Home" data-testid="logo-link"><span className="brand-lockup"><span className="brand-monogram" aria-hidden="true">VI</span></span></Link>
+            <Link to="/" aria-label="Leonida Companion home" data-testid="logo-link"><span className="brand-lockup"><span className="brand-monogram" aria-hidden="true">VI</span><span className="guide-wordmark">Leonida<small>Companion</small></span></span></Link>
             <Link className="unified-header-context" to={context.to} data-testid="header-context">{context.label}</Link>
           </div>
+          <nav className="header-sections" aria-label="Main sections">
+            {['Explore','Story','Garage','Media'].map(label => <Link key={label} to={hubPaths[label]} aria-current={context.label === label ? 'location' : undefined}>{label}</Link>)}
+          </nav>
           <div className="header-actions">
             <button type="button" className="header-icon unified-spoilers" data-testid="header-spoilers" aria-label="Toggle spoilers" aria-pressed={spoilers} onClick={()=>update("spoilers",!spoilers)}>{spoilers?<Eye size={21}/>:<EyeOff size={21}/>}<small>{spoilers?"On":"Off"}</small></button>
-            <button type="button" onClick={onSearch} className="header-icon" aria-label="Search" data-testid="search-open-btn"><Search size={22} /></button>
+            <button type="button" onClick={onSearch} className="header-icon header-search" aria-keyshortcuts="Control+K Meta+K" aria-label="Search" data-testid="search-open-btn"><Search size={20} /><span>Search</span></button>
             <Link to="/workspace" className="header-icon" aria-label="Your profile" data-testid="header-profile"><UserRound size={22}/></Link>
             <button type="button" ref={trigger} className="header-icon menu-trigger" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} aria-controls="site-menu" data-testid="menu-open-btn"><span /><span /></button>
           </div>
@@ -74,10 +77,11 @@ function FullMenu({ open, onClose, trigger }) {
   const scroll = useRef(null);
   const heading = useRef(null);
   const { data: entries, loading, error } = useApi(open?'/entries':null);
-  const {pageCounts,groupCounts}=useMemo(()=>buildMenuCounts(SIDEBAR_NAV,entries,st,cheats),[entries,st]);
-  const progress=Array.isArray(entries)?computeProgress(entries,st).overall:null;
+  const {pageCounts,groupCounts}=useMemo(()=>open ? buildMenuCounts(SIDEBAR_NAV,entries,st,cheats) : {pageCounts:new Map(),groupCounts:new Map()},[open,entries,st]);
+  const progress=open&&Array.isArray(entries)?computeProgress(entries,st).overall:null;
   const current=pathname.replace(/\/$/,'')||'/';
   const hub=sub&&hubPaths[sub.label];
+  const artwork=PAGE_BY_PATH[hub]?.image || 'duo';
   const items=sub?sub.children.filter(n=>n.to!==hub):SIDEBAR_NAV;
   useEffect(() => { if (!open) setSub(null); }, [open]);
   useEffect(() => {
@@ -101,21 +105,25 @@ function FullMenu({ open, onClose, trigger }) {
               </div>
               <button onClick={onClose} className="menu-close" aria-label="Close menu" data-testid="menu-close-btn"><X size={25} strokeWidth={2}/></button>
             </div>
-            <div className="menu-scroll" ref={scroll}>
+            <div className="menu-directory"><div className="menu-scroll" ref={scroll}>
               <nav aria-label={sub?sub.label+' sections':'All sections'}>
                 <ul className="menu-links" key={sub?.label||'root'}>
                   {hub&&<li><Link to={hub} onClick={onClose} className="menu-link menu-overview" data-testid={'menu-link-'+hub.slice(1)}>{labelCount({to:hub,label:sub.label==='Explore'?'Explore all':sub.label+' overview'},pageCounts.get(hub))}</Link></li>}
-                  {items.map((n,i)=>{
+                  {items.map(n=>{
                     const active=isActive(n);
                     const count=n.children?groupCounts.get(n.label):pageCounts.get(n.to);
-                    return <motion.li key={n.to||n.label} initial={mo==='off'?false:{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:mo==='off'?0:0.18,delay:mo==='off'?0:Math.min(i,8)*0.018}}>
+                    return <li key={n.to||n.label}>
                       {n.children?<button onClick={()=>setSub(n)} className={'menu-link '+(active?'active':'')} data-testid={'menu-group-'+n.label.toLowerCase()}>{labelCount(n,count)}<ChevronRight className="menu-chevron" size={23}/></button>:<Link to={n.to} onClick={onClose} className={'menu-link '+(active?'active':'')} aria-current={current===n.to?'page':undefined} data-testid={'menu-link-'+(n.to==='/'?'home':n.to.slice(1))}>{labelCount(n,count)}</Link>}
-                    </motion.li>;
+                    </li>;
                   })}
                 </ul>
               </nav>
               <div className="menu-count-note" role="status">{error?'Catalogue counts unavailable':loading?'Loading catalogue counts…':'Counts reflect records available in this companion.'}</div>
             </div>
+            <figure className="menu-art">
+              <picture><source media="(min-width: 900px) and (min-height: 580px)" srcSet={stillProps(artwork).srcSet} sizes="33vw"/><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="/></picture>
+              <figcaption>{still(artwork).title}<span>© Rockstar Games</span></figcaption>
+            </figure></div>
             <div className="menu-bottom">
               <Link to="/progress" onClick={onClose} className="menu-profile" data-testid="menu-profile">
                 <span className="menu-avatar"><UserRound size={23}/></span>
@@ -140,7 +148,7 @@ function FullMenu({ open, onClose, trigger }) {
 }
 
 const TABS = [
- {to:'/map',label:'Map',icon:Map}, {to:'/progress',label:'Progress',icon:CheckCircle2},
+ {to:'/map',label:'Map',icon:MapIcon}, {to:'/progress',label:'Progress',icon:CheckCircle2},
  {to:'/style',label:'Style',icon:Shirt}, {to:'/garage',label:'Garage',icon:CarFront},
  {to:'/guides',label:'Guides',icon:BookOpen}
 ];

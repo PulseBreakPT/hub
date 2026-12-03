@@ -8,7 +8,8 @@ import { stillProps } from '../lib/images';
 import { PAGE_BY_PATH } from '../lib/site';
 import { fact, safeExternal, vehicleDossierData } from '../lib/vehicleDossier.mjs';
 import { VehiclePhoto, VehiclePhotoCredit, VehicleStats } from '../components/VehicleMedia';
-import { Breadcrumb, FavButton, Sources, VerifiedTag } from '../components/kit';
+import GuideHeading from '../components/GuideHeading';
+import { FavButton, Sources, VerifiedTag } from '../components/kit';
 import { SpoilerGate } from '../components/Directory';
 import './vehicleDossier.css';
 
@@ -46,21 +47,16 @@ export default function VehicleDossier({e,entries}) {
  const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);toast.success('Link copied');}catch{toast.error('Copy the link from your address bar.');}};
  const saveNote=event=>{event.preventDefault();if(!note.trim())return;st.saveItem('notes',{title:e.title+' · Field note',entry:e.slug,body:note.trim(),updatedAt:new Date().toISOString()});setNote('');toast.success('Saved on this device');};
  return <article className="vehicle-dossier" data-testid={'entry-page-'+e.slug}>
-  <header className="vd-hero">
-   <div className="vd-hero-art"><img {...stillProps(e.vehicle_type==='boat'?'boat':'car','100vw')} alt="" aria-hidden="true"/><span>Contextual GTA VI screenshot · Rockstar Games</span></div>
-   <div className="vd-container vd-hero-content">
-    <Breadcrumb items={[{label:'Home',to:'/'},{label:'Garage',to:'/garage'},{label:'Vehicles',to:'/vehicles'},{label:e.title}]}/>
-    <div className="vd-kicker"><VerifiedTag v={e.verified}/><span>{e.sub_group||'Vehicle'}</span></div>
-    <h1 data-testid="page-title">{e.title}</h1>
+  <GuideHeading crumbs={[{label:'Home',to:'/'},{label:'Garage',to:'/garage'},{label:'Vehicles',to:'/vehicles'}]}
+    title={e.title} description={e.summary} summaryId="entry-summary" meta={<VerifiedTag v={e.verified}/>}
+    media={e.vehicle_photo?.path && <VehiclePhoto e={e} priority/>} credit={e.vehicle_photo && <VehiclePhotoCredit e={e}/>}>
     <div className="vd-quickfacts">{[['Manufacturer',e.manufacturer],['Class',e.sub_group],['Drivetrain',fact(e,'Drivetrain')],['Seats',fact(e,'Seats')]].filter(([,v])=>v).map(([k,v])=><div key={k}><small>{k}</small><strong>{v}</strong></div>)}</div>
     <div className="vd-actions"><button type="button" className={'btn '+(collected?'btn-lime':'btn-pink')} data-testid="detail-complete" aria-pressed={collected} onClick={()=>st.toggleCheck(e.slug)}><Check size={17}/>{collected?'Collected':'Mark collected'}</button><FavButton slug={e.slug}/><button type="button" className="btn btn-ghost" onClick={copy} data-testid="detail-copy-link"><Copy size={16}/>Share</button><Link className="btn btn-ghost" to={'/garage/compare?kind=vehicles&ids='+encodeURIComponent(e.slug)} data-testid="detail-compare">Compare <ArrowUpRight size={15}/></Link></div>
-    <p className="vd-summary" data-testid="entry-summary">{e.summary}</p>
+    {!e.vehicle_photo?.path && <small className="guide-photo-note">Vehicle photograph unavailable.</small>}
     <div className="vd-mini-meta"><span>{e.vehicle_detail_level==='index'?'Catalogue reference':'Source-attributed record'}</span>{e.checked_at&&<span data-testid="source-checked-date">Reviewed {e.checked_at}</span>}</div>
-   </div>
-  </header>
+  </GuideHeading>
   <div className="vd-container vd-body">
    <div className="vd-overview">
-    <figure className="vd-photo"><VehiclePhoto e={e}/><figcaption><VehiclePhotoCredit e={e}/></figcaption></figure>
     <div className="vd-map-card">
      <div className="vd-map-preview"><MapIcon size={50} strokeWidth={1}/><div><strong>{map?'Reported vehicle location':'Location not documented'}</strong><p>{map?'Open the community map for the source marker.':'No verified location marker is available for this vehicle.'}</p></div></div>
      {map?<a href={map} target="_blank" rel="noreferrer" className="btn btn-pink"><MapPin size={16}/>Open the full map <ArrowUpRight size={15}/></a>:<Link to="/map" className="btn btn-ghost">Explore the Hub atlas <MapPin size={15}/></Link>}

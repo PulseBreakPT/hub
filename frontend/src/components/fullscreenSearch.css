@@ -37,3 +37,15 @@
 @media(max-width:639px){.fs-search-shell{padding:14px 18px max(8px,env(safe-area-inset-bottom))}.fs-search-top{gap:10px;margin-bottom:14px}.fs-search-close{width:44px;height:44px}.hub-fullscreen-search .fs-search-form{min-height:46px;padding:10px 12px;gap:9px}.hub-fullscreen-search .fs-search-form input{font-size:16px}.fs-search-row,.hub-fullscreen-search .search-result-row{min-height:56px;padding:8px 5px;gap:12px}.fs-search-jump{min-height:49px}.fs-search-icon{flex-basis:40px;width:40px;height:38px}.fs-search-copy strong{font-size:17px}.fs-search-copy small{font-size:13px}.fs-search-scroll section{margin-bottom:13px}}
 @media(prefers-reduced-motion:reduce){.fs-search-row,.hub-fullscreen-search .search-result-row{transition:none}}
 [data-motion=off] .fs-search-row,[data-motion=off] .hub-fullscreen-search .search-result-row{transition:none}
+
+.hub-fullscreen-search .fs-search-form {background:var(--surface);border-color:var(--edge);border-radius:var(--radius-control)}
+.fs-search-heading {font:700 20px/1.2 var(--font-display);text-transform:uppercase;color:var(--ink)}
+.fs-search-row {border-bottom:1px solid var(--line)}
+.fs-search-row .fs-search-icon {background:var(--surface-raised);color:var(--pink);border-radius:var(--radius-control)}
+@media(min-width:800px) {
+ .fs-search-shell {max-width:1060px}
+ .fs-search-discovery {display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;align-content:start;column-gap:40px}
+ .fs-search-discovery>p {grid-column:1/-1}
+ .fs-search-discovery>section {grid-column:1}
+ .fs-search-discovery>section[aria-label="Popular shortcuts"] {grid-column:2;grid-row:1/span 3}
+}

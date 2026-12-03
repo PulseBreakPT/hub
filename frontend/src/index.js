@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "@/index.css";
 import App from "@/App";
 // Shared navigation is loaded after route styles.
+import "@/guideSystem.css";
 import "@/components/unifiedNavigation.css";
 
 const queryClient = new QueryClient({

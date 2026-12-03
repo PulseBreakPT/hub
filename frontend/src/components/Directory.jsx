@@ -1,29 +1,35 @@
 import { SiteSelectField } from './SiteSelect';
+import GuideHeading from './GuideHeading';
+import { navigationContext } from '../lib/navigationContext.mjs';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Eye, Info, Check } from 'lucide-react';
 import { recordStill, still, stillProps } from '../lib/images';
 import { VehiclePhoto, VehicleStats } from './VehicleMedia';
+import { WeaponPhoto } from './WeaponMedia';
 import { CharacterPhoto } from './CharacterMedia';
-import { CANONICAL_PAGES, GROUPS, groupLinks, pathId, LABELS } from '../lib/site';
+import { PAGES, CANONICAL_PAGES, GROUPS, groupLinks, pathId, LABELS } from '../lib/site';
 import { HUB_DESTINATIONS, factValue, uniqueRecords } from '../lib/routeProfiles.mjs';
 import { cardAttributeRows } from '../lib/cardAttributes.mjs';
 import { entryPath } from '../lib/api';
 import { useStore } from '../lib/store';
-import { Breadcrumb, Counter, FavButton, VerifiedTag } from './kit';
+import { Skeleton, Counter, FavButton, VerifiedTag } from './kit';
 
-export const PageHeading = ({ page, children, compact = false }) => (
- <header className={`directory-heading ${compact ? 'compact' : ''}`} data-testid="directory-heading">
-  <div className="directory-heading-copy">
-   <Breadcrumb items={[{label:'Home',to:'/'},{label:page.group || 'Companion',to:'/sitemap'},{label:page.path?.split('/').pop()?.replace(/-/g,' ') || page.title}]} />
-   <p className="eyebrow directory-kicker" data-testid="page-kicker">LEONIDA COMPANION / {page.group || 'FIELD GUIDE'}</p>
-   <h1 data-testid="page-title">{page.title}</h1>
-   <p className="directory-description" data-testid="page-description">{page.description}</p>
-   {children}
-  </div>
-  {!compact && <div className="directory-heading-art"><img {...stillProps(page.image,"(max-width: 700px) 100vw, 48vw")} alt={still(page.image).alt}/><span>ONLY IN LEONIDA</span></div>}
- </header>
-);
+export function PageHeading({ page, children, compact = false }) {
+ const group = navigationContext(page.path, PAGES);
+ const crumbs = [{label:'Home', to:'/'}];
+ if (group.to !== '/') crumbs.push({label:group.label, to:group.to === page.path ? undefined : group.to});
+ const artwork = !compact && page.image;
+ return <GuideHeading crumbs={crumbs} title={page.title} description={page.description}
+   testId="directory-heading"
+   media={artwork && <img {...stillProps(page.image,"(max-width: 700px) 100vw, 45vw")} alt={still(page.image).alt}/>}
+   credit={artwork && still(page.image).title}>{children}</GuideHeading>;
+}
+export function PageLoading() {
+ return <div className="directory-body guide-loading" role="status" data-testid="page-loading">
+   <span className="sr-only">Loading the guide…</span><Skeleton className="loading-title"/><Skeleton className="loading-line"/><Skeleton className="loading-panel"/>
+ </div>;
+}
 export const ContentNotice = ({ text = 'Sources are labelled as official, community-reported or companion editorial. Missing measurements and unavailable evidence are never filled with invented values.' }) => <aside className="content-notice" data-testid="content-notice"><Info size={16}/><p>{text} <Link to="/methodology" data-testid="notice-methodology-link">Our methodology <ArrowUpRight size={12}/></Link></p></aside>;
 export const DataError = () => <div className="data-error" role="alert" data-testid="data-error"><h2>We could not load the catalogue.</h2><p>Your local data is still on this device. Reload to try the connection again.</p><button className="btn btn-peach" data-testid="retry-catalogue" onClick={()=>window.location.reload()}>Try again</button></div>;
 
@@ -61,7 +67,7 @@ export function EntryCard({ e, list = false, checkable = false, compact = false,
  const gear=vehicle||e.kind==='weapons';
  const attributes=showAttributes&&!hidden;
  return <article className={`directory-card ${compact?'sss-card':''} ${textOnly?'sss-text-row':''} ${list?'is-list':''} ${vehicle?'vehicle-directory-card':character?'character-directory-card':''}`} data-testid={`entry-card-${e.slug}`}>
-  {!textOnly&&<Link to={entryPath(e)} className="directory-card-image" data-testid={`entry-image-${e.slug}`}>{vehicle?<VehiclePhoto e={e} hidden={hidden}/>:character?<CharacterPhoto e={e} hidden={hidden}/>:hidden?<div className="sss-hidden-art" aria-label="Spoiler-protected image"><Eye size={26}/></div>:<img {...stillProps(recordStill(e),"(max-width: 700px) 52vw, 34vw")} alt="" loading="lazy"/>}<span className="round-arrow"><ArrowUpRight size={19}/></span></Link>}
+  {!textOnly&&<Link to={entryPath(e)} aria-label={hidden ? "Open hidden story entry" : e.title} className="directory-card-image" data-testid={`entry-image-${e.slug}`}>{vehicle?<VehiclePhoto e={e} hidden={hidden}/>:!hidden&&e.kind==='weapons'?<WeaponPhoto e={e} compact/>:character?<CharacterPhoto e={e} hidden={hidden}/>:hidden?<div className="sss-hidden-art" aria-label="Spoiler-protected image"><Eye size={26}/></div>:<img {...stillProps(recordStill(e),"(max-width: 700px) 52vw, 34vw")} alt="" loading="lazy"/>}<span className="round-arrow"><ArrowUpRight size={19}/></span></Link>}
   <div className="directory-card-copy">
    <div className="entry-topline"><span>{hidden?'Spoiler-protected':e.subtitle || LABELS[e.category]}{!hidden&&vehicle&&e.manufacturer?` · ${e.manufacturer}`:""}</span><FavButton slug={e.slug} size={15}/></div>
    <Link to={entryPath(e)} className="entry-title" data-testid={`entry-link-${e.slug}`}><SafeTitle e={e}/></Link>
@@ -73,12 +79,12 @@ export function EntryCard({ e, list = false, checkable = false, compact = false,
  </article>;
 }
 export function HubLinks({ pages, id='hub' }) {
- return <div className="hub-destinations">{pages.map((p,i)=><Link to={p.path} key={p.path} className={`hub-destination ${i===0?'lead':''}`} data-testid={`${id}-link-${pathId(p.path)}`}><img {...stillProps(p.image)} alt="" loading="lazy"/><div><span className="eyebrow">{p.group} / {String(i+1).padStart(2,'0')}</span><h2>{p.path.split('/').pop().replace(/-/g,' ')}</h2><p>{p.description}</p><span className="round-arrow"><ArrowUpRight size={22}/></span></div></Link>)}</div>;
+ return <div className="hub-destinations">{pages.map((p,i)=><Link to={p.path} key={p.path} className={`hub-destination ${i===0?'lead':''}`} data-testid={`${id}-link-${pathId(p.path)}`}><img {...stillProps(p.image)} alt="" loading="lazy"/><div><h2>{p.path.split('/').pop().replace(/-/g,' ')}</h2><p>{p.description}</p><span className="round-arrow"><ArrowUpRight size={22}/></span></div></Link>)}</div>;
 }
 export function HubPage({ page }) {
  const paths=HUB_DESTINATIONS[page.path]||groupLinks(page.group).map(n=>n.to).filter(p=>p!==page.path);
  const pages=paths.map(path=>CANONICAL_PAGES.find(p=>p.path===path)).filter(Boolean);
- return <div className="sss-hub" data-testid="hub-page"><PageHeading page={page} compact={page.presentation?.compact}/><div className="directory-body"><div className="section-heading"><h2>Find your next obsession.</h2><span data-testid="hub-section-count">{pages.length} destinations</span></div><HubLinks pages={pages}/><ContentNotice/></div></div>;
+ return <div className="sss-hub" data-testid="hub-page"><PageHeading page={page} compact={page.presentation?.compact}/><div className="directory-body"><div className="section-heading"><h2>Browse this section</h2><span data-testid="hub-section-count">{pages.length} destinations</span></div><HubLinks pages={pages}/><ContentNotice/></div></div>;
 }
 
 export function DirectoryPage({ entries }) {
