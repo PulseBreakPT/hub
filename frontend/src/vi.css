@@ -156,3 +156,11 @@
 [data-motion=off] .vi-scroll{animation:none}
 
 .vehicle-data-link{display:inline-block;margin-top:.35rem;color:var(--cream);font-size:11px;text-decoration:underline;text-underline-offset:.18em}.vehicle-location-list a{display:inline-flex;align-items:center;gap:.3rem;color:var(--cream);font-size:.875rem;text-decoration:underline;text-underline-offset:.18em;margin-top:.3rem}
+
+/* Official screenshot is a backdrop only; the atlas grid owns saved coordinates. */
+.atlas-plane>img{object-fit:cover;filter:brightness(.5) saturate(.72);pointer-events:none}
+.atlas-coordinate-grid{position:absolute;inset:0;pointer-events:none;border:1px solid #e6daf046;background:linear-gradient(180deg,#100f20a5,#100f2057),repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#e6daf02c calc(10% - 1px) 10%),repeating-linear-gradient(0deg,transparent 0 calc(10% - 1px),#e6daf02c calc(10% - 1px) 10%)}
+.atlas-marker{z-index:2}
+.still-gallery-sources{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem 1rem;margin:1.2rem 0;color:var(--lav);font-size:.87rem}
+.still-gallery-sources p{width:100%;margin:0;color:#e5ddf3}
+.official-still-credit{text-decoration:underline;text-underline-offset:.2em;color:inherit}

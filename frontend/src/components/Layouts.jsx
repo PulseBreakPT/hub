@@ -37,7 +37,7 @@ function AccItem({ e, open, onToggle }) {
             <div className="accordion-body">
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#9c4d70]">{e.subtitle}</p>
               <p className="mt-3 leading-relaxed text-[#2b2a44]" data-testid={`acc-summary-${e.slug}`}>{e.summary}</p>
-              <img src={img(e.image)} alt={`Ilustração original: ${e.title}`} loading="lazy" />
+              <img src={img(e.image)} alt="GTA VI editorial screenshot" loading="lazy" />
               <div className="mt-5 flex items-center gap-3">
                 <Link to={entryPath(e)} className="btn bg-[#1c1b33] text-white px-5 py-2.5 text-sm hover:bg-[#2b1b3a]" data-testid={`acc-open-${e.slug}`}>Ver ficha <ArrowUpRight size={15} /></Link>
                 <FavButton slug={e.slug} className="!bg-[#1c1b33]/10 !text-[#1c1b33]" />

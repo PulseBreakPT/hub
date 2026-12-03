@@ -2,14 +2,14 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, ChevronDown, ExternalLink, MapPin } from "lucide-react";
 import { useApi, CAT_ROUTES, formatDate, entryPath } from "../lib/api";
-import { img } from "../lib/images";
+import { still, stillProps } from "../lib/images";
 import { computeProgress, useStore } from "../lib/store";
 import { Reveal, Skeleton, Bar } from "../components/kit";
 import { EntryCard, ContentNotice } from '../components/Directory';
 import { PAGES } from '../lib/site';
 
-const POSTER = [["wild", "style"], ["duo", "car"], ["boat", "crew"], ["property", "guide"]];
-const HUBS = [["/explore", "Explore", "map"], ["/garage", "Garage", "car"], ["/story", "Story", "crew"], ["/style", "Style", "style"]];
+const POSTER = [["wild", "style"], ["duo", "car"], ["boat", "music"], ["property", "west-coast"]];
+const HUBS = [["/explore", "Explore", "map"], ["/garage", "Garage", "garage"], ["/story", "Story", "crew"], ["/style", "Style", "style"]];
 const REGIONS = ["Vice City", "Leonida Keys", "Grassrivers", "Port Gellhorn", "Ambrosia", "Mount Kalaga"];
 
 function Hero() {
@@ -17,7 +17,7 @@ function Hero() {
     <section className="vi-hero" data-testid="home-hero">
       <div className="vi-hero-glow" />
       <div className="vi-poster hub-opening-art">
-        {POSTER.map((col, i) => <div className="vi-poster-col" key={i}>{col.map((k) => <img key={k} src={img(k)} alt="" />)}</div>)}
+        {POSTER.map((col, i) => <div className="vi-poster-col" key={i}>{col.map((k) => <img key={k} {...stillProps(k,"(max-width: 700px) 29vw, 24vw")} alt="" />)}</div>)}
         <div className="vi-poster-mark" aria-hidden="true">
           <svg viewBox="0 0 500 300">
             <defs><linearGradient id="vi-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#5b3fd0" /><stop offset=".5" stopColor="#e25cb0" /><stop offset="1" stopColor="#ffb057" /></linearGradient></defs>
@@ -41,7 +41,7 @@ function Hero() {
 
 const Cinema = () => (
   <Link to="/map" id="watch" className="vi-cinema hub-scene" data-testid="featured-map-card">
-    <div className="hub-scene-image"><img src={img("hero")} alt="Sunset over a coastal city, original companion illustration" loading="lazy" decoding="async" /></div>
+    <div className="hub-scene-image"><img {...stillProps("hero","100vw")} alt={still("hero").alt} loading="lazy" /></div>
     <div className="vi-cinema-copy hub-scene-copy"><p className="vi-label">Explore</p><h2>The Leonida Map</h2></div>
     <span className="vi-play" aria-hidden="true"><MapPin size={50} fill="currentColor" stroke="#fffafc" /></span>
   </Link>
@@ -52,7 +52,7 @@ const HubRow = () => (
     {HUBS.map(([path, label, image], i) => (
       <Reveal key={path} delay={i * 0.06}>
         <Link to={path} className="vi-tall hub-editorial-link" data-testid={`home-hub-${path.slice(1)}`}>
-          <img src={img(image)} alt="" loading="lazy" />
+          <img {...stillProps(image,"(max-width: 700px) 48vw, 26vw")} alt="" loading="lazy" />
           <div><p className="vi-label">Browse</p><h3 className="vi-display">{label}</h3></div>
         </Link>
       </Reveal>
@@ -64,7 +64,7 @@ const Panels = ({ progress }) => (
   <div className="vi-wrap">
     <Reveal>
       <Link to="/progress" className="vi-panel is-sunset" data-testid="featured-progress-card">
-        <div className="vi-panel-art"><small>Your Leonida</small><img src={img("map")} alt="" loading="lazy" /></div>
+        <div className="vi-panel-art"><small>Your Leonida</small><img {...stillProps("map")} alt="" loading="lazy" /></div>
         <div>
           <h2 className="vi-display">100%<br />Completion</h2>
           <p>Missions, collectibles, trophies and challenges. Every discovery counts, saved privately on this device.</p>
@@ -76,7 +76,7 @@ const Panels = ({ progress }) => (
     </Reveal>
     <Reveal>
       <Link to="/guides" className="vi-panel is-night" data-testid="featured-guides-card">
-        <div className="vi-panel-art"><img src={img("guide")} alt="" loading="lazy" /></div>
+        <div className="vi-panel-art"><img {...stillProps("guide")} alt="" loading="lazy" /></div>
         <div>
           <p className="vi-label">Field guide</p>
           <h2 className="vi-display" style={{ marginTop: 12 }}>Guides &<br />Discoveries</h2>
@@ -87,7 +87,7 @@ const Panels = ({ progress }) => (
     </Reveal>
     <Reveal>
       <section className="vi-synopsis hub-editorial-link" data-testid="home-synopsis">
-        <img src={img("duo")} alt="" loading="lazy" />
+        <img {...stillProps("duo")} alt={still("duo").alt} loading="lazy" />
         <div>
           <h2 className="vi-display">Vice City, USA.</h2>
           <p>Jason and Lucia have always known the deck is stacked against them. But when an easy score goes wrong, they find themselves on the darkest side of the sunniest place in America, in the middle of a criminal conspiracy stretching across the state of Leonida — forced to rely on each other more than ever if they want to make it out alive.</p>
@@ -108,7 +108,7 @@ const Categories = ({ cats }) => (
             <h3 className="vi-display">{c.title}</h3>
             <em>Explore More</em>
           </div>
-          <div className="vi-feature-art"><img src={img(c.image)} alt="" loading="lazy" /></div>
+          <div className="vi-feature-art"><img {...stillProps(c.image,"(max-width: 700px) 54vw, 34vw")} alt="" loading="lazy" /></div>
         </Link>
       </Reveal>
     ))}
@@ -120,7 +120,7 @@ const News = ({ list }) => (
     {list.slice(0, 3).map((n, i) => (
       <Reveal key={n.slug} delay={i * 0.06}>
         <Link to={entryPath(n)} className="vi-news-card hub-editorial-link block" data-testid={`news-card-${n.slug}`}>
-          <div><img src={img(n.image)} alt="" loading="lazy" /></div>
+          <div><img {...stillProps(n.image)} alt="" loading="lazy" /></div>
           <h3>{n.title}</h3>
           <p>{formatDate(n.date)}</p>
         </Link>
@@ -164,7 +164,7 @@ export default function Home() {
           <div className="vi-trophies">{troph.data ? troph.data.slice(0, 6).map((t) => <EntryCard key={t.slug} e={t} list checkable />) : <Skeleton className="h-64" />}</div>
         </section>
         <section className="vi-regions hub-scene" data-testid="home-regions-cta">
-          <div className="hub-scene-image" aria-hidden="true"><img src={img("boat")} alt="" loading="lazy" decoding="async" /></div>
+          <div className="hub-scene-image" aria-hidden="true"><img {...stillProps("boat","100vw")} alt="" loading="lazy" /></div>
           <div className="absolute inset-0 bg-gradient-to-r from-[#251e4e]/95 via-[#251e4e]/60 to-transparent" />
           <div className="relative p-8 md:p-16 max-w-xl">
             <p className="vi-label">People & Places</p>

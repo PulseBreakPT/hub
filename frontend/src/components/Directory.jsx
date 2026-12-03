@@ -2,7 +2,7 @@ import { SiteSelectField } from './SiteSelect';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Eye, Info, Check } from 'lucide-react';
-import { img } from '../lib/images';
+import { recordStill, still, stillProps } from '../lib/images';
 import { VehiclePhoto, VehicleStats } from './VehicleMedia';
 import { CharacterPhoto } from './CharacterMedia';
 import { PAGES, pathId, LABELS, pageLabel, byLabel } from '../lib/site';
@@ -19,7 +19,7 @@ export const PageHeading = ({ page, children, compact = false }) => (
    <p className="directory-description" data-testid="page-description">{page.description}</p>
    {children}
   </div>
-  {!compact && <div className="directory-heading-art"><img src={img(page.image)} alt="Original Leonida Companion illustration"/><span>ONLY IN LEONIDA</span></div>}
+  {!compact && <div className="directory-heading-art"><img {...stillProps(page.image,"(max-width: 700px) 100vw, 48vw")} alt={still(page.image).alt}/><span>ONLY IN LEONIDA</span></div>}
  </header>
 );
 export const SectionNav = ({ page }) => {
@@ -43,7 +43,7 @@ export function EntryCard({ e, list = false, checkable = false }) {
  const vehicle=e.kind==='vehicles';
  const character=e.category==='personagens';
  return <article className={`directory-card ${list?'is-list':''} ${vehicle?'vehicle-directory-card':character?'character-directory-card':''}`} data-testid={`entry-card-${e.slug}`}>
-  <Link to={entryPath(e)} className="directory-card-image" data-testid={`entry-image-${e.slug}`}>{vehicle?<VehiclePhoto e={e} hidden={hidden}/>:character?<CharacterPhoto e={e} hidden={hidden}/>:<img src={img(e.image)} alt="" loading="lazy"/>}<span className="round-arrow"><ArrowUpRight size={19}/></span></Link>
+  <Link to={entryPath(e)} className="directory-card-image" data-testid={`entry-image-${e.slug}`}>{vehicle?<VehiclePhoto e={e} hidden={hidden}/>:character?<CharacterPhoto e={e} hidden={hidden}/>:<img {...stillProps(recordStill(e),"(max-width: 700px) 52vw, 34vw")} alt="" loading="lazy"/>}<span className="round-arrow"><ArrowUpRight size={19}/></span></Link>
   <div className="directory-card-copy">
    <div className="entry-topline"><span>{e.subtitle || LABELS[e.category]}{vehicle&&e.manufacturer?` · ${e.manufacturer}`:""}</span><FavButton slug={e.slug} size={15}/></div>
    <Link to={entryPath(e)} className="entry-title" data-testid={`entry-link-${e.slug}`}><SafeTitle e={e}/></Link>
@@ -54,7 +54,7 @@ export function EntryCard({ e, list = false, checkable = false }) {
  </article>;
 }
 export function HubLinks({ pages, id='hub' }) {
- return <div className="hub-destinations">{pages.map((p,i)=><Link to={p.path} key={p.path} className={`hub-destination ${i===0?'lead':''}`} data-testid={`${id}-link-${pathId(p.path)}`}><img src={img(p.image)} alt="" loading="lazy"/><div><span className="eyebrow">{p.group} / {String(i+1).padStart(2,'0')}</span><h2>{p.path.split('/').pop().replace(/-/g,' ')}</h2><p>{p.description}</p><span className="round-arrow"><ArrowUpRight size={22}/></span></div></Link>)}</div>;
+ return <div className="hub-destinations">{pages.map((p,i)=><Link to={p.path} key={p.path} className={`hub-destination ${i===0?'lead':''}`} data-testid={`${id}-link-${pathId(p.path)}`}><img {...stillProps(p.image)} alt="" loading="lazy"/><div><span className="eyebrow">{p.group} / {String(i+1).padStart(2,'0')}</span><h2>{p.path.split('/').pop().replace(/-/g,' ')}</h2><p>{p.description}</p><span className="round-arrow"><ArrowUpRight size={22}/></span></div></Link>)}</div>;
 }
 export function HubPage({ page }) {
  let pages=PAGES.filter(p=>p.group===page.group&&p.path!==page.path&&!['hub','chapter','tiers'].includes(p.type));

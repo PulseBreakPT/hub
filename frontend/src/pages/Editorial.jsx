@@ -2,7 +2,8 @@ import { catalogueUrl } from "../lib/api";
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, ChevronDown, Download, ExternalLink, Check } from 'lucide-react';
-import { IMG, img } from '../lib/images';
+import { still, stillProps } from '../lib/images';
+import { OFFICIAL_STILLS, ROCKSTAR_ARTWORK, ROCKSTAR_SCREENSHOTS, ROCKSTAR_VIDEOS } from '../data/officialStills.mjs';
 import { entryPath } from '../lib/api';
 import { Counter } from '../components/kit';
 import { SafeTitle, ContentNotice } from '../components/Directory';
@@ -36,31 +37,31 @@ const INFO={
  '/methodology':[
   ['1 / Identify the source','We distinguish official publisher or platform pages from independent community databases. Each published game record includes source links and a review date. Original guides explain the companion itself.'],
   ['2 / Preserve the context','Database ratings stay on the source scale. Prices are labelled with their market or reported range. A navigation count is not treated as a complete verified game list.'],
-  ['3 / Leave gaps visible','Missing values read “Not documented,” not zero. The illustrated map is never described as an exact game map. A perspective transform is not represented as 3D terrain.'],
+  ['3 / Leave gaps visible','Missing values read “Not documented,” not zero. The region atlas is a schematic grid, not an exact game map. A perspective transform is not represented as 3D terrain.'],
   ['4 / Keep records traceable','Unverified records from an earlier catalogue are withdrawn from public listings, while saved references remain accessible with a withdrawal notice. Review date: December 3, 2026. This is a manually curated snapshot, not live synchronization.']
  ],
  '/credits':[
   ['The game','Grand Theft Auto, Rockstar Games and associated trademarks belong to their respective owners. This fan project does not claim ownership, affiliation, sponsorship or endorsement.'],
   ['Research references','Rockstar Games and PlayStation provide primary material. GTA Town and GTABase informed the companion information architecture and provide attributed secondary game references. Text is summarized rather than copied wholesale.'],
-  ['Visuals and interface','Images on this website are original companion illustrations, not official screenshots. The visual direction is inspired by the supplied GTA VI references. Interface icons use Lucide; fonts include Barlow Condensed, Plus Jakarta Sans and Yellowtail.']
+  ['Visuals and interface','Editorial covers and gallery stills are from Rockstar Games’ official GTA VI screenshot gallery. Individual vehicle and character photos keep their own credits. Interface icons use Lucide; fonts include Barlow Condensed, Plus Jakarta Sans and Yellowtail.']
  ],
  '/press':[
   ['Project description','Leonida Companion is an independent, English-language GTA VI reference and planning website. It combines source-linked dossiers with a local-first player workspace.'],
   ['What it offers','Searchable directories, comparison tables, a spoiler-aware story journal, a personal checklist, notes, waypoints, wardrobe lists, tier rankings and a savings calculator.'],
-  ['What it is not','Not an official Rockstar service, not a game-save editor and not a live telemetry provider. The map and media are original illustrations. No press contact or business affiliation is invented.']
+  ['What it is not','Not an official Rockstar service, not a game-save editor and not a live telemetry provider. The region atlas uses an approximate waypoint grid over a decorative screenshot. No press contact or business affiliation is invented.']
  ],
  '/privacy':[
   ['Your personal workspace','Favorites, notes, waypoints, checklists, rankings, outfits, builds and preferences are stored in localStorage in your browser. They are not sent to the catalogue API. Anyone using the same browser profile can see them. Do not store passwords or sensitive personal information in notes.'],
-  ['Public content and external requests','The browser requests the public catalogue from this site, images from the existing image host and fonts from Google Fonts. Hosting-platform scripts may provide preview diagnostics or analytics. External links open third-party websites with their own privacy policies.'],
+  ['Public content and external requests','The browser requests the public catalogue from this site, official editorial stills served by this site, separately attributed external catalogue images and fonts from Google Fonts. Hosting-platform scripts may provide preview diagnostics or analytics. External links open third-party websites with their own privacy policies.'],
   ['Your control','Delete individual notes or pins in their workspace, reset checklist progress, or export a backup. Clearing this website’s browser storage removes local records. Importing a backup replaces the local save after confirmation.']
  ],
  '/terms':[
   ['Unofficial information','The companion is offered as a fan reference and personal planning tool. Community sources may contain errors or become outdated. Check official sources for purchases, releases, account support and service status.'],
   ['No transactions or account services','There are no purchases, account credentials, public submissions or game modifications on this website. A savings calculator works only with numbers you enter.'],
-  ['Respectful use','Do not use the project to misrepresent affiliation, distribute copyrighted game assets, share private information or claim that an unofficial code or modification is endorsed.']
+  ['Respectful use','Do not use the project to misrepresent affiliation, redistribute assets without permission, share private information or claim that an unofficial code or modification is endorsed.']
  ],
  '/creators':[
-  ['A reference desk, not a licensed asset pack','The media page contains original companion illustrations and links to official media sources. It does not grant a license to Rockstar footage, music, logos or third-party assets.'],
+  ['A reference desk, not a licensed asset pack','The media page shows a curated selection of official GTA VI screenshots and links to Rockstar Games for media downloads. It does not grant a license to Rockstar footage, music, logos or third-party assets.'],
   ['Keep your source trail','Cite the actual publisher or database, retain publication dates and identify screenshots or artwork correctly. A fan interpretation should not be labelled as official content.'],
   ['Build a production notebook','Use private notes for topics, links and shot plans. The site does not upload or publish creator content and does not invent creator rankings.']
  ],
@@ -94,7 +95,44 @@ export function EditionsPage() {
  const [edition,setEdition]=useState('Standard');
  return <section className="editions-panel" data-testid="editions-page"><div className="edition-choices">{[['Standard','$79.99'],['Ultimate','$99.99']].map(([name,price])=><button key={name} className={`edition-choice ${edition===name?'selected':''}`} data-testid={`edition-${name.toLowerCase()}`} aria-pressed={edition===name} onClick={()=>setEdition(name)}><span>PLAYSTATION US STORE</span><strong>{name} Edition</strong><b>{price}<small> USD</small></b><p>Observed December 3, 2026</p></button>)}</div><ContentNotice text="Prices are a dated observation of the US PlayStation page, not live quotes or prices for other countries. Taxes, availability and bundles may differ."/>{[['Game & platform','The official page describes GTA VI on PS5, single-player offline play, Remote Play support and DualSense features.'],['Edition contents','The checked official excerpt confirms the edition names and listed prices, but does not provide a complete bonus inventory. Check the edition breakdown in the store before purchasing.'],['Your purchase checklist','Check your region, platform, edition contents, storage requirements, refund terms and parental controls on the official store. This companion does not process purchases.']].map(([title,text],i)=><details className="editorial-accordion" key={title}><summary data-testid={`edition-accordion-${i}`}>{title}<ChevronDown size={20}/></summary><div><p>{text}</p></div></details>)}<div className="edition-bottom"><p data-testid="edition-selection">Selected: {edition} Edition · Review the official listing before buying</p><Ext href={PS} id="edition-official-store">View official edition information</Ext></div></section>;
 }
+const FEATURED_STILLS=['hero','duo','car','map','boat','west-coast','wild','property','music','style'];
+
 export function MediaPage({ page }) {
- const keys=Object.keys(IMG);const [active,setActive]=useState(null);const tab=page.mediaTab||'artwork';
- return <section data-testid="media-page"><nav className="section-ribbon"><Link to="/media/artwork" data-testid="media-tab-artwork">Original artwork</Link><Link to="/media/screenshots" data-testid="media-tab-screenshots">Official screenshots</Link><Link to="/media/videos" data-testid="media-tab-videos">Official videos</Link></nav>{tab==='artwork'?<><ContentNotice text="These are original companion illustrations, not Rockstar screenshots or game footage."/><div className="media-gallery">{keys.map((key,i)=><button key={key} data-testid={`gallery-open-${key}`} onClick={()=>setActive(i)}><img src={img(key)} alt={`Original companion artwork: ${key}`} loading="lazy"/><span>Leonida study / {String(i+1).padStart(2,'0')} <ArrowUpRight size={17}/></span></button>)}</div></>:<div className="official-media-panel"><img src={img('duo')} alt="Original companion illustration"/><div><span>OFFICIAL SOURCE DESK</span><h2>{tab==='videos'?'Watch at the source.':'See Leonida through Rockstar’s lens.'}</h2><p>Official game media is available on Rockstar's GTA VI site and the PlayStation product page. This companion does not relabel original illustrations as screenshots or host unlicensed videos.</p><Ext href={RS} id="media-official-rockstar">Open Rockstar's media</Ext><Ext href={PS} id="media-official-playstation">Open PlayStation's media</Ext></div></div>}<Dialog open={active!==null} onOpenChange={v=>!v&&setActive(null)}><DialogContent className="companion-dialog media-lightbox" data-testid="media-lightbox"><DialogTitle>Original companion artwork {active!==null?active+1:''}</DialogTitle><DialogDescription>Original illustration, not an official game screenshot.</DialogDescription>{active!==null&&<img src={img(keys[active])} alt={`Original artwork: ${keys[active]}`}/>}<div className="dialog-actions"><button data-testid="gallery-previous" className="btn btn-ghost" onClick={()=>setActive(i=>(i-1+keys.length)%keys.length)}>Previous</button><button data-testid="gallery-next" className="btn btn-peach" onClick={()=>setActive(i=>(i+1)%keys.length)}>Next</button></div></DialogContent></Dialog></section>;
+ const tab=page.mediaTab||'artwork';
+ const keys=tab==='artwork'?FEATURED_STILLS:Object.keys(OFFICIAL_STILLS);
+ const [active,setActive]=useState(null);
+ const activeKey=active===null?null:keys[active];
+ return <section data-testid="media-page">
+  <nav className="section-ribbon" aria-label="GTA VI media">
+   <Link to="/media/artwork" data-testid="media-tab-artwork">Featured images</Link>
+   <Link to="/media/screenshots" data-testid="media-tab-screenshots">Official screenshots</Link>
+   <Link to="/media/videos" data-testid="media-tab-videos">Official videos</Link>
+  </nav>
+  {tab==='videos'?<div className="official-media-panel">
+   <img {...stillProps('duo')} alt={still('duo').alt}/>
+   <div><span>OFFICIAL SOURCE DESK</span><h2>Watch at the source.</h2><p>Open Rockstar Games for official GTA VI trailers and videos.</p>
+    <Ext href={ROCKSTAR_VIDEOS} id="media-official-rockstar">Open Rockstar’s media</Ext><Ext href={PS} id="media-official-playstation">Open PlayStation’s media</Ext></div>
+  </div>:<>
+   <div className="still-gallery-sources"><p>Official Grand Theft Auto VI promotional screenshots. Images © Rockstar Games.</p>
+    <Ext href={ROCKSTAR_SCREENSHOTS} id="media-official-rockstar">Rockstar screenshot gallery</Ext>
+    <Ext href={ROCKSTAR_ARTWORK} id="media-official-artwork">Official artwork downloads</Ext>
+    <Ext href={PS} id="media-official-playstation">PlayStation media</Ext>
+   </div>
+   <div className="media-gallery">{keys.map((key,i)=><button key={key} type="button" data-testid={`gallery-open-${key}`} onClick={()=>setActive(i)}>
+    <img {...stillProps(key,"(max-width: 700px) 48vw, 29vw")} alt={still(key).alt} loading="lazy"/>
+    <span>{still(key).title}<ArrowUpRight size={17} aria-hidden="true"/></span>
+   </button>)}</div>
+  </>}
+  <Dialog open={active!==null} onOpenChange={v=>!v&&setActive(null)}>
+   <DialogContent className="companion-dialog media-lightbox" data-testid="media-lightbox">
+    {activeKey&&<><DialogTitle>{still(activeKey).title}</DialogTitle><DialogDescription>Official GTA VI screenshot © Rockstar Games.</DialogDescription>
+     <img {...stillProps(activeKey,"(max-width: 700px) 94vw, 820px")} alt={still(activeKey).alt}/>
+    </>}
+    <div className="dialog-actions">
+     <button data-testid="gallery-previous" type="button" className="btn btn-ghost" onClick={()=>setActive(i=>(i-1+keys.length)%keys.length)}>Previous</button>
+     <button data-testid="gallery-next" type="button" className="btn btn-peach" onClick={()=>setActive(i=>(i+1)%keys.length)}>Next</button>
+    </div>
+   </DialogContent>
+  </Dialog>
+ </section>;
 }
