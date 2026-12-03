@@ -61,12 +61,16 @@ function recentItem(path,entries,spoilers) {
  if(!e)return null;
  return {to:path,title:e.spoiler&&!spoilers?'Hidden story entry':e.title,category:CAT_LABEL[e.category]||e.category,icon:iconFor(path,e)};
 }
-function SearchLink({item,onClick,compact=false}) {
+export function SearchLink({item,onClick,compact=false,scope='shortcut'}) {
  const Icon=item.icon||MapPin;
- return <Link to={item.to} onClick={onClick} className={'fs-search-row '+(compact?'fs-search-jump':'')} data-testid={'search-shortcut-'+pathId(item.to.split('?')[0])}>
+ return <Link to={item.to} onClick={onClick} className={'fs-search-row '+(compact?'fs-search-jump':'')} data-testid={'search-'+scope+'-'+pathId(item.to)}>
    <span className={'fs-search-icon '+(item.tone?'tone-'+item.tone:'')}><Icon size={22} strokeWidth={2}/></span>
    <span className="fs-search-copy"><strong>{item.title}</strong>{!compact&&item.category&&<small>{item.category}</small>}</span>
  </Link>;
+}
+export function findCheats(q) {
+ const term=q.trim().toLowerCase();
+ return term.length<2?[]:cheats.flatMap(group=>group.records.filter(record=>term.split(/\s+/).every(word=>[record.name,record.effect,record.requirement,group.title,'cheats'].join(' ').toLowerCase().includes(word))).map(record=>({to:'/cheats?q='+encodeURIComponent(record.name),title:record.name,category:'Cheats · '+group.title,icon:Gamepad2})));
 }
 export function SearchOverlay({ open, onClose }) {
  const [q,setQ]=useState('');
@@ -89,7 +93,7 @@ export function SearchOverlay({ open, onClose }) {
  useEffect(()=>{scroll.current?.scrollTo({top:0});},[q]);
  const recent=history.map(p=>recentItem(p,entries,spoilers)).filter(Boolean).slice(0,5);
  const term=q.trim().toLowerCase();
- const cheatResults=term.length<2?[]:cheats.flatMap(group=>group.records.filter(record=>term.split(/\s+/).every(word=>[record.name,record.effect,record.requirement,group.title,'cheats'].join(' ').toLowerCase().includes(word))).map(record=>({to:'/cheats?q='+encodeURIComponent(record.name),title:record.name,category:'Cheats · '+group.title,icon:Gamepad2})));
+ const cheatResults=findCheats(q);
  const visibleRecords=res.filter(e=>spoilers||!e.spoiler);
  const hasQuery=term.length>=2;
  return <Dialog open={open} onOpenChange={v=>!v&&onClose()}><DialogPortal>
@@ -97,7 +101,7 @@ export function SearchOverlay({ open, onClose }) {
    <DialogPrimitive.Content className="hub-fullscreen-search" data-testid="search-overlay" onOpenAutoFocus={event=>{
     event.preventDefault();returnFocus.current=document.activeElement;
     if(window.matchMedia('(pointer:coarse)').matches)close.current?.focus({preventScroll:true});else input.current?.focus();
-   }} onCloseAutoFocus={event=>{event.preventDefault();if(returnFocus.current?.isConnected)returnFocus.current.focus();else document.querySelector('[data-testid="search-open-btn"]')?.focus();}}>
+   }} onCloseAutoFocus={event=>{event.preventDefault();if(returnFocus.current?.isConnected&&typeof returnFocus.current.focus==='function')returnFocus.current.focus();else document.querySelector('[data-testid="search-open-btn"]')?.focus();}}>
     <DialogTitle className="sr-only">Search Leonida Companion</DialogTitle><DialogDescription className="sr-only">Find pages, locations, vehicles, cheats and your recent visits.</DialogDescription>
     <div className="fs-search-shell">
      <header className="fs-search-top">
@@ -109,9 +113,9 @@ export function SearchOverlay({ open, onClose }) {
      </header>
      <div className="fs-search-scroll" ref={scroll}>
       {!hasQuery?<>{q.trim()&&<p className="fs-search-message">Enter at least two characters to search.</p>}
-       <section aria-label="Jump to"><h2 className="fs-search-heading">Jump to</h2>{JUMP.map(item=><SearchLink key={item.to} item={item} compact onClick={onClose}/>)}</section>
-       {history.length>0&&<section aria-label="Recent visits"><div className="fs-search-section-head"><h2 className="fs-search-heading">Recent</h2><button type="button" data-testid="search-clear-recent" onClick={()=>{clearVisits();setHistory([]);}}>Clear</button></div>{recent.map(item=><SearchLink key={item.to} item={item} onClick={onClose}/>)}{!recent.length&&<p className="fs-search-message">No available recent pages.</p>}</section>}
-       <section aria-label="Popular shortcuts"><h2 className="fs-search-heading">Popular</h2>{POPULAR.map(item=><SearchLink key={item.to} item={item} onClick={onClose}/>)}</section>
+       <section aria-label="Jump to"><h2 className="fs-search-heading">Jump to</h2>{JUMP.map(item=><SearchLink key={item.to} item={item} compact scope="jump" onClick={onClose}/>)}</section>
+       {history.length>0&&<section aria-label="Recent visits"><div className="fs-search-section-head"><h2 className="fs-search-heading">Recent</h2><button type="button" data-testid="search-clear-recent" onClick={()=>{clearVisits();setHistory([]);}}>Clear</button></div>{recent.map(item=><SearchLink key={item.to} item={item} scope="recent" onClick={onClose}/>)}{!recent.length&&<p className="fs-search-message">No available recent pages.</p>}</section>}
+       <section aria-label="Popular shortcuts"><h2 className="fs-search-heading">Popular</h2>{POPULAR.map(item=><SearchLink key={item.to} item={item} scope="popular" onClick={onClose}/>)}</section>
       </>:<>
        <section aria-label="Search results"><h2 className="fs-search-heading">Results</h2>
        {pages.slice(0,6).map(p=><SearchLink key={p.path} item={{to:p.path,title:pageLabel(p),category:p.group,icon:iconFor(p.path)}} onClick={onClose}/>)}
