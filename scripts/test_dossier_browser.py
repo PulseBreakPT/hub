@@ -83,6 +83,11 @@ with tempfile.TemporaryDirectory() as directory:
                 assert page.get_by_test_id("header-profile").is_visible()
                 if path == "/":
                     page.get_by_test_id("home-hero").wait_for(state="visible", timeout=20000)
+                    menu = page.get_by_test_id("home-main-menu")
+                    assert menu.locator("a[data-testid^='home-menu-']").count() == 7
+                    assert page.locator("a[data-testid^='home-jump-']").count() == 4
+                    for obsolete in ["home-regions","home-vehicles","home-characters","home-trophies","home-synopsis"]:
+                        assert page.get_by_test_id(obsolete).count() == 0
                 else:
                     page.get_by_test_id("directory-heading").wait_for(state="visible", timeout=20000)
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2"), path

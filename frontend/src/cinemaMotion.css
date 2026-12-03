@@ -80,3 +80,5 @@ body:has([data-site-motion=off]) :is(.full-menu,.hub-select-menu,.vehicle-filter
  .rb-glare::before,.rb-staggered-menu>li,.rb-title-reveal,.rb-animated-list>a{animation:none!important}
  .rb-dossier-art,.rb-cta,.rb-card-art img{transform:none!important;transition:none!important}
 }
+
+@media(prefers-reduced-motion:no-preference){.page-bg[data-site-motion=on] .home-compact .rb-animated-list>a:nth-child(7){animation:rb-menu-in 250ms 132ms var(--ease-ui) both}}
