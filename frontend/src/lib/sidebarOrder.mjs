@@ -5,7 +5,7 @@ export const sidebarOrder = {
  Garage:['/vehicles','/weapons','/garage/compare','/garage/free-cars','/garage/collections','/garage/best-car-for','/garage/builds','/weapons/loadout','/garage'],
  Progress:['/progress','/checklist','/trophies','/collectibles','/challenges'],
  Guides:['/cheats','/guides','/tools','/money','/answers','/tier-lists','/editions','/creators'],
- Style:['/style/clothes','/style/outfits','/style/stores','/style/hair-and-beauty','/style/wardrobe','/style/brands','/style/create','/style/challenges','/style'],
+ Style:['/style/clothes','/style/outfits','/style/hair-and-beauty','/style/wardrobe','/style/brands','/style/create','/style/challenges','/style'],
  News:['/news','/patches','/fixes','/online','/status','/pc','/reviews','/news/community','/news/industry','/sales','/news/rumours','/news/guides'],
  Media:['/media','/media/screenshots','/media/artwork','/media/videos'],
  You:['/workspace','/favorites','/notes','/pins','/search'],

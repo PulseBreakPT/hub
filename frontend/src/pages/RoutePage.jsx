@@ -12,7 +12,7 @@ import MapPage, { PinsPage } from './MapPage';
 import ProgressPage, { Checklist } from './ProgressPage';
 import { FavoritesPage, SearchPage } from './Misc';
 import { CompareTool, TierTool, CollectionTool, MoneyTool, CarFinder, RecordsWorkspace } from './Workspace';
-import { InfoPage, ContactPage, StatusPage, EditionsPage, MediaPage, ChaptersPage, AnswersPage } from './Editorial';
+import { InfoPage, ContactPage, StatusPage, EditionsPage, MediaPage, ChaptersPage, AnswersPage, CastPage } from './Editorial';
 import NotFound from './NotFound';
 import CheatsPage from './CheatsPage';
 
@@ -29,6 +29,7 @@ function EarlierRecord({ path, entries }) {
 function PageBody({ page, entries }) {
  switch(page.type) {
   case 'sitemap': return <DirectoryPage entries={entries}/>;
+  case 'cast': return <CastPage entries={entries}/>;
   case 'chapters': return <ChaptersPage entries={entries}/>;
   case 'checklist': return <Checklist entries={entries}/>;
   case 'favorites': return <FavoritesPage entries={entries}/>;

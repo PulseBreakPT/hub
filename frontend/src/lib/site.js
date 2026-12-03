@@ -153,7 +153,8 @@ override('/properties',{categories:['propriedades'],excludeGroups:['Style stores
 override('/shops',{categories:['propriedades','style-stores'],groups:['Style stores']});
 override('/strangers-and-freaks',{categories:['strangers-and-freaks']});
 override('/encounters',{categories:['encounters']});
-override('/easter-eggs',{categories:['easter-eggs']});
+override('/secrets',{excludeGroups:['Easter eggs']});
+override('/easter-eggs',{categories:['easter-eggs','secrets'],recordFilter:'easter-eggs'});
 override('/style/outfits',{categories:['outfits']});
 override('/news/guides',{categories:['guide-updates']});
 override('/news/community',{categories:['community-news']});
@@ -161,7 +162,7 @@ override('/news/industry',{categories:['industry-news']});
 override('/news/rumours',{categories:['rumours']});
 override('/style/hair-and-beauty',{type:'hub'});
 override('/garage/free-cars',{freeOnly:true,layout:'list'});
-override('/cast',{layout:'list'});
+override('/cast',{type:'cast',layout:'list'});
 for(const p of definitions) { p.group=sectionFor(p); p.presentation=routeProfile(p); }
 export const PAGE_BY_PATH = Object.fromEntries(PAGES.map(p=>[p.path,p]));
 export const CANONICAL_PAGES=PAGES.filter(p=>!REDIRECTS[p.path]);
@@ -206,7 +207,7 @@ export function canonicalPath(path) {
 }
 export const pathId = path => path.replace(/^\//,'').replace(/\//g,'-') || 'home';
 export function selectEntries(entries, page) {
- return uniqueRecords(entries).filter(e=>(!page.freeOnly||documentedFree(e))&&(!page.categories||page.categories.includes(e.category))&&(!page.regionFilter||e.region===page.regionFilter)&&(!page.kind||e.kind===page.kind)&&(!page.groups||page.groups.includes(e.sub_group))&&(!page.excludeGroups||!page.excludeGroups.includes(e.sub_group))&&(!page.slugs||page.slugs.includes(e.slug))&&(!page.status||e.verified===page.status));
+ return uniqueRecords(entries).filter(e=>(!page.freeOnly||documentedFree(e))&&(!page.recordFilter||page.recordFilter==='easter-eggs'&&(e.category==='easter-eggs'||e.sub_group==='Easter eggs'))&&(!page.categories||page.categories.includes(e.category))&&(!page.regionFilter||e.region===page.regionFilter)&&(!page.kind||e.kind===page.kind)&&(!page.groups||page.groups.includes(e.sub_group))&&(!page.excludeGroups||!page.excludeGroups.includes(e.sub_group))&&(!page.slugs||page.slugs.includes(e.slug))&&(!page.status||e.verified===page.status));
 }
 export const LABELS = Object.fromEntries([
  ['personagens','Characters'],['veiculos-armas','Garage'],['missoes','Chapters'],['story-missions','Missions'],['propriedades','Properties'],['vestuario','Style'],['gangues','Gangs'],['fauna','Wildlife'],['colecionaveis','Collectibles'],['trofeus','Trophies'],['guias','Guides'],['noticias','News'],['mapa','Locations'],['districts','Districts'],['collectibles','Collectibles'],['style-stores','Style stores'],

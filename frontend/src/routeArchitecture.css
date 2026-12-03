@@ -52,3 +52,6 @@
  .sss-dossier .related-dossiers .entry-collection{grid-template-columns:repeat(2,minmax(0,1fr))}
  .sss-dossier-nav{gap:6px}.sss-dossier-nav a{font-size:11px;padding:10px}
 }
+
+.sss-cast{max-width:900px;margin-inline:auto;display:grid;gap:14px}.sss-cast .saved-record h2{color:var(--cream);font-weight:700;font-size:18px}.sss-cast .saved-record .text-link-row:last-child{border-bottom:0}
+.sss-format-timeline .sss-text-row{border-left:2px solid var(--pink)}

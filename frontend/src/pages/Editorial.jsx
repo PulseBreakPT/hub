@@ -1,5 +1,6 @@
 import { catalogueUrl } from "../lib/api";
 import { useState } from 'react';
+import { useStore } from '../lib/store';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, ChevronDown, Download, ExternalLink, Check } from 'lucide-react';
 import { still, stillProps } from '../lib/images';
@@ -135,4 +136,21 @@ export function MediaPage({ page }) {
    </DialogContent>
   </Dialog>
  </section>;
+}
+
+export function CastPage({ entries }) {
+ const { spoilers }=useStore();
+ const [q,setQ]=useState('');
+ const actors=new Map();
+ for(const e of entries){
+  if(e.category!=='personagens'||e.spoiler&&!spoilers)continue;
+  const name=e.facts?.find(([key])=>String(key).toLowerCase()==='voice actor')?.[1];
+  if(typeof name!=='string'||!name.trim()||/unknown|not documented|uncredited/i.test(name))continue;
+  if(!actors.has(name))actors.set(name,[]);
+  if(!actors.get(name).some(x=>x.slug===e.slug))actors.get(name).push(e);
+ }
+ const rows=[...actors].filter(([name,roles])=>[name,...roles.map(e=>e.title)].join(' ').toLowerCase().includes(q.toLowerCase())).sort(([a],[b])=>a.localeCompare(b));
+ return <section className="sss-cast" data-testid="cast-directory"><label className="field">Find a performer<input value={q} onChange={e=>setQ(e.target.value)} placeholder="Actor or character"/></label><p className="muted">{rows.length} credited performers</p>
+  {rows.map(([name,roles])=><article className="saved-record" key={name}><h2>{name}</h2>{roles.map(e=><Link className="text-link-row" key={e.slug} to={entryPath(e)}><SafeTitle e={e}/><ArrowUpRight size={16}/></Link>)}</article>)}
+  {!rows.length&&<p className="empty-directory">No documented performer matches this search.</p>}<ContentNotice text="Only credited performances recorded in the source-linked catalogue are shown."/></section>;
 }
