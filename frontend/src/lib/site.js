@@ -11,7 +11,7 @@ add('/tools', 'Your next move.', 'Practical planning tools, built for your secon
 add('/workspace', 'Your corner of Leonida.', 'Private notes, saved discoveries and plans. Stored on this device, not in an account.', 'You', 'hub', 'property');
 
 const catalogue = [
- ['/characters','Characters','The faces, friendships and uneasy alliances of Leonida.','Story','duo',['personagens']],
+ ['/characters','Characters','Browse the people of Leonida: credited performances, mission appearances and verified portrait references.','Story','duo',['personagens']],
  ['/vehicles','Vehicles','Browse the research garage. Compare records and build your personal collection.','Garage','car',['veiculos-armas'],{kind:'vehicles'}],
  ['/weapons','Weapons','Browse the arsenal research catalogue and plan a loadout.','Garage','crew',['veiculos-armas'],{kind:'weapons'}],
  ['/locations','Locations','A region-by-region guide to the state. Map positions are illustrative.','Explore','map',['mapa']],
@@ -135,7 +135,7 @@ const sourceCopy = {
  '/methodology':'Official sources, attributed community reports and original companion guidance.',
  '/activities':'Activities in the source directory, separated from invented objectives or rewards.',
  '/wildlife/target-decks':'An evidence-status reference for wildlife tracking, without inventing collectible mechanics.',
- '/cast':'The official character cast. Voice actors are not named where primary-source credits are unavailable.',
+ '/cast':'Browse the cast and see the voice performances attributed in Rockstar’s official credits.',
  '/news/rumours':'Separate evidence from speculation. No unsupported rumour is published as a game fact.',
  '/garage/free-cars':'Review documented vehicles and record your own findings. No unsourced free-spawn claims.',
 };
