@@ -27,15 +27,18 @@ export function NumberTicker({ value, suffix = '', className, ...props }) {
     if (!started.current) {
       started.current = true;
       // A restrained reveal; always start close to the true value.
-      springValue.jump(Math.max(0, target - Math.min(20, target)));
+      const start = Math.max(0, target - Math.min(20, target));
+      motionValue.jump(start);
+      springValue.jump(start);
     }
     motionValue.set(target);
   }, [enabled, visible, valid, target, springValue, motionValue]);
   useEffect(() => {
+    if (ref.current) ref.current.textContent = Math.round(target).toLocaleString('en-US') + suffix;
     return springValue.on('change', latest => {
       if (enabled && valid && ref.current) ref.current.textContent = Math.round(latest).toLocaleString('en-US') + suffix;
     });
-  }, [springValue, enabled, valid, suffix]);
+  }, [springValue, enabled, valid, suffix, target]);
   return <span className={cn('premium-number tabular-nums', className)} aria-label={valid ? format(target) : String(value)} {...props}>
     <span ref={ref} aria-hidden="true">{valid ? format(target) : String(value)}</span>
   </span>;
