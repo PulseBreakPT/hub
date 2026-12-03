@@ -58,6 +58,8 @@ def main():
     expected={row["slug"] for row in source_snapshot["vehicles"]}
     by_source={row["vehicle_source_slug"]:row for row in vehicles}
     assert expected <= by_source.keys(), "Missing licensed vehicle identities: "+str(sorted(expected-by_source.keys()))
+    assert sum(row.get("free_spawn") is True for row in source_snapshot["vehicles"]) == source_snapshot["free_spawn_count"], "Source free-spawn count mismatch"
+    assert all(by_source[row["slug"]].get("vehicle_free_spawn") == row.get("free_spawn") for row in source_snapshot["vehicles"]), "Free-spawn source classification lost"
     print("Vehicle dossiers exported:", len(vehicles), "photos:", sum(bool(row.get("vehicle_photo")) for row in vehicles), "ratings:", sum(bool(row["stats"]) for row in vehicles), "acquisition:", sum(bool(row["vehicle_locations"]) for row in vehicles))
     counts = Counter(e["category"] for e in public)
     aliases = {"vestuario": ["vestuario", "style"], "fauna": ["fauna", "wildlife"], "colecionaveis": ["colecionaveis", "collectibles"]}

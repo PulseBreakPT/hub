@@ -26,7 +26,8 @@
       },
       "summary": "2000s Bravado sports sedan, modded at Vice Auto Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "bravado-buffalo-19",
@@ -50,7 +51,8 @@
       },
       "summary": "2010s Bravado sports sedan, modded at Vice Auto Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "declasse-impaler-20",
@@ -73,7 +75,8 @@
       },
       "summary": "2020s Declasse sedan.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "vapid-golfer-32",
@@ -89,7 +92,8 @@
       },
       "summary": "2010s Vapid utility vehicle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "vapid-hustler-32",
@@ -111,7 +115,8 @@
       },
       "summary": "1930s Vapid muscle coupe, modded at Stockyard Speedshop.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "albany-hermes-50",
@@ -138,7 +143,8 @@
       },
       "summary": "1950s Albany muscle car, modded at Stockyard Speedshop.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "declasse-bobcat-500-55",
@@ -161,7 +167,8 @@
       },
       "summary": "1950s Declasse muscle pickup, modded at Capri Classic.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "vapid-stanier-55",
@@ -186,7 +193,8 @@
       },
       "summary": "1950s Vapid luxury muscle car, modded at Lowballers Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "vapid-slamvan-56",
@@ -211,7 +219,8 @@
       },
       "summary": "1950s Vapid muscle pickup, modded at Capri Classic.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "albany-devanity-59",
@@ -240,7 +249,8 @@
       },
       "summary": "1950s Albany muscle car, modded at Lowballers Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "sirius-sungrazer-61",
@@ -264,7 +274,8 @@
       },
       "summary": "1960s Sirius sedan, modded at Lowballers Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "declasse-mamba-gt-64",
@@ -289,7 +300,8 @@
       },
       "summary": "1960s Declasse sports car, modded at Euroform Automotive.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "invetero-coquette-64",
@@ -311,7 +323,8 @@
       },
       "summary": "1960s Invetero sports muscle car, modded at Capri Classic.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "albany-buccaneer-65",
@@ -341,7 +354,8 @@
       },
       "summary": "1960s Albany muscle car, modded at Capri Classic.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "dundreary-chino-65",
@@ -366,7 +380,8 @@
       },
       "summary": "1960s Dundreary muscle car, modded at Lowballers Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "vapid-dominator-65",
@@ -391,7 +406,8 @@
       },
       "summary": "1960s Vapid muscle convertible, modded at Capri Classic.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "declasse-yosemite-67",
@@ -414,7 +430,8 @@
       },
       "summary": "1960s Declasse muscle pickup, modded at Capri Classic.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "sirius-transgressor-67",
@@ -437,7 +454,8 @@
       },
       "summary": "1960s Sirius muscle car, modded at Capri Classic.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "vapid-dominator-buggy-67",
@@ -460,7 +478,8 @@
       },
       "summary": "1960s Vapid off-roader, modded at Wasteland Off-Road.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "classique-stallion-68",
@@ -484,7 +503,8 @@
       },
       "summary": "1960s Classique muscle car, modded at Capri Classic.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "bravado-gauntlet-custom-69",
@@ -508,7 +528,8 @@
       },
       "summary": "1960s Bravado muscle car, modded at Capri Classic.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "vapid-ganado-70",
@@ -531,7 +552,8 @@
       },
       "summary": "1970s Vapid muscle pickup.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "vapid-reclaimer-70",
@@ -556,7 +578,8 @@
       },
       "summary": "1970s Vapid pickup truck, modded at Wasteland Off-Road.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "vapid-riata-70",
@@ -579,7 +602,8 @@
       },
       "summary": "1970s Vapid off-road SUV, modded at Wasteland Off-Road.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "declasse-parkland-71",
@@ -603,7 +627,8 @@
       },
       "summary": "1970s Declasse station wagon, modded at Capri Classic.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "declasse-picador-72",
@@ -627,7 +652,8 @@
       },
       "summary": "1970s Declasse muscle pickup, modded at Capri Classic.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "declasse-tulip-72",
@@ -652,7 +678,8 @@
       },
       "summary": "1970s Declasse muscle car.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "dinka-enduro-72",
@@ -677,7 +704,8 @@
       },
       "summary": "1970s Dinka dirt bike, modded at Dirt Merchants.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "schyster-deviant-72",
@@ -701,7 +729,8 @@
       },
       "summary": "1970s Schyster muscle car, modded at Capri Classic.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "western-cliffhanger-72",
@@ -723,7 +752,8 @@
       },
       "summary": "1970s Western dirt bike, modded at Dirt Merchants.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "bf-injection-73",
@@ -762,7 +792,8 @@
       },
       "summary": "1970s BF off-roader, modded at Wasteland Off-Road.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "bravado-youga-74",
@@ -787,7 +818,8 @@
       },
       "summary": "1970s Bravado commercial van.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "declasse-vamos-74",
@@ -812,7 +844,8 @@
       },
       "summary": "1970s Declasse muscle car, modded at Capri Classic.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "albany-manana-77",
@@ -835,7 +868,8 @@
       },
       "summary": "1970s Albany muscle convertible, modded at Lowballers Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "bf-bandito-77",
@@ -863,7 +897,8 @@
       },
       "summary": "1970s BF off-roader, modded at Wasteland Off-Road.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "imponte-phoenix-77",
@@ -886,7 +921,8 @@
       },
       "summary": "1970s Imponte muscle car, modded at Capri Classic.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "declasse-tulip-m-100-78",
@@ -911,7 +947,8 @@
       },
       "summary": "1970s Declasse muscle car, modded at Capri Classic.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "osprey-journey-78",
@@ -935,7 +972,8 @@
       },
       "summary": "1970s Osprey motorhome.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "bravado-youga-xl-79",
@@ -958,7 +996,8 @@
       },
       "summary": "1970s Bravado commercial van.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "declasse-impaler-80",
@@ -981,7 +1020,8 @@
       },
       "summary": "1980s Declasse muscle sedan, modded at Lowballers Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "interstate-yankee-80",
@@ -997,7 +1037,8 @@
       },
       "summary": "1980s Interstate utility vehicle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "declasse-walton-81",
@@ -1019,7 +1060,8 @@
       },
       "summary": "1980s Declasse pickup truck, modded at Wasteland Off-Road.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "jobuilt-phantom-custom-81",
@@ -1043,7 +1085,8 @@
       },
       "summary": "1980s JoBuilt truck.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "canis-crawler-82",
@@ -1067,7 +1110,8 @@
       },
       "summary": "1980s Canis off-road SUV, modded at Wasteland Off-Road.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "imponte-ruiner-82",
@@ -1092,7 +1136,8 @@
       },
       "summary": "1980s Imponte muscle coupe, modded at Capri Classic.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "maibatsu-caddy-82",
@@ -1110,7 +1155,8 @@
       },
       "summary": "1980s Maibatsu utility vehicle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "willard-moocher-83",
@@ -1135,7 +1181,8 @@
       },
       "summary": "1980s Willard motorhome.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "declasse-bobcat-xl-84",
@@ -1160,7 +1207,8 @@
       },
       "summary": "1980s Declasse pickup truck, modded at Wasteland Off-Road.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "karin-rebel-84",
@@ -1185,7 +1233,8 @@
       },
       "summary": "1980s Karin pickup truck, modded at Wasteland Off-Road.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "albany-emperor-85",
@@ -1209,7 +1258,8 @@
       },
       "summary": "1980s Albany sedan, modded at Lowballers Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "dinka-blista-85",
@@ -1234,7 +1284,8 @@
       },
       "summary": "1980s Dinka compact coupe.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "karin-futo-85",
@@ -1259,7 +1310,8 @@
       },
       "summary": "1980s Karin coupe.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "schyster-woodland-85",
@@ -1283,7 +1335,8 @@
       },
       "summary": "1980s Schyster station wagon.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "ubermacht-sentinel-85",
@@ -1306,7 +1359,8 @@
       },
       "summary": "1980s Übermacht convertible, modded at Vice Auto Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "declasse-rancher-86",
@@ -1329,7 +1383,8 @@
       },
       "summary": "1980s Declasse pickup truck, modded at Wasteland Off-Road.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "pfister-comet-88",
@@ -1354,7 +1409,8 @@
       },
       "summary": "1980s Pfister sports car, modded at Vice Auto Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "annis-elegy-90",
@@ -1384,7 +1440,8 @@
       },
       "summary": "1990s Annis sports coupe, modded at Vice Auto Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "willard-lasso-90",
@@ -1407,7 +1464,8 @@
       },
       "summary": "1990s Willard convertible.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "mammoth-patriot-92",
@@ -1425,7 +1483,8 @@
       },
       "summary": "1990s Mammoth military vehicle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "willard-grouse-92",
@@ -1450,7 +1509,8 @@
       },
       "summary": "1990s Willard sedan.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "dundreary-arcturus-93",
@@ -1474,7 +1534,8 @@
       },
       "summary": "1990s Dundreary coupe.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "annis-hellion-95",
@@ -1503,7 +1564,8 @@
       },
       "summary": "1990s Annis off-road SUV, modded at Wasteland Off-Road.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "bravado-bison-900-95",
@@ -1526,7 +1588,8 @@
       },
       "summary": "1990s Bravado pickup truck.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "declasse-impaler-sz-95",
@@ -1551,7 +1614,8 @@
       },
       "summary": "1990s Declasse muscle sedan, modded at Capri Classic.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "grotti-cheetah-95",
@@ -1589,7 +1653,8 @@
       },
       "summary": "1990s Grotti luxury supercar, modded at Euroform Automotive.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "willard-trotter-95",
@@ -1614,7 +1679,8 @@
       },
       "summary": "1990s Willard motorhome.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "pegassi-infernus-96",
@@ -1637,7 +1703,8 @@
       },
       "summary": "1990s Pegassi luxury supercar, modded at Euroform Automotive.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "interstate-benson-97",
@@ -1662,7 +1729,8 @@
       },
       "summary": "1990s Interstate truck.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "maibatsu-penumbra-ff-97",
@@ -1688,7 +1756,8 @@
       },
       "summary": "1990s Maibatsu sports coupe.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "declasse-burrito-98",
@@ -1713,7 +1782,8 @@
       },
       "summary": "1990s Declasse commercial van.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "karin-feroci-98",
@@ -1738,7 +1808,8 @@
       },
       "summary": "1990s Karin sports sedan, modded at Vice Auto Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "vapid-stanier-98",
@@ -1763,7 +1834,8 @@
       },
       "summary": "1990s Vapid muscle sedan.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "interstate-stockade-99",
@@ -1786,7 +1858,8 @@
       },
       "summary": "1990s Interstate emergency vehicle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "jack-sheepe-fieldmaster-99",
@@ -1802,7 +1875,8 @@
       },
       "summary": "1990s Jack Sheepe industrial machine.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "1010-cheetah",
@@ -1832,7 +1906,8 @@
       },
       "summary": "One-off '95 Grotti Cheetah from the Ultra-Luxe standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "1776-phantom",
@@ -1861,7 +1936,8 @@
       },
       "summary": "One-off '81 JoBuilt Phantom Custom from the Patriot standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "acid-youga",
@@ -1891,7 +1967,8 @@
       },
       "summary": "One-off '79 Bravado Youga XL from the Fine Art standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "ahol-blista",
@@ -1921,7 +1998,8 @@
       },
       "summary": "One-off '85 Dinka Blista from the Fine Art standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "airgator-airboat-09",
@@ -1939,7 +2017,8 @@
       },
       "summary": "2010s Airgator riverboat.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "albany-cavalcade-xl",
@@ -1967,7 +2046,8 @@
       },
       "summary": "2020s Albany luxury SUV, modded at Euroform Automotive.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "albany-primo",
@@ -1997,7 +2077,8 @@
       },
       "summary": "2000s Albany sedan.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "albany-v-str",
@@ -2026,7 +2107,8 @@
       },
       "summary": "2010s Albany sports sedan, modded at Vice Auto Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "allegiance-dorado",
@@ -2055,7 +2137,8 @@
       },
       "summary": "One-off Bravado Dorado from the Patriot standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "alpha-bison",
@@ -2083,7 +2166,8 @@
       },
       "summary": "One-off Bravado Bison 1800 from the Law & Order standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "ambergris-torlan",
@@ -2100,7 +2184,8 @@
       },
       "summary": "One-off Calder Torlan from the Blinged Up standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "anarchist-dominator",
@@ -2130,7 +2215,8 @@
       },
       "summary": "One-off '65 Vapid Dominator from the Ripped & Shredded standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "andrew-nodes-thrax",
@@ -2170,7 +2256,8 @@
       },
       "summary": "One-off Truffade Thrax from the Ultra-Luxe standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "apocalypse-stallion",
@@ -2200,7 +2287,8 @@
       },
       "summary": "One-off '68 Classique Stallion from the Demolition Derby standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "applesauce-bobcat",
@@ -2229,7 +2317,8 @@
       },
       "summary": "One-off '55 Declasse Bobcat 500 from the Retro standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "ascot-paragon",
@@ -2257,7 +2346,8 @@
       },
       "summary": "2010s Ascot luxury coupe, modded at Euroform Automotive.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "atlantic-volatus",
@@ -2274,7 +2364,8 @@
       },
       "summary": "One-off Buckingham Volatus from the Ultra-Luxe standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "audacity-sanchez",
@@ -2304,7 +2395,8 @@
       },
       "summary": "One-off Maibatsu Sanchez from the Leonida Man standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "audacity-sandking",
@@ -2334,7 +2426,8 @@
       },
       "summary": "One-off Vapid Sandking XL from the Leonida Man standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "avalanche-supervolito",
@@ -2351,7 +2444,8 @@
       },
       "summary": "One-off Buckingham SuperVolito from the Ultra-Luxe standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "axanthic-transgressor",
@@ -2379,7 +2473,8 @@
       },
       "summary": "One-off '67 Sirius Transgressor from the Ripped & Shredded standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "azalea-street-blazer",
@@ -2408,7 +2503,8 @@
       },
       "summary": "One-off Nagasaki Street Blazer from the Girlypop standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "b3000-excavator",
@@ -2426,7 +2522,8 @@
       },
       "summary": "1980s Brute industrial machine.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "bareback-cypher",
@@ -2456,7 +2553,8 @@
       },
       "summary": "One-off Übermacht Cypher from the Street Racer standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "battler-picador",
@@ -2485,7 +2583,8 @@
       },
       "summary": "One-off '72 Declasse Picador from the Stock Car standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "beach-candy-bobcat",
@@ -2515,7 +2614,8 @@
       },
       "summary": "One-off '84 Declasse Bobcat XL from the Girlypop standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "beast-chino",
@@ -2545,7 +2645,8 @@
       },
       "summary": "One-off '65 Dundreary Chino from the Retro standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "beer-buggy-bandito",
@@ -2573,7 +2674,8 @@
       },
       "summary": "One-off '77 BF Bandito from the Patriot standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "beer-monster-marshall",
@@ -2601,7 +2703,8 @@
       },
       "summary": "One-off Vapid Marshall from the Patriot standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "beer-nuts-yosemite",
@@ -2631,7 +2734,8 @@
       },
       "summary": "One-off Declasse Yosemite 1500 from the Leonida Man standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "benefactor-dubsta",
@@ -2656,7 +2760,8 @@
       },
       "summary": "2000s Benefactor luxury SUV.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "benefactor-schafter-s",
@@ -2684,7 +2789,8 @@
       },
       "summary": "2010s Benefactor sports sedan, modded at Vice Auto Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "benefactor-schafter-v12",
@@ -2709,7 +2815,8 @@
       },
       "summary": "2000s Benefactor luxury sports car, modded at Vice Auto Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "benefactor-schutzen",
@@ -2733,7 +2840,8 @@
       },
       "summary": "2010s Benefactor convertible, modded at Euroform Automotive.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "benefactor-spritz",
@@ -2762,7 +2870,8 @@
       },
       "summary": "2010s Benefactor passenger van.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "benefactor-xls",
@@ -2792,7 +2901,8 @@
       },
       "summary": "2010s Benefactor luxury SUV, modded at Euroform Automotive.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "berserker-sanchez",
@@ -2822,7 +2932,8 @@
       },
       "summary": "One-off Maibatsu Sanchez from the Leonida Man standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "bf-greta",
@@ -2852,7 +2963,8 @@
       },
       "summary": "2010s BF sedan, modded at Vice Auto Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "big-cat-furia",
@@ -2882,7 +2994,8 @@
       },
       "summary": "One-off Piccia Furia from the Leonida Man standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "big-game-airboat",
@@ -2899,7 +3012,8 @@
       },
       "summary": "One-off Airgator Airboat 09 from the Swamp Style standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "big-shot-baller-std",
@@ -2929,7 +3043,8 @@
       },
       "summary": "One-off Gallivanter Baller ST-D from the Blinged Up standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "black-dragon-mallard",
@@ -2947,7 +3062,8 @@
       },
       "summary": "One-off Lapwing Mallard from the Leonida Man standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "black-dragon-maverick",
@@ -2965,7 +3081,8 @@
       },
       "summary": "One-off Buckingham Maverick from the Leonida Man standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "black-moth-kamacho",
@@ -3003,7 +3120,8 @@
           "description": "GTA Town lists a one-off spawn; exact location not specified in the consulted record."
         }
       ],
-      "notes": []
+      "notes": [],
+      "free_spawn": true
     },
     {
       "slug": "black-widow-emerus",
@@ -3046,7 +3164,8 @@
       },
       "summary": "One-off Progen Emerus from the Street Racer standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "blade-500",
@@ -3064,7 +3183,8 @@
       },
       "summary": "2010s speedboat.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "blazin-phoenix",
@@ -3094,7 +3214,8 @@
       },
       "summary": "One-off '77 Imponte Phoenix from the Ripped & Shredded standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "blazing-mallard",
@@ -3110,7 +3231,8 @@
       },
       "summary": "One-off Lapwing Mallard from the Hot Rods standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "blood-fever-sovereign",
@@ -3139,7 +3261,8 @@
       },
       "summary": "One-off Western Sovereign 107 from the Hot Rods standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "blood-moon-bandito",
@@ -3167,7 +3290,8 @@
       },
       "summary": "One-off '77 BF Bandito from the All-Terrain standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "bloodbath-phoenix",
@@ -3195,7 +3319,8 @@
       },
       "summary": "One-off '77 Imponte Phoenix from the Ripped & Shredded standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "bloodless-jugular",
@@ -3225,7 +3350,8 @@
       },
       "summary": "One-off Ocelot Jugular from the Street Racer standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "blue-drake-penumbra",
@@ -3255,7 +3381,8 @@
       },
       "summary": "One-off '97 Maibatsu Penumbra FF from the Stock Car standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "blue-silk-walton",
@@ -3284,7 +3411,8 @@
       },
       "summary": "One-off '81 Declasse Walton from the Donks standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "bogskimmer-sea-sparrow",
@@ -3301,7 +3429,8 @@
       },
       "summary": "One-off Nagasaki Sea Sparrow from the Swamp Style standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "bombora-s23-ccs",
@@ -3319,7 +3448,8 @@
       },
       "summary": "2010s Bombora riverboat.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "booty-bang-cavalcade",
@@ -3349,7 +3479,8 @@
       },
       "summary": "One-off Albany Cavalcade XL from the Clout Chaser standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "booty-bang-nimbus",
@@ -3367,7 +3498,8 @@
       },
       "summary": "One-off Lapwing Nimbus from the Clout Chaser standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "booty-fcr-1000",
@@ -3391,7 +3523,8 @@
       },
       "summary": "One-off Übermacht FCR 1000 from the Blinged Up standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "born-free-deviant",
@@ -3415,7 +3548,8 @@
       },
       "summary": "One-off '72 Schyster Deviant from the Patriot standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "bottcher-015a",
@@ -3433,7 +3567,8 @@
       },
       "summary": "2010s Bottcher jet.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "bottcher-020",
@@ -3450,7 +3585,8 @@
       },
       "summary": "1980s Bottcher jet.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "bottcher-buzzard",
@@ -3467,7 +3603,8 @@
       },
       "summary": "1980s Bottcher military vehicle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "bottcher-duster",
@@ -3484,7 +3621,8 @@
       },
       "summary": "1930s Bottcher plane.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "bourbon-windsor",
@@ -3507,7 +3645,8 @@
       },
       "summary": "One-off Buckingham Windsor Drop from the Donks standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "bravado-aphid",
@@ -3530,7 +3669,8 @@
       },
       "summary": "2010s Bravado dirt bike.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "bravado-banshee",
@@ -3555,7 +3695,8 @@
       },
       "summary": "2000s Bravado sports car, modded at Euroform Automotive.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "bravado-bison",
@@ -3580,7 +3721,8 @@
       },
       "summary": "2000s Bravado pickup truck, modded at Wasteland Off-Road.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "bravado-bison-1800",
@@ -3603,7 +3745,8 @@
       },
       "summary": "1990s Bravado pickup truck, modded at Wasteland Off-Road.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "bravado-bison-3800",
@@ -3626,7 +3769,8 @@
       },
       "summary": "2010s Bravado pickup truck, modded at Wasteland Off-Road.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "bravado-bogan",
@@ -3650,7 +3794,8 @@
       },
       "summary": "2000s Bravado sedan, modded at Vice Auto Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "bravado-dorado",
@@ -3674,7 +3819,8 @@
       },
       "summary": "2000s Bravado SUV, modded at Wasteland Off-Road.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "bravado-gauntlet-hellfire",
@@ -3711,7 +3857,8 @@
       },
       "summary": "2010s Bravado sports muscle car, modded at Capri Classic.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "bravado-gresley-xt",
@@ -3735,7 +3882,8 @@
       },
       "summary": "2010s Bravado SUV.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "bravado-sojourn",
@@ -3759,7 +3907,8 @@
       },
       "summary": "2010s Bravado minivan.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "bravado-swamp-blaster",
@@ -3781,7 +3930,8 @@
       },
       "summary": "2000s Bravado off-roader.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "brets-rebel",
@@ -3806,7 +3956,8 @@
       },
       "summary": "One-off '84 Karin Rebel from the All-Terrain standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "brimstone-golfer",
@@ -3822,7 +3973,8 @@
       },
       "summary": "One-off '32 Vapid Golfer from the Hot Rods standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "broken-oak-bobcat",
@@ -3846,7 +3998,8 @@
       },
       "summary": "One-off '55 Declasse Bobcat 500 from the Hot Rods standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "brute-boxville",
@@ -3870,7 +4023,8 @@
       },
       "summary": "2000s Brute commercial van.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "brute-police-riot",
@@ -3895,7 +4049,8 @@
       },
       "summary": "2000s Brute emergency vehicle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "brute-rental-bus",
@@ -3920,7 +4075,8 @@
       },
       "summary": "2000s Declasse transport vehicle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "brute-ripley",
@@ -3936,7 +4092,8 @@
       },
       "summary": "2000s Brute utility vehicle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "brute-taco-van",
@@ -3952,7 +4109,8 @@
       },
       "summary": "2000s Brute utility vehicle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "bubblegum-growler",
@@ -3977,7 +4135,8 @@
       },
       "summary": "One-off Pfister Growler from the Girlypop standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "buckingham-jubilee",
@@ -4002,7 +4161,8 @@
       },
       "summary": "2020s Buckingham luxury SUV, modded at Euroform Automotive.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "buckingham-maverick",
@@ -4021,7 +4181,8 @@
       },
       "summary": "2010s Buckingham helicopter.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "buckingham-shamal",
@@ -4040,7 +4201,8 @@
       },
       "summary": "1980s Buckingham jet.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "buckingham-supervolito",
@@ -4057,7 +4219,8 @@
       },
       "summary": "2000s Buckingham helicopter.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "buckingham-swift",
@@ -4074,7 +4237,8 @@
       },
       "summary": "2000s Buckingham helicopter.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "buckingham-valkyrie",
@@ -4090,7 +4254,8 @@
       },
       "summary": "1950s Buckingham military vehicle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "buckingham-volatus",
@@ -4106,7 +4271,8 @@
       },
       "summary": "2010s Buckingham helicopter.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "buckingham-windsor-drop",
@@ -4129,7 +4295,8 @@
       },
       "summary": "2010s Buckingham convertible, modded at Euroform Automotive.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "bugstars-burrito",
@@ -4154,7 +4321,8 @@
       },
       "summary": "One-off '98 Declasse Burrito from the Throwback standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "bullion-gauntlet",
@@ -4178,7 +4346,8 @@
       },
       "summary": "One-off '69 Bravado Gauntlet Custom from the Ripped & Shredded standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "burning-cypher",
@@ -4203,7 +4372,8 @@
       },
       "summary": "One-off Übermacht Cypher from the Stock Car standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "burnished-alvino",
@@ -4228,7 +4398,8 @@
       },
       "summary": "One-off Principe Alvino V1 from the Race Bikes standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "busted-cheater-rebel",
@@ -4253,7 +4424,8 @@
       },
       "summary": "One-off '84 Karin Rebel from the Leonida Man standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "buttermilk-comet-retro",
@@ -4278,7 +4450,8 @@
       },
       "summary": "One-off '88 Pfister Comet from the Blinged Up standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "calder-cb69",
@@ -4296,7 +4469,8 @@
       },
       "summary": "2010s Calder yacht.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "calder-dibnah",
@@ -4313,7 +4487,8 @@
       },
       "summary": "2010s Calder yacht.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "calder-marquis",
@@ -4329,7 +4504,8 @@
       },
       "summary": "2000s Calder powerboat.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "calder-shasa",
@@ -4346,7 +4522,8 @@
       },
       "summary": "2010s Calder powerboat.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "calder-torlan",
@@ -4364,7 +4541,8 @@
       },
       "summary": "2020s Calder powerboat.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "calder-yakuruna",
@@ -4381,7 +4559,8 @@
       },
       "summary": "2010s Calder yacht.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "caliente-picador",
@@ -4405,7 +4584,8 @@
       },
       "summary": "One-off '72 Declasse Picador from the Hot Rods standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "camo-caddy",
@@ -4428,7 +4608,8 @@
       },
       "summary": "One-off Maibatsu Caddy from the Swamp Style standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "candyman-scorcher",
@@ -4446,7 +4627,8 @@
       },
       "summary": "One-off Del Perro Scorcher from the Pedal Power standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "canis-kamacho",
@@ -4471,7 +4653,8 @@
       },
       "summary": "2010s Canis off-road SUV, modded at Wasteland Off-Road.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "canis-mesa",
@@ -4496,7 +4679,8 @@
       },
       "summary": "2020s Canis off-road SUV, modded at Wasteland Off-Road.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "cartright-biff",
@@ -4521,7 +4705,8 @@
       },
       "summary": "2000s Cartright truck.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "cartright-hauler",
@@ -4545,7 +4730,8 @@
       },
       "summary": "2000s Cartright truck.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "celebration-caddy",
@@ -4570,7 +4756,8 @@
       },
       "summary": "One-off '82 Maibatsu Caddy from the Leonida Man standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "cellerica-caddy",
@@ -4593,7 +4780,8 @@
       },
       "summary": "One-off Maibatsu Caddy from the Leonida Man standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "cellerica-shamal",
@@ -4611,7 +4799,8 @@
       },
       "summary": "One-off Buckingham Shamal from the Ultra-Luxe standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "cereza-manana",
@@ -4646,7 +4835,8 @@
       ],
       "notes": [
         "GTA Town marks this record as not yet confirmed by two sources."
-      ]
+      ],
+      "free_spawn": true
     },
     {
       "slug": "chameleon-elegy",
@@ -4671,7 +4861,8 @@
       },
       "summary": "One-off '90 Annis Elegy from the Street Racer standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "charred-toros",
@@ -4696,7 +4887,8 @@
       },
       "summary": "One-off Pegassi Toros from the Donks standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "cherry-bomb-chino",
@@ -4721,7 +4913,8 @@
       },
       "summary": "One-off '65 Dundreary Chino from the Ripped & Shredded standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "cherry-popper-boxville",
@@ -4745,7 +4938,8 @@
       },
       "summary": "One-off Brute Boxville from the Topper standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "cheshire-rebel",
@@ -4770,7 +4964,8 @@
       },
       "summary": "One-off '84 Karin Rebel from the Demolition Derby standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "chrome-street-blazer",
@@ -4794,7 +4989,8 @@
       },
       "summary": "One-off Nagasaki Street Blazer from the All-Terrain standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "circles-of-hell-youga",
@@ -4817,7 +5013,8 @@
       },
       "summary": "One-off '79 Bravado Youga XL from the Fine Art standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "citrus-ganado",
@@ -4842,7 +5039,8 @@
       },
       "summary": "One-off '70 Vapid Ganado from the Ripped & Shredded standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "clarion",
@@ -4860,7 +5058,8 @@
       },
       "summary": "2010s Clarion speedboat.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "class-act-comet",
@@ -4885,7 +5084,8 @@
       },
       "summary": "One-off '88 Pfister Comet from the Retro standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "coil-raiden",
@@ -4910,7 +5110,8 @@
       },
       "summary": "2010s Coil sedan.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "cold-case-l35p",
@@ -4927,7 +5128,8 @@
       },
       "summary": "One-off Lure Predator L35P from the Law & Order standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "copperheads-gauntlet",
@@ -4952,7 +5154,8 @@
       },
       "summary": "One-off Bravado Gauntlet Hellfire from the Clout Chaser standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "cotton-candy-devanity",
@@ -4977,7 +5180,8 @@
       },
       "summary": "One-off '59 Albany Devanity from the Girlypop standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "cousin-carlos-akane",
@@ -5000,7 +5204,8 @@
       },
       "summary": "One-off Declasse Akane from the Topper standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "crest-kayak",
@@ -5018,7 +5223,8 @@
       },
       "summary": "Crest boat.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "crushed-velvet-double-t",
@@ -5042,7 +5248,8 @@
       },
       "summary": "One-off Dinka Double-T from the Race Bikes standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "cuban-hermes",
@@ -5065,7 +5272,8 @@
       },
       "summary": "One-off '50 Albany Hermes from the Throwback standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "cultist-nightblade",
@@ -5089,7 +5297,8 @@
       },
       "summary": "One-off Western Nightblade from the Chopper standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "cultivator-sandking",
@@ -5114,7 +5323,8 @@
       },
       "summary": "One-off Vapid Sandking XT from the All-Terrain standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "dantes-vitello",
@@ -5139,7 +5349,8 @@
       },
       "summary": "One-off Pegassi Vitello from the Ultra-Luxe standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "darkling-dominator",
@@ -5164,7 +5375,8 @@
       },
       "summary": "One-off Vapid Dominator ASP from the Stock Car standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "decker-crake",
@@ -5181,7 +5393,8 @@
       },
       "summary": "1990s Decker helicopter.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "declasse-akane",
@@ -5204,7 +5417,8 @@
       },
       "summary": "2010s Declasse compact coupe.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "declasse-ambulance",
@@ -5226,7 +5440,8 @@
       },
       "summary": "1990s Declasse emergency vehicle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "declasse-d7700",
@@ -5250,7 +5465,8 @@
       },
       "summary": "2000s Declasse truck.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "declasse-granger",
@@ -5275,7 +5491,8 @@
       },
       "summary": "2000s Declasse SUV, modded at Wasteland Off-Road.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "declasse-granger-3600lx",
@@ -5300,7 +5517,8 @@
       },
       "summary": "2010s Declasse SUV, modded at Vice Auto Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "declasse-vigero-zx-convertible",
@@ -5325,7 +5543,8 @@
       },
       "summary": "2010s Declasse muscle convertible, modded at Capri Classic.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "declasse-yosemite-1500",
@@ -5350,7 +5569,8 @@
       },
       "summary": "2000s Declasse pickup truck, modded at Wasteland Off-Road.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "del-perro-erode",
@@ -5368,7 +5588,8 @@
       },
       "summary": "2010s Del Perro bicycle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "del-perro-scorcher",
@@ -5385,7 +5606,8 @@
       },
       "summary": "2010s Del Perro bicycle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "devils-rope-gauntlet",
@@ -5410,7 +5632,8 @@
       },
       "summary": "One-off Bravado Gauntlet Hellfire from the Ripped & Shredded standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "diamond-jubilee",
@@ -5435,7 +5658,8 @@
       },
       "summary": "One-off Buckingham Jubilee from the Ultra-Luxe standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "dingus-como",
@@ -5453,7 +5677,8 @@
       },
       "summary": "2010s Dingus powerboat.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "dingus-garda",
@@ -5470,7 +5695,8 @@
       },
       "summary": "2000s Dingus emergency vehicle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "dingus-nepa",
@@ -5488,7 +5714,8 @@
       },
       "summary": "2010s Dingus workboat.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "dinka-chavos-xs",
@@ -5511,7 +5738,8 @@
       },
       "summary": "2010s Dinka sedan.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "dinka-double-t",
@@ -5536,7 +5764,8 @@
       },
       "summary": "2000s Dinka superbike, modded at Two Wheel Fury Motorsports.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "dinka-sugoi",
@@ -5561,7 +5790,8 @@
       },
       "summary": "2020s Dinka sports sedan, modded at Vice Auto Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "dinka-verus",
@@ -5585,7 +5815,8 @@
       },
       "summary": "2010s Dinka quad bike, modded at Dirt Merchants.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "dirt-rocket-zombie-bobber",
@@ -5609,7 +5840,8 @@
       },
       "summary": "One-off Western Zombie Bobber from the All-Terrain standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "diy-chavos",
@@ -5633,7 +5865,8 @@
       },
       "summary": "One-off Dinka Chavos XS from the Leonida Man standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "dogfight-fcr",
@@ -5657,7 +5890,8 @@
       },
       "summary": "One-off Übermacht FCR 1000 from the Retro standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "dolce-vita-rsx",
@@ -5682,7 +5916,8 @@
       },
       "summary": "One-off Grotti Itali RSX from the Ultra-Luxe standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "donk-boomazoom",
@@ -5706,7 +5941,8 @@
       },
       "summary": "One-off Maibatsu Boomazoom from the Leonida Man standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "donk-caddy",
@@ -5729,7 +5965,8 @@
       },
       "summary": "One-off Maibatsu Caddy from the Leonida Man standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "donk-verus",
@@ -5753,7 +5990,8 @@
       },
       "summary": "One-off Dinka Verus from the Leonida Man standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "dot-matrix-dibnah",
@@ -5770,7 +6008,8 @@
       },
       "summary": "One-off Calder Dibnah from the Fine Art standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "dr-sheehans-airboat",
@@ -5787,7 +6026,8 @@
       },
       "summary": "One-off Airgator Airboat 09 from the Swamp Style standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "dragon-gate-furia",
@@ -5812,7 +6052,8 @@
       },
       "summary": "One-off Piccia Furia from the Ultra-Luxe standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "dragonfly-volatus",
@@ -5829,7 +6070,8 @@
       },
       "summary": "One-off Buckingham Volatus from the Ultra-Luxe standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "drifter-elegy",
@@ -5854,7 +6096,8 @@
       },
       "summary": "One-off '90 Annis Elegy from the Street Racer standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "driveshaft-banshee",
@@ -5879,7 +6122,8 @@
       },
       "summary": "One-off Bravado Banshee from the DriveShaft Famous standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "driveshaft-devanity",
@@ -5903,7 +6147,8 @@
       },
       "summary": "One-off '59 Albany Devanity from the DriveShaft Famous standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "driveshaft-gauntlet",
@@ -5927,7 +6172,8 @@
       },
       "summary": "One-off '69 Bravado Gauntlet Custom from the DriveShaft Famous standout set. Dragonsubmann reports faded blue paint, a yellow side stripe and a large hood-mounted supercharger.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "driveshaft-hustler",
@@ -5949,7 +6195,8 @@
       },
       "summary": "One-off '32 Vapid Hustler from the DriveShaft Famous standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "driveshaft-journey",
@@ -5973,7 +6220,8 @@
       },
       "summary": "One-off '78 Osprey Journey from the DriveShaft Famous standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "driveshaft-marshall",
@@ -5996,7 +6244,8 @@
       },
       "summary": "One-off Vapid Marshall from the DriveShaft Famous standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "driveshaft-sovereign",
@@ -6020,7 +6269,8 @@
       },
       "summary": "One-off Western Sovereign 107 from the DriveShaft Famous standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "driveshaft-youga",
@@ -6045,7 +6295,8 @@
       },
       "summary": "One-off '79 Bravado Youga XL from the DriveShaft Famous standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "dump",
@@ -6062,7 +6313,8 @@
       },
       "summary": "2000s MTL industrial machine.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "dundreary-landstalker-xl",
@@ -6087,7 +6339,8 @@
       },
       "summary": "2020s Dundreary luxury SUV, modded at Vice Auto Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "dwnplys-schutzen",
@@ -6111,7 +6364,8 @@
       },
       "summary": "One-off Benefactor Schutzen from the Clout Chaser standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "elven-queen-youga",
@@ -6134,7 +6388,8 @@
       },
       "summary": "One-off '79 Bravado Youga XL from the Fine Art standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "emancipator-stallion",
@@ -6158,7 +6413,8 @@
       },
       "summary": "One-off '68 Classique Stallion from the Ripped & Shredded standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "emerald-zombie-bobber",
@@ -6182,7 +6438,8 @@
       },
       "summary": "One-off Western Zombie Bobber from the Chopper standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "emilios-lectro",
@@ -6206,7 +6463,8 @@
       },
       "summary": "One-off Principe Lectro from the Race Bikes standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "emperor-sultan",
@@ -6231,7 +6489,8 @@
       },
       "summary": "2000s Emperor sports car, modded at Vice Auto Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "emperor-vectre",
@@ -6256,7 +6515,8 @@
       },
       "summary": "2020s Emperor sports coupe, modded at Vice Auto Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "endurance-mamba-gt",
@@ -6281,7 +6541,8 @@
       },
       "summary": "One-off '64 Declasse Mamba GT from the Retro standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "endurex-aerobike",
@@ -6306,7 +6567,8 @@
       ],
       "notes": [
         "GTA Town marks this record as not yet confirmed by two sources."
-      ]
+      ],
+      "free_spawn": false
     },
     {
       "slug": "enforcer-coquette",
@@ -6331,7 +6593,8 @@
       },
       "summary": "One-off Invetero Coquette D10 from the Law & Order standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "erotic-journey",
@@ -6355,7 +6618,8 @@
       },
       "summary": "One-off '78 Osprey Journey from the Leonida Man standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "fathom-fr36",
@@ -6378,7 +6642,8 @@
       },
       "summary": "2000s Fathom sports coupe, modded at Vice Auto Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "fatstaks-dubsta",
@@ -6403,7 +6668,8 @@
       },
       "summary": "One-off Benefactor Dubsta from the Ultra-Luxe standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "final-chapter-avarus",
@@ -6427,7 +6693,8 @@
       },
       "summary": "One-off LCC Avarus from the Chopper standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "finns-reclaimer",
@@ -6452,7 +6719,8 @@
       },
       "summary": "One-off '70 Vapid Reclaimer from the Leonida Man standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "firebug-dominator",
@@ -6478,7 +6746,8 @@
       },
       "summary": "One-off Vapid Dominator from the Ripped & Shredded standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "flamingo-bobcat",
@@ -6503,7 +6772,8 @@
       },
       "summary": "One-off '84 Declasse Bobcat XL from the Leonida Man standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "flipside-enduro",
@@ -6527,7 +6797,8 @@
       },
       "summary": "One-off '72 Dinka Enduro from the All-Terrain standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "flower-child-woodland",
@@ -6552,7 +6823,8 @@
       },
       "summary": "One-off '85 Schyster Woodland from the Fine Art standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "flower-powered-rancher",
@@ -6575,7 +6847,8 @@
       },
       "summary": "One-off '86 Declasse Rancher from the Fine Art standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "freddies-dubsta",
@@ -6600,7 +6873,8 @@
       },
       "summary": "One-off Benefactor Dubsta from the Blinged Up standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "fruit-outlet-walton",
@@ -6622,7 +6896,8 @@
       },
       "summary": "One-off '81 Declasse Walton from the Topper standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "gallivanter-baller",
@@ -6647,7 +6922,8 @@
       },
       "summary": "2010s Gallivanter sports SUV, modded at Vice Auto Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "gallivanter-baller-st-d",
@@ -6672,7 +6948,8 @@
       },
       "summary": "2020s Gallivanter luxury SUV, modded at Euroform Automotive.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "gator-shack-bison",
@@ -6697,7 +6974,8 @@
       },
       "summary": "One-off '95 Bravado Bison 900 from the Swamp Style standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "gentrifier-comet",
@@ -6722,7 +7000,8 @@
       },
       "summary": "One-off Pfister Comet S2 from the Ultra-Luxe standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "getaway-grouse",
@@ -6747,7 +7026,8 @@
       },
       "summary": "One-off '92 Willard Grouse from the Demolition Derby standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "ghost-cruiser",
@@ -6765,7 +7045,8 @@
       },
       "summary": "One-off Walter Cruiser from the Pedal Power standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "ghosts-exposed-parkland",
@@ -6789,7 +7070,8 @@
       },
       "summary": "One-off '71 Declasse Parkland from the Leonida Man standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "gilded-dubsta",
@@ -6814,7 +7096,8 @@
       },
       "summary": "One-off Benefactor Dubsta from the Blinged Up standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "gilf-windsor",
@@ -6839,7 +7122,8 @@
       },
       "summary": "One-off Buckingham Windsor Drop from the Girlypop standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "glacier-erode",
@@ -6857,7 +7141,8 @@
       },
       "summary": "One-off Del Perro Erode from the Pedal Power standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "glamor-caddy",
@@ -6880,7 +7165,8 @@
       },
       "summary": "One-off Maibatsu Caddy from the Blinged Up standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "glitterbomb-apoc",
@@ -6904,7 +7190,8 @@
       },
       "summary": "One-off Übermacht APOC from the Girlypop standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "gold-rope-infernus",
@@ -6927,7 +7214,8 @@
       },
       "summary": "One-off '96 Pegassi Infernus from the Blinged Up standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "gold-rush-tempesta",
@@ -6952,7 +7240,8 @@
       },
       "summary": "One-off Pegassi Tempesta from the Blinged Up standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "gold-scarab-windsor",
@@ -6977,7 +7266,8 @@
       },
       "summary": "One-off Buckingham Windsor Drop from the Blinged Up standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "gradys-slamvan",
@@ -7002,7 +7292,8 @@
       },
       "summary": "One-off '56 Vapid Slamvan from the Retro standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "granforma-zorrusso",
@@ -7027,7 +7318,8 @@
       },
       "summary": "2010s Granforma supercar, modded at Euroform Automotive.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "gravekeeper-walton",
@@ -7051,7 +7343,8 @@
       },
       "summary": "One-off '81 Declasse Walton from the Demolition Derby standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "grotti-carbonizzare",
@@ -7076,7 +7369,8 @@
       },
       "summary": "2010s Grotti convertible.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "grotti-itali-rsx",
@@ -7100,7 +7394,8 @@
       },
       "summary": "2020s Grotti supercar, modded at Euroform Automotive.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "gunrunner-kamacho",
@@ -7125,7 +7420,8 @@
       },
       "summary": "One-off Canis Kamacho from the All-Terrain standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "hauners-apc",
@@ -7142,7 +7438,8 @@
       },
       "summary": "2000s Hauners military vehicle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "hauners-brigade",
@@ -7167,7 +7464,8 @@
       },
       "summary": "2000s Hauners emergency vehicle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "hauners-cargobob",
@@ -7183,7 +7481,8 @@
       },
       "summary": "2000s Hauners military vehicle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "hauners-p-996-lazer",
@@ -7200,7 +7499,8 @@
       },
       "summary": "1970s Hauners military vehicle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "hauners-rhino-tank",
@@ -7218,7 +7518,8 @@
       },
       "summary": "2000s Hauners military vehicle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "hauners-ridgway",
@@ -7235,7 +7536,8 @@
       },
       "summary": "1940s Hauners military vehicle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "hellraiser-avarus",
@@ -7259,7 +7561,8 @@
       },
       "summary": "One-off LCC Avarus from the Chopper standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "henshaw-rhode",
@@ -7276,7 +7579,8 @@
       },
       "summary": "One-off Rugger Rhode from the Patriot standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "highwayman-sanchez",
@@ -7301,7 +7605,8 @@
       },
       "summary": "One-off Maibatsu Sanchez from the Race Bikes standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "holdout-sungrazer",
@@ -7325,7 +7630,8 @@
       },
       "summary": "One-off '61 Sirius Sungrazer from the Retro standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "honeycomb-emerus",
@@ -7363,7 +7669,8 @@
       },
       "summary": "One-off Progen Emerus from the Ultra-Luxe standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "hornet-growler",
@@ -7388,7 +7695,8 @@
       },
       "summary": "One-off Pfister Growler from the Street Racer standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "hulls-flatdeck",
@@ -7405,7 +7713,8 @@
       },
       "summary": "2000s Hulls workboat.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "hulls-pontoon",
@@ -7421,7 +7730,8 @@
       },
       "summary": "2010s Hulls powerboat.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "hulls-sea-enchantress",
@@ -7439,7 +7749,8 @@
       },
       "summary": "1990s Hulls powerboat.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "hulls-seacab",
@@ -7456,7 +7767,8 @@
       },
       "summary": "2010s Hulls water taxi.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "hung-carbon-rs",
@@ -7480,7 +7792,8 @@
       },
       "summary": "One-off Nagasaki Carbon RS from the Fine Art standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "hvy-airtug",
@@ -7498,7 +7811,8 @@
       },
       "summary": "1990s HVY utility vehicle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "hvy-bulldozer",
@@ -7515,7 +7829,8 @@
       },
       "summary": "2010s HVY industrial machine.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "hvy-wastelander",
@@ -7538,7 +7853,8 @@
       },
       "summary": "2010s HVY off-roader.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "immortal-bmx",
@@ -7554,7 +7870,8 @@
       },
       "summary": "One-off Tuff BMX from the Pedal Power standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "independence-boomazoom",
@@ -7578,7 +7895,8 @@
       },
       "summary": "One-off Maibatsu Boomazoom from the Patriot standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "inflatable-flamingo",
@@ -7594,7 +7912,8 @@
       },
       "summary": "Spawnable item, not in the Progress menu vehicle list.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "interdimensional-youga",
@@ -7619,7 +7938,8 @@
       },
       "summary": "One-off '74 Bravado Youga from the Fine Art standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "interstate-ambulance",
@@ -7643,7 +7963,8 @@
       },
       "summary": "2000s Interstate emergency vehicle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "invetero-coquette",
@@ -7668,7 +7989,8 @@
       },
       "summary": "2010s Invetero sports car, modded at Euroform Automotive.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "invetero-coquette-d10",
@@ -7693,7 +8015,8 @@
       },
       "summary": "2020s Invetero sports car, modded at Euroform Automotive.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "jackals-caracara",
@@ -7718,7 +8041,8 @@
       },
       "summary": "One-off Vapid Caracara 4x4 from the Clout Chaser standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "jackals-sanchez",
@@ -7743,7 +8067,8 @@
       },
       "summary": "One-off Maibatsu Sanchez from the Clout Chaser standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "jobuilt-mb2-10",
@@ -7768,7 +8093,8 @@
       },
       "summary": "2000s JoBuilt truck.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "jobuilt-rubble",
@@ -7792,7 +8118,8 @@
       },
       "summary": "2000s JoBuilt truck.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "karin-allander",
@@ -7816,7 +8143,8 @@
       },
       "summary": "2010s Karin SUV, modded at Vice Auto Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "karin-asterope-gz",
@@ -7841,7 +8169,8 @@
       },
       "summary": "2000s Karin sedan.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "karin-contender",
@@ -7866,7 +8195,8 @@
       },
       "summary": "2010s Karin pickup truck, modded at Wasteland Off-Road.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "karin-intruder",
@@ -7891,7 +8221,8 @@
       },
       "summary": "2000s Karin sports sedan, modded at Vice Auto Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "karin-vivanite",
@@ -7915,7 +8246,8 @@
       },
       "summary": "2020s Karin minivan.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "kds-sfb-1000",
@@ -7940,7 +8272,8 @@
       },
       "summary": "One-off Nagasaki SFB 1000 from the Race Bikes standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "kinetic-dominator",
@@ -7965,7 +8298,8 @@
       },
       "summary": "One-off Vapid Dominator ASP from the Street Racer standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "king-of-swing-youga",
@@ -7990,7 +8324,8 @@
       },
       "summary": "One-off '74 Bravado Youga from the Fine Art standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "kowaachobee-airboat",
@@ -8007,7 +8342,8 @@
       },
       "summary": "One-off Airgator Airboat 09 from the Swamp Style standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "kyles-mallard",
@@ -8023,7 +8359,8 @@
       },
       "summary": "One-off Lapwing Mallard from the Retro standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "lacewing-maverick",
@@ -8041,7 +8378,8 @@
       },
       "summary": "One-off Buckingham Maverick from the Law & Order standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "lagoon-schafter",
@@ -8064,7 +8402,8 @@
       },
       "summary": "One-off Benefactor Schafter S from the Street Racer standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "lapwing-300-h",
@@ -8082,7 +8421,8 @@
       },
       "summary": "1990s Lapwing plane.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "lapwing-mallard",
@@ -8098,7 +8438,8 @@
       },
       "summary": "1990s Lapwing plane.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "lapwing-mammatus",
@@ -8117,7 +8458,8 @@
       },
       "summary": "1960s Lapwing plane.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "lapwing-nimbus",
@@ -8134,7 +8476,8 @@
       },
       "summary": "2000s Lapwing jet.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "lapwing-streamer-216-c",
@@ -8159,7 +8502,8 @@
       ],
       "notes": [
         "GTA Town identifies the GTA Online counterpart as Streamer216; not yet confirmed by two sources."
-      ]
+      ],
+      "free_spawn": false
     },
     {
       "slug": "lcc-avarus",
@@ -8181,7 +8525,8 @@
       },
       "summary": "2000s LCC chopper, modded at Ledford Motorcycle Workshop.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "lifta",
@@ -8199,7 +8544,8 @@
       },
       "summary": "2010s HVY utility vehicle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "lipgloss-vitello",
@@ -8224,7 +8570,8 @@
       },
       "summary": "One-off Pegassi Vitello from the Girlypop standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "love-buggy-outlaw",
@@ -8248,7 +8595,8 @@
       },
       "summary": "One-off Mer-Can Outlaw from the Mudder standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "love-fist-shamal",
@@ -8266,7 +8614,8 @@
       },
       "summary": "One-off Buckingham Shamal from the Throwback standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "love-fist-youga",
@@ -8291,7 +8640,8 @@
       },
       "summary": "One-off '74 Bravado Youga from the Throwback standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "lowrider-boomazoom",
@@ -8315,7 +8665,8 @@
       },
       "summary": "One-off Maibatsu Boomazoom from the Leonida Man standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "lowrider-caddy",
@@ -8338,7 +8689,8 @@
       },
       "summary": "One-off Maibatsu Caddy from the Leonida Man standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "lure-predator-l20s",
@@ -8356,7 +8708,8 @@
       },
       "summary": "2010s Lure Predator riverboat.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "lure-predator-l35p",
@@ -8374,7 +8727,8 @@
       },
       "summary": "2000s Lure Predator powerboat.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "lustrous-toros",
@@ -8399,7 +8753,8 @@
       },
       "summary": "One-off Pegassi Toros from the Blinged Up standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "magma-cliffhanger",
@@ -8421,7 +8776,8 @@
       },
       "summary": "One-off '72 Western Cliffhanger from the Retro standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "maibatsu-boomazoom",
@@ -8444,7 +8800,8 @@
       },
       "summary": "2000s Maibatsu scooter.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "maibatsu-caddy",
@@ -8462,7 +8819,8 @@
       },
       "summary": "2000s Maibatsu utility vehicle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "maibatsu-iota",
@@ -8487,7 +8845,8 @@
       },
       "summary": "2000s Maibatsu truck.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "maibatsu-manchez",
@@ -8512,7 +8871,8 @@
       },
       "summary": "2010s Maibatsu dirt bike, modded at Dirt Merchants.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "maibatsu-mule",
@@ -8537,7 +8897,8 @@
       },
       "summary": "2000s Maibatsu truck.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "maibatsu-penumbra",
@@ -8562,7 +8923,8 @@
       },
       "summary": "2000s Maibatsu sports coupe, modded at Vice Auto Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "maibatsu-sanchez",
@@ -8588,7 +8950,8 @@
       },
       "summary": "2000s Maibatsu dirt bike, modded at Dirt Merchants.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "malibu-zombie-bobber",
@@ -8612,7 +8975,8 @@
       },
       "summary": "One-off Western Zombie Bobber from the Throwback standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "mammoth-dodo",
@@ -8632,7 +8996,8 @@
       },
       "summary": "1940s Mammoth plane.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "marthas-vamos",
@@ -8657,7 +9022,8 @@
       },
       "summary": "One-off '74 Declasse Vamos from the Ripped & Shredded standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "memorial-sanchez",
@@ -8682,7 +9048,8 @@
       },
       "summary": "One-off Maibatsu Sanchez from the Race Bikes standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "mer-can-blast",
@@ -8707,7 +9074,8 @@
       },
       "summary": "2020s Mer-Can off-roader.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "mer-can-outlaw",
@@ -8731,7 +9099,8 @@
       },
       "summary": "2010s Mer-Can off-roader, modded at Wasteland Off-Road.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "meteor-duster",
@@ -8747,7 +9116,8 @@
       },
       "summary": "One-off Bottcher Duster from the Retro standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "midnight-sun-avarus",
@@ -8769,7 +9139,8 @@
       },
       "summary": "One-off LCC Avarus from the Chopper standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "midsummer-erode",
@@ -8786,7 +9157,8 @@
       },
       "summary": "One-off Del Perro Erode from the Pedal Power standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "millionaire-bmx",
@@ -8804,7 +9176,8 @@
       },
       "summary": "One-off Tuff BMX from the Pedal Power standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "mojito-tempesta",
@@ -8829,7 +9202,8 @@
       },
       "summary": "One-off Pegassi Tempesta from the Street Racer standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "monarch-avarus",
@@ -8851,7 +9225,8 @@
       },
       "summary": "One-off LCC Avarus from the Chopper standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "monster-futo",
@@ -8876,7 +9251,8 @@
       },
       "summary": "One-off '85 Karin Futo from the Leonida Man standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "mosaic-dibnah",
@@ -8893,7 +9269,8 @@
       },
       "summary": "One-off Calder Dibnah from the Ultra-Luxe standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "moses-sultan",
@@ -8918,7 +9295,8 @@
       },
       "summary": "One-off Emperor Sultan from the Street Racer standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "mountain-yosemite",
@@ -8941,7 +9319,8 @@
       },
       "summary": "One-off '67 Declasse Yosemite from the All-Terrain standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "mtl-cr5013",
@@ -8959,7 +9338,8 @@
       },
       "summary": "1980s MTL industrial machine.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "mtl-packer",
@@ -8984,7 +9364,8 @@
       },
       "summary": "2000s MTL truck.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "mtl-pumper",
@@ -9009,7 +9390,8 @@
       },
       "summary": "2000s MTL emergency vehicle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "muckspreader-bandito",
@@ -9032,7 +9414,8 @@
       },
       "summary": "One-off '77 BF Bandito from the All-Terrain standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "mud-crasher-rancher",
@@ -9057,7 +9440,8 @@
       },
       "summary": "One-off '86 Declasse Rancher from the Mudder standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "murica-dominator",
@@ -9082,7 +9466,8 @@
       },
       "summary": "One-off Vapid Dominator ASP from the Stock Car standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "myways-manchez",
@@ -9106,7 +9491,8 @@
       },
       "summary": "One-off Maibatsu Manchez from the Leonida Man standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "nagasaki-carbon-rs",
@@ -9143,7 +9529,8 @@
       },
       "summary": "2010s Nagasaki superbike, modded at Two Wheel Fury Motorsports.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "nagasaki-nimbe",
@@ -9168,7 +9555,8 @@
       },
       "summary": "2010s Nagasaki scooter.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "nagasaki-sea-sparrow",
@@ -9185,7 +9573,8 @@
       },
       "summary": "1990s Nagasaki helicopter.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "nagasaki-sfb-1000",
@@ -9210,7 +9599,8 @@
       },
       "summary": "2020s Nagasaki sports bike, modded at Two Wheel Fury Motorsports.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "nagasaki-street-blazer",
@@ -9235,7 +9625,8 @@
       },
       "summary": "2010s Nagasaki quad bike, modded at Dirt Merchants.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "nagasaki-tao",
@@ -9252,7 +9643,8 @@
       },
       "summary": "2020s Nagasaki powerboat.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "nancys-crawler",
@@ -9276,7 +9668,8 @@
       },
       "summary": "One-off '82 Canis Crawler from the All-Terrain standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "narcos-cavalcade",
@@ -9301,7 +9694,8 @@
       },
       "summary": "One-off Albany Cavalcade XL from the Clout Chaser standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "naughty-boy-airboat",
@@ -9318,7 +9712,8 @@
       },
       "summary": "One-off Airgator Airboat 09 from the Swamp Style standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "nightlight-schafter",
@@ -9341,7 +9736,8 @@
       },
       "summary": "One-off Benefactor Schafter S from the Street Racer standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "nugget-boomazoom",
@@ -9365,7 +9761,8 @@
       },
       "summary": "One-off Maibatsu Boomazoom from the Blinged Up standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "obey-8f-drafter",
@@ -9389,7 +9786,8 @@
       },
       "summary": "2010s Obey sports coupe, modded at Vice Auto Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "obey-animus",
@@ -9413,7 +9811,8 @@
       },
       "summary": "2020s Obey luxury sedan, modded at Vice Auto Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "obey-tailgater-s",
@@ -9436,7 +9835,8 @@
       },
       "summary": "2010s Obey luxury sedan, modded at Vice Auto Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "obsidian-sovereign",
@@ -9460,7 +9860,8 @@
       },
       "summary": "One-off Western Sovereign 107 from the Retro standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "ocean-pearl-cb69",
@@ -9477,7 +9878,8 @@
       },
       "summary": "One-off Calder CB69 from the Girlypop standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "ocelot-jugular",
@@ -9502,7 +9904,8 @@
       },
       "summary": "2010s Ocelot sports sedan, modded at Euroform Automotive.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "old-glory-caracara",
@@ -9527,7 +9930,8 @@
       },
       "summary": "One-off Vapid Caracara 4x4 from the Patriot standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "oubliette-coquette",
@@ -9549,7 +9953,8 @@
       },
       "summary": "One-off '64 Invetero Coquette from the Retro standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "oxygen-zombie-bobber",
@@ -9573,7 +9978,8 @@
       },
       "summary": "One-off Western Zombie Bobber from the Hot Rods standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "pacific-manchez",
@@ -9597,7 +10003,8 @@
       },
       "summary": "One-off Maibatsu Manchez from the Race Bikes standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "party-girl-penumbra",
@@ -9622,7 +10029,8 @@
       },
       "summary": "One-off Maibatsu Penumbra from the Girlypop standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "partytime-caddy",
@@ -9645,7 +10053,8 @@
       },
       "summary": "One-off Maibatsu Caddy from the Leonida Man standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "peacock-sovereign",
@@ -9669,7 +10078,8 @@
       },
       "summary": "One-off Western Sovereign 107 from the Retro standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "pegassi-tempesta",
@@ -9706,7 +10116,8 @@
       },
       "summary": "2010s Pegassi supercar, modded at Euroform Automotive.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "pegassi-toros",
@@ -9731,7 +10142,8 @@
       },
       "summary": "2010s Pegassi sports SUV, modded at Euroform Automotive.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "pegassi-vitello",
@@ -9769,7 +10181,8 @@
       },
       "summary": "2010s Pegassi hypercar, modded at Euroform Automotive.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "peppermint-stanier",
@@ -9793,7 +10206,8 @@
       },
       "summary": "One-off Vapid Stanier G2 from the Donks standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "pfister-astron",
@@ -9818,7 +10232,8 @@
       },
       "summary": "2020s Pfister sports SUV, modded at Euroform Automotive.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "pfister-comet-s2",
@@ -9857,7 +10272,8 @@
       },
       "summary": "2020s Pfister convertible.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "pfister-growler",
@@ -9882,7 +10298,8 @@
       },
       "summary": "2020s Pfister luxury sports car, modded at Euroform Automotive.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "pfister-neon",
@@ -9907,7 +10324,8 @@
       },
       "summary": "2020s Pfister sports car, modded at Euroform Automotive.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "pharaoh-sanchez",
@@ -9932,7 +10350,8 @@
       },
       "summary": "One-off Maibatsu Sanchez from the Race Bikes standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "piccia-furia",
@@ -9957,7 +10376,8 @@
       },
       "summary": "2020s Piccia supercar, modded at Euroform Automotive.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "pink-champagne-caddy",
@@ -9980,7 +10400,8 @@
       },
       "summary": "One-off Maibatsu Caddy from the Girlypop standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "pink-gin-tulip",
@@ -10005,7 +10426,8 @@
       },
       "summary": "One-off '78 Declasse Tulip M-100 from the Donks standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "pink-licorice-astron",
@@ -10030,7 +10452,8 @@
       },
       "summary": "One-off Pfister Astron from the Girlypop standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "pink-sunset-baller",
@@ -10055,7 +10478,8 @@
       },
       "summary": "One-off Gallivanter Baller from the Blinged Up standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "pixel-elegy",
@@ -10080,7 +10504,8 @@
       },
       "summary": "One-off '90 Annis Elegy from the Street Racer standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "pop-art-cypher",
@@ -10105,7 +10530,8 @@
       },
       "summary": "One-off Übermacht Cypher from the Fine Art standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "preachers-moocher",
@@ -10130,7 +10556,8 @@
       },
       "summary": "One-off '83 Willard Moocher from the Leonida Man standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "preziosa-cheetah",
@@ -10155,7 +10582,8 @@
       },
       "summary": "One-off '95 Grotti Cheetah from the Ultra-Luxe standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "princess-jubilee",
@@ -10180,7 +10608,8 @@
       },
       "summary": "One-off Buckingham Jubilee from the Girlypop standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "principe-alvino-v1",
@@ -10217,7 +10646,8 @@
       },
       "summary": "2020s Principe superbike, modded at Two Wheel Fury Motorsports.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "principe-esskey",
@@ -10241,7 +10671,8 @@
       },
       "summary": "2010s Principe sports bike.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "principe-lectro",
@@ -10264,7 +10695,8 @@
       },
       "summary": "2010s Principe sports bike, modded at Two Wheel Fury Motorsports.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "progen-emerus",
@@ -10301,7 +10733,8 @@
       },
       "summary": "2010s Progen hypercar, modded at Euroform Automotive.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "punk-putter-caddy",
@@ -10324,7 +10757,8 @@
       },
       "summary": "One-off Maibatsu Caddy from the Leonida Man standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "purple-drank-emerus",
@@ -10349,7 +10783,8 @@
       },
       "summary": "One-off Progen Emerus from the Ultra-Luxe standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "pussycat-mammatus",
@@ -10367,7 +10802,8 @@
       },
       "summary": "One-off Lapwing Mammatus from the Girlypop standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "queen-bee-paragon",
@@ -10392,7 +10828,8 @@
       },
       "summary": "One-off Ascot Paragon from the Blinged Up standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "rainbow-ripple-l20s",
@@ -10409,7 +10846,8 @@
       },
       "summary": "One-off Lure Predator L20S from the Clout Chaser standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "rampant-stallion",
@@ -10434,7 +10872,8 @@
       },
       "summary": "One-off '68 Classique Stallion from the Hot Rods standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "rauls-coquette-classic",
@@ -10458,7 +10897,8 @@
       },
       "summary": "One-off '64 Invetero Coquette from the Retro standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "rauls-tempesta",
@@ -10483,7 +10923,8 @@
       },
       "summary": "One-off Pegassi Tempesta from the Ultra-Luxe standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "red-apple-orchard-rancher",
@@ -10506,7 +10947,8 @@
       },
       "summary": "One-off '86 Declasse Rancher from the Topper standout set. Dragonsubmann reports a giant red apple advertisement on its roof.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "red-hot-hustler",
@@ -10528,7 +10970,8 @@
       },
       "summary": "One-off '32 Vapid Hustler from the Hot Rods standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "red-queen-dubsta",
@@ -10553,7 +10996,8 @@
       },
       "summary": "One-off Benefactor Dubsta from the Blinged Up standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "revenant-gauntlet",
@@ -10577,7 +11021,8 @@
       },
       "summary": "One-off '69 Bravado Gauntlet Custom from the Ripped & Shredded standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "revival-kit-car",
@@ -10600,7 +11045,8 @@
       },
       "summary": "One-off Reynolds Kit Car from the Retro standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "revolutionary-azure",
@@ -10617,7 +11063,8 @@
       },
       "summary": "One-off Seashark Azure from the Patriot standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "reynolds-kit-car",
@@ -10640,7 +11087,8 @@
       },
       "summary": "1960s Reynolds sports car.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "rocket-slamvan",
@@ -10665,7 +11113,8 @@
       },
       "summary": "One-off '56 Vapid Slamvan from the Hot Rods standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "royal-ruby-emerus",
@@ -10690,7 +11139,8 @@
       },
       "summary": "One-off Progen Emerus from the Ultra-Luxe standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "royal-sanchez",
@@ -10715,7 +11165,8 @@
       },
       "summary": "One-off Maibatsu Sanchez from the Race Bikes standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "rudolph-tao",
@@ -10732,7 +11183,8 @@
       },
       "summary": "One-off Nagasaki Tao from the Leonida Man standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "rugger-cretacean",
@@ -10748,7 +11200,8 @@
       },
       "summary": "1990s Rugger workboat.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "rugger-fortune",
@@ -10765,7 +11218,8 @@
       },
       "summary": "1950s Rugger workboat.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "rugger-hemming",
@@ -10781,7 +11235,8 @@
       },
       "summary": "1980s Rugger powerboat.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "rugger-rhode",
@@ -10799,7 +11254,8 @@
       },
       "summary": "2010s Rugger powerboat.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "sals-chino",
@@ -10824,7 +11280,8 @@
       },
       "summary": "One-off '65 Dundreary Chino from the Retro standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "sandblasted-cliffhanger",
@@ -10848,7 +11305,8 @@
       },
       "summary": "One-off '72 Western Cliffhanger from the All-Terrain standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "schyster-pmp-700",
@@ -10873,7 +11331,8 @@
       },
       "summary": "2010s Schyster luxury sedan.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "seafoam-picador",
@@ -10907,7 +11366,8 @@
       ],
       "notes": [
         "GTA Town marks this record as not yet confirmed by two sources."
-      ]
+      ],
+      "free_spawn": true
     },
     {
       "slug": "searing-zombie-bobber",
@@ -10930,7 +11390,8 @@
       },
       "summary": "One-off Western Zombie Bobber from the Chopper standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "seashark-azure",
@@ -10948,7 +11409,8 @@
       },
       "summary": "2010s Seashark jet ski.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "seashark-hydroblast",
@@ -10966,7 +11428,8 @@
       },
       "summary": "2010s Seashark jet ski.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "seashark-sedna",
@@ -10984,7 +11447,8 @@
       },
       "summary": "2010s Seashark jet ski.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "seashell-boomazoom",
@@ -11008,7 +11472,8 @@
       },
       "summary": "One-off Maibatsu Boomazoom from the Girlypop standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "seaspray-emerus",
@@ -11044,7 +11509,8 @@
       },
       "summary": "One-off Progen Emerus from the Stock Car standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "shes-all-that-blista",
@@ -11069,7 +11535,8 @@
       },
       "summary": "One-off '85 Dinka Blista from the Girlypop standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "shift-e-fan-e",
@@ -11093,7 +11560,8 @@
       },
       "summary": "2010s Shift-E scooter.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "shining-sea-squalo",
@@ -11111,7 +11579,8 @@
       },
       "summary": "One-off Shitzu Squalo from the Patriot standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "shitzu-squalo",
@@ -11141,7 +11610,8 @@
       },
       "summary": "2000s Shitzu powerboat.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "shrimp-and-save-shifter",
@@ -11166,7 +11636,8 @@
       },
       "summary": "One-off Vapid Shifter from the Topper standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "silver-bullet-mallard",
@@ -11184,7 +11655,8 @@
       },
       "summary": "One-off Lapwing Mallard from the Retro standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "sludge-wraith-injection",
@@ -11208,7 +11680,8 @@
       },
       "summary": "One-off '73 BF Injection from the All-Terrain standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "smokescreen-carbon-rs",
@@ -11232,7 +11705,8 @@
       },
       "summary": "One-off Nagasaki Carbon RS from the Race Bikes standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "smuggler-caracara",
@@ -11257,7 +11731,8 @@
       },
       "summary": "One-off Vapid Caracara 4x4 from the All-Terrain standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "smush-ganado",
@@ -11280,7 +11755,8 @@
       },
       "summary": "One-off '70 Vapid Ganado from the Topper standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "soaring-phoenix",
@@ -11303,7 +11779,8 @@
       },
       "summary": "One-off '77 Imponte Phoenix from the Ripped & Shredded standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "spec-ops-boomazoom",
@@ -11326,7 +11803,8 @@
       },
       "summary": "One-off Maibatsu Boomazoom from the Swamp Style standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "speeder-700-gt",
@@ -11344,7 +11822,8 @@
       },
       "summary": "2010s Speeder speedboat.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "speedy-boomazoom",
@@ -11367,7 +11846,8 @@
       },
       "summary": "One-off Maibatsu Boomazoom from the Leonida Man standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "spiderweb-coquette",
@@ -11389,7 +11869,8 @@
       },
       "summary": "One-off '64 Invetero Coquette from the Retro standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "splattered-vitello",
@@ -11414,7 +11895,8 @@
       },
       "summary": "One-off Pegassi Vitello from the Fine Art standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "springtime-sungrazer",
@@ -11439,7 +11921,8 @@
       },
       "summary": "One-off '61 Sirius Sungrazer from the Retro standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "stanley-furrow-tc-2350",
@@ -11459,7 +11942,8 @@
       },
       "summary": "2010s Stanley industrial machine.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "status-rsx",
@@ -11484,7 +11968,8 @@
       },
       "summary": "One-off Grotti Itali RSX from the Stock Car standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "stolen-valor-300-h",
@@ -11501,7 +11986,8 @@
       },
       "summary": "One-off Lapwing 300-H from the Retro standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "street-art-squalo",
@@ -11519,7 +12005,8 @@
       },
       "summary": "One-off Shitzu Squalo from the Fine Art standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "sunrise-emperor",
@@ -11553,7 +12040,8 @@
       ],
       "notes": [
         "GTA Town marks this record as not yet confirmed by two sources."
-      ]
+      ],
+      "free_spawn": true
     },
     {
       "slug": "sunset-sanchez",
@@ -11578,7 +12066,8 @@
       },
       "summary": "One-off Maibatsu Sanchez from the Mudder standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "survivor-riata",
@@ -11601,7 +12090,8 @@
       },
       "summary": "One-off '70 Vapid Riata from the All-Terrain standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "swampy-sals-caddy",
@@ -11624,7 +12114,8 @@
       },
       "summary": "One-off Maibatsu Caddy from the Swamp Style standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "sweet-land-caddy",
@@ -11647,7 +12138,8 @@
       },
       "summary": "One-off Maibatsu Caddy from the Patriot standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "taci-ragno",
@@ -11673,7 +12165,8 @@
       },
       "summary": "2010s Taci scooter.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "tactical-caddy",
@@ -11696,7 +12189,8 @@
       },
       "summary": "One-off Maibatsu Caddy from the All-Terrain standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "tap-tap-walton",
@@ -11720,7 +12214,8 @@
       },
       "summary": "One-off '81 Declasse Walton from the Fine Art standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "taxi",
@@ -11742,7 +12237,8 @@
       },
       "summary": "2000s sedan.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "teniente-manana",
@@ -11773,7 +12269,8 @@
           "description": "Reported one-off spawn; exact location not specified."
         }
       ],
-      "notes": []
+      "notes": [],
+      "free_spawn": true
     },
     {
       "slug": "th42-telehandler",
@@ -11792,7 +12289,8 @@
       },
       "summary": "2010s HVY utility vehicle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "thicc-esskey",
@@ -11816,7 +12314,8 @@
       },
       "summary": "One-off Principe Esskey from the All-Terrain standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "third-eye-youga",
@@ -11841,7 +12340,8 @@
       },
       "summary": "One-off '74 Bravado Youga from the Fine Art standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "thirsty-grouse",
@@ -11866,7 +12366,8 @@
       },
       "summary": "One-off '92 Willard Grouse from the Demolition Derby standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "tormentor-street-blazer",
@@ -11890,7 +12391,8 @@
       },
       "summary": "One-off Nagasaki Street Blazer quad from the Mudder standout set. Dragonsubmann reports a hellish livery.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "trash-rebel",
@@ -11915,7 +12417,8 @@
       },
       "summary": "One-off '84 Karin Rebel from the Demolition Derby standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "trippin-picador",
@@ -11939,7 +12442,8 @@
       },
       "summary": "One-off '72 Declasse Picador from the Fine Art standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "tropic-dawn-youga",
@@ -11962,7 +12466,8 @@
       },
       "summary": "One-off '79 Bravado Youga XL from the Fine Art standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "tropical-manchez",
@@ -11986,7 +12491,8 @@
       },
       "summary": "One-off Maibatsu Manchez from the Race Bikes standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "truffade-thrax",
@@ -12024,7 +12530,8 @@
       },
       "summary": "2010s Truffade hypercar, modded at Euroform Automotive.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "truth-justice-caracara",
@@ -12049,7 +12556,8 @@
       },
       "summary": "One-off Vapid Caracara 4x4 from the Patriot standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "truther-burrito",
@@ -12074,7 +12582,8 @@
       },
       "summary": "One-off '98 Declasse Burrito from the Leonida Man standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "tsunami-zorrusso",
@@ -12099,7 +12608,8 @@
       },
       "summary": "One-off Granforma Zorrusso from the Street Racer standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "tuff-bmx",
@@ -12115,7 +12625,8 @@
       },
       "summary": "2010s Tuff bicycle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "turbo-ruiner",
@@ -12140,7 +12651,8 @@
       },
       "summary": "One-off '82 Imponte Ruiner from the Hot Rods standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "twinstripe-vigero",
@@ -12165,7 +12677,8 @@
       },
       "summary": "One-off Declasse Vigero ZX Convertible from the Street Racer standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "typhoon-squalo",
@@ -12183,7 +12696,8 @@
       },
       "summary": "One-off Shitzu Squalo from the Ultra-Luxe standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "ubermacht-apoc",
@@ -12207,7 +12721,8 @@
       },
       "summary": "2000s Übermacht convertible, modded at Vice Auto Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "ubermacht-cypher",
@@ -12232,7 +12747,8 @@
       },
       "summary": "2020s Übermacht sports coupe, modded at Vice Auto Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "ubermacht-fcr-1000",
@@ -12255,7 +12771,8 @@
       },
       "summary": "2010s Übermacht sports bike, modded at Two Wheel Fury Motorsports.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "ubermacht-rebla-gts",
@@ -12279,7 +12796,8 @@
       },
       "summary": "2010s Übermacht luxury SUV, modded at Vice Auto Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "valiant-tempesta",
@@ -12304,7 +12822,8 @@
       },
       "summary": "One-off Pegassi Tempesta from the Law & Order standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "vanessas-growler",
@@ -12329,7 +12848,8 @@
       },
       "summary": "One-off Pfister Growler from the Girlypop standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "vapid-aleutian",
@@ -12354,7 +12874,8 @@
       },
       "summary": "2010s Vapid SUV.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "vapid-caracara-4x4",
@@ -12379,7 +12900,8 @@
       },
       "summary": "2010s Vapid pickup truck.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "vapid-dominator",
@@ -12404,7 +12926,8 @@
       },
       "summary": "2000s Vapid muscle car, modded at Capri Classic.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "vapid-dominator-asp",
@@ -12429,7 +12952,8 @@
       },
       "summary": "2000s Vapid muscle car, modded at Capri Classic.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "vapid-dominator-gt",
@@ -12454,7 +12978,8 @@
       },
       "summary": "2020s Vapid muscle convertible, modded at Capri Classic.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "vapid-guardian-tx2",
@@ -12478,7 +13003,8 @@
       },
       "summary": "2010s Vapid truck.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "vapid-lowline",
@@ -12503,7 +13029,8 @@
       },
       "summary": "2010s Vapid sports sedan, modded at Vice Auto Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "vapid-marshall",
@@ -12526,7 +13053,8 @@
       },
       "summary": "2020s Vapid off-roader.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "vapid-montagne",
@@ -12551,7 +13079,8 @@
       },
       "summary": "2010s Vapid SUV, modded at Vice Auto Customs.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "vapid-montagne-pickup",
@@ -12574,7 +13103,8 @@
       },
       "summary": "2010s Vapid pickup truck, modded at Wasteland Off-Road.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "vapid-montagne-xl",
@@ -12597,7 +13127,8 @@
       },
       "summary": "2000s Vapid SUV, modded at Wasteland Off-Road.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "vapid-reclaimer",
@@ -12622,7 +13153,8 @@
       },
       "summary": "2010s Vapid pickup truck, modded at Wasteland Off-Road.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "vapid-riata",
@@ -12645,7 +13177,8 @@
       },
       "summary": "2010s Vapid pickup truck.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "vapid-rumpo",
@@ -12670,7 +13203,8 @@
       },
       "summary": "2000s Vapid commercial van.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "vapid-sandking-xl",
@@ -12695,7 +13229,8 @@
       },
       "summary": "2010s Vapid pickup truck, modded at Wasteland Off-Road.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "vapid-sandking-xt",
@@ -12720,7 +13255,8 @@
       },
       "summary": "2020s Vapid pickup truck, modded at Wasteland Off-Road.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "vapid-shifter",
@@ -12745,7 +13281,8 @@
       },
       "summary": "2020s Vapid commercial van.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "vapid-shuttle",
@@ -12768,7 +13305,8 @@
       },
       "summary": "2010s Vapid passenger van.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "vapid-speedo",
@@ -12793,7 +13331,8 @@
       },
       "summary": "2010s Vapid commercial van.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "vapid-stanier-g2",
@@ -12816,7 +13355,8 @@
       },
       "summary": "2000s Vapid muscle sedan, modded at Capri Classic.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "venomous-marshall",
@@ -12839,7 +13379,8 @@
       },
       "summary": "One-off Vapid Marshall from the Mudder standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "venturas-blvd-elegy",
@@ -12864,7 +13405,8 @@
       },
       "summary": "One-off '90 Annis Elegy from the Street Racer standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "verdant-buccaneer",
@@ -12899,7 +13441,8 @@
       ],
       "notes": [
         "GTA Town attributes the identification as Lowriders standout vehicle 5 to Abseedy."
-      ]
+      ],
+      "free_spawn": true
     },
     {
       "slug": "vice-vinyl-coquette",
@@ -12924,7 +13467,8 @@
       },
       "summary": "One-off Invetero Coquette D10 from the Street Racer standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "walter-cruiser",
@@ -12943,7 +13487,8 @@
       },
       "summary": "1970s Walter bicycle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "walter-crusher",
@@ -12966,7 +13511,8 @@
           "description": "Reported parked or in use; nine fixed parking spots."
         }
       ],
-      "notes": []
+      "notes": [],
+      "free_spawn": false
     },
     {
       "slug": "walter-lombike",
@@ -12983,7 +13529,8 @@
       },
       "summary": "2020s Walter bicycle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "westbound-azure",
@@ -13000,7 +13547,8 @@
       },
       "summary": "One-off Seashark Azure from the Leonida Man standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "western-nightblade",
@@ -13024,7 +13572,8 @@
       },
       "summary": "2010s Western chopper, modded at Ledford Motorcycle Workshop.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "western-sovereign-107",
@@ -13047,7 +13596,8 @@
       },
       "summary": "2010s Western chopper, modded at Ledford Motorcycle Workshop.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "western-zombie-bobber",
@@ -13071,7 +13621,8 @@
       },
       "summary": "2000s Western chopper, modded at Ledford Motorcycle Workshop.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "whiffler-airport-bus",
@@ -13094,7 +13645,8 @@
       },
       "summary": "2000s Whiffler transport vehicle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "whiffler-bus",
@@ -13119,7 +13671,8 @@
       },
       "summary": "2020s Whiffler transport vehicle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "whiffler-dashound",
@@ -13145,7 +13698,8 @@
       },
       "summary": "2000s Whiffler transport vehicle.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "will-o-the-wisp-airboat",
@@ -13162,7 +13716,8 @@
       },
       "summary": "One-off Airgator Airboat 09 from the Swamp Style standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "willard-transient",
@@ -13185,7 +13740,8 @@
       },
       "summary": "2010s Willard sedan.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "wymans-dominator-buggy-67",
@@ -13208,7 +13764,8 @@
       },
       "summary": "One-off '67 Vapid Dominator Buggy from the Mudder standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": false
     },
     {
       "slug": "yagos-elegy",
@@ -13233,7 +13790,8 @@
       },
       "summary": "One-off '90 Annis Elegy from the Street Racer standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     },
     {
       "slug": "yesteryear-boomazoom",
@@ -13257,12 +13815,16 @@
       },
       "summary": "One-off Maibatsu Boomazoom from the Leonida Man standout set, custom finish and parts.",
       "source_updated": "2026-12-03",
-      "spoiler": false
+      "spoiler": false,
+      "free_spawn": true
     }
   ],
   "source_export": "https://gtatown.com/creators/data/vehicles",
   "source_export_count": 560,
   "public_export_count": 559,
   "excluded_spoiler_count": 1,
-  "licence_url": "https://gtatown.com/licence/data"
+  "licence_url": "https://gtatown.com/licence/data",
+  "free_spawn_count": 261,
+  "free_spawn_source": "https://gtatown.com/garage/free-cars",
+  "free_spawn_checked_at": "2026-12-03"
 }

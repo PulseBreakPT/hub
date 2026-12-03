@@ -35,7 +35,7 @@ export function routeProfile(page) {
 export const uniqueRecords = rows => [...new Map(rows.filter(e=>e.slug).map(e=>[e.slug,e])).values()];
 export function factValue(entry,label) {return entry.facts?.find(([k])=>String(k).toLowerCase()===label.toLowerCase())?.[1];}
 export function documentedFree(entry) {
- return (entry.vehicle_locations||[]).some(p=>!p.spoiler&&/\b(?:free of charge|for free|at no cost|free vehicle)\b/i.test(p.description||'')) ||
+ return entry.vehicle_free_spawn===true || (entry.vehicle_locations||[]).some(p=>!p.spoiler&&/\b(?:free of charge|for free|at no cost|free vehicle)\b/i.test(p.description||'')) ||
  ['Price','Purchase price','Cost'].some(k=>/^\$?0(?:\.00)?$/.test(String(factValue(entry,k)??'').trim()));
 }
 export const sectionFor = page => page.path.startsWith('/media') ? 'Media' : page.group;

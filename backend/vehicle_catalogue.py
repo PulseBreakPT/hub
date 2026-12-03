@@ -166,6 +166,7 @@ def extend_catalogue(entries):
             if specs.get("Registration cost") or specs.get("Sell value"):summary+=" Listed amounts refer to registration or resale, not dealership purchase."
 
         summary=row.get("summary") or summary
+        if row.get("free_spawn") is True:specs["Free spawn"]="Listed by GTA Town as free to take; registration or other requirements may apply."
         facts=[["Manufacturer",maker or "Not documented"],["Class",group]]
         if row.get("type"):facts.append(["Vehicle type",row["type"]])
         facts.extend([str(k),str(v)] for k,v in specs.items() if v is not None and v!="")
@@ -176,6 +177,6 @@ def extend_catalogue(entries):
         sources=[url]+([CROSSCHECK[src]] if src in CROSSCHECK else [])
         reference=proof.get("crosscheck","")
         if reference.startswith(("https://www.gtabase.com/gta-6/vehicles/", "https://www.gtabase.com/gta-6/map/?feature=")) and reference not in sources:sources.append(reference)
-        result[slug]={**(old or {}),"slug":slug,"path":path,"title":name,"category":"veiculos-armas","kind":"vehicles","subtitle":group,"sub_group":group,"manufacturer":maker,"summary":summary,"image":card_url if licensed else ("boat" if row.get("type")=="boat" or group=="Watercraft" else "car"),"image_credit":card_source if licensed else None,"verified":"community","published":True,"retired":False,"checked_at":"2026-12-03","sources":sources,"stats":ratings,"facts":facts,"items":[],"vehicle_source":url,"vehicle_source_slug":src,"vehicle_photo":picture,"vehicle_detail_level":source_level,"vehicle_locations":places,"vehicle_notes":notes,"vehicle_type":row.get("type"),"vehicle_source_updated":row.get("source_updated"),"order":old.get("order",10000+i) if old else 10000+i}
+        result[slug]={**(old or {}),"slug":slug,"path":path,"title":name,"category":"veiculos-armas","kind":"vehicles","subtitle":group,"sub_group":group,"manufacturer":maker,"summary":summary,"image":card_url if licensed else ("boat" if row.get("type")=="boat" or group=="Watercraft" else "car"),"image_credit":card_source if licensed else None,"verified":"community","published":True,"retired":False,"checked_at":"2026-12-03","sources":sources,"stats":ratings,"facts":facts,"items":[],"vehicle_source":url,"vehicle_source_slug":src,"vehicle_photo":picture,"vehicle_detail_level":source_level,"vehicle_locations":places,"vehicle_notes":notes,"vehicle_type":row.get("type"),"vehicle_source_updated":row.get("source_updated"),"vehicle_free_spawn":row.get("free_spawn"),"order":old.get("order",10000+i) if old else 10000+i}
         paths.add(path)
     return list(result.values())
