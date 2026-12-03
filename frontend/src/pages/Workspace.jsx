@@ -20,7 +20,7 @@ export function ConfirmDialog({ open, onClose, onConfirm, title, description }) 
 export function RecordsWorkspace({ type, entries }) {
  const st=useStore(); const [params]=useSearchParams();
  const key=type==='builds'?'builds':type==='outfits'?'outfits':'notes';
- const empty={title:'',body:'',entry:params.get('entry')||'',character:'Lucia',vehicle:''};
+ const empty={title:'',body:'',entry:params.get('entry')||'',character:'Lucia',vehicle:entries.some(e=>e.slug===params.get('vehicle')&&e.kind==='vehicles'&&(!e.spoiler||st.spoilers))?params.get('vehicle'):''};
  const [draft,setDraft]=useState(empty),[editing,setEditing]=useState(false),[remove,setRemove]=useState(null),[q,setQ]=useState('');
  const records=st[key].filter(x=>`${x.title} ${x.body}`.toLowerCase().includes(q.toLowerCase()));
  const patch=(k,v)=>setDraft(d=>({...d,[k]:v}));
