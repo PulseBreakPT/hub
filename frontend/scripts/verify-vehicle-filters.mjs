@@ -15,3 +15,15 @@ assert.deepEqual(select('','Speed'),['thrax','cereza','bike']);
 assert.deepEqual(select('status=Saved','Featured','',['thrax']),['thrax']);
 assert.deepEqual(select('maker=unknown'),['bike','thrax','cereza']);
 console.log('Vehicle filters: combined facets, accented search, unknown handling, spoilers and numeric sorting validated.');
+
+import { vehicleDossierData, fact, rating, safeExternal } from '../src/lib/vehicleDossier.mjs';
+const selectedVehicle={slug:'example',title:'Example',kind:'vehicles',sub_group:'Super',manufacturer:'Maker',facts:[['Seats','2'],['Registration cost','$20,000']],stats:{'Speed rating / 10':7},vehicle_locations:[{description:'Street',map:'https://example.com/map'},{description:'Secret',map:'https://example.com/hidden',spoiler:true}]};
+const dossier=vehicleDossierData(selectedVehicle,[selectedVehicle,{slug:'faster',kind:'vehicles',sub_group:'Super',stats:{'Speed rating / 10':8}},{slug:'unknown',kind:'vehicles',sub_group:'Super'},{slug:'tie',kind:'vehicles',sub_group:'Super',stats:{'Speed rating / 10':7}},{slug:'different',kind:'vehicles',sub_group:'Other',stats:{'Speed rating / 10':10}},{slug:'g',title:'Gang',category:'gangues',path:'/gangs/g',gang_loot:[['Site','','Example']]}]);
+assert.equal(dossier.maps.length,1);
+assert.deepEqual(dossier.ranks,[{label:'Speed',value:7,rank:2,total:3}]);
+assert.equal(dossier.gangLoot.length,1);
+assert.equal(fact(selectedVehicle,'Seats'),'2');
+assert.equal(rating(selectedVehicle,'Handling'),null);
+assert.equal(safeExternal('javascript:alert(1)'),null);
+assert.equal(vehicleDossierData(selectedVehicle,[],true).maps.length,2);
+console.log('Vehicle dossiers: source-backed ranks, location privacy, and exact gang-reward matching verified.');
