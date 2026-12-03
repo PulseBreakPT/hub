@@ -29,7 +29,7 @@ async function request(method, path, body, config = {}) {
     if (url.pathname === "/") result = { message: "Leonida Companion API (static snapshot)" };
     else if (url.pathname === "/categories") result = data.categories;
     else if (url.pathname === "/regions") result = data.regions;
-    else if (url.pathname === "/entries") result = publicEntries.filter(e => ["category", "region", "kind"].every(k => !params.get(k) || e[k] === params.get(k))).slice(0, 1000);
+    else if (url.pathname === "/entries") result = publicEntries.filter(e => ["category", "region", "kind"].every(k => !params.get(k) || e[k] === params.get(k)));
     else if (url.pathname.startsWith("/entries/")) {
       result = data.entries.find(e => e.slug === decodeURIComponent(url.pathname.slice(9)));
       if (!result) fail(404, "Entry not found");
@@ -37,7 +37,7 @@ async function request(method, path, body, config = {}) {
       const raw = params.get("q") || "";
       if (raw.length > 80) fail(422, "Search exceeds 80 characters");
       const term = raw.trim().toLowerCase();
-      result = term.length < 2 ? [] : publicEntries.filter(e => [e.title, e.subtitle, e.summary, ...(Array.isArray(e.items) ? e.items : [])].some(v => typeof v === "string" && v.toLowerCase().includes(term))).slice(0, 40);
+      result = term.length < 2 ? [] : publicEntries.filter(e => [e.title, e.subtitle, e.summary, e.manufacturer, e.sub_group, e.region, ...(Array.isArray(e.items) ? e.items : [])].some(v => typeof v === "string" && v.toLowerCase().includes(term))).slice(0, 40);
     } else fail(404, "Unknown endpoint");
   } else fail(404, "Unknown endpoint");
   return { data: result, status: 200 };

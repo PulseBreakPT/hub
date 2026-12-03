@@ -1,0 +1,67 @@
+/* Scoped route refinements only. Original palette, navigation and home opening stay intact. */
+.sss-catalogue .catalogue-layout>.sss-grid,.sss-catalogue .catalogue-layout .sss-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sss-catalogue .catalogue-layout .sss-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sss-catalogue .catalogue-layout .sss-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.sss-catalogue .sss-grid.list-view{display:flex;flex-direction:column;gap:12px}
+.sss-catalogue .sss-card{border-radius:12px}
+.sss-catalogue .sss-card:not(.is-list) .directory-card-copy{padding:14px}
+.sss-catalogue .sss-card .entry-title{overflow-wrap:anywhere;font-size:15px;line-height:1.3}
+.sss-catalogue .sss-card .entry-topline>span{letter-spacing:.04em;overflow-wrap:anywhere}
+.sss-catalogue .sss-card .directory-card-image{aspect-ratio:4/3}
+.sss-catalogue .sss-card.vehicle-directory-card .directory-card-image img{object-fit:contain}
+.sss-catalogue .sss-card.character-directory-card .directory-card-image{aspect-ratio:3/4}
+.sss-catalogue .sss-card .directory-card-image .round-arrow{width:26px;height:26px;left:auto;right:9px;bottom:9px}
+.sss-card .sss-card-meta{margin:8px 0;font-size:11px;line-height:1.4;color:#d4c8df}
+.sss-catalogue .sss-text-row{display:block;min-height:0}
+.sss-catalogue .sss-text-row .directory-card-copy{padding:16px 20px}
+.sss-catalogue .sss-text-row .directory-card-copy>p{margin:6px 0 10px}
+.sss-filter-disclosure summary{display:none}
+.sss-more{display:flex;margin:22px auto 0;justify-content:center;min-height:44px}
+.sss-hub .hub-destinations{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sss-hub .hub-destination,.sss-hub .hub-destination.lead{grid-column:auto;min-height:0;aspect-ratio:4/3}
+.sss-hub .hub-destination>div{padding:20px}
+.sss-hub .hub-destination h2,.sss-hub .hub-destination.lead h2{font-size:clamp(23px,3vw,34px);margin:7px 0;overflow-wrap:anywhere}
+.sss-hub .hub-destination p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sss-dossier-nav{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0 0}
+.sss-dossier-nav a{border:1px solid #ffffff20;border-radius:20px;color:var(--pink);padding:11px 15px;min-height:44px;font-size:12px}
+.sss-dossier :is(#dossier-overview,#dossier-facts,#dossier-performance,#dossier-related,#dossier-sources){scroll-margin-top:120px}
+.sss-dossier .related-dossiers .entry-collection{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sss-route.sss-format-list .saved-records{display:flex;flex-direction:column}
+.sss-catalogue :is(a,button):focus-visible,.sss-dossier-nav a:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+@media(max-width:1300px){.sss-catalogue .catalogue-layout .sss-cols-4,.sss-catalogue .catalogue-layout .sss-cols-5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1000px){.sss-catalogue .catalogue-layout .sss-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sss-hub .hub-destinations{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){
+ .sss-catalogue .catalogue-layout .sss-grid:not(.list-view){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .sss-catalogue .sss-card:not(.is-list) .directory-card-copy{padding:10px}
+ .sss-catalogue .sss-card .entry-title{font-size:13px}
+ .sss-catalogue .sss-card .entry-topline>span{font-size:8px}
+ .sss-catalogue .sss-card .entry-topline{gap:4px}
+ .sss-catalogue .sss-card .entry-topline .btn-circle{width:30px;height:30px}
+ .sss-catalogue .sss-card .entry-bottom{gap:5px}
+ .sss-catalogue .sss-text-row .directory-card-copy{padding:14px}
+ .sss-catalogue .catalogue-filters{position:static;padding:0;border:0}
+ .sss-filter-disclosure summary{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:44px;color:var(--pink)}
+ .sss-filter-disclosure h2{display:none}
+ .sss-hub .hub-destinations{gap:10px}
+ .sss-hub .hub-destination,.sss-hub .hub-destination.lead{aspect-ratio:4/3}
+ .sss-hub .hub-destination>div{padding:12px}
+ .sss-hub .hub-destination p{display:none}
+ .sss-hub .hub-destination h2,.sss-hub .hub-destination.lead h2{font-size:21px;padding-right:24px}
+ .sss-hub .hub-destination .round-arrow{width:25px;height:25px;right:9px;bottom:10px}
+ .sss-hub .hub-destination .round-arrow svg{width:14px}
+ .sss-dossier .related-dossiers .entry-collection{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sss-dossier-nav{gap:6px}.sss-dossier-nav a{font-size:11px;padding:10px}
+}
+
+.sss-cast{max-width:900px;margin-inline:auto;display:grid;gap:14px}.sss-cast .saved-record h2{color:var(--cream);font-weight:700;font-size:18px}.sss-cast .saved-record .text-link-row:last-child{border-bottom:0}
+.sss-format-timeline .sss-text-row{border-left:2px solid var(--pink)}
+
+.sss-hidden-art{height:100%;display:grid;place-items:center;background:#252644;color:var(--pink)}
+.sss-personal .sss-dashboard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:42px}
+.sss-dashboard-grid .saved-record{display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px;min-width:0}
+.sss-dashboard-grid small{grid-column:1/-1;color:var(--lav);font-size:12px}
+.sss-dashboard-grid strong{font:700 clamp(28px,4vw,48px)/1 'Barlow Condensed',sans-serif;color:var(--cream)}
+.sss-dashboard-grid svg{color:var(--pink)}
+.sss-format-gallery .media-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1000px){.sss-format-gallery .media-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:767px){.sss-personal .sss-dashboard-grid,.sss-format-gallery .media-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sss-dashboard-grid .saved-record{padding:15px}}

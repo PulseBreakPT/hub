@@ -34,28 +34,28 @@ function VehicleFilters({ facets, filters, update, active, reset, prefix }) {
 export default function VehicleCatalogue({ page, entries }) {
  const st=useStore();
  const [params,setParams]=useSearchParams();
- const [filtersOpen,setFiltersOpen]=useState(false);
+ const [filtersOpen,setFiltersOpen]=useState(false);const [limit,setLimit]=useState(48);
  const rows=useMemo(()=>selectEntries(entries,page).filter(e=>!e.spoiler||st.spoilers),[entries,page,st.spoilers]);
  const facets=useMemo(()=>vehicleFacets(rows),[rows]);
  const filters=readVehicleFilters(params,facets);
  const query=params.get('q')||'';
  const sort=SORTS.includes(params.get('sort'))?params.get('sort'):'Featured';
- const preferred=page.layout==='checklist'?'list':'grid';
- const view=['list','grid'].includes(params.get('view'))?params.get('view'):preferred;
+ const preferred=page.presentation?.view||'grid';
+ const view=page.presentation?.locked?preferred:['list','grid'].includes(params.get('view'))?params.get('view'):preferred;
  const shown=filterVehicleRows(rows,filters,query,sort,st.favorites);
- const update=(key,value)=>setParams(previous=>{
+ const update=(key,value)=>{setLimit(48);setParams(previous=>{
   const current=new URLSearchParams(previous);
   if(!value||value==='All'||key==='sort'&&value==='Featured'||key==='view'&&value===preferred)current.delete(key);
   else current.set(key,value);
   return current;
- },{replace:true});
+ },{replace:true});};
  const reset=()=>setParams(previous=>{const current=new URLSearchParams(previous);FILTER_KEYS.forEach(key=>current.delete(key));return current;},{replace:true});
  const chips=Object.entries(filters).filter(([,v])=>v!=='All');
  const active=chips.length+(query.trim()?1:0);
  const compare=<Link to="/garage/compare?kind=vehicles" className="btn btn-ghost" data-testid="catalogue-compare">Compare <ArrowUpRight size={14}/></Link>;
 
- return <div className="catalogue-v2 vehicle-catalogue" data-testid={`category-page-${pathId(page.path)}`}>
-  <PageHeading page={page}/><SectionNav page={page}/>
+ return <div className="catalogue-v2 vehicle-catalogue sss-catalogue" data-testid={`category-page-${pathId(page.path)}`}>
+  <PageHeading page={page} compact/><SectionNav page={page}/>
   <div className="directory-body vehicle-browser">
    <div className="vehicle-toolbar">
     <label className="field vehicle-search">Search vehicles
@@ -63,10 +63,10 @@ export default function VehicleCatalogue({ page, entries }) {
     </label>
     <SiteSelectField label="Sort by" options={SORTS} value={sort} onValueChange={value=>update('sort',value)} testId="catalogue-sort"/>
     <div className="vehicle-layout-actions">
-     <div className="view-switch" aria-label="Display mode">
+     {!page.presentation?.locked&&<div className="view-switch" aria-label="Display mode">
       <button type="button" data-testid="catalogue-grid" aria-label="Grid view" aria-pressed={view==='grid'} onClick={()=>update('view','grid')}><LayoutGrid size={18}/></button>
       <button type="button" data-testid="catalogue-list" aria-label="List view" aria-pressed={view==='list'} onClick={()=>update('view','list')}><List size={18}/></button>
-     </div>
+     </div>}
      <Sheet open={filtersOpen} onOpenChange={setFiltersOpen}>
       <SheetTrigger asChild><Button type="button" variant="outline" className="vehicle-mobile-trigger" data-testid="vehicle-open-filters"><SlidersHorizontal size={17}/> Filters{active>0&&<span>{active}</span>}</Button></SheetTrigger>
       <SheetContent side="bottom" className="vehicle-filter-sheet" overlayClassName="vehicle-filter-overlay">
@@ -88,8 +88,9 @@ export default function VehicleCatalogue({ page, entries }) {
       {!!query.trim()&&<li><button type="button" onClick={()=>update('q','')} aria-label="Remove search filter">Search: {query}<X aria-hidden="true" size={14}/></button></li>}
       {chips.map(([key,value])=><li key={key}><button type="button" onClick={()=>update(key,'All')} aria-label={`Remove ${LABELS[key]} filter`}>{LABELS[key]}: {facets[key].find(option=>option.value===value)?.label}<X aria-hidden="true" size={14}/></button></li>)}
      </ul>}
-     {shown.length>0?<div className={`entry-collection ${view==='list'?'list-view':'vehicle-grid'}`}>{shown.map(e=><EntryCard key={e.slug} e={e} list={view==='list'} checkable={page.layout==='checklist'}/>)}</div>:
+     {shown.length>0?<div className={`entry-collection sss-grid sss-cols-4 ${view==='list'?'list-view':'vehicle-grid'}`}>{shown.slice(0,limit).map(e=><EntryCard key={e.slug} e={e} list={view==='list'} compact textOnly={page.presentation?.locked&&view==='list'} checkable={page.layout==='checklist'}/>)}</div>:
       <div className="empty-directory" data-testid="catalogue-empty"><h2>No vehicles match these filters.</h2><p>Change a filter or clear them to see more vehicles.</p><Button type="button" className="btn btn-peach" onClick={reset}>Clear all filters</Button></div>}
+    {shown.length>limit&&<button type="button" className="btn btn-ghost sss-more" onClick={()=>setLimit(n=>n+48)}>Show more · {limit} / {shown.length}</button>}
     </section>
    </div>
    <ContentNotice text="Filters use documented catalogue values. Vehicles without a reported rating, registration fee or location are not treated as zero."/>

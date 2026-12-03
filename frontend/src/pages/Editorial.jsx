@@ -1,5 +1,6 @@
 import { catalogueUrl } from "../lib/api";
 import { useState } from 'react';
+import { useStore } from '../lib/store';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, ChevronDown, Download, ExternalLink, Check } from 'lucide-react';
 import { still, stillProps } from '../lib/images';
@@ -15,7 +16,7 @@ const STATUS='https://support.rockstargames.com/servicestatus';
 const Ext=({href,children,id})=><a href={href} target="_blank" rel="noopener noreferrer" className="external-link" data-testid={id}>{children}<ExternalLink size={14}/></a>;
 
 export function ChaptersPage({ entries }) {
- return <div className="chapter-directory" data-testid="chapters-page"><aside><span className="eyebrow">THE STORY JOURNAL</span><strong>05</strong><p>Chapters in the source walkthrough. Your counters are saved on this device.</p><ContentNotice text="Chapter names and counts are attributed to GTA Town's walkthrough, reviewed December 3, 2026."/></aside><div className="chapter-records">{entries.filter(e=>e.category==='missoes').map(e=><article key={e.slug} className="chapter-record" data-testid={`chapter-${e.chapter}`}><div><span className="chapter-number">0{e.chapter}</span><Link to={`/walkthrough/chapter-${e.chapter}`} data-testid={`chapter-open-${e.chapter}`}><SafeTitle e={e}/><ArrowUpRight size={20}/></Link><p>{e.total} source-listed missions</p></div><Counter slug={e.slug} total={e.total}/></article>)}</div></div>;
+ return <div className="chapter-directory" data-testid="chapters-page"><aside><span className="eyebrow">THE STORY JOURNAL</span><strong>05</strong><p>Chapters in the source walkthrough. Your counters are saved on this device.</p><ContentNotice text="Chapter names and counts are attributed to GTA Town's walkthrough, reviewed December 3, 2026."/></aside><div className="chapter-records">{entries.filter(e=>e.category==='missoes').sort((a,b)=>a.chapter-b.chapter).map(e=><article key={e.slug} className="chapter-record" data-testid={`chapter-${e.chapter}`}><div><span className="chapter-number">0{e.chapter}</span><Link to={`/missions/chapter-${e.chapter}`} data-testid={`chapter-open-${e.chapter}`}><SafeTitle e={e}/><ArrowUpRight size={20}/></Link><p>{e.total} source-listed missions</p></div><Counter slug={e.slug} total={e.total}/></article>)}</div></div>;
 }
 export function AnswersPage({ entries }) {
  const [q,setQ]=useState('');const answers=entries.filter(e=>e.category==='answers'&&e.title.toLowerCase().includes(q.toLowerCase()));
@@ -51,7 +52,7 @@ const INFO={
   ['What it is not','Not an official Rockstar service, not a game-save editor and not a live telemetry provider. The region atlas uses an approximate waypoint grid over a decorative screenshot. No press contact or business affiliation is invented.']
  ],
  '/privacy':[
-  ['Your personal workspace','Favorites, notes, waypoints, checklists, rankings, outfits, builds and preferences are stored in localStorage in your browser. They are not sent to the catalogue API. Anyone using the same browser profile can see them. Do not store passwords or sensitive personal information in notes.'],
+  ['Your personal workspace','Favorites, notes, waypoints, checklists, rankings, outfits, builds, recent page history and preferences are stored in localStorage in your browser. They are not sent to the catalogue API. Clear recent page history from My Hub. Anyone using the same browser profile can see them. Do not store passwords or sensitive personal information in notes.'],
   ['Public content and external requests','The browser requests the public catalogue from this site, official editorial stills served by this site, separately attributed external catalogue images and fonts from Google Fonts. Hosting-platform scripts may provide preview diagnostics or analytics. External links open third-party websites with their own privacy policies.'],
   ['Your control','Delete individual notes or pins in their workspace, reset checklist progress, or export a backup. Clearing this website’s browser storage removes local records. Importing a backup replaces the local save after confirmation.']
  ],
@@ -135,4 +136,21 @@ export function MediaPage({ page }) {
    </DialogContent>
   </Dialog>
  </section>;
+}
+
+export function CastPage({ entries }) {
+ const { spoilers }=useStore();
+ const [q,setQ]=useState('');
+ const actors=new Map();
+ for(const e of entries){
+  if(e.category!=='personagens'||e.spoiler&&!spoilers)continue;
+  const name=e.facts?.find(([key])=>String(key).toLowerCase()==='voice actor')?.[1];
+  if(typeof name!=='string'||!name.trim()||/unknown|not documented|uncredited/i.test(name))continue;
+  if(!actors.has(name))actors.set(name,[]);
+  if(!actors.get(name).some(x=>x.slug===e.slug))actors.get(name).push(e);
+ }
+ const rows=[...actors].filter(([name,roles])=>[name,...roles.map(e=>e.title)].join(' ').toLowerCase().includes(q.toLowerCase())).sort(([a],[b])=>a.localeCompare(b));
+ return <section className="sss-cast" data-testid="cast-directory"><label className="field">Find a performer<input value={q} onChange={e=>setQ(e.target.value)} placeholder="Actor or character"/></label><p className="muted">{rows.length} credited performers</p>
+  {rows.map(([name,roles])=><article className="saved-record" key={name}><h2>{name}</h2>{roles.map(e=><Link className="text-link-row" key={e.slug} to={entryPath(e)}><SafeTitle e={e}/><ArrowUpRight size={16}/></Link>)}</article>)}
+  {!rows.length&&<p className="empty-directory">No documented performer matches this search.</p>}<ContentNotice text="Only credited performances recorded in the source-linked catalogue are shown."/></section>;
 }

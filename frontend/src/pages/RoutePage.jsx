@@ -12,9 +12,10 @@ import MapPage, { PinsPage } from './MapPage';
 import ProgressPage, { Checklist } from './ProgressPage';
 import { FavoritesPage, SearchPage } from './Misc';
 import { CompareTool, TierTool, CollectionTool, MoneyTool, CarFinder, RecordsWorkspace } from './Workspace';
-import { InfoPage, ContactPage, StatusPage, EditionsPage, MediaPage, ChaptersPage, AnswersPage } from './Editorial';
+import { InfoPage, ContactPage, StatusPage, EditionsPage, MediaPage, ChaptersPage, AnswersPage, CastPage } from './Editorial';
 import NotFound from './NotFound';
 import CheatsPage from './CheatsPage';
+import PersonalDashboard from './PersonalDashboard';
 
 function EarlierRecord({ path, entries }) {
  const parts=path.split('/');const slug=path.startsWith('/locations/')&&parts.length>3?parts.slice(2).join('-'):parts.pop();const {data,error,loading}=useApi('/entries/'+encodeURIComponent(slug));
@@ -29,6 +30,8 @@ function EarlierRecord({ path, entries }) {
 function PageBody({ page, entries }) {
  switch(page.type) {
   case 'sitemap': return <DirectoryPage entries={entries}/>;
+  case 'dashboard': return <PersonalDashboard entries={entries}/>;
+  case 'cast': return <CastPage entries={entries}/>;
   case 'chapters': return <ChaptersPage entries={entries}/>;
   case 'checklist': return <Checklist entries={entries}/>;
   case 'favorites': return <FavoritesPage entries={entries}/>;
@@ -66,6 +69,6 @@ export default function RoutePage() {
  if(page.type==='catalogue')return <Category page={page} entries={entries}/>;
  if(page.type==='map')return <MapPage page={page} entries={entries}/>;
  if(page.type==='progress')return <ProgressPage page={page} entries={entries}/>;
- const compact=['notes','pins','search','compare','checklist','tiers','loadout','wardrobe','sitemap','money','builds','outfits'].includes(page.type);
- return <div data-testid={`route-page-${page.type}`}><PageHeading page={page} compact={compact}/>{!['You','About'].includes(page.group)&&<SectionNav page={page}/>}<div className="directory-body"><PageBody page={page} entries={entries}/></div></div>;
+ const compact=page.presentation?.compact;
+ return <div className={`sss-route sss-format-${page.presentation?.format||page.type}`} data-testid={`route-page-${page.type}`}><PageHeading page={page} compact={compact}/>{!['You','About'].includes(page.group)&&<SectionNav page={page}/>}<div className="directory-body"><PageBody page={page} entries={entries}/></div></div>;
 }
