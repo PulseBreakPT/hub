@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, ChevronDown, ExternalLink, MapPin } from "lucide-react";
-import { useApi, CAT_ROUTES, formatDate, entryPath } from "../lib/api";
-import { still, stillProps } from "../lib/images";
+import { ArrowRight, ArrowUpRight, ChevronDown, ExternalLink, MapPin, Check } from "lucide-react";
+import { useApi, formatDate, entryPath } from "../lib/api";
+import { still, stillProps, regionStill } from "../lib/images";
 import { computeProgress, useStore } from "../lib/store";
-import { Reveal, Skeleton, Bar } from "../components/kit";
-import { EntryCard, ContentNotice } from '../components/Directory';
+import { Skeleton, Bar } from "../components/kit";
+import { ContentNotice } from '../components/Directory';
+import { VehiclePhoto } from '../components/VehicleMedia';
+import { CharacterPhoto } from '../components/CharacterMedia';
 import { PAGES } from '../lib/site';
 
-const HUBS = [["/explore", "Explore", "map"], ["/garage", "Garage", "garage"], ["/story", "Story", "crew"], ["/style", "Style", "style"]];
-const REGIONS = ["Vice City", "Leonida Keys", "Grassrivers", "Port Gellhorn", "Ambrosia", "Mount Kalaga"];
 
 const SCENES = [
   { image: "hero", name: "Vice City", title: "Where the\nsun burns.", line: "The city is only the beginning.", position: "50% 48%" },
@@ -61,153 +61,138 @@ function Hero() {
           {SCENES.map((item, index) => <button key={item.image} type="button" className={index === selected ? "is-selected" : ""}
             aria-pressed={index === selected} onClick={() => select(index)}><span className="hub-film-chapter-line" /><span className="hub-film-chapter-name">{item.name}</span></button>)}
         </div>
-        <a href="#watch" className="hub-film-scroll" aria-label="Scroll for more content" data-testid="hero-explore-btn"><ChevronDown size={25} /></a>
+        <a href="#home-progress" className="hub-film-scroll" aria-label="Scroll for more content" data-testid="hero-explore-btn"><ChevronDown size={25} /></a>
       </div>
       <a className="hub-film-credit" href="https://www.rockstargames.com/VI/media/screenshots" target="_blank" rel="noreferrer">Screenshots © Rockstar Games</a>
     </section>
   );
 }
 
-const Cinema = () => (
-  <Link to="/map" id="watch" className="vi-cinema hub-scene" data-testid="featured-map-card">
-    <div className="hub-scene-image"><img {...stillProps("hero","100vw")} alt={still("hero").alt} loading="lazy" /></div>
-    <div className="vi-cinema-copy hub-scene-copy"><p className="vi-label">Explore</p><h2>The Leonida Map</h2></div>
-    <span className="vi-play" aria-hidden="true"><MapPin size={50} fill="currentColor" stroke="#fffafc" /></span>
-  </Link>
-);
+// Dedicated sections own their subjects; the category grid never repeats them.
+const TOPICS = [
+  { title: "Story & missions", path: "/missions", image: "crew", category: "missoes" },
+  { title: "Weapons", path: "/weapons", image: "weapons" },
+  { title: "Properties", path: "/properties", image: "property", category: "propriedades" },
+  { title: "Collectibles", path: "/collectibles", image: "guide", category: "colecionaveis" },
+  { title: "Style", path: "/style", image: "style", category: "vestuario" },
+  { title: "Gangs", path: "/gangs", image: "ambrosia", category: "gangues" },
+  { title: "Wildlife", path: "/wildlife", image: "wild", category: "fauna" },
+  { title: "Guides", path: "/guides", image: "garage", category: "guias" },
+  { title: "Radio", path: "/radio", image: "music" },
+];
+const REGION_ORDER = ["vice-city","leonida-keys","port-gellhorn","grassrivers","ambrosia","mount-kalaga"];
+const unique = (rows, key = row => row.slug) => {
+  const seen = new Set();
+  return rows.filter(row => { const id = key(row); if (!id || seen.has(id)) return false; seen.add(id); return true; });
+};
+const pick = (rows, predicate, hasMedia) => unique(rows.filter(e => predicate(e) && !e.spoiler))
+  .sort((a,b) => Number(Boolean(hasMedia(b))) - Number(Boolean(hasMedia(a))) || (a.title || "").localeCompare(b.title || ""))
+  .slice(0,6);
 
-const HubRow = () => (
-  <div className="vi-wrap"><div className="vi-row">
-    {HUBS.map(([path, label, image], i) => (
-      <Reveal key={path} delay={i * 0.06}>
-        <Link to={path} className="vi-tall hub-editorial-link" data-testid={`home-hub-${path.slice(1)}`}>
-          <img {...stillProps(image,"(max-width: 700px) 48vw, 26vw")} alt="" loading="lazy" />
-          <div><p className="vi-label">Browse</p><h3 className="vi-display">{label}</h3></div>
-        </Link>
-      </Reveal>
-    ))}
-  </div></div>
-);
-
-const Panels = ({ progress }) => (
-  <div className="vi-wrap">
-    <Reveal>
-      <Link to="/progress" className="vi-panel is-sunset" data-testid="featured-progress-card">
-        <div className="vi-panel-art"><small>Your Leonida</small><img {...stillProps("map")} alt="" loading="lazy" /></div>
-        <div>
-          <h2 className="vi-display">100%<br />Completion</h2>
-          <p>Missions, collectibles, trophies and challenges. Every discovery counts, saved privately on this device.</p>
-          <div className="vi-panel-progress"><strong data-testid="home-progress-value">{progress}%</strong><span>complete</span></div>
-          <div className="vi-panel-bar"><Bar pct={progress} tone="#fff9cb" /></div>
-          <span className="btn btn-peach">Track Progress <ArrowRight size={20} /></span>
-        </div>
-      </Link>
-    </Reveal>
-    <Reveal>
-      <Link to="/guides" className="vi-panel is-night" data-testid="featured-guides-card">
-        <div className="vi-panel-art"><img {...stillProps("guide")} alt="" loading="lazy" /></div>
-        <div>
-          <p className="vi-label">Field guide</p>
-          <h2 className="vi-display" style={{ marginTop: 12 }}>Guides &<br />Discoveries</h2>
-          <p>Source-labelled walkthroughs, answers and tips to plan your next move across the state.</p>
-          <span className="btn btn-peach">Learn More <ArrowRight size={20} /></span>
-        </div>
-      </Link>
-    </Reveal>
-    <Reveal>
-      <section className="vi-synopsis hub-editorial-link" data-testid="home-synopsis">
-        <img {...stillProps("duo")} alt={still("duo").alt} loading="lazy" />
-        <div>
-          <h2 className="vi-display">Vice City, USA.</h2>
-          <p>Jason and Lucia have always known the deck is stacked against them. But when an easy score goes wrong, they find themselves on the darkest side of the sunniest place in America, in the middle of a criminal conspiracy stretching across the state of Leonida — forced to rely on each other more than ever if they want to make it out alive.</p>
-          <a href="https://www.rockstargames.com/VI" target="_blank" rel="noopener noreferrer" data-testid="synopsis-source-link">Official synopsis · rockstargames.com <ExternalLink size={14} /></a>
-        </div>
-      </section>
-    </Reveal>
-  </div>
-);
-
-const Categories = ({ cats }) => (
-  <div className="vi-features">
-    {cats.map((c, i) => (
-      <Reveal key={c.slug} delay={(i % 3) * 0.05} className="h-full">
-        <Link to={CAT_ROUTES[c.slug]} className="vi-feature h-full" data-testid={`category-card-${c.slug}`}>
-          <div className="vi-feature-copy">
-            <span data-testid={`category-count-${c.slug}`}>{c.kicker} · {c.count} records</span>
-            <h3 className="vi-display">{c.title}</h3>
-            <em>Explore More</em>
-          </div>
-          <div className="vi-feature-art"><img {...stillProps(c.image,"(max-width: 700px) 54vw, 34vw")} alt="" loading="lazy" /></div>
-        </Link>
-      </Reveal>
-    ))}
-  </div>
-);
-
-const News = ({ list }) => (
-  <div className="vi-news">
-    {list.slice(0, 3).map((n, i) => (
-      <Reveal key={n.slug} delay={i * 0.06}>
-        <Link to={entryPath(n)} className="vi-news-card hub-editorial-link block" data-testid={`news-card-${n.slug}`}>
-          <div><img {...stillProps(n.image)} alt="" loading="lazy" /></div>
-          <h3>{n.title}</h3>
-          <p>{formatDate(n.date)}</p>
-        </Link>
-      </Reveal>
-    ))}
-  </div>
-);
-
-const Head = ({ title, to, cta, testid }) => (
-  <div className="vi-head">
-    <h2 data-testid={`${testid}-title`}>{title}</h2>
-    {to && <Link to={to} className="btn" data-testid={`${testid}-link`}>{cta}</Link>}
-  </div>
-);
-
+function SectionHead({ title, to, cta = "View all", testid }) {
+  return <div className="home-section-head"><h2 data-testid={`${testid}-title`}>{title}</h2>
+    {to && <Link to={to} data-testid={`${testid}-link`}>{cta}<ArrowUpRight size={15}/></Link>}</div>;
+}
+function HomeSection({ id, title, to, cta, children }) {
+  return <section className="home-editorial-section" data-testid={id}><SectionHead title={title} to={to} cta={cta} testid={id}/>{children}</section>;
+}
+function Tile({ to, title, image, children, note, testid }) {
+  return <Link to={to} className="home-editorial-tile" data-testid={testid}>
+    <div className="home-tile-media">{children || <img {...stillProps(image,"(max-width: 700px) 48vw, 33vw")} alt="" loading="lazy"/>}</div>
+    <div className="home-tile-label">{note && <small>{note}</small>}<span>{title}</span><ArrowUpRight size={17} aria-hidden="true"/></div>
+  </Link>;
+}
+function ProgressPanel({ progress, ready }) {
+  return <section id="home-progress" className="home-progress-panel" data-testid="featured-progress-card">
+    <div className="home-progress-info">
+      <p className="home-mini-label">Your Leonida</p><h2>100% Completion</h2>
+      <p>Keep track of missions, discoveries and challenges.</p>
+      <Link to="/progress" className="home-progress-link">Track progress <ArrowRight size={18}/></Link>
+    </div>
+    <div className="home-progress-meter">
+      <div><strong data-testid="home-progress-value">{ready ? progress+"%" : "—"}</strong><span>Complete</span></div>
+      <Bar pct={progress} tone="#ffc4d4"/>
+    </div>
+  </section>;
+}
+function CategoryTiles({ cats }) {
+  const count = new Map((cats || []).map(c=>[c.slug,c.count]));
+  return <div className="home-editorial-grid">{TOPICS.map(t=><Tile key={t.path} to={t.path} title={t.title} image={t.image}
+    note={t.category && count.has(t.category) ? count.get(t.category)+" records" : undefined} testid={`home-topic-${t.path.slice(1)}`}/>)}</div>;
+}
+function RegionTiles({ regions }) {
+  const bySlug = new Map(regions.map(r=>[r.slug,r]));
+  return <div className="home-editorial-grid">{REGION_ORDER.filter(slug=>bySlug.has(slug)).map(slug=>{
+    const r=bySlug.get(slug);
+    return <Tile key={slug} to={`/map?region=${slug}`} title={r.title} image={regionStill(slug)} testid={`home-region-${slug}`}/>;
+  })}</div>;
+}
+function FeaturedEntries({ rows, type }) {
+  return <div className="home-editorial-grid home-record-grid">{rows.map(e=><Tile key={e.slug} to={entryPath(e)} title={e.title}
+    note={type==="vehicle" ? e.manufacturer || e.subtitle : e.subtitle} testid={`home-featured-${e.slug}`}>
+    {type==="vehicle" ? <VehiclePhoto e={e} compact/> : <CharacterPhoto e={e}/>}
+  </Tile>)}</div>;
+}
+function NewsTiles({ rows }) {
+  return <div className="home-editorial-grid">{rows.map(e=><Tile key={e.slug} to={entryPath(e)} title={e.title} image={e.image}
+    note={formatDate(e.date)} testid={`news-card-${e.slug}`}/>)}</div>;
+}
+function TrophyTiles({ rows, st }) {
+  return <div className="home-editorial-grid home-trophy-grid">{rows.map(e=><article className="home-trophy-tile" key={e.slug} data-testid={`entry-card-${e.slug}`}>
+    <Link to={entryPath(e)}><small>{e.subtitle || "Trophy"}</small><strong>{e.title}</strong></Link>
+    <button type="button" className={st.checks[e.slug] ? "is-done" : ""} aria-label={`${st.checks[e.slug] ? "Unmark" : "Mark"} ${e.title}`}
+      aria-pressed={!!st.checks[e.slug]} data-testid={`entry-check-${e.slug}`} onClick={()=>st.toggleCheck(e.slug)}><Check size={17}/></button>
+  </article>)}</div>;
+}
+function Synopsis() {
+  return <section className="vi-synopsis home-final-story" data-testid="home-synopsis">
+    <img {...stillProps("duo","100vw")} alt={still("duo").alt} loading="lazy"/>
+    <div><p className="home-mini-label">The story</p><h2 className="vi-display">Vice City, USA.</h2>
+      <p>Jason and Lucia find themselves caught in a criminal conspiracy across Leonida after a score goes wrong. Their survival depends on trusting each other.</p>
+      <a href="https://www.rockstargames.com/VI" target="_blank" rel="noopener noreferrer" data-testid="synopsis-source-link">Official synopsis <ExternalLink size={14}/></a>
+    </div>
+  </section>;
+}
+const Empty = () => <p className="home-empty">No entries available yet.</p>;
 export default function Home() {
   useEffect(() => { document.title = 'Leonida Companion · Unofficial GTA VI Guide'; }, []);
   const cats = useApi("/categories");
+  const regions = useApi("/regions");
   const news = useApi("/entries?category=noticias");
   const all = useApi("/entries");
-  const troph = useApi("/entries?category=trofeus");
+  const vehicles = useApi("/entries?kind=vehicles");
+  const characters = useApi("/entries?category=personagens");
+  const trophies = useApi("/entries?category=trofeus");
   const st = useStore();
   const progress = all.data ? computeProgress(all.data, st).overall : 0;
-  return (
-    <div className="home-page" data-testid="home-page">
-      <Hero />
-      <Cinema />
-      <HubRow />
-      <Panels progress={progress} />
-      <div className="vi-wrap">
-        <section data-testid="home-explore">
-          <Head title="Only in Leonida" to="/sitemap" cta="View All" testid="section-categories" />
-          {cats.data ? <Categories cats={cats.data} /> : <Skeleton className="h-64" />}
-        </section>
-        <section data-testid="home-updates">
-          <Head title="Featured News" to="/news" cta="View all dispatches" testid="section-news" />
-          {news.data ? <News list={news.data} /> : <Skeleton className="h-64" />}
-        </section>
-        <section data-testid="home-trophies">
-          <Head title="Trophies" to="/trophies" cta="View all trophies" testid="section-trophies" />
-          <div className="vi-trophies">{troph.data ? troph.data.slice(0, 6).map((t) => <EntryCard key={t.slug} e={t} list checkable />) : <Skeleton className="h-64" />}</div>
-        </section>
-        <section className="vi-regions hub-scene" data-testid="home-regions-cta">
-          <div className="hub-scene-image" aria-hidden="true"><img {...stillProps("boat","100vw")} alt="" loading="lazy" /></div>
-          <div className="absolute inset-0 bg-gradient-to-r from-[#251e4e]/95 via-[#251e4e]/60 to-transparent" />
-          <div className="relative p-8 md:p-16 max-w-xl">
-            <p className="vi-label">People & Places</p>
-            <p className="vi-display mt-3 text-5xl md:text-6xl">Vice City, the Keys and everywhere in between.</p>
-            <div className="mt-7 flex flex-wrap gap-2">
-              {REGIONS.map((r) => <Link key={r} to="/map" className="btn btn-ghost !py-2 !px-4 text-sm" data-testid={`home-region-${r.toLowerCase().replace(/ /g, "-")}`}><MapPin size={14} />{r}</Link>)}
-            </div>
-          </div>
-        </section>
-        <div className="vi-end">
-          <ContentNotice />
-          <Link to="/sitemap" className="all-pages-cta" data-testid="home-all-pages"><span>EVERY ROAD. EVERY DISCOVERY.</span><strong>The complete companion directory <ArrowUpRight size={28} /></strong><small>{PAGES.length} pages, plus individual dossiers</small></Link>
-        </div>
-      </div>
+  const vehicleRows=pick(vehicles.data || [],e=>e.kind==="vehicles",e=>e.vehicle_photo?.path);
+  const characterRows=pick(characters.data || [],e=>e.category==="personagens",e=>e.character_photo || e.character_photo_candidates?.length);
+  const newsRows=unique((news.data || []).filter(e=>!e.spoiler)).sort((a,b)=>(b.date || "").localeCompare(a.date || "")).slice(0,6);
+  const trophyRows=unique((trophies.data || []).filter(e=>!e.spoiler)).slice(0,6);
+  return <div className="home-page home-editorial" data-testid="home-page">
+    <Hero/>
+    <div className="vi-wrap home-editorial-body">
+      <ProgressPanel progress={progress} ready={Boolean(all.data)}/>
+      <HomeSection id="home-explore" title="Explore the catalogue" to="/sitemap" cta="All pages">
+        <CategoryTiles cats={cats.data}/>
+      </HomeSection>
+      <HomeSection id="home-regions" title="Regions of Leonida">
+        {regions.loading ? <Skeleton className="h-40"/> : regions.data?.length ? <RegionTiles regions={regions.data}/> : <Empty/>}
+      </HomeSection>
+      <HomeSection id="home-vehicles" title="Featured vehicles" to="/vehicles">
+        {vehicles.loading ? <Skeleton className="h-40"/> : vehicleRows.length ? <FeaturedEntries rows={vehicleRows} type="vehicle"/> : <Empty/>}
+      </HomeSection>
+      <HomeSection id="home-characters" title="Featured characters" to="/characters">
+        {characters.loading ? <Skeleton className="h-40"/> : characterRows.length ? <FeaturedEntries rows={characterRows} type="character"/> : <Empty/>}
+      </HomeSection>
+      <HomeSection id="home-updates" title="Latest news" to="/news">
+        {news.loading ? <Skeleton className="h-40"/> : newsRows.length ? <NewsTiles rows={newsRows}/> : <Empty/>}
+      </HomeSection>
+      <HomeSection id="home-trophies" title="Trophies" to="/trophies">
+        {trophies.loading ? <Skeleton className="h-40"/> : trophyRows.length ? <TrophyTiles rows={trophyRows} st={st}/> : <Empty/>}
+      </HomeSection>
+      <Synopsis/>
+      <div className="home-source-note"><ContentNotice/></div>
     </div>
-  );
+  </div>;
 }
