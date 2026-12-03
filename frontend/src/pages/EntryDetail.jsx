@@ -72,6 +72,7 @@ function GangDetails({ entry, entries }) {
    <div className="vehicle-location-list">{loot.map(([site,weapon,vehicle,watch,bonus])=>{
     const intel=entry.gang_operation_intel?.[site]||{};
     const partnerKey=entry.slug+':partner:'+site;
+    const discoveryKey=entry.slug+':discovered:'+site;
     return <div key={site}>
      <MapPin size={16} aria-hidden="true"/><div><h3>{site}{bonus?' · Ultimate Edition only':''}</h3>
       {intel.type&&<p>{intel.type} · {intel.edition}</p>}
@@ -82,7 +83,7 @@ function GangDetails({ entry, entries }) {
       {weapon&&<p>Weapon: {resolve(weapon)}</p>}{vehicle&&<p>Standout vehicle: {resolve(vehicle)}</p>}{watch&&<p>Watch: {watch}</p>}
       {!weapon&&!vehicle&&!watch&&<p className="muted">Specific valuables not documented here.</p>}
       {intel.map_url&&<a href={intel.map_url} target="_blank" rel="noreferrer">Open location on community map <ArrowUpRight size={14}/></a>}
-      {!bonus&&<div><button type="button" className={'check-pill '+(st.checks[partnerKey]?'checked':'')} aria-pressed={!!st.checks[partnerKey]} onClick={()=>st.toggleCheck(partnerKey)}>{st.checks[partnerKey]?'Partner clear recorded':'Record clear with partner'}</button></div>}
+      {!bonus&&<div><button type="button" className={'check-pill '+(st.checks[discoveryKey]?'checked':'')} aria-pressed={!!st.checks[discoveryKey]} onClick={()=>st.toggleCheck(discoveryKey)}>{st.checks[discoveryKey]?'Discovery recorded':'Mark discovered'}</button> <button type="button" className={'check-pill '+(st.checks[partnerKey]?'checked':'')} aria-pressed={!!st.checks[partnerKey]} onClick={()=>st.toggleCheck(partnerKey)}>{st.checks[partnerKey]?'Partner clear recorded':'Record clear with partner'}</button></div>}
      </div></div>;
    })}</div>
    {entry.gang_emblem_status&&<p className="muted">{entry.gang_emblem_status}</p>}
@@ -91,7 +92,7 @@ function GangDetails({ entry, entries }) {
   {(story.length>0||connections.length>0)&&<section className="dossier-section" data-testid="gang-story"><h2>Story, members & connections</h2>
    <SpoilerGate label="Faction relationships and mission details may contain story spoilers.">
     <div className="vehicle-location-list">{story.map(([label,value])=><div key={label}><div><h3>{label}</h3><p>{value}</p></div></div>)}</div>
-    {connections.length>0&&<><h3>Linked faction and character dossiers</h3>{connections.map(x=><Link className="text-link-row" key={x.label+':'+x.path} to={x.path}><span>{x.label} · {x.title}</span><ArrowUpRight size={16}/></Link>)}</>}
+    {connections.length>0&&<><h3>Linked faction and character dossiers</h3>{connections.map(x=>{const target=entries.find(e=>e.path===x.path);return <Link className="text-link-row" key={x.label+':'+x.path} to={x.path}>{target?.category==='personagens'&&target.character_photo&&<span style={{width:44,height:44,flexShrink:0,overflow:'hidden',borderRadius:6}}><CharacterPhoto e={target}/></span>}<span>{x.label} · {x.title}</span><ArrowUpRight size={16}/></Link>;})}</>}
    </SpoilerGate>
   </section>}
  </>;
