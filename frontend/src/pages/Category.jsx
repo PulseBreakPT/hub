@@ -1,14 +1,15 @@
 import { useState } from 'react';
 import { SiteSelectField } from '../components/SiteSelect';
 import { useSearchParams, Link } from 'react-router-dom';
-import { LayoutGrid, List, SlidersHorizontal, ArrowUpRight } from 'lucide-react';
+import { LayoutGrid, List, SlidersHorizontal, ArrowUpRight, X } from 'lucide-react';
 import { PageHeading, ContentNotice, EntryCard } from '../components/Directory';
 import { selectEntries, pathId } from '../lib/site';
 import { useStore } from '../lib/store';
+import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '../components/ui/sheet';
 
 export default function Category({ page, entries }) {
  const [params,setParams]=useSearchParams(); const st=useStore();
- const profile=page.presentation; const [limit,setLimit]=useState(48);
+ const profile=page.presentation; const [limit,setLimit]=useState(48); const [filtersOpen,setFiltersOpen]=useState(false);
  const q=params.get('q')||'', group=params.get('group')||'All', status=params.get('status')||'All', region=params.get('region')||'All', sort=params.get('sort')||(['timeline','editorial'].includes(profile.format)?'Newest':'Featured'), view=profile.locked?profile.view:['list','grid'].includes(params.get('view'))?params.get('view'):profile.view;
  const visibleLimit=Math.max(48,limit);
  const update=(k,v)=>{setLimit(48);setParams(p=>{const n=new URLSearchParams(p);v&&v!=='All'?n.set(k,v):n.delete(k);return n;},{replace:true});};
@@ -19,23 +20,36 @@ export default function Category({ page, entries }) {
  const regions=['All',...new Set(base.map(e=>e.region).filter(Boolean))];
  let shown=base.filter(e=>(group==='All'||e.sub_group===group)&&(region==='All'||e.region===region)&&(status==='All'||(status==='Saved'?st.favorites.includes(e.slug):e.verified===status))&&`${e.spoiler&&!st.spoilers?'':e.title+' '+e.summary+' '+(e.subtitle||'')}`.toLowerCase().includes(q.toLowerCase()));
  shown=[...shown].sort((a,b)=>sort==='A–Z'?a.title.localeCompare(b.title):sort==='Z–A'?b.title.localeCompare(a.title):sort==='Newest'?(b.date||'').localeCompare(a.date||''):sort==='Speed'?(b.stats?.['Speed rating / 10']??-1)-(a.stats?.['Speed rating / 10']??-1):sort==='Acceleration'?(b.stats?.['Acceleration rating / 10']??-1)-(a.stats?.['Acceleration rating / 10']??-1):a.order-b.order);
+ const chips=[['group','Category',group],['status','Source',status],['region','Region',region]].filter(([, ,value])=>value!=='All');
+ const resetFilters=()=>{setLimit(48);setParams(previous=>{const next=new URLSearchParams(previous);for(const key of ['group','status','region'])next.delete(key);return next;},{replace:true});};
+ const filterFields=prefix=><div className="catalogue-filter-fields">
+   {(groups.length>2||group!=='All')&&<SiteSelectField label="Category" testId={prefix+'-group'} value={group} onValueChange={v=>update('group',v)} options={groups}/>}
+   <SiteSelectField label="Source" testId={prefix+'-status'} value={status} onValueChange={v=>update('status',v)} options={['All',{value:'official',label:'Official sources'},{value:'community',label:'Community sources'},{value:'editorial',label:'Companion guides'},'Saved']}/>
+   {(regions.length>2||region!=='All')&&<SiteSelectField label="Region" testId={prefix+'-region'} value={region} onValueChange={v=>update('region',v)} options={regions.map(r=>({value:r,label:r==='All'?r:r.replace(/-/g,' ')}))}/>}
+   <button type="button" className="reset-filters" data-testid={prefix+'-reset'} disabled={!chips.length} onClick={resetFilters}>Reset filters</button>
+ </div>;
+ const compare=(page.kind==='vehicles'||page.kind==='weapons')&&<Link to={`/garage/compare?kind=${page.kind}`} className="btn btn-ghost" data-testid="catalogue-compare">Compare <ArrowUpRight size={14}/></Link>;
  const checkable=profile.format==='checklist'||['trofeus','gangues','side-missions','challenges','collectibles','wildlife','secrets'].some(c=>page.categories?.includes(c))||page.layout==='checklist';
- return <div className={`catalogue-v2 sss-catalogue sss-format-${profile.format} ${page.layout==='editorial'?'editorial-catalogue':''} ${page.kind==='vehicles'?'vehicle-catalogue':''} ${characterCatalogue?'character-catalogue':''}`} data-testid={`category-page-${pathId(page.path)}`}>
+ return <div className={`catalogue-v2 generic-catalogue sss-catalogue sss-format-${profile.format} ${page.layout==='editorial'?'editorial-catalogue':''} ${page.kind==='vehicles'?'vehicle-catalogue':''} ${characterCatalogue?'character-catalogue':''}`} data-testid={`category-page-${pathId(page.path)}`}>
   <PageHeading page={page} compact={profile.compact}/>
   <div className="directory-body">
    <div className="catalogue-toolbar">
     <label className="field search-field">Search this collection<input data-testid="catalogue-search" value={q} onChange={e=>update('q',e.target.value)} placeholder="Find a name, category or detail…"/></label>
-    <SiteSelectField label="Sort by" testId="catalogue-sort" value={sort} onValueChange={v=>update('sort',v)} options={['Featured','A–Z','Z–A','Newest']}/>
-    {!profile.locked&&<div className="view-switch" aria-label="Display mode"><button data-testid="catalogue-grid" aria-label="Grid view" aria-pressed={view==='grid'} onClick={()=>update('view','grid')}><LayoutGrid size={18}/></button><button data-testid="catalogue-list" aria-label="List view" aria-pressed={view==='list'} onClick={()=>update('view','list')}><List size={18}/></button></div>}
+    <SiteSelectField className="catalogue-sort-field" label="Sort by" testId="catalogue-sort" value={sort} onValueChange={v=>update('sort',v)} options={['Featured','A–Z','Z–A','Newest']}/>
+    <div className="catalogue-actions">{!profile.locked&&<div className="view-switch" aria-label="Display mode"><button data-testid="catalogue-grid" aria-label="Grid view" aria-pressed={view==='grid'} onClick={()=>update('view','grid')}><LayoutGrid size={18}/></button><button data-testid="catalogue-list" aria-label="List view" aria-pressed={view==='list'} onClick={()=>update('view','list')}><List size={18}/></button></div>}
+     <Sheet open={filtersOpen} onOpenChange={setFiltersOpen}>
+      <SheetTrigger asChild><button type="button" className="catalogue-filter-trigger" data-testid="catalogue-open-filters"><SlidersHorizontal size={16}/> <span>Filters</span>{chips.length>0&&<b>{chips.length}</b>}</button></SheetTrigger>
+      <SheetContent side="bottom" className="catalogue-filter-sheet" overlayClassName="catalogue-filter-overlay">
+       <SheetHeader className="catalogue-sheet-header"><SheetTitle>Filters</SheetTitle><SheetDescription>Refine this collection.</SheetDescription></SheetHeader>
+       <div className="catalogue-sheet-scroll">{filterFields('catalogue-mobile')}</div>
+       <div className="catalogue-sheet-footer"><SheetClose asChild><button type="button" className="btn btn-peach" data-testid="catalogue-show-results">Show {shown.length} results</button></SheetClose></div>
+      </SheetContent>
+     </Sheet>
+    </div>
    </div>
-   <div className="catalogue-layout"><aside className="catalogue-filters" data-testid="catalogue-filters"><details className="sss-filter-disclosure" open><summary><SlidersHorizontal size={15}/> Filters</summary><h2><SlidersHorizontal size={15}/> Narrow it down</h2>
-    {groups.length>1&&<SiteSelectField label="Category" testId="catalogue-group" value={group} onValueChange={v=>update('group',v)} options={groups}/>}
-    <SiteSelectField label="Source" testId="catalogue-status" value={status} onValueChange={v=>update('status',v)} options={['All',{value:'official',label:'Official sources'},{value:'community',label:'Community sources'},{value:'editorial',label:'Companion guides'},'Saved']}/>
-    {regions.length>1&&<SiteSelectField label="Region" testId="catalogue-region" value={region} onValueChange={v=>update('region',v)} options={regions.map(r=>({value:r,label:r.replace(/-/g,' ')}))}/>}
-    <button className="reset-filters" data-testid="catalogue-reset" onClick={()=>setParams({})}>Reset filters</button>
-    {(page.kind==='vehicles'||page.kind==='weapons')&&<Link to={`/garage/compare?kind=${page.kind}`} className="btn btn-peach" data-testid="catalogue-compare">Compare <ArrowUpRight size={15}/></Link>}
-    </details>
-   </aside><section><div className="result-heading"><span data-testid="catalogue-count">{shown.length} of {base.length} records{characterCatalogue&&!st.spoilers&&all.length>base.length?` · ${all.length-base.length} story characters hidden`:''}</span><span>YOUR FIELD GUIDE</span></div>
+   <div className="catalogue-layout"><aside className="catalogue-filters catalogue-desktop-filters" data-testid="catalogue-filters" aria-label="Catalogue filters"><h2><SlidersHorizontal size={15}/> Filters</h2>{filterFields('catalogue')}</aside>
+   <section className="catalogue-results"><div className="result-heading"><span data-testid="catalogue-count" role="status">{shown.length} of {base.length} records{characterCatalogue&&!st.spoilers&&all.length>base.length?` · ${all.length-base.length} story characters hidden`:''}</span>{compare}</div>
+    {chips.length>0&&<ul className="catalogue-active-filters" aria-label="Active filters">{chips.map(([key,label,value])=><li key={key}><button type="button" onClick={()=>update(key,'All')} aria-label={`Remove ${label} filter`}>{label}: {value.replace(/-/g,' ')} <X size={14}/></button></li>)}</ul>}
     {shown.length?<div className={`entry-collection sss-grid sss-cols-${profile.columns||3} ${view==='list'?'list-view':''} ${page.kind==='vehicles'&&view!=='list'?'vehicle-grid':''} ${characterCatalogue&&view!=='list'?'character-grid':''}`}>{shown.slice(0,visibleLimit).map(e=><EntryCard e={e} key={e.slug} list={view==='list'} checkable={checkable} compact showAttributes textOnly={view==='list'&&profile.locked}/>)}</div>:<div className="empty-directory" data-testid="catalogue-empty"><h2>{base.length?'No records match these filters.':'What the checked sources establish'}</h2><p>{base.length?'Try another term or reset your filters.':'Detailed records are not available in the material checked for this section. We do not replace missing evidence with invented entries. Read the methodology and explore related source-backed pages above.'}</p><button onClick={()=>setParams({})} data-testid="catalogue-empty-reset" className="btn btn-ghost">Reset filters</button>{page.path==='/style/outfits'?<Link to="/style/create" className="btn btn-peach">Create your own outfit</Link>:<Link to="/methodology" data-testid="catalogue-methodology" className="btn btn-peach">Read our source policy</Link>}</div>}
    {shown.length>visibleLimit&&<button type="button" className="btn btn-ghost sss-more" onClick={()=>setLimit(n=>n+48)}>Show more · {Math.min(visibleLimit,shown.length)} / {shown.length}</button>}
    </section></div>{base.some(e=>e.vehicle_source||e.character_source)&&<p className="catalogue-attribution">Data: <a href="https://gtatown.com/" target="_blank" rel="noreferrer">GTA Town</a></p>}<ContentNotice/>
