@@ -33,6 +33,12 @@ def main():
     character_sources = [e["character_source"] for e in characters if e.get("character_source")]
     assert len(set(character_sources)) == len(character_sources), "Duplicate character identity"
     assert not any(e["path"].startswith("/cheats/") for e in public), "Cheats must not export as dossiers"
+    vehicles = [e for e in public if e.get("kind") == "vehicles"]
+    assert len(vehicles) == len({row["vehicle_source_slug"] for row in vehicles}), "Duplicate vehicle source identity"
+    assert all(0 <= score <= 10 for e in vehicles for score in e["stats"].values()), "Bad vehicle rating"
+    assert all(e["vehicle_source"] in e["sources"] for e in vehicles), "Missing vehicle data attribution"
+    assert all(spot.get("map", "").startswith("https://gtatown.com/map?m=") for e in vehicles for spot in e["vehicle_locations"] if spot.get("map")), "Unexpected map link"
+    print("Vehicle dossiers exported:", len(vehicles), "photos:", sum(bool(row.get("vehicle_photo")) for row in vehicles), "ratings:", sum(bool(row["stats"]) for row in vehicles), "acquisition:", sum(bool(row["vehicle_locations"]) for row in vehicles))
     counts = Counter(e["category"] for e in public)
     aliases = {"vestuario": ["vestuario", "style"], "fauna": ["fauna", "wildlife"], "colecionaveis": ["colecionaveis", "collectibles"]}
     categories = [{**c, "count": sum(counts[k] for k in aliases.get(c["slug"], [c["slug"]]))} for c in CATEGORIES]

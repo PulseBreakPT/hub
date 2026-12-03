@@ -82,12 +82,37 @@ def load_photos():
         result[slug]["reference_type"]=p.get("reference_type","licensed")
     return result
 
+def reviewed_details():
+    """Load exact per-record fact annotations, not raw source pages."""
+    result = {}
+    for part in sorted((DATA.parent / "vehicle_review").glob("part-*.json")):
+        for slug, data in json.loads(part.read_text(encoding="utf-8")).items():
+            if not re.fullmatch(r"[a-z0-9-]+", slug) or slug in result:
+                raise ValueError(f"Bad or repeated vehicle annotation: {slug}")
+            result[slug] = data
+    return result
+
+def reviewed_photo(slug, value):
+    if not isinstance(value, str):return None
+    pattern=r"https://gtatown\.com/img/(?:[a-z0-9_-]+/)*vehicles/"+re.escape(slug)+r"-[0-9]+\.(?:webp|avif|png|jpe?g)"
+    if not re.fullmatch(pattern, value):return None
+    return {"path":value,"source":"https://gtatown.com/garage/vehicles/"+slug,
+            "credit":"GTA Town / game imagery","reference_type":"external",
+            "license":"Copyright retained by respective owners"}
+
 def extend_catalogue(entries):
     photos=load_photos()
+    reviewed=reviewed_details()
     result={e["slug"]:e for e in entries}
     paths={e["path"] for e in entries if e.get("published")}
     old_titles={normal(e["title"]):e for e in entries if e.get("published") and e.get("kind")=="vehicles"}
-    for i,row in enumerate(read_rows()):
+    rows=read_rows()
+    known={row["slug"] for row in rows}
+    for key, proof in reviewed.items():
+        if key not in known and proof.get("new"):
+            rows.append({"slug":key,"name":proof["name"],"url":"https://gtatown.com/garage/vehicles/"+key,
+                         "vehicleClass":proof.get("category"),"manufacturer":proof.get("manufacturer"),"type":proof.get("vehicleType")})
+    for i,row in enumerate(rows):
         src=row["slug"]
         if not re.fullmatch(r"[a-z0-9-]+",src):continue
         url=row.get("url")
@@ -104,6 +129,38 @@ def extend_catalogue(entries):
         group=row.get("vehicleClass") or "Unclassified"
         maker=row.get("manufacturer") or ""
         ratings,specs,places,notes=extract(row)
+        proof=reviewed.get(src,{})
+        if proof and normal(proof["name"])!=normal(name):
+            # A renamed or variant-like row must be reviewed again, not force-associated.
+            proof={"photo": proof.get("photo")}
+        ratings={**ratings,**proof.get("stats",{})}
+        for label, value in proof.get("facts",{}).items():
+            if label == "Real-life inspiration" and "Based on" in specs:continue
+            specs.setdefault(label,value)
+        if proof.get("locations"):
+            # Prefer structured evidence and exact map links over old unstructured notes.
+            merged = {}
+            retained=[]
+            for place in places:
+                desc=place["description"].casefold()
+                if desc.startswith(("cheat:", "steal: steal from traffic")):continue
+                if any(token in desc for token in ("mission", "chapter", "randy")):place={**place,"spoiler":True}
+                retained.append(place)
+            for place in [*proof["locations"],*retained]:
+                merged.setdefault(normal(place["description"]), place)
+            places=list(merged.values())
+        exact_photo=reviewed_photo(src,proof.get("photo"))
+        notes=[*notes,*proof.get("notes",[])]
+        picture=photos.get(src) or exact_photo
+        source_level="individual" if proof.get("reviewed") or row.get("detail") else ("dataset" if row.get("specifications") or row.get("locations") else "index")
+        summary=f"{name} is listed in the GTA Town vehicle catalogue. Community-reported specifications and acquisition information are shown where available."
+        if proof.get("reviewed"):
+            vehicle_type=(row.get("type") or "vehicle").casefold()
+            summary=f"{name} is a {vehicle_type} in the {group} class." if group!="Unclassified" else f"{name} is listed as a {vehicle_type} in GTA VI."
+            inspiration=specs.get("Real-life inspiration") or specs.get("Based on")
+            if inspiration:summary+=f" Its design is documented as being based on the {inspiration}."
+            if specs.get("Registration cost") or specs.get("Sell value"):summary+=" Listed amounts refer to registration or resale, not dealership purchase."
+
         facts=[["Manufacturer",maker or "Not documented"],["Class",group]]
         if row.get("type"):facts.append(["Vehicle type",row["type"]])
         facts.extend([str(k),str(v)] for k,v in specs.items() if v is not None and v!="")
@@ -112,6 +169,8 @@ def extend_catalogue(entries):
         card_source=card.get("source","")
         licensed=card_source.startswith("https://gtatown.com/creators/graphics/") and (card_url.startswith("https://tiles.gtatown.com/creators/graphics/") or card_url=="vehicle-card:"+src)
         sources=[url]+([CROSSCHECK[src]] if src in CROSSCHECK else [])
-        result[slug]={**(old or {}),"slug":slug,"path":path,"title":name,"category":"veiculos-armas","kind":"vehicles","subtitle":group,"sub_group":group,"manufacturer":maker,"summary":f"{name} is listed in the GTA Town vehicle catalogue. Community-reported specifications and acquisition information are shown where available.","image":card_url if licensed else ("boat" if row.get("type")=="boat" or group=="Watercraft" else "car"),"image_credit":card_source if licensed else None,"verified":"community","published":True,"retired":False,"checked_at":"2026-12-03","sources":sources,"stats":ratings,"facts":facts,"items":[],"vehicle_source":url,"vehicle_source_slug":src,"vehicle_photo":photos.get(src),"vehicle_detail_level":"individual" if row.get("detail") else ("dataset" if row.get("specifications") or row.get("locations") else "index"),"vehicle_locations":places,"vehicle_notes":notes,"vehicle_type":row.get("type"),"order":old.get("order",10000+i) if old else 10000+i}
+        reference=proof.get("crosscheck","")
+        if reference.startswith(("https://www.gtabase.com/gta-6/vehicles/", "https://www.gtabase.com/gta-6/map/?feature=")) and reference not in sources:sources.append(reference)
+        result[slug]={**(old or {}),"slug":slug,"path":path,"title":name,"category":"veiculos-armas","kind":"vehicles","subtitle":group,"sub_group":group,"manufacturer":maker,"summary":summary,"image":card_url if licensed else ("boat" if row.get("type")=="boat" or group=="Watercraft" else "car"),"image_credit":card_source if licensed else None,"verified":"community","published":True,"retired":False,"checked_at":"2026-12-03","sources":sources,"stats":ratings,"facts":facts,"items":[],"vehicle_source":url,"vehicle_source_slug":src,"vehicle_photo":picture,"vehicle_detail_level":source_level,"vehicle_locations":places,"vehicle_notes":notes,"vehicle_type":row.get("type"),"order":old.get("order",10000+i) if old else 10000+i}
         paths.add(path)
     return list(result.values())
