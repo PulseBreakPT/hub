@@ -7,11 +7,8 @@ import { X, Search, Heart, ChevronRight, ChevronDown, Globe } from "lucide-react
 import { useStore } from "../lib/store";
 import { PAGES, SIDEBAR_NAV, pathId } from '../lib/site';
 
-export const Logo = ({ small }) => (
-  <span className="brand-lockup" aria-label="Leonida Companion, unofficial fan project">
-    <span className="brand-monogram" aria-hidden="true">VI</span>
-    {!small && <span className="brand-name">Leonida<span>Unofficial companion</span></span>}
-  </span>
+export const Logo = () => (
+  <span className="hub-editorial-name">Leonida <span>Independent fan guide</span></span>
 );
 
 const Palm = ({ className }) => (
@@ -50,7 +47,7 @@ export function Header({ onSearch }) {
     <>
       <header className={`site-header ${scrolled ? "is-scrolled" : ""}`} data-testid="site-header">
         <div className="header-inner">
-          <Link to="/" data-testid="logo-link"><Logo /></Link>
+          <Link to="/" className="hub-home-link" aria-label="Home" data-testid="logo-link"><span className="hub-home-dot" aria-hidden="true" />Home</Link>
           <nav className="desktop-nav" aria-label="Main navigation">
             {QUICK_NAV.map((n) => <NavLink key={n.to} to={n.to} className={({ isActive }) => isActive ? "active" : ""} data-testid={`nav-${n.to.slice(1)}`}>{n.label}</NavLink>)}
           </nav>
@@ -89,7 +86,7 @@ function FullMenu({ open, onClose, trigger }) {
           <button onClick={() => update('spoilers', !spoilers)} aria-pressed={spoilers} className="menu-spoilers" data-testid="spoiler-toggle">Spoilers {spoilers ? 'on' : 'off'}</button>
           <div className="menu-identity">
             {sub ? <button onClick={() => setSub(null)} className="menu-back" data-testid="menu-back-btn"><ChevronRight className="rotate-180" size={18} />Back</button>
-              : <><Logo small /><span className="menu-divider" /><span>Grand Theft Auto VI<small>Unofficial companion</small></span></>}
+              : <span>Grand Theft Auto VI<small>Independent fan guide</small></span>}
           </div>
           <nav aria-label="All sections">
             <ul className="menu-links" key={sub?.label || "root"}>

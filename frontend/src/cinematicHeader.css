@@ -1,0 +1,65 @@
+/* Full-bleed editorial opening. Only requested local WebP scenes are loaded. */
+.hub-film-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:max(660px,100svh);padding:112px max(5vw,24px) 55px;background:#11101d;color:#fff8ee}
+.hub-film-backdrop,.hub-film-shade{position:absolute;inset:0;pointer-events:none}
+.hub-film-backdrop{z-index:-3;background:#252038}
+.hub-film-backdrop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.025);transition:opacity .55s ease,transform 1.4s cubic-bezier(.2,.7,.3,1)}
+.hub-film-backdrop img.is-current{opacity:1;transform:scale(1)}
+.hub-film-shade{z-index:-2;background:linear-gradient(180deg,rgba(13,11,23,.66),transparent 25%,rgba(13,11,23,.13) 37%,rgba(13,11,23,.9) 86%,#0f1020 100%),linear-gradient(90deg,rgba(13,11,23,.75),transparent 78%)}
+.hub-film-content,.hub-film-footer{width:min(100%,1400px);margin-inline:auto}
+.hub-film-content{position:relative;padding-bottom:clamp(34px,6vh,72px)}
+.hub-film-kicker{display:flex;align-items:center;gap:10px;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#fff8ee}
+.hub-film-kicker>span:first-child,.hub-home-dot{width:7px;height:7px;border-radius:50%;background:#ffbcd0;box-shadow:0 0 14px #ffbcd088;flex:none}
+.hub-film-kicker-rule{height:1px;width:25px;background:#ffbcd088}
+.hub-film-story{margin-top:24px}
+.hub-film-location{display:flex;align-items:center;gap:6px;color:#ffd2b8;text-transform:uppercase;letter-spacing:.2em;font-size:11px;font-weight:700;margin-bottom:12px}
+.hub-film-story h1{white-space:pre-line;font-family:'Barlow Condensed',sans-serif;font-size:clamp(68px,10.6vw,170px);font-weight:800;line-height:.81;letter-spacing:-.035em;text-transform:uppercase;text-wrap:balance;max-width:950px;text-shadow:0 8px 55px #100a2450}
+.hub-film-description{font-size:clamp(13px,1.3vw,17px);line-height:1.55;max-width:370px;color:#eee2e7;margin-top:22px}
+.hub-film-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:54px;padding:0 22px;margin-top:24px;background:#ffbfd0;color:#24172a;border-radius:4px;font-size:14px;font-weight:800;transition:background .2s,transform .2s}
+.hub-film-cta:hover{background:#ffe0e8;transform:translateY(-2px)}
+.hub-film-footer{display:flex;align-items:center;gap:24px;border-top:1px solid #fff3;padding-top:18px}
+.hub-film-index{display:flex;align-items:baseline;gap:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hub-film-index strong{font-size:24px;font-weight:700}
+.hub-film-index span{font-size:11px;color:#cfc5d0}
+.hub-film-chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;flex:1}
+.hub-film-chapters button{display:flex;flex-direction:column;justify-content:center;text-align:left;gap:9px;min-height:44px;color:#d9d0dc;min-width:0;font-size:12px;font-weight:600}
+.hub-film-chapter-line{display:block;width:100%;height:2px;background:#fff3;position:relative;overflow:hidden}
+.hub-film-chapter-line::after{content:'';position:absolute;inset:0;background:#ffc6d4;transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.hub-film-chapters button.is-selected{color:#fff;font-weight:800}
+.hub-film-chapters button.is-selected .hub-film-chapter-line::after{transform:scaleX(1)}
+.hub-film-scroll{width:44px;height:44px;display:grid;place-items:center;border:1px solid #fff4;border-radius:50%;flex:none}
+.hub-film-credit{position:absolute;bottom:15px;right:max(5vw,24px);font-size:10px;color:#dfd3e2;text-decoration:underline;text-underline-offset:3px}
+.hub-film-hero :is(button,a):focus-visible,.site-header a:focus-visible,.site-header button:focus-visible{outline:2px solid #ffd2e1;outline-offset:4px}
+.hub-editorial-name{display:inline-block;font-size:20px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.hub-editorial-name span{display:block;font-size:10px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:#c4b8ce;margin-top:4px}
+.site-header{background:linear-gradient(180deg,#100e1ce8,transparent)}
+.site-header.is-scrolled{background:#100e1cf2;border-bottom:1px solid #ffffff16}
+.site-header .header-inner{max-width:1600px;gap:20px}
+.hub-home-link{display:inline-flex;align-items:center;gap:9px;min-height:44px;color:#fff;font-size:13px;font-weight:700;letter-spacing:.04em}
+.site-header .header-progress{background:transparent;color:#fff2f7;border:1px solid #ffbfd066;border-radius:4px;font-size:13px;font-weight:700;min-height:44px}
+.site-header .header-progress:hover{background:#ffbfd0;color:#24172a}
+.site-header .menu-trigger{border-radius:4px}
+@keyframes hub-film-title-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){.page-bg:not([data-site-motion=off]) .hub-film-story{animation:hub-film-title-in .45s cubic-bezier(.2,.7,.3,1) both}}
+@media(max-width:700px){
+ .hub-film-hero{min-height:max(660px,100svh);padding:100px 22px 112px}
+ .hub-film-shade{background:linear-gradient(180deg,#100e1cb3 0%,transparent 24%,#100e1c15 30%,#100e1cdb 66%,#0f1020 96%),linear-gradient(90deg,#100e1c55,transparent 90%)}
+ .hub-film-content{padding-bottom:26px}
+ .hub-film-kicker{font-size:9px;gap:8px;letter-spacing:.12em}
+ .hub-film-story{margin-top:18px}
+ .hub-film-story h1{font-size:clamp(58px,15.2vw,105px);line-height:.85}
+ .hub-film-description{margin-top:17px}
+ .hub-film-cta{margin-top:20px;min-height:50px}
+ .hub-film-footer{gap:9px;flex-wrap:wrap;padding-top:12px}
+ .hub-film-index{order:0}
+ .hub-film-scroll{order:1;margin-left:auto;width:36px;height:36px}
+ .hub-film-chapters{order:2;flex-basis:100%;gap:9px}
+ .hub-film-chapters button{font-size:10px;line-height:1.25;gap:7px;min-height:44px}
+ .hub-film-credit{right:22px;bottom:93px;font-size:9px}
+ .site-header .header-inner{padding-inline:18px;gap:8px}
+ .site-header .header-actions{gap:5px}
+ .site-header .header-progress{padding:8px 12px;font-size:12px;margin:0}
+ .hub-home-link{font-size:12px;gap:6px}
+}
+@media(max-width:360px){.hub-film-hero{padding-inline:16px}.hub-film-kicker-rule{width:12px}.hub-film-chapters button{font-size:9px}.site-header .header-inner{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){.hub-film-story,.hub-film-backdrop img,.hub-film-chapter-line::after,.hub-film-cta{animation:none!important;transition:none!important}}
+.page-bg[data-site-motion=off] :is(.hub-film-story,.hub-film-backdrop img,.hub-film-chapter-line::after,.hub-film-cta){animation:none!important;transition:none!important}
