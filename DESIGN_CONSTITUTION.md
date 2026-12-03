@@ -439,3 +439,7 @@ F 0–39; D 40–49; C 50–59; B 60–69; A 70–79; S 80–89; SS 90–96; SSS
 ## Evidence implementation
 
 `python scripts/design_score.py` verifies the score contract. The browser matrix records per-route partial points and uncertainty bounds. A screenshot comparison can be enabled by providing `DESIGN_BASELINE_DIR` with approved PNGs of the same routes and viewport sizes. Hash differences require visual review and retain before/after images; they do not prove a defect. No automatic baseline acceptance.
+
+## CI execution levels
+
+Fast: documentation/no runtime changes or source-only contracts; production asset changes still build. Standard: scoped changes run production build, affected source contracts and representative mobile/desktop smoke. Full Audit: global foundations/shared dependencies, unknown executable changes, manual dispatch or weekly schedule run the complete nine-width route matrix. The scheduled audit does not deploy. A failed applicable check remains a failed workflow; no severity downgrades or waivers. Scoped runs do not certify untested routes.

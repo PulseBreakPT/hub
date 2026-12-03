@@ -6,7 +6,7 @@ import sys
 import unittest
 
 CHECKS = ("stills", "sidebar", "pages", "compact", "vehicles", "cinema", "hud")
-FLAGS = ("frontend", "backend", "catalogue", "vehicle_browser", "weapon_browser", "palette_browser", "full", *CHECKS)
+FLAGS = ("frontend", "backend", "catalogue", "vehicle_browser", "weapon_browser", "palette_browser", "full_matrix", "full", *CHECKS)
 def plan(paths, full=False):
     flags = dict.fromkeys(FLAGS, False)
     def enable(*names):
@@ -17,8 +17,8 @@ def plan(paths, full=False):
     if full:
         everything()
     for path in paths:
-        if path in ("DESIGN_CONSTITUTION.md", "AGENTS.md", "design/rules.json", "scripts/design_browser.py", "frontend/scripts/design-rule-validator.mjs", "frontend/scripts/design-route-inventory.mjs"):
-            enable("frontend", "palette_browser", "hud")
+        if path in ("DESIGN_CONSTITUTION.md", "AGENTS.md", "design/rules.json", "scripts/design_browser.py", "scripts/design_score.py", "frontend/scripts/design-rule-validator.mjs", "frontend/scripts/design-route-inventory.mjs"):
+            enable("frontend", "palette_browser", "hud", "full_matrix")
             continue
         if path.endswith(".md") or path.startswith("docs/") or path in ("LICENSE", ".gitignore", ".gitattributes"):
             continue
@@ -56,12 +56,16 @@ def plan(paths, full=False):
                 enable("palette_browser")
             continue
         if not path.startswith("frontend/src/"):
-            enable(*CHECKS, "vehicle_browser", "weapon_browser", "palette_browser")
+            enable(*CHECKS, "vehicle_browser", "weapon_browser", "palette_browser", "full_matrix")
             continue
         name = path.rsplit("/",1)[1].lower()
+        # Shared foundations, unknown shared dependencies and runtime shell changes require full coverage.
+        if path in {"frontend/src/index.css", "frontend/src/index.js", "frontend/src/App.js", "frontend/src/App.css", "frontend/src/vi.css", "frontend/src/guideSystem.css", "frontend/src/designRules.css", "frontend/src/visualContrast.css", "frontend/src/routeArchitecture.css", "frontend/src/hubMotion.css", "frontend/src/cinemaMotion.css", "frontend/tailwind.config.js"} or path.startswith("frontend/src/components/ui/") or path.startswith("frontend/src/components/premium/") or path.startswith("frontend/src/lib/") and name not in ("searchrank.mjs", "recentsearches.js", "recentvisits.js"):
+            enable(*CHECKS, "vehicle_browser", "weapon_browser", "palette_browser", "full_matrix")
+            continue
         if path.startswith("frontend/src/pages/") and name.endswith(".css"):
             if "vehicle" in name:
-                enable("vehicle_browser")
+                enable("vehicles", "vehicle_browser")
             elif "weapon" in name:
                 enable("weapon_browser")
             else:
@@ -72,19 +76,35 @@ def plan(paths, full=False):
                 enable("sidebar", "palette_browser")
             elif "fullscreensearch" in name:
                 enable("pages", "palette_browser")
+            elif name == "unifiednavigation.css":
+                enable("hud", "palette_browser", "full_matrix")
             else:
-                enable("compact", "cinema", "hud", "vehicle_browser", "weapon_browser", "palette_browser")
+                enable("compact", "cinema", "hud", "vehicle_browser", "weapon_browser", "palette_browser", "full_matrix")
+            continue
+        # Navigation overlays are mounted globally: smoke their actual interactions without a whole-site matrix.
+        if name in ("searchoverlay.jsx", "chrome.jsx", "searchrank.mjs", "recentsearches.js", "recentvisits.js"):
+            enable("pages", "sidebar", "hud", "palette_browser")
             continue
         # React logic and shared imports can change multiple routes.
         if path.startswith("frontend/src/pages/") and name in ("vehicledossier.jsx", "vehiclecatalogue.jsx"):
             enable("vehicles", "vehicle_browser")
         elif path.startswith("frontend/src/pages/") and name == "weapondossier.jsx":
             enable("weapon_browser")
+        elif path.startswith("frontend/src/pages/"):
+            enable("pages", "palette_browser")
         else:
-            enable(*CHECKS, "vehicle_browser", "weapon_browser", "palette_browser")
+            enable(*CHECKS, "vehicle_browser", "weapon_browser", "palette_browser", "full_matrix")
     return flags
 
 class Tests(unittest.TestCase):
+    def test_levels(self):
+        for path in ["frontend/src/components/SearchOverlay.jsx", "frontend/src/components/fullscreenSearch.css", "frontend/src/pages/vehicleDossier.css"]:
+            result = plan([path])
+            self.assertTrue(result["frontend"])
+            self.assertFalse(result["full_matrix"] or result["backend"], path)
+        for path in ["frontend/src/index.css", "frontend/src/lib/api.js", "frontend/src/components/ui/button.jsx", "frontend/src/components/unifiedNavigation.css", "design/rules.json"]:
+            self.assertTrue(plan([path])["full_matrix"], path)
+        self.assertTrue(plan([], True)["full_matrix"])
     def test_docs(self):
         self.assertFalse(any(plan(["README.md"]).values()))
     def test_css(self):
@@ -138,5 +158,9 @@ if __name__ == "__main__":
         with open(os.environ["GITHUB_OUTPUT"], "a") as out:
             for name, value in flags.items():
                 print(f"{name}={str(value).lower()}", file=out)
+        level = "Full Audit" if flags["full_matrix"] else "Standard" if any(flags[k] for k in ("vehicle_browser","weapon_browser","palette_browser","backend")) else "Fast"
+        with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+            print(f"level={level}", file=out)
+        print("CI level:", level)
         print("Changed paths:", paths)
         print("Selected checks:", [key for key, value in flags.items() if value])

@@ -46,7 +46,10 @@ with tempfile.TemporaryDirectory() as tmp:
                 page.set_viewport_size({"width":390,"height":844})
                 page.goto(url+path,wait_until="domcontentloaded",timeout=20000)
                 page.locator("[data-testid=hub-page-frame]").wait_for(timeout=15000)
-                page.locator("[data-testid=home-hero], [data-testid=directory-heading], [data-testid^=entry-page-]").first.wait_for(timeout=15000)
+                page.locator("[data-testid=home-hero], [data-testid=directory-heading], [data-testid^=entry-page-], [data-testid=spoiler-gate]").first.wait_for(timeout=15000)
+                if page.get_by_test_id("spoiler-gate").is_visible() and route["type"]=="chapter":
+                    page.get_by_test_id("reveal-spoiler").click()
+                    page.locator("[data-testid^=entry-page-]").first.wait_for(timeout=15000)
                 page.evaluate("document.fonts.ready")
                 for width in POLICY["viewports"]:
                     page.set_viewport_size({"width":width,"height":844 if width<768 else 900})
