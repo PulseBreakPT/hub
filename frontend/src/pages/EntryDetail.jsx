@@ -5,7 +5,7 @@ import { useStore } from '../lib/store';
 import { entryPath, CAT_LABEL } from '../lib/api';
 import { img } from '../lib/images';
 import { CharacterPhoto } from '../components/CharacterMedia';
-import { VehiclePhoto, VehicleStats, VehiclePhotoCredit } from '../components/VehicleMedia';
+import { VehiclePhoto, VehicleStats } from '../components/VehicleMedia';
 import { Breadcrumb, Counter, FavButton, Sources, VerifiedTag } from '../components/kit';
 import { ContentNotice, EntryCard, SpoilerGate } from '../components/Directory';
 
@@ -14,9 +14,9 @@ function VehicleDetails({e}) {
   <h2>Performance</h2><p className="muted">Community-reported in-game ratings, on a 0–10 scale. Missing values are not estimated.</p>
   <VehicleStats e={e}/>
   <h2>Where to find / how to obtain</h2>
-  {e.vehicle_locations?.length?<div className="vehicle-location-list">{e.vehicle_locations.map((l,i)=><div key={i}><MapPin size={16}/><div><p>{l.description}</p>{l.url&&<a href={l.url} target="_blank" rel="noreferrer">Open source map <ArrowUpRight size={14}/></a>}</div></div>)}</div>:<p className="muted">A specific location has not been documented in this imported record. Consult the linked source for updates.</p>}
+  {e.vehicle_locations?.length?<div className="vehicle-location-list">{e.vehicle_locations.map((l,i)=><div key={i}><MapPin size={16}/><div><p>{l.description}</p></div></div>)}</div>:<p className="muted">A specific location has not been documented in this imported record. Consult the linked source for updates.</p>}
   {e.vehicle_notes?.length>0&&<><h2>Additional information</h2><ul>{e.vehicle_notes.map((n,i)=><li key={i}>{n}</li>)}</ul></>}
-  <p className="muted">Data: <a href={e.vehicle_source} target="_blank" rel="noreferrer">GTA Town <ArrowUpRight size={14}/></a> · {e.vehicle_detail_level==='index'?'Index record; details not yet imported':'Source-attributed record'}</p>
+  <p className="muted">{e.vehicle_detail_level==='index'?'Index record; details not yet imported':'Source-attributed record'}</p>
  </section>;
 }
 
@@ -24,6 +24,10 @@ function Dossier({ e, entries }) {
  const st=useStore();
  const related=entries.filter(x=>x.category===e.category&&x.slug!==e.slug&&(!x.spoiler||st.spoilers)).slice(0,3);
  const characterLink=r=>entries.find(x=>x.character_source===r.url&&(!x.spoiler||st.spoilers));
+ const internalLink=(r,categories)=>entries.find(x=>categories.includes(x.category)&&(!x.spoiler||st.spoilers)&&x.title.trim().toLowerCase()===r.name.trim().toLowerCase());
+ const dataSource=e.vehicle_source||e.character_source;
+ const isGtaTown=url=>{try{return ['gtatown.com','www.gtatown.com'].includes(new URL(url).hostname)}catch{return false}};
+ const otherSources=(e.sources||[]).filter(s=>!dataSource||!isGtaTown(s));
  const region=entries.find(x=>x.category==='mapa'&&x.slug===e.region);
  const chapters=entries.filter(x=>x.category==='missoes');
  const previous=chapters.find(x=>x.chapter===e.chapter-1), next=chapters.find(x=>x.chapter===e.chapter+1);
@@ -42,9 +46,9 @@ function Dossier({ e, entries }) {
     {e.category==='missoes'&&<section className="dossier-section"><h2>Mission dossiers</h2>{entries.filter(x=>x.category==='story-missions'&&x.chapter===e.chapter).map(x=><Link className="text-link-row" key={x.slug} to={entryPath(x)} data-testid={`chapter-mission-${x.slug}`}>{x.title}<ArrowUpRight size={18}/></Link>)}<p className="muted">Only missions supported by the checked sources receive individual dossiers. The linked walkthrough contains the wider chapter guide.</p></section>}
     {e.category==='mapa'&&<section className="dossier-section"><h2>Explore this region</h2><Link className="btn btn-lime" to={`/map?region=${e.slug}`} data-testid="region-map-link">Open the illustrated map <MapPin size={16}/></Link><div className="linked-records">{entries.filter(x=>x.region===e.slug&&x.slug!==e.slug&&x.category!=='missoes').slice(0,8).map(x=><Link to={entryPath(x)} key={x.slug} data-testid={`location-record-${x.slug}`}>{x.title}<ArrowUpRight size={15}/></Link>)}</div></section>}
     {e.kind==='vehicles'&&e.vehicle_source&&<VehicleDetails e={e}/>}
-    {e.character_source&&<section className="dossier-section"><h2>Character connections</h2>{e.character_relationships?.length?e.character_relationships.map(r=>{const target=characterLink(r);return target?<Link className="text-link-row" to={entryPath(target)} key={r.url}>{target.title}<ArrowUpRight size={16}/></Link>:<a className="text-link-row" href={r.url} key={r.url} target="_blank" rel="noreferrer">{r.name}<ArrowUpRight size={16}/></a>}):<p className="muted">No additional relationships documented in this record.</p>}{e.character_locations?.length>0&&<><h2>Where to find</h2>{e.character_locations.map(r=><a className="text-link-row" href={r.url} key={r.url} target="_blank" rel="noreferrer">{r.name}<MapPin size={16}/></a>)}</>}<h2>Mission appearances</h2>{e.character_missions?.length?e.character_missions.map(r=><a className="text-link-row" href={r.url} key={r.url} target="_blank" rel="noreferrer">{r.name}<ArrowUpRight size={16}/></a>):<p className="muted">No individual mission references documented yet.</p>}<p className="muted"><a href={e.character_source} target="_blank" rel="noreferrer">Data: GTA Town</a>{e.character_photo?' · Game image rights: respective owners':''}</p></section>}
-    {e.kind==='vehicles'&&<VehiclePhotoCredit e={e}/>}
-    {e.sources?.length>0?<Sources list={e.sources}/>:<p className="source-date" data-testid="editorial-attribution">Original Leonida Companion guidance about the tools on this website. Not an official game guide.</p>}
+    {e.character_source&&<section className="dossier-section"><h2>Character connections</h2>{e.character_relationships?.length?e.character_relationships.map(r=>{const target=characterLink(r);return target?<Link className="text-link-row" to={entryPath(target)} key={r.url}>{target.title}<ArrowUpRight size={16}/></Link>:<div className="text-link-row local-record-label" key={r.url}>{r.name}</div>}):<p className="muted">No additional relationships documented in this record.</p>}{e.character_locations?.length>0&&<><h2>Where to find</h2>{e.character_locations.map(r=>{const target=internalLink(r,['mapa','locations']);return target?<Link className="text-link-row" to={entryPath(target)} key={r.url}>{target.title}<MapPin size={16}/></Link>:<div className="text-link-row local-record-label" key={r.url}>{r.name}<MapPin size={16}/></div>})}</>}<h2>Mission appearances</h2>{e.character_missions?.length?e.character_missions.map(r=>{const target=internalLink(r,['missoes','story-missions','side-missions']);return target?<Link className="text-link-row" to={entryPath(target)} key={r.url}>{target.title}<ArrowUpRight size={16}/></Link>:<div className="text-link-row local-record-label" key={r.url}>{r.name}</div>}):<p className="muted">No individual mission references documented yet.</p>}</section>}
+    {dataSource&&<p className="catalogue-attribution" data-testid="record-attribution">Data: <a href={dataSource} target="_blank" rel="noreferrer">GTA Town</a>{e.vehicle_photo||e.character_photo?' · Game images © respective owners':''}{e.vehicle_photo?.reference_type==='licensed'&&e.vehicle_photo.license?` · ${e.vehicle_photo.credit} (${e.vehicle_photo.license})`:''}</p>}
+    {otherSources.length>0?<Sources list={otherSources}/>:!dataSource&&<p className="source-date" data-testid="editorial-attribution">Original Leonida Companion guidance about the tools on this website. Not an official game guide.</p>}
     <div className="chapter-pagination">{previous&&<Link data-testid="previous-chapter" to={entryPath(previous)}>← Chapter {previous.chapter}</Link>}{next&&<Link data-testid="next-chapter" to={entryPath(next)}>Chapter {next.chapter} →</Link>}</div>
    </div><aside className="dossier-aside"><div className="dossier-factcard"><div className="entry-topline"><span>THE DOSSIER</span><FavButton slug={e.slug}/></div><dl>{[['Category',CAT_LABEL[e.category]||e.category],...(e.facts||[])].map(([k,v],i)=><div key={i}><dt>{k}</dt><dd data-testid={`detail-fact-${i}`}>{v}</dd></div>)}</dl>{e.total>0&&<Counter slug={e.slug} total={e.total} required={e.required}/>}{!e.total&&<button className={`btn ${st.checks[e.slug]?'btn-lime':'btn-ghost'} w-full mt-5`} data-testid="detail-complete" aria-pressed={!!st.checks[e.slug]} onClick={()=>st.toggleCheck(e.slug)}><Check size={16}/>{st.checks[e.slug]?'Marked complete':'Mark complete'}</button>}</div>
     {region&&<Link className="aside-action" to={`/locations/${region.slug}`} data-testid="detail-region"><MapPin size={16}/>{region.title}</Link>}

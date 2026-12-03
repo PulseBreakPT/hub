@@ -47,7 +47,6 @@ export function EntryCard({ e, list = false, checkable = false }) {
    <div className="entry-topline"><span>{e.subtitle || LABELS[e.category]}{vehicle&&e.manufacturer?` · ${e.manufacturer}`:""}</span><FavButton slug={e.slug} size={15}/></div>
    <Link to={entryPath(e)} className="entry-title" data-testid={`entry-link-${e.slug}`}><SafeTitle e={e}/></Link>
    {vehicle&&!hidden?<><VehicleStats e={e} compact/></>:<p data-testid={`entry-summary-${e.slug}`}>{hidden?'Spoiler-protected research entry. Open to choose whether to reveal the details.':e.summary}</p>}
-   {!hidden&&(e.vehicle_source||e.character_source)&&<a className="compact-source-credit" href={e.vehicle_source||e.character_source} target="_blank" rel="noreferrer">Data: GTA Town</a>}
    <div className="entry-bottom"><VerifiedTag v={e.verified} testid={`entry-status-${e.slug}`}/>{checkable&&<button className={`check-pill ${st.checks[e.slug]?'checked':''}`} aria-pressed={!!st.checks[e.slug]} onClick={()=>st.toggleCheck(e.slug)} data-testid={`entry-check-${e.slug}`}><Check size={14}/>{st.checks[e.slug]?'Done':'Mark done'}</button>}</div>
    {e.total>0&&<div className="entry-counter"><Counter slug={e.slug} total={e.total} required={e.required}/></div>}
   </div>
