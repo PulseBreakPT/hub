@@ -79,7 +79,7 @@ async def seed():
     logger.info("seeded %d entries", len(entries))
 
 
-async def find(query: dict, limit: int = 1000, include_archived: bool = False) -> List[Entry]:
+async def find(query: dict, limit: Optional[int] = None, include_archived: bool = False) -> List[Entry]:
     if not include_archived:
         query = {"$and": [query, {"published": True}]}
     docs = await db.entries.find(query, PUBLIC).sort("order", 1).to_list(limit)
