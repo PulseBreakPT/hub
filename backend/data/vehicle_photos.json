@@ -1,4 +1,26 @@
 {
-  "description": "Exact-model photos only; each entry must include path, source, credit, license and permission_reference. GTABase images require authorization for reuse. No inferred filenames or stat cards.",
-  "vehicles": {}
+  "description": "Exact-model photo references; public external references are not copied locally and do not imply a licence. Local photographs require documented permission.",
+  "vehicles": {
+    "grotti-cheetah-95": {
+      "path": "https://gtatown.com/img/pc/vehicles/grotti-cheetah-95-294.webp",
+      "source": "https://gtatown.com/garage/vehicles/grotti-cheetah-95",
+      "credit": "GTA Town / game imagery",
+      "reference_type": "external",
+      "license": "Copyright retained by respective owners"
+    },
+    "truffade-thrax": {
+      "path": "https://gtatown.com/img/pc/vehicles/truffade-thrax-294.webp",
+      "source": "https://gtatown.com/garage/vehicles/truffade-thrax",
+      "credit": "GTA Town / game imagery",
+      "reference_type": "external",
+      "license": "Copyright retained by respective owners"
+    },
+    "progen-emerus": {
+      "path": "https://gtatown.com/img/pc/vehicles/progen-emerus-294.webp",
+      "source": "https://gtatown.com/garage/vehicles/progen-emerus",
+      "credit": "GTA Town / game imagery",
+      "reference_type": "external",
+      "license": "Copyright retained by respective owners"
+    }
+  }
 }

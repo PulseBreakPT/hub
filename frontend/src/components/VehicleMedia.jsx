@@ -7,7 +7,7 @@ export function VehiclePhoto({ e, hidden = false, compact = false }) {
  const photo=e.vehicle_photo;
  const src=photo?.path ? (photo.path.startsWith('https://') ? photo.path : `${process.env.PUBLIC_URL || ''}/${photo.path}`) : null;
  const [failedSrc,setFailedSrc]=useState(null);
- if(!hidden && src && failedSrc!==src) return <img className="vehicle-photo" src={src} alt={e.title} loading="lazy" decoding="async" onError={()=>setFailedSrc(src)}/>;
+ if(!hidden && src && failedSrc!==src) return <img className="vehicle-photo" src={src} referrerPolicy="strict-origin-when-cross-origin" alt={e.title} loading="lazy" decoding="async" onError={()=>setFailedSrc(src)}/>;
  return <div className={`vehicle-photo-placeholder ${compact?'compact':''}`} role="img" aria-label={hidden?'Spoiler-protected vehicle':'Vehicle photograph unavailable'}><CarFront aria-hidden="true" size={compact?20:52} strokeWidth={1.2}/>{!compact&&<span>{hidden?'Vehicle hidden':'Vehicle photo unavailable'}</span>}</div>;
 }
 
@@ -29,5 +29,5 @@ export function VehicleStats({e, compact=false, hidden=false}) {
 export function VehiclePhotoCredit({e}) {
  const photo=e.vehicle_photo;
  if(!photo) return null;
- return <small className="vehicle-photo-credit">Photo: <a href={photo.source} target="_blank" rel="noreferrer">{photo.credit}</a>{photo.license?' · '+photo.license:''}</small>;
+ return <small className="vehicle-photo-credit">Photo: <a href={photo.source} target="_blank" rel="noreferrer">{photo.reference_type==='external'?'GTA Town':photo.credit}</a>{photo.reference_type==='external'?' · © respective owners':photo.license?' · '+photo.license:''}</small>;
 }

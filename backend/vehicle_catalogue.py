@@ -60,18 +60,26 @@ def extract(row):
     return ratings,facts,places,notes
 
 def load_photos():
-    if not PHOTOS.exists():return {}
-    entries=json.loads(PHOTOS.read_text(encoding='utf-8')).get('vehicles',{})
+    entries={}
+    for file in (PHOTOS.with_name("vehicle_photos_generated.json"), PHOTOS):
+        if file.exists():
+            entries.update(json.loads(file.read_text(encoding="utf-8")).get("vehicles",{}))
     result={}
     for slug,p in entries.items():
-        if not re.fullmatch(r'[a-z0-9-]+',slug) or not isinstance(p,dict):continue
-        path=p.get('path','')
-        source=p.get('source','')
-        if not isinstance(path,str) or not (re.fullmatch(r'vehicle-photos/[a-z0-9-]+\.(?:jpg|jpeg|png|webp|avif)',path) or path.startswith('https://')):continue
-        if path.startswith('vehicle-photos/') and Path(path).stem!=slug:continue
-        if not isinstance(source,str) or not source.startswith('https://'):continue
-        if not p.get('credit') or not p.get('license') or not p.get('permission_reference'):continue
-        result[slug]={k:p[k] for k in ('path','source','credit','license')}
+        if not re.fullmatch(r"[a-z0-9-]+",slug) or not isinstance(p,dict):continue
+        path=p.get("path","")
+        source=p.get("source","")
+        if not isinstance(path,str) or not isinstance(source,str):continue
+        if p.get("reference_type")=="external":
+            pattern=r"https://gtatown\.com/img/(?:[a-z0-9_-]+/)*vehicles/"+re.escape(slug)+r"-\d+\.(?:webp|avif|png|jpe?g)(?:\?[^#]*)?"
+            if not re.fullmatch(pattern,path) or source!="https://gtatown.com/garage/vehicles/"+slug:continue
+        else:
+            if not (re.fullmatch(r"vehicle-photos/[a-z0-9-]+\.(?:jpg|jpeg|png|webp|avif)",path) or path.startswith("https://")):continue
+            if path.startswith("vehicle-photos/") and Path(path).stem!=slug:continue
+            if not p.get("permission_reference"):continue
+        if not source.startswith("https://") or not p.get("credit") or not p.get("license"):continue
+        result[slug]={k:p[k] for k in ("path","source","credit","license")}
+        result[slug]["reference_type"]=p.get("reference_type","licensed")
     return result
 
 def extend_catalogue(entries):
