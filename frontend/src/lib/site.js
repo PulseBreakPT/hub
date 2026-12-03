@@ -1,3 +1,5 @@
+import { sidebarOrder } from './sidebarOrder.mjs';
+
 // Every public destination has a concrete page type and navigation group.
 const definitions = [];
 const add = (path, title, description, group, type, image, extra = {}) => definitions.push({ path, title, description, group, type, image, ...extra });
@@ -159,8 +161,19 @@ export const pageLabel = ({ path }) => {
  if (path === '/map/3d') return '3D map';
  return label;
 };
-export const groupLinks = group => PAGES.filter(p => p.group === group && p.path !== '/sitemap')
- .map(p => ({ to: p.path, label: pageLabel(p) })).sort(byLabel);
+// Keep presentation priority separate from the shared catalogue groups and routes.
+export const SIDEBAR_GROUPS = Object.keys(sidebarOrder);
+export const groupLinks = group => {
+ const order = new Map((sidebarOrder[group] || []).map((path, index) => [path, index]));
+ return PAGES.filter(p => p.group === group && p.path !== '/sitemap')
+  .map(p => ({ to: p.path, label: pageLabel(p) }))
+  .sort((a,b) => (order.get(a.to) ?? Number.MAX_SAFE_INTEGER) - (order.get(b.to) ?? Number.MAX_SAFE_INTEGER) || byLabel(a,b));
+};
+export const SIDEBAR_NAV = [
+ { to: '/', label: 'Home' },
+ ...SIDEBAR_GROUPS.map(label => ({ label, children: groupLinks(label) })),
+ { to: '/sitemap', label: 'All pages' },
+];
 export const ALIASES = {
  '/mapa':'/map','/3d':'/map/3d','/personagens':'/characters','/veiculos-armas':'/garage','/missoes':'/missions','/propriedades':'/properties','/vestuario':'/style','/gangues':'/gangs','/fauna':'/wildlife','/colecionaveis':'/collectibles','/trofeus':'/trophies','/guias':'/guides','/noticias':'/news','/progresso':'/progress','/favoritos':'/favorites','/pesquisa':'/search',
  '/track':'/checklist','/track/missions':'/missions','/track/side-missions':'/side-missions','/track/random-encounters':'/encounters','/track/trophies':'/trophies','/track/challenges':'/challenges','/garage/vehicles':'/vehicles','/garage/weapons':'/weapons','/garage/weapons/loadout':'/weapons/loadout','/garage/tier-lists':'/tier-lists/vehicles','/garage/best-cars':'/tier-lists/vehicles','/garage/fastest-cars':'/tier-lists/vehicles','/garage/best-weapons':'/tier-lists/weapons','/style/looks':'/style/outfits','/workspace/favorites':'/favorites','/workspace/pins':'/pins','/workspace/notes':'/notes',

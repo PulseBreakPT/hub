@@ -5,7 +5,7 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Dialog, DialogPortal, DialogTitle } from "./ui/dialog";
 import { X, Search, Heart, ChevronRight, ChevronDown, Globe } from "lucide-react";
 import { useStore } from "../lib/store";
-import { PAGES, GROUPS, byLabel, groupLinks, pathId } from '../lib/site';
+import { PAGES, SIDEBAR_NAV, pathId } from '../lib/site';
 
 export const Logo = ({ small }) => (
   <span className="brand-lockup" aria-label="Leonida Companion, unofficial fan project">
@@ -31,11 +31,6 @@ export const PromoBanner = () => (
   </Link>
 );
 
-const NAV = [
-  { to: '/', label: 'Home' },
-  ...GROUPS.map(label => ({ label, children: groupLinks(label) })),
-  { to: '/sitemap', label: 'All pages' },
-].sort(byLabel);
 const QUICK_NAV = [{to:'/explore',label:'Explore'},{to:'/garage',label:'Garage'},{to:'/story',label:'Story'},{to:'/style',label:'Style'}];
 
 export function Header({ onSearch }) {
@@ -79,7 +74,7 @@ function FullMenu({ open, onClose, trigger }) {
   const { motion: mo, setMotion, spoilers, update } = useStore();
   const [sub, setSub] = useState(null);
   useEffect(() => { if (!open) setSub(null); }, [open]);
-  const items = sub ? sub.children : NAV;
+  const items = sub ? sub.children : SIDEBAR_NAV;
   return (
     <Dialog open={open} onOpenChange={(value) => { if (!value) onClose(); }}>
       <DialogPortal>
