@@ -1,0 +1,29 @@
+/* Shared contrast contract. Loaded after the route styles; applies to portal overlays too.
+   Keep the original palette; distinguish structural dividers from functional control boundaries. */
+:root {--ui-contrast-primary:7;--ui-contrast-secondary:4.5;--ui-contrast-control:3;--ui-contrast-large:3}
+body {color:var(--ui-text)}
+:where(input,textarea,select)::placeholder {color:var(--ui-placeholder);opacity:var(--ui-opacity-readable)}
+:where(.hub-page-frame,.hub-fullscreen-search,.hub-fullscreen-menu) :where(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]),textarea,select) {border-color:var(--ui-control-border)}
+.page-bg :is(.field input,.field textarea,.field select,.hub-select-trigger,.global-search-form,.vehicle-search>span),
+.hub-fullscreen-search .fs-search-form {border-color:var(--ui-control-border)}
+:where(.page-bg,[role=dialog]) :is(a,button,input,textarea,select,[tabindex]):focus-visible {outline:var(--ui-focus);outline-offset:3px}
+:where(.page-bg,[role=dialog]) :is(button,input,select,textarea):disabled {cursor:not-allowed;opacity:1}
+:where(.page-bg,[role=dialog]) :is(button,input,select,textarea):disabled:not(.btn-pink):not(.btn-peach):not(.btn-lime):not(.bg-primary):not(.bg-destructive) {color:var(--ui-disabled)}
+/* Distinguish selected links by underline as well as color, without changing layout. */
+.hub-fullscreen-menu .menu-link.active .menu-label {text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.12em}
+.hub-fullscreen-menu .menu-link:focus-visible,.hub-fullscreen-search .fs-search-row:focus-visible,.mobile-dock.unified-dock a:focus-visible {outline:var(--ui-focus);outline-offset:-2px}
+.hub-fullscreen-menu :is(.menu-close,.menu-switch-track),.hub-fullscreen-search .fs-search-close {border-color:var(--ui-control-border)}
+.hub-fullscreen-menu .menu-switch-track::after {background:var(--ui-text)}
+.hub-fullscreen-menu .menu-switch[aria-checked=true] .menu-switch-track::after {background:var(--ui-on-accent)}
+/* Keep useful credits readable; don't fade text on already muted surfaces. */
+.page-bg :is(.vehicle-rating-label,.vehicle-photo-credit,.vehicle-photo-source,.vehicle-data-credit) {opacity:1}
+.hub-page-frame :is(.guide-description,.directory-description,.dossier-summary,.vd-summary,.wd-description) {line-height:var(--ui-leading-body)}
+/* Solid backplates for known image captions and overlay controls, not image-wide filters. */
+.guide-heading-media figcaption,.hub-fullscreen-menu .menu-art figcaption {background:var(--ui-image-backplate);color:var(--ui-on-image)}
+.hub-fullscreen-menu .menu-art figcaption span {color:var(--ui-muted)}
+.page-bg .directory-card-image .round-arrow {background:var(--ui-image-backplate);color:var(--ui-on-image)}
+/* Respect the user's platform contrast mode without changing the normal palette. */
+@media(forced-colors:active){
+ :where(.page-bg,[role=dialog]) :is(a,button,input,textarea,select,[tabindex]):focus-visible{outline:2px solid Highlight}
+ .mobile-dock.unified-dock a.active,.hub-fullscreen-menu .menu-link.active{outline:2px solid Highlight}
+}

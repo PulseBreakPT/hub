@@ -38,7 +38,7 @@
 .hub-fullscreen-menu .menu-context {min-width:0;overflow-wrap:anywhere}
 .hub-fullscreen-menu .menu-brand {display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:var(--cream)}
 .hub-fullscreen-menu .menu-brand .brand-monogram {font-size:38px;line-height:1;letter-spacing:-4px}
-.hub-fullscreen-menu .menu-divider {height:24px;width:1px;flex-shrink:0;background:var(--muted);opacity:.65}
+.hub-fullscreen-menu .menu-divider {height:24px;width:1px;flex-shrink:0;background:var(--ui-control-border);opacity:1}
 .hub-fullscreen-menu .menu-back {color:var(--cream);padding:0;gap:8px;white-space:nowrap;font-size:inherit}
 .hub-fullscreen-menu .menu-close {width:var(--hub-overlay-close);height:var(--hub-overlay-close);margin:0;background:var(--navy);color:var(--cream);border:1px solid var(--line);border-radius:50%}
 .hub-fullscreen-menu .menu-close:hover {background:var(--plum);transform:none}

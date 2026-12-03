@@ -48,7 +48,7 @@ module.exports = {
           foreground: role('navy')
         },
         border: role('ui-border'),
-        input: role('ui-border'),
+        input: role('ui-control-border'),
         ring: role('ui-accent'),
         chart: {
           '1': 'hsl(var(--chart-1))',
