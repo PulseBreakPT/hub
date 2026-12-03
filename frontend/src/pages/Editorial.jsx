@@ -4,7 +4,7 @@ import { useStore } from '../lib/store';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, ChevronDown, Download, ExternalLink, Check } from 'lucide-react';
 import { still, stillProps } from '../lib/images';
-import { OFFICIAL_STILLS, ROCKSTAR_ARTWORK, ROCKSTAR_SCREENSHOTS, ROCKSTAR_VIDEOS } from '../data/officialStills.mjs';
+import { FEATURED_STILLS, OFFICIAL_STILLS, ROCKSTAR_ARTWORK, ROCKSTAR_SCREENSHOTS, ROCKSTAR_VIDEOS } from '../data/officialStills.mjs';
 import { entryPath } from '../lib/api';
 import { Counter } from '../components/kit';
 import { SafeTitle, ContentNotice } from '../components/Directory';
@@ -96,7 +96,7 @@ export function EditionsPage() {
  const [edition,setEdition]=useState('Standard');
  return <section className="editions-panel" data-testid="editions-page"><div className="edition-choices">{[['Standard','$79.99'],['Ultimate','$99.99']].map(([name,price])=><button key={name} className={`edition-choice ${edition===name?'selected':''}`} data-testid={`edition-${name.toLowerCase()}`} aria-pressed={edition===name} onClick={()=>setEdition(name)}><span>PLAYSTATION US STORE</span><strong>{name} Edition</strong><b>{price}<small> USD</small></b><p>Observed December 3, 2026</p></button>)}</div><ContentNotice text="Prices are a dated observation of the US PlayStation page, not live quotes or prices for other countries. Taxes, availability and bundles may differ."/>{[['Game & platform','The official page describes GTA VI on PS5, single-player offline play, Remote Play support and DualSense features.'],['Edition contents','The checked official excerpt confirms the edition names and listed prices, but does not provide a complete bonus inventory. Check the edition breakdown in the store before purchasing.'],['Your purchase checklist','Check your region, platform, edition contents, storage requirements, refund terms and parental controls on the official store. This companion does not process purchases.']].map(([title,text],i)=><details className="editorial-accordion" key={title}><summary data-testid={`edition-accordion-${i}`}>{title}<ChevronDown size={20}/></summary><div><p>{text}</p></div></details>)}<div className="edition-bottom"><p data-testid="edition-selection">Selected: {edition} Edition · Review the official listing before buying</p><Ext href={PS} id="edition-official-store">View official edition information</Ext></div></section>;
 }
-const FEATURED_STILLS=['hero','duo','car','map','boat','west-coast','wild','property','music','style'];
+
 
 export function MediaPage({ page }) {
  const tab=page.mediaTab||'artwork';
