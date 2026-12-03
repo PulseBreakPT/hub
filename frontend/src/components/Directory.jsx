@@ -24,7 +24,9 @@ export const PageHeading = ({ page, children, compact = false }) => (
  </header>
 );
 export const SectionNav = ({ page }) => {
- const links = groupLinks(page.group).map(n=>CANONICAL_PAGES.find(p=>p.path===n.to)).filter(p=>p&&p.path!==page.path);
+ const main=groupLinks(page.group).map(n=>n.to);
+ const family=CANONICAL_PAGES.filter(p=>p.path!==page.path&&(p.path.startsWith(page.path+'/')||page.path.startsWith(p.path+'/'))&&!['chapter'].includes(p.type)).map(p=>p.path);
+ const links=[...new Set([...family,...main])].map(path=>CANONICAL_PAGES.find(p=>p.path===path)).filter(p=>p&&p.path!==page.path);
  return <nav className="section-ribbon no-scrollbar" aria-label={`${page.group} sections`} data-testid="section-navigation">{links.map(p=><Link key={p.path} to={p.path} data-testid={`section-link-${pathId(p.path)}`}>{pageLabel(p)}<ArrowUpRight size={12}/></Link>)}</nav>;
 };
 export const ContentNotice = ({ text = 'Sources are labelled as official, community-reported or companion editorial. Missing measurements and unavailable evidence are never filled with invented values.' }) => <aside className="content-notice" data-testid="content-notice"><Info size={16}/><p>{text} <Link to="/methodology" data-testid="notice-methodology-link">Our methodology <ArrowUpRight size={12}/></Link></p></aside>;
@@ -44,11 +46,11 @@ export function EntryCard({ e, list = false, checkable = false, compact = false,
  const vehicle=e.kind==='vehicles';
  const character=e.category==='personagens';
  return <article className={`directory-card ${compact?'sss-card':''} ${textOnly?'sss-text-row':''} ${list?'is-list':''} ${vehicle?'vehicle-directory-card':character?'character-directory-card':''}`} data-testid={`entry-card-${e.slug}`}>
-  {!textOnly&&<Link to={entryPath(e)} className="directory-card-image" data-testid={`entry-image-${e.slug}`}>{vehicle?<VehiclePhoto e={e} hidden={hidden}/>:character?<CharacterPhoto e={e} hidden={hidden}/>:<img {...stillProps(recordStill(e),"(max-width: 700px) 52vw, 34vw")} alt="" loading="lazy"/>}<span className="round-arrow"><ArrowUpRight size={19}/></span></Link>}
+  {!textOnly&&<Link to={entryPath(e)} className="directory-card-image" data-testid={`entry-image-${e.slug}`}>{vehicle?<VehiclePhoto e={e} hidden={hidden}/>:character?<CharacterPhoto e={e} hidden={hidden}/>:hidden?<div className="sss-hidden-art" aria-label="Spoiler-protected image"><Eye size={26}/></div>:<img {...stillProps(recordStill(e),"(max-width: 700px) 52vw, 34vw")} alt="" loading="lazy"/>}<span className="round-arrow"><ArrowUpRight size={19}/></span></Link>}
   <div className="directory-card-copy">
-   <div className="entry-topline"><span>{e.subtitle || LABELS[e.category]}{vehicle&&e.manufacturer?` · ${e.manufacturer}`:""}</span><FavButton slug={e.slug} size={15}/></div>
+   <div className="entry-topline"><span>{hidden?'Spoiler-protected':e.subtitle || LABELS[e.category]}{!hidden&&vehicle&&e.manufacturer?` · ${e.manufacturer}`:""}</span><FavButton slug={e.slug} size={15}/></div>
    <Link to={entryPath(e)} className="entry-title" data-testid={`entry-link-${e.slug}`}><SafeTitle e={e}/></Link>
-   {compact&&!hidden&&vehicle?<p className="sss-card-meta">{[e.sub_group, factValue(e,'Purchase price')||factValue(e,'Price')].filter(Boolean).join(' · ')}</p>:vehicle&&!hidden?<><VehicleStats e={e} compact/>{e.vehicle_source&&<a className="vehicle-data-link" href={e.vehicle_source} target="_blank" rel="noreferrer">Data: GTA Town</a>}</>:(!compact||list)&&<p data-testid={`entry-summary-${e.slug}`}>{hidden?'Spoiler-protected research entry. Open to choose whether to reveal the details.':e.summary}</p>}
+   {compact&&!hidden&&vehicle?<p className="sss-card-meta">{[e.sub_group, factValue(e,'Purchase price')||factValue(e,'Price')].filter(Boolean).join(' · ')}</p>:vehicle&&!hidden?<><VehicleStats e={e} compact/>{e.vehicle_source&&<a className="vehicle-data-link" href={e.vehicle_source} target="_blank" rel="noreferrer">Data: GTA Town</a>}</>:(!compact||list)&&<p data-testid={`entry-summary-${e.slug}`} >{hidden?'Spoiler-protected research entry. Open to choose whether to reveal the details.':e.summary}</p>}
    <div className="entry-bottom"><VerifiedTag v={e.verified} testid={`entry-status-${e.slug}`}/>{checkable&&<button className={`check-pill ${st.checks[e.slug]?'checked':''}`} aria-pressed={!!st.checks[e.slug]} onClick={()=>st.toggleCheck(e.slug)} data-testid={`entry-check-${e.slug}`}><Check size={14}/>{st.checks[e.slug]?'Done':'Mark done'}</button>}</div>
    {e.total>0&&<div className="entry-counter"><Counter slug={e.slug} total={e.total} required={e.required}/></div>}
   </div>

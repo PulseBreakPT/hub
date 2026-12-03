@@ -17,7 +17,7 @@ export default function Category({ page, entries }) {
  const base=all.filter(e=>!characterCatalogue||st.spoilers||!e.spoiler);
  const groups=['All',...[...new Set(base.map(e=>e.sub_group).filter(Boolean))].sort()];
  const regions=['All',...new Set(base.map(e=>e.region).filter(Boolean))];
- let shown=base.filter(e=>(group==='All'||e.sub_group===group)&&(region==='All'||e.region===region)&&(status==='All'||(status==='Saved'?st.favorites.includes(e.slug):e.verified===status))&&`${e.spoiler&&!st.spoilers?'':e.title+' '+e.summary} ${e.subtitle}`.toLowerCase().includes(q.toLowerCase()));
+ let shown=base.filter(e=>(group==='All'||e.sub_group===group)&&(region==='All'||e.region===region)&&(status==='All'||(status==='Saved'?st.favorites.includes(e.slug):e.verified===status))&&`${e.spoiler&&!st.spoilers?'':e.title+' '+e.summary+' '+(e.subtitle||'')}`.toLowerCase().includes(q.toLowerCase()));
  shown=[...shown].sort((a,b)=>sort==='A–Z'?a.title.localeCompare(b.title):sort==='Z–A'?b.title.localeCompare(a.title):sort==='Newest'?(b.date||'').localeCompare(a.date||''):sort==='Speed'?(b.stats?.['Speed rating / 10']??-1)-(a.stats?.['Speed rating / 10']??-1):sort==='Acceleration'?(b.stats?.['Acceleration rating / 10']??-1)-(a.stats?.['Acceleration rating / 10']??-1):a.order-b.order);
  const checkable=profile.format==='checklist'||['trofeus','gangues','side-missions','challenges','collectibles','wildlife','secrets'].some(c=>page.categories?.includes(c))||page.layout==='checklist';
  return <div className={`catalogue-v2 sss-catalogue sss-format-${profile.format} ${page.layout==='editorial'?'editorial-catalogue':''} ${page.kind==='vehicles'?'vehicle-catalogue':''} ${characterCatalogue?'character-catalogue':''}`} data-testid={`category-page-${pathId(page.path)}`}>

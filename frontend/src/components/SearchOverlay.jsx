@@ -6,13 +6,14 @@ import { img } from '../lib/images';
 import { CharacterPhoto } from './CharacterMedia';
 import { useStore } from '../lib/store';
 import { VehiclePhoto } from './VehicleMedia';
+import { uniqueRecords } from '../lib/routeProfiles.mjs';
 import { CANONICAL_PAGES, pathId } from '../lib/site';
 import { SafeTitle } from './Directory';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from './ui/dialog';
 
 export function useSearch(q) {
  const [res,setRes]=useState([]),[loading,setLoading]=useState(false),[error,setError]=useState(false);
- useEffect(()=>{const term=q.trim();const abort=new AbortController();setError(false);setRes([]);if(term.length<2){setLoading(false);return;}setLoading(true);const timer=setTimeout(()=>api.get('/search',{params:{q:term.slice(0,80)},signal:abort.signal}).then(r=>{if(!abort.signal.aborted)setRes(r.data);}).catch(e=>{if(!abort.signal.aborted)setError(true);}).finally(()=>{if(!abort.signal.aborted)setLoading(false);}),180);return()=>{clearTimeout(timer);abort.abort();};},[q]);
+ useEffect(()=>{const term=q.trim();const abort=new AbortController();setError(false);setRes([]);if(term.length<2){setLoading(false);return;}setLoading(true);const timer=setTimeout(()=>api.get('/search',{params:{q:term.slice(0,80)},signal:abort.signal}).then(r=>{if(!abort.signal.aborted)setRes(uniqueRecords(r.data));}).catch(e=>{if(!abort.signal.aborted)setError(true);}).finally(()=>{if(!abort.signal.aborted)setLoading(false);}),180);return()=>{clearTimeout(timer);abort.abort();};},[q]);
  const pages=q.trim().length<2?[]:CANONICAL_PAGES.filter(p=>`${p.title} ${p.path} ${p.description}`.toLowerCase().includes(q.trim().toLowerCase()));
  return {res,pages,loading,error};
 }

@@ -15,6 +15,7 @@ import { CompareTool, TierTool, CollectionTool, MoneyTool, CarFinder, RecordsWor
 import { InfoPage, ContactPage, StatusPage, EditionsPage, MediaPage, ChaptersPage, AnswersPage, CastPage } from './Editorial';
 import NotFound from './NotFound';
 import CheatsPage from './CheatsPage';
+import PersonalDashboard from './PersonalDashboard';
 
 function EarlierRecord({ path, entries }) {
  const parts=path.split('/');const slug=path.startsWith('/locations/')&&parts.length>3?parts.slice(2).join('-'):parts.pop();const {data,error,loading}=useApi('/entries/'+encodeURIComponent(slug));
@@ -29,6 +30,7 @@ function EarlierRecord({ path, entries }) {
 function PageBody({ page, entries }) {
  switch(page.type) {
   case 'sitemap': return <DirectoryPage entries={entries}/>;
+  case 'dashboard': return <PersonalDashboard entries={entries}/>;
   case 'cast': return <CastPage entries={entries}/>;
   case 'chapters': return <ChaptersPage entries={entries}/>;
   case 'checklist': return <Checklist entries={entries}/>;

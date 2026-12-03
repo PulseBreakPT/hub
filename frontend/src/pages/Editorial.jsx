@@ -52,7 +52,7 @@ const INFO={
   ['What it is not','Not an official Rockstar service, not a game-save editor and not a live telemetry provider. The region atlas uses an approximate waypoint grid over a decorative screenshot. No press contact or business affiliation is invented.']
  ],
  '/privacy':[
-  ['Your personal workspace','Favorites, notes, waypoints, checklists, rankings, outfits, builds and preferences are stored in localStorage in your browser. They are not sent to the catalogue API. Anyone using the same browser profile can see them. Do not store passwords or sensitive personal information in notes.'],
+  ['Your personal workspace','Favorites, notes, waypoints, checklists, rankings, outfits, builds, recent page history and preferences are stored in localStorage in your browser. They are not sent to the catalogue API. Clear recent page history from My Hub. Anyone using the same browser profile can see them. Do not store passwords or sensitive personal information in notes.'],
   ['Public content and external requests','The browser requests the public catalogue from this site, official editorial stills served by this site, separately attributed external catalogue images and fonts from Google Fonts. Hosting-platform scripts may provide preview diagnostics or analytics. External links open third-party websites with their own privacy policies.'],
   ['Your control','Delete individual notes or pins in their workspace, reset checklist progress, or export a backup. Clearing this website’s browser storage removes local records. Importing a backup replaces the local save after confirmation.']
  ],

@@ -163,6 +163,8 @@ override('/news/rumours',{categories:['rumours']});
 override('/style/hair-and-beauty',{type:'hub'});
 override('/garage/free-cars',{freeOnly:true,layout:'list'});
 override('/cast',{type:'cast',layout:'list'});
+override('/tier-lists',{type:'hub'});
+override('/workspace',{type:'dashboard'});
 for(const p of definitions) { p.group=sectionFor(p); p.presentation=routeProfile(p); }
 export const PAGE_BY_PATH = Object.fromEntries(PAGES.map(p=>[p.path,p]));
 export const CANONICAL_PAGES=PAGES.filter(p=>!REDIRECTS[p.path]);

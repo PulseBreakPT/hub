@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, MapPin, FilePenLine, Check, Copy } from 'lucide-react';
 import { toast } from 'sonner';
 import { useStore } from '../lib/store';
-import { entryPath, CAT_LABEL } from '../lib/api';
+import { entryPath, CAT_LABEL, CAT_ROUTES } from '../lib/api';
 import { recordStill, still, stillProps } from '../lib/images';
 import { CharacterPhoto } from '../components/CharacterMedia';
 import { VehiclePhoto, VehicleStats } from '../components/VehicleMedia';
@@ -75,7 +75,7 @@ function Dossier({ e, entries }) {
  const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);toast.success('Link copied');}catch{toast.error('Copy the link from your address bar.');}};
  return <article className={`dossier sss-dossier ${editorial?'editorial-dossier':''}`} data-testid={`entry-page-${e.slug}`}>
   <div className={`dossier-art ${e.kind==='vehicles'?'vehicle-dossier-photo':e.category==='personagens'?'character-dossier-photo':''}`}>{e.kind==='vehicles'?<VehiclePhoto e={e}/>:e.category==='personagens'?<CharacterPhoto e={e}/>:<img {...stillProps(recordStill(e),"100vw")} alt={still(recordStill(e)).alt}/>}{e.kind!=='vehicles'&&e.category!=='personagens'&&<span>GTA VI SCREENSHOT · ROCKSTAR GAMES</span>}</div>
-  <div className="dossier-content"><Breadcrumb items={[{label:'Home',to:'/'},{label:CAT_LABEL[e.category]||e.category,to:character?'/characters':e.kind==='vehicles'?'/vehicles':'/sitemap'},{label:e.title}]}/>
+  <div className="dossier-content"><Breadcrumb items={[{label:'Home',to:'/'},{label:CAT_LABEL[e.category]||e.category,to:character?'/characters':e.kind==='vehicles'?'/vehicles':e.kind==='weapons'?'/weapons':CAT_ROUTES[e.category]||'/sitemap'},{label:e.title}]}/>
    <div className="dossier-title"><VerifiedTag v={e.verified}/><h1 data-testid="page-title">{e.title}</h1><p>{e.subtitle}</p></div>
    <nav className="sss-dossier-nav" aria-label="Dossier sections"><a href="#dossier-overview">Overview</a><a href="#dossier-facts">Details</a>{(e.kind==='vehicles'&&e.vehicle_source)&&<a href="#dossier-performance">Performance & acquisition</a>}{related.length>0&&<a href="#dossier-related">Related</a>}<a href="#dossier-sources">Sources</a></nav><div className="dossier-columns" id="dossier-overview"><div className="dossier-main">
     {e.retired&&<ContentNotice text="This earlier record has been withdrawn from public listings because its claims were not verified. Your bookmark is preserved; it is not a published game fact."/>}

@@ -10,6 +10,8 @@ import { StoreProvider, useStore } from "./lib/store";
 import { Header, Footer, MobileTabBar } from "./components/Chrome";
 import { SearchOverlay } from "./components/SearchOverlay";
 import Home from "./pages/Home";
+import { canonicalPath } from "./lib/site";
+import { recordVisit } from "./lib/recentVisits";
 import RoutePage from './pages/RoutePage';
 import { Toaster } from './components/ui/sonner';
 
@@ -18,6 +20,7 @@ function AnimatedRoutes() {
   useEffect(() => {
     // A site-wide smooth scroll must not replay all of the previous page
     // when the user jumps between routes. Query-only filters do not scroll.
+    recordVisit(canonicalPath(loc.pathname.replace(/\/$/,'')||'/'));
     if (!window.location.hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [loc.pathname]);
   return (
