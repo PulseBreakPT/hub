@@ -63,8 +63,10 @@ function GangDetails({ entry, entries }) {
   const match=entries.find(x=>x.published&&!x.spoiler&&['vehicles','weapons'].includes(x.kind)&&x.title.trim().toLowerCase()===normalized);
   return match?<Link to={entryPath(match)}>{name}</Link>:name;
  };
+ const card=entry.gang_card_reference;
  const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
  return <>
+  {card&&<section className="dossier-section" data-testid="gang-card-reference"><h2>Original in-game emblem & gang card</h2><p>{card.emblem}. The source screenshot includes the original emblem and an example of the in-game statistics, not your personal save.</p><a className="text-link-row" href={card.url} target="_blank" rel="noreferrer">View original screenshot <ArrowUpRight size={16}/></a><p className="muted">{card.credit} · <a href={card.source} target="_blank" rel="noreferrer">Source article</a></p></section>}
   {entry.gang_reference_map&&<p><a className="text-link-row" href={entry.gang_reference_map} target="_blank" rel="noreferrer">Open the reported compound on GTA Town <MapPin size={16}/></a></p>}
   {loot.length>0&&<section className="dossier-section" data-testid="gang-loot">
    <h2>Operation intelligence</h2>
@@ -80,6 +82,9 @@ function GangDetails({ entry, entries }) {
       {entry.gang_operation_details?.[site]&&<><p>Area: {entry.gang_operation_details[site][0]}</p><p>Reported in-game safe / door: {entry.gang_operation_details[site][1]}</p></>}
       <p>Security: {intel.security||'Not documented'}</p>
       <p>Estimated take: {Number.isFinite(intel.take_min)&&Number.isFinite(intel.take_max)?money(intel.take_min)+' – '+money(intel.take_max)+' GTA$':'Not documented'}</p>
+      {intel.alternate_take&&<p className="muted">Alternate reported take: {money(intel.alternate_take[0])} – {money(intel.alternate_take[1])} GTA$ (<a href="https://allthings.how/gta-6-gangs-list/" target="_blank" rel="noreferrer">map-card report</a>).</p>}
+      {intel.contact&&<p>Reported tip: {intel.contact[0]} · {intel.contact[1]}</p>}
+      {intel.source_coordinates&&<p>Community coordinates: X {intel.source_coordinates[0]} · Y {intel.source_coordinates[1]}</p>}
       {weapon&&<p>Weapon: {resolve(weapon)}</p>}{vehicle&&<p>Standout vehicle: {resolve(vehicle)}</p>}{watch&&<p>Watch: {watch}</p>}
       {!weapon&&!vehicle&&!watch&&<p className="muted">Specific valuables not documented here.</p>}
       {intel.map_url&&<a href={intel.map_url} target="_blank" rel="noreferrer">Open location on community map <ArrowUpRight size={14}/></a>}
