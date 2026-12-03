@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { RadioTracklist } from './RadioPage';
+import VehicleDossier from './VehicleDossier';
 import { ArrowUpRight, MapPin, FilePenLine, Check, Copy } from 'lucide-react';
 import { toast } from 'sonner';
 import { useStore } from '../lib/store';
@@ -160,5 +161,6 @@ function Dossier({ e, entries }) {
  </article>;
 }
 export default function EntryDetail({ entry, entries }) {
- return entry.spoiler?<div className="directory-body"><SpoilerGate><Dossier e={entry} entries={entries}/></SpoilerGate></div>:<Dossier e={entry} entries={entries}/>;
+ const detail=entry.kind==='vehicles'&&!entry.retired?<VehicleDossier key={entry.slug} e={entry} entries={entries}/>:<Dossier e={entry} entries={entries}/>;
+ return entry.spoiler?<div className="directory-body"><SpoilerGate>{detail}</SpoilerGate></div>:detail;
 }
