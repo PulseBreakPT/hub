@@ -219,6 +219,28 @@
    }
   },
   {
+   "slug": "apocalypse-stallion",
+   "name": "Apocalypse Stallion",
+   "url": "https://gtatown.com/garage/vehicles/apocalypse-stallion",
+   "vehicleClass": "Standout: Demolition Derby",
+   "manufacturer": "Classique",
+   "stats": {
+    "speed": 6,
+    "acceleration": 6.4
+   }
+  },
+  {
+   "slug": "applesauce-bobcat",
+   "name": "Applesauce Bobcat",
+   "url": "https://gtatown.com/garage/vehicles/applesauce-bobcat",
+   "vehicleClass": "Standout: Retro",
+   "manufacturer": "Declasse",
+   "stats": {
+    "speed": 3.9,
+    "acceleration": 5.1
+   }
+  },
+  {
    "slug": "ascot-paragon",
    "name": "Ascot Paragon",
    "url": "https://gtatown.com/garage/vehicles/ascot-paragon",
@@ -293,6 +315,29 @@
    "stats": {}
   },
   {
+   "slug": "bareback-cypher",
+   "name": "Bareback Cypher",
+   "url": "https://gtatown.com/garage/vehicles/bareback-cypher",
+   "vehicleClass": "Standout: Street Racer",
+   "manufacturer": "Übermacht",
+   "stats": {
+    "speed": 7.2,
+    "acceleration": 7.8
+   }
+  },
+  {
+   "slug": "battler-picador",
+   "name": "Battler Picador",
+   "url": "https://gtatown.com/garage/vehicles/battler-picador",
+   "type": "car",
+   "vehicleClass": "Standout: Stock Car",
+   "manufacturer": "Declasse",
+   "stats": {
+    "speed": 5.8,
+    "acceleration": 5.5
+   }
+  },
+  {
    "slug": "beach-candy-bobcat",
    "name": "Beach Candy Bobcat",
    "url": "https://gtatown.com/garage/vehicles/beach-candy-bobcat",
@@ -302,6 +347,17 @@
    "stats": {
     "speed": 4.3,
     "acceleration": 4.8
+   }
+  },
+  {
+   "slug": "beast-chino",
+   "name": "Beast Chino",
+   "url": "https://gtatown.com/garage/vehicles/beast-chino",
+   "vehicleClass": "Standout: Retro",
+   "manufacturer": "Dundreary",
+   "stats": {
+    "speed": 4.8,
+    "acceleration": 5.3
    }
   },
   {
@@ -358,6 +414,17 @@
    "stats": {
     "speed": 4.8,
     "acceleration": 5.7
+   }
+  },
+  {
+   "slug": "benefactor-schafter-v12",
+   "name": "Benefactor Schafter V12",
+   "url": "https://gtatown.com/garage/vehicles/benefactor-schafter-v12",
+   "vehicleClass": "Sports Cars",
+   "manufacturer": "Benefactor",
+   "stats": {
+    "speed": 6,
+    "acceleration": 6.6
    }
   },
   {
@@ -502,6 +569,17 @@
    }
   },
   {
+   "slug": "black-widow-emerus",
+   "name": "Black Widow Emerus",
+   "url": "https://gtatown.com/garage/vehicles/black-widow-emerus",
+   "vehicleClass": "Standout: Street Racer",
+   "manufacturer": "Progen",
+   "stats": {
+    "speed": 8.9,
+    "acceleration": 8.6
+   }
+  },
+  {
    "slug": "blade-500",
    "name": "Blade 500",
    "url": "https://gtatown.com/garage/vehicles/blade-500",
@@ -540,6 +618,17 @@
    "stats": {
     "speed": 3.9,
     "acceleration": 6.8
+   }
+  },
+  {
+   "slug": "bloodless-jugular",
+   "name": "Bloodless Jugular",
+   "url": "https://gtatown.com/garage/vehicles/bloodless-jugular",
+   "vehicleClass": "Standout: Street Racer",
+   "manufacturer": "Ocelot",
+   "stats": {
+    "speed": 7.4,
+    "acceleration": 8.2
    }
   },
   {
@@ -672,6 +761,17 @@
    "stats": {
     "speed": 2.1,
     "acceleration": 3.6
+   }
+  },
+  {
+   "slug": "bravado-banshee",
+   "name": "Bravado Banshee",
+   "url": "https://gtatown.com/garage/vehicles/bravado-banshee",
+   "vehicleClass": "Sports Cars",
+   "manufacturer": "Bravado",
+   "stats": {
+    "speed": 6,
+    "acceleration": 6.3
    }
   },
   {
@@ -1035,6 +1135,18 @@
    }
   },
   {
+   "slug": "burning-cypher",
+   "name": "Burning Cypher",
+   "url": "https://gtatown.com/garage/vehicles/burning-cypher",
+   "type": "car",
+   "vehicleClass": "Standout: Stock Car",
+   "manufacturer": "Übermacht",
+   "stats": {
+    "speed": 8,
+    "acceleration": 8.3
+   }
+  },
+  {
    "slug": "burnished-alvino",
    "name": "Burnished Alvino",
    "url": "https://gtatown.com/garage/vehicles/burnished-alvino",
@@ -1247,6 +1359,17 @@
    "stats": {}
   },
   {
+   "slug": "chameleon-elegy",
+   "name": "Chameleon Elegy",
+   "url": "https://gtatown.com/garage/vehicles/chameleon-elegy",
+   "vehicleClass": "Standout: Street Racer",
+   "manufacturer": "Annis",
+   "stats": {
+    "speed": 6.9,
+    "acceleration": 7.8
+   }
+  },
+  {
    "slug": "charred-toros",
    "name": "Charred Toros",
    "url": "https://gtatown.com/garage/vehicles/charred-toros",
@@ -1315,6 +1438,17 @@
    "stats": {}
   },
   {
+   "slug": "class-act-comet",
+   "name": "Class Act Comet",
+   "url": "https://gtatown.com/garage/vehicles/class-act-comet",
+   "vehicleClass": "Standout: Retro",
+   "manufacturer": "Pfister",
+   "stats": {
+    "speed": 8.5,
+    "acceleration": 8.4
+   }
+  },
+  {
    "slug": "classique-stallion-68",
    "name": "'68 Classique Stallion",
    "url": "https://gtatown.com/garage/vehicles/classique-stallion-68",
@@ -1366,6 +1500,17 @@
    "stats": {
     "speed": 4.5,
     "acceleration": 4.6
+   }
+  },
+  {
+   "slug": "cousin-carlos-akane",
+   "name": "Cousin Carlo's Akane",
+   "url": "https://gtatown.com/garage/vehicles/cousin-carlos-akane",
+   "vehicleClass": "Standout: Topper",
+   "manufacturer": "Declasse",
+   "stats": {
+    "speed": 4.3,
+    "acceleration": 5
    }
   },
   {
@@ -1723,6 +1868,18 @@
    "stats": {}
   },
   {
+   "slug": "devils-rope-gauntlet",
+   "name": "Devil's Rope Gauntlet",
+   "url": "https://gtatown.com/garage/vehicles/devils-rope-gauntlet",
+   "type": "car",
+   "vehicleClass": "Standout: Ripped & Shredded",
+   "manufacturer": "Bravado",
+   "stats": {
+    "speed": 8.3,
+    "acceleration": 8.3
+   }
+  },
+  {
    "slug": "diamond-jubilee",
    "name": "Diamond Jubilee",
    "url": "https://gtatown.com/garage/vehicles/diamond-jubilee",
@@ -1950,6 +2107,61 @@
    "stats": {}
   },
   {
+   "slug": "drifter-elegy",
+   "name": "Drifter Elegy",
+   "url": "https://gtatown.com/garage/vehicles/drifter-elegy",
+   "vehicleClass": "Standout: Street Racer",
+   "manufacturer": "Annis",
+   "stats": {
+    "speed": 7.1,
+    "acceleration": 7
+   }
+  },
+  {
+   "slug": "driveshaft-banshee",
+   "name": "DriveShaft Banshee",
+   "url": "https://gtatown.com/garage/vehicles/driveshaft-banshee",
+   "vehicleClass": "Standout: DriveShaft Famous",
+   "manufacturer": "Bravado",
+   "stats": {
+    "speed": 7.3,
+    "acceleration": 7.4
+   }
+  },
+  {
+   "slug": "driveshaft-devanity",
+   "name": "DriveShaft Devanity",
+   "url": "https://gtatown.com/garage/vehicles/driveshaft-devanity",
+   "vehicleClass": "Standout: DriveShaft Famous",
+   "manufacturer": "Albany",
+   "stats": {
+    "speed": 5.1,
+    "acceleration": 5.3
+   }
+  },
+  {
+   "slug": "driveshaft-gauntlet",
+   "name": "DriveShaft Gauntlet",
+   "url": "https://gtatown.com/garage/vehicles/driveshaft-gauntlet",
+   "vehicleClass": "Standout: DriveShaft Famous",
+   "manufacturer": "Bravado",
+   "stats": {
+    "speed": 6.3,
+    "acceleration": 6.3
+   }
+  },
+  {
+   "slug": "driveshaft-hustler",
+   "name": "DriveShaft Hustler",
+   "url": "https://gtatown.com/garage/vehicles/driveshaft-hustler",
+   "vehicleClass": "Standout: DriveShaft Famous",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 4,
+    "acceleration": 5.7
+   }
+  },
+  {
    "slug": "driveshaft-journey",
    "name": "DriveShaft Journey",
    "url": "https://gtatown.com/garage/vehicles/driveshaft-journey",
@@ -1959,6 +2171,17 @@
    "stats": {
     "speed": 2.4,
     "acceleration": 1.8
+   }
+  },
+  {
+   "slug": "driveshaft-marshall",
+   "name": "DriveShaft Marshall",
+   "url": "https://gtatown.com/garage/vehicles/driveshaft-marshall",
+   "vehicleClass": "Standout: DriveShaft Famous",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 3.5,
+    "acceleration": 4.3
    }
   },
   {
@@ -2053,6 +2276,18 @@
    }
   },
   {
+   "slug": "emancipator-stallion",
+   "name": "Emancipator Stallion",
+   "url": "https://gtatown.com/garage/vehicles/emancipator-stallion",
+   "type": "car",
+   "vehicleClass": "Standout: Ripped & Shredded",
+   "manufacturer": "Classique",
+   "stats": {
+    "speed": 6.3,
+    "acceleration": 6.4
+   }
+  },
+  {
    "slug": "emerald-zombie-bobber",
    "name": "Emerald Zombie Bobber",
    "url": "https://gtatown.com/garage/vehicles/emerald-zombie-bobber",
@@ -2077,6 +2312,17 @@
    }
   },
   {
+   "slug": "emperor-sultan",
+   "name": "Emperor Sultan",
+   "url": "https://gtatown.com/garage/vehicles/emperor-sultan",
+   "vehicleClass": "Sports Cars",
+   "manufacturer": "Emperor",
+   "stats": {
+    "speed": 4.9,
+    "acceleration": 6.1
+   }
+  },
+  {
    "slug": "emperor-vectre",
    "name": "Emperor Vectre",
    "url": "https://gtatown.com/garage/vehicles/emperor-vectre",
@@ -2085,6 +2331,17 @@
    "stats": {
     "speed": 5.6,
     "acceleration": 6.5
+   }
+  },
+  {
+   "slug": "endurance-mamba-gt",
+   "name": "Endurance Mamba GT",
+   "url": "https://gtatown.com/garage/vehicles/endurance-mamba-gt",
+   "vehicleClass": "Standout: Retro",
+   "manufacturer": "Declasse",
+   "stats": {
+    "speed": 7.8,
+    "acceleration": 7.7
    }
   },
   {
@@ -2223,6 +2480,17 @@
    }
   },
   {
+   "slug": "fruit-outlet-walton",
+   "name": "Fruit Outlet Walton",
+   "url": "https://gtatown.com/garage/vehicles/fruit-outlet-walton",
+   "vehicleClass": "Standout: Topper",
+   "manufacturer": "Declasse",
+   "stats": {
+    "speed": 3.8,
+    "acceleration": 3.8
+   }
+  },
+  {
    "slug": "gallivanter-baller",
    "name": "Gallivanter Baller",
    "url": "https://gtatown.com/garage/vehicles/gallivanter-baller",
@@ -2264,6 +2532,17 @@
    "stats": {
     "speed": 7.7,
     "acceleration": 8
+   }
+  },
+  {
+   "slug": "getaway-grouse",
+   "name": "Getaway Grouse",
+   "url": "https://gtatown.com/garage/vehicles/getaway-grouse",
+   "vehicleClass": "Standout: Demolition Derby",
+   "manufacturer": "Willard",
+   "stats": {
+    "speed": 4.9,
+    "acceleration": 5.3
    }
   },
   {
@@ -2374,6 +2653,17 @@
    }
   },
   {
+   "slug": "gradys-slamvan",
+   "name": "Grady's Slamvan",
+   "url": "https://gtatown.com/garage/vehicles/gradys-slamvan",
+   "vehicleClass": "Standout: Retro",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 3.3,
+    "acceleration": 3.4
+   }
+  },
+  {
    "slug": "granforma-zorrusso",
    "name": "Granforma Zorrusso",
    "url": "https://gtatown.com/garage/vehicles/granforma-zorrusso",
@@ -2382,6 +2672,28 @@
    "stats": {
     "speed": 7.5,
     "acceleration": 7.8
+   }
+  },
+  {
+   "slug": "gravekeeper-walton",
+   "name": "Gravekeeper Walton",
+   "url": "https://gtatown.com/garage/vehicles/gravekeeper-walton",
+   "vehicleClass": "Standout: Demolition Derby",
+   "manufacturer": "Declasse",
+   "stats": {
+    "speed": 4.6,
+    "acceleration": 4.4
+   }
+  },
+  {
+   "slug": "grotti-carbonizzare",
+   "name": "Grotti Carbonizzare",
+   "url": "https://gtatown.com/garage/vehicles/grotti-carbonizzare",
+   "vehicleClass": "Sports Cars",
+   "manufacturer": "Grotti",
+   "stats": {
+    "speed": 6.3,
+    "acceleration": 7.1
    }
   },
   {
@@ -2508,6 +2820,17 @@
    }
   },
   {
+   "slug": "holdout-sungrazer",
+   "name": "Holdout Sungrazer",
+   "url": "https://gtatown.com/garage/vehicles/holdout-sungrazer",
+   "vehicleClass": "Standout: Retro",
+   "manufacturer": "Sirius",
+   "stats": {
+    "speed": 3.8,
+    "acceleration": 3.8
+   }
+  },
+  {
    "slug": "honeycomb-emerus",
    "name": "Honeycomb Emerus",
    "url": "https://gtatown.com/garage/vehicles/honeycomb-emerus",
@@ -2516,6 +2839,17 @@
    "stats": {
     "speed": 8.9,
     "acceleration": 8.6
+   }
+  },
+  {
+   "slug": "hornet-growler",
+   "name": "Hornet Growler",
+   "url": "https://gtatown.com/garage/vehicles/hornet-growler",
+   "vehicleClass": "Standout: Street Racer",
+   "manufacturer": "Pfister",
+   "stats": {
+    "speed": 6.6,
+    "acceleration": 7.6
    }
   },
   {
@@ -2702,6 +3036,17 @@
    "stats": {}
   },
   {
+   "slug": "invetero-coquette",
+   "name": "Invetero Coquette",
+   "url": "https://gtatown.com/garage/vehicles/invetero-coquette",
+   "vehicleClass": "Sports Cars",
+   "manufacturer": "Invetero",
+   "stats": {
+    "speed": 6.1,
+    "acceleration": 6.8
+   }
+  },
+  {
    "slug": "invetero-coquette-64",
    "name": "'64 Invetero Coquette",
    "url": "https://gtatown.com/garage/vehicles/invetero-coquette-64",
@@ -2711,6 +3056,17 @@
    "stats": {
     "speed": 5.9,
     "acceleration": 5.7
+   }
+  },
+  {
+   "slug": "invetero-coquette-d10",
+   "name": "Invetero Coquette D10",
+   "url": "https://gtatown.com/garage/vehicles/invetero-coquette-d10",
+   "vehicleClass": "Sports Cars",
+   "manufacturer": "Invetero",
+   "stats": {
+    "speed": 7,
+    "acceleration": 7.5
    }
   },
   {
@@ -2882,6 +3238,17 @@
    }
   },
   {
+   "slug": "kinetic-dominator",
+   "name": "Kinetic Dominator",
+   "url": "https://gtatown.com/garage/vehicles/kinetic-dominator",
+   "vehicleClass": "Standout: Street Racer",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 6.4,
+    "acceleration": 7
+   }
+  },
+  {
    "slug": "king-of-swing-youga",
    "name": "King of Swing Youga",
    "url": "https://gtatown.com/garage/vehicles/king-of-swing-youga",
@@ -2918,6 +3285,17 @@
    "vehicleClass": "Standout: Law & Order",
    "manufacturer": "Buckingham",
    "stats": {}
+  },
+  {
+   "slug": "lagoon-schafter",
+   "name": "Lagoon Schafter",
+   "url": "https://gtatown.com/garage/vehicles/lagoon-schafter",
+   "vehicleClass": "Standout: Street Racer",
+   "manufacturer": "Benefactor",
+   "stats": {
+    "speed": 7.6,
+    "acceleration": 7.5
+   }
   },
   {
    "slug": "lapwing-300-h",
@@ -2994,6 +3372,17 @@
    "stats": {
     "speed": 8.2,
     "acceleration": 8.4
+   }
+  },
+  {
+   "slug": "love-buggy-outlaw",
+   "name": "Love Buggy Outlaw",
+   "url": "https://gtatown.com/garage/vehicles/love-buggy-outlaw",
+   "vehicleClass": "Standout: Mudder",
+   "manufacturer": "Mer-Can",
+   "stats": {
+    "speed": 3.4,
+    "acceleration": 5.8
    }
   },
   {
@@ -3284,6 +3673,17 @@
    "stats": {}
   },
   {
+   "slug": "mojito-tempesta",
+   "name": "Mojito Tempesta",
+   "url": "https://gtatown.com/garage/vehicles/mojito-tempesta",
+   "vehicleClass": "Standout: Street Racer",
+   "manufacturer": "Pegassi",
+   "stats": {
+    "speed": 8.2,
+    "acceleration": 8.6
+   }
+  },
+  {
    "slug": "monarch-avarus",
    "name": "Monarch Avarus",
    "url": "https://gtatown.com/garage/vehicles/monarch-avarus",
@@ -3315,6 +3715,17 @@
    "vehicleClass": "Standout: Ultra-Luxe",
    "manufacturer": "Calder",
    "stats": {}
+  },
+  {
+   "slug": "moses-sultan",
+   "name": "Moses' Sultan",
+   "url": "https://gtatown.com/garage/vehicles/moses-sultan",
+   "vehicleClass": "Standout: Street Racer",
+   "manufacturer": "Emperor",
+   "stats": {
+    "speed": 4.9,
+    "acceleration": 6.1
+   }
   },
   {
    "slug": "mountain-yosemite",
@@ -3366,6 +3777,17 @@
    "stats": {
     "speed": 3.6,
     "acceleration": 6
+   }
+  },
+  {
+   "slug": "mud-crasher-rancher",
+   "name": "Mud Crasher Rancher",
+   "url": "https://gtatown.com/garage/vehicles/mud-crasher-rancher",
+   "vehicleClass": "Standout: Mudder",
+   "manufacturer": "Declasse",
+   "stats": {
+    "speed": 3,
+    "acceleration": 3.1
    }
   },
   {
@@ -3478,6 +3900,17 @@
    "stats": {}
   },
   {
+   "slug": "nightlight-schafter",
+   "name": "Nightlight Schafter",
+   "url": "https://gtatown.com/garage/vehicles/nightlight-schafter",
+   "vehicleClass": "Standout: Street Racer",
+   "manufacturer": "Benefactor",
+   "stats": {
+    "speed": 7.2,
+    "acceleration": 7.5
+   }
+  },
+  {
    "slug": "nugget-boomazoom",
    "name": "Nugget Boomazoom",
    "url": "https://gtatown.com/garage/vehicles/nugget-boomazoom",
@@ -3575,6 +4008,17 @@
    "stats": {
     "speed": 2.4,
     "acceleration": 1.8
+   }
+  },
+  {
+   "slug": "oubliette-coquette",
+   "name": "Oubliette Coquette",
+   "url": "https://gtatown.com/garage/vehicles/oubliette-coquette",
+   "vehicleClass": "Standout: Retro",
+   "manufacturer": "Invetero",
+   "stats": {
+    "speed": 6.5,
+    "acceleration": 6.3
    }
   },
   {
@@ -3716,6 +4160,39 @@
    }
   },
   {
+   "slug": "pfister-comet-s2",
+   "name": "Pfister Comet S2",
+   "url": "https://gtatown.com/garage/vehicles/pfister-comet-s2",
+   "vehicleClass": "Sports Cars",
+   "manufacturer": "Pfister",
+   "stats": {
+    "speed": 7.7,
+    "acceleration": 8
+   }
+  },
+  {
+   "slug": "pfister-growler",
+   "name": "Pfister Growler",
+   "url": "https://gtatown.com/garage/vehicles/pfister-growler",
+   "vehicleClass": "Sports Cars",
+   "manufacturer": "Pfister",
+   "stats": {
+    "speed": 5.5,
+    "acceleration": 6.3
+   }
+  },
+  {
+   "slug": "pfister-neon",
+   "name": "Pfister Neon",
+   "url": "https://gtatown.com/garage/vehicles/pfister-neon",
+   "vehicleClass": "Sports Cars",
+   "manufacturer": "Pfister",
+   "stats": {
+    "speed": 7.1,
+    "acceleration": 7.4
+   }
+  },
+  {
    "slug": "pharaoh-sanchez",
    "name": "Pharaoh Sanchez",
    "url": "https://gtatown.com/garage/vehicles/pharaoh-sanchez",
@@ -3781,6 +4258,17 @@
    "stats": {
     "speed": 5.1,
     "acceleration": 6.2
+   }
+  },
+  {
+   "slug": "pixel-elegy",
+   "name": "Pixel Elegy",
+   "url": "https://gtatown.com/garage/vehicles/pixel-elegy",
+   "vehicleClass": "Standout: Street Racer",
+   "manufacturer": "Annis",
+   "stats": {
+    "speed": 7.3,
+    "acceleration": 8.5
    }
   },
   {
@@ -3938,6 +4426,17 @@
    }
   },
   {
+   "slug": "rauls-coquette-classic",
+   "name": "Raul's Coquette Classic",
+   "url": "https://gtatown.com/garage/vehicles/rauls-coquette-classic",
+   "vehicleClass": "Standout: Retro",
+   "manufacturer": "Invetero",
+   "stats": {
+    "speed": 5.9,
+    "acceleration": 5.8
+   }
+  },
+  {
    "slug": "rauls-tempesta",
    "name": "Raul's Tempesta",
    "url": "https://gtatown.com/garage/vehicles/rauls-tempesta",
@@ -3946,6 +4445,17 @@
    "stats": {
     "speed": 8.1,
     "acceleration": 8.5
+   }
+  },
+  {
+   "slug": "red-apple-orchard-rancher",
+   "name": "Red Apple Orchard Rancher",
+   "url": "https://gtatown.com/garage/vehicles/red-apple-orchard-rancher",
+   "vehicleClass": "Standout: Topper",
+   "manufacturer": "Declasse",
+   "stats": {
+    "speed": 3.5,
+    "acceleration": 3.6
    }
   },
   {
@@ -3971,6 +4481,17 @@
    }
   },
   {
+   "slug": "revival-kit-car",
+   "name": "Revival Kit Car",
+   "url": "https://gtatown.com/garage/vehicles/revival-kit-car",
+   "vehicleClass": "Standout: Retro",
+   "manufacturer": "Reynolds",
+   "stats": {
+    "speed": 7,
+    "acceleration": 7.4
+   }
+  },
+  {
    "slug": "revolutionary-azure",
    "name": "Revolutionary Azure",
    "url": "https://gtatown.com/garage/vehicles/revolutionary-azure",
@@ -3978,6 +4499,17 @@
    "vehicleClass": "Standout: Patriot",
    "manufacturer": "Seashark",
    "stats": {}
+  },
+  {
+   "slug": "reynolds-kit-car",
+   "name": "Reynolds Kit Car",
+   "url": "https://gtatown.com/garage/vehicles/reynolds-kit-car",
+   "vehicleClass": "Sports Cars",
+   "manufacturer": "Reynolds",
+   "stats": {
+    "speed": 6,
+    "acceleration": 6.5
+   }
   },
   {
    "slug": "rocket-slamvan",
@@ -4059,6 +4591,17 @@
    "stats": {}
   },
   {
+   "slug": "sals-chino",
+   "name": "Sal's Chino",
+   "url": "https://gtatown.com/garage/vehicles/sals-chino",
+   "vehicleClass": "Standout: Retro",
+   "manufacturer": "Dundreary",
+   "stats": {
+    "speed": 6,
+    "acceleration": 6.6
+   }
+  },
+  {
    "slug": "sandblasted-cliffhanger",
    "name": "Sandblasted Cliffhanger",
    "url": "https://gtatown.com/garage/vehicles/sandblasted-cliffhanger",
@@ -4106,6 +4649,17 @@
    }
   },
   {
+   "slug": "searing-zombie-bobber",
+   "name": "Searing Zombie Bobber",
+   "url": "https://gtatown.com/garage/vehicles/searing-zombie-bobber",
+   "vehicleClass": "Standout: Chopper",
+   "manufacturer": "Western",
+   "stats": {
+    "speed": 5.6,
+    "acceleration": 6.3
+   }
+  },
+  {
    "slug": "seashark-azure",
    "name": "Seashark Azure",
    "url": "https://gtatown.com/garage/vehicles/seashark-azure",
@@ -4141,6 +4695,18 @@
    "stats": {
     "speed": 0.3,
     "acceleration": 0.1
+   }
+  },
+  {
+   "slug": "seaspray-emerus",
+   "name": "Seaspray Emerus",
+   "url": "https://gtatown.com/garage/vehicles/seaspray-emerus",
+   "type": "car",
+   "vehicleClass": "Standout: Stock Car",
+   "manufacturer": "Progen",
+   "stats": {
+    "speed": 8.9,
+    "acceleration": 8.6
    }
   },
   {
@@ -4183,6 +4749,17 @@
    "vehicleClass": "Watercraft",
    "manufacturer": "Shitzu",
    "stats": {}
+  },
+  {
+   "slug": "shrimp-and-save-shifter",
+   "name": "Shrimp and Save Shifter",
+   "url": "https://gtatown.com/garage/vehicles/shrimp-and-save-shifter",
+   "vehicleClass": "Standout: Topper",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 3.6,
+    "acceleration": 4.2
+   }
   },
   {
    "slug": "silver-bullet-mallard",
@@ -4251,6 +4828,17 @@
    }
   },
   {
+   "slug": "smush-ganado",
+   "name": "Smush! Ganado",
+   "url": "https://gtatown.com/garage/vehicles/smush-ganado",
+   "vehicleClass": "Standout: Topper",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 4.7,
+    "acceleration": 5.3
+   }
+  },
+  {
    "slug": "spec-ops-boomazoom",
    "name": "Spec Ops Boomazoom",
    "url": "https://gtatown.com/garage/vehicles/spec-ops-boomazoom",
@@ -4282,6 +4870,17 @@
    }
   },
   {
+   "slug": "spiderweb-coquette",
+   "name": "Spiderweb Coquette",
+   "url": "https://gtatown.com/garage/vehicles/spiderweb-coquette",
+   "vehicleClass": "Standout: Retro",
+   "manufacturer": "Invetero",
+   "stats": {
+    "speed": 6.8,
+    "acceleration": 6.6
+   }
+  },
+  {
    "slug": "splattered-vitello",
    "name": "Splattered Vitello",
    "url": "https://gtatown.com/garage/vehicles/splattered-vitello",
@@ -4293,12 +4892,35 @@
    }
   },
   {
+   "slug": "springtime-sungrazer",
+   "name": "Springtime Sungrazer",
+   "url": "https://gtatown.com/garage/vehicles/springtime-sungrazer",
+   "vehicleClass": "Standout: Retro",
+   "manufacturer": "Sirius",
+   "stats": {
+    "speed": 4.7,
+    "acceleration": 5.2
+   }
+  },
+  {
    "slug": "stanley-furrow-tc-2350",
    "name": "Stanley Furrow TC 2350",
    "url": "https://gtatown.com/garage/vehicles/stanley-furrow-tc-2350",
    "vehicleClass": "Industrial Vehicles",
    "manufacturer": "Stanley",
    "stats": {}
+  },
+  {
+   "slug": "status-rsx",
+   "name": "Status RSX",
+   "url": "https://gtatown.com/garage/vehicles/status-rsx",
+   "type": "car",
+   "vehicleClass": "Standout: Stock Car",
+   "manufacturer": "Grotti",
+   "stats": {
+    "speed": 8.7,
+    "acceleration": 8.7
+   }
   },
   {
    "slug": "stolen-valor-300-h",
@@ -4317,6 +4939,17 @@
    "vehicleClass": "Standout: Fine Art",
    "manufacturer": "Shitzu",
    "stats": {}
+  },
+  {
+   "slug": "sunset-sanchez",
+   "name": "Sunset Sanchez",
+   "url": "https://gtatown.com/garage/vehicles/sunset-sanchez",
+   "vehicleClass": "Standout: Mudder",
+   "manufacturer": "Maibatsu",
+   "stats": {
+    "speed": 3.9,
+    "acceleration": 5.9
+   }
   },
   {
    "slug": "survivor-riata",
@@ -4430,6 +5063,17 @@
    }
   },
   {
+   "slug": "thirsty-grouse",
+   "name": "Thirsty Grouse",
+   "url": "https://gtatown.com/garage/vehicles/thirsty-grouse",
+   "vehicleClass": "Standout: Demolition Derby",
+   "manufacturer": "Willard",
+   "stats": {
+    "speed": 4.6,
+    "acceleration": 4.6
+   }
+  },
+  {
    "slug": "tormentor-street-blazer",
    "name": "Tormentor Street Blazer",
    "url": "https://gtatown.com/garage/vehicles/tormentor-street-blazer",
@@ -4439,6 +5083,17 @@
    "stats": {
     "speed": 2.8,
     "acceleration": 5.4
+   }
+  },
+  {
+   "slug": "trash-rebel",
+   "name": "Trash Rebel",
+   "url": "https://gtatown.com/garage/vehicles/trash-rebel",
+   "vehicleClass": "Standout: Demolition Derby",
+   "manufacturer": "Karin",
+   "stats": {
+    "speed": 4.9,
+    "acceleration": 5.3
    }
   },
   {
@@ -4508,6 +5163,17 @@
    }
   },
   {
+   "slug": "tsunami-zorrusso",
+   "name": "Tsunami Zorrusso",
+   "url": "https://gtatown.com/garage/vehicles/tsunami-zorrusso",
+   "vehicleClass": "Standout: Street Racer",
+   "manufacturer": "Granforma",
+   "stats": {
+    "speed": 8.3,
+    "acceleration": 8.6
+   }
+  },
+  {
    "slug": "tuff-bmx",
    "name": "Tuff BMX",
    "url": "https://gtatown.com/garage/vehicles/tuff-bmx",
@@ -4525,6 +5191,17 @@
    "stats": {
     "speed": 5.9,
     "acceleration": 6.4
+   }
+  },
+  {
+   "slug": "twinstripe-vigero",
+   "name": "Twinstripe Vigero",
+   "url": "https://gtatown.com/garage/vehicles/twinstripe-vigero",
+   "vehicleClass": "Standout: Street Racer",
+   "manufacturer": "Declasse",
+   "stats": {
+    "speed": 7.1,
+    "acceleration": 7.1
    }
   },
   {
@@ -4951,6 +5628,39 @@
    }
   },
   {
+   "slug": "venomous-marshall",
+   "name": "Venomous Marshall",
+   "url": "https://gtatown.com/garage/vehicles/venomous-marshall",
+   "vehicleClass": "Standout: Mudder",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 3.3,
+    "acceleration": 4.1
+   }
+  },
+  {
+   "slug": "venturas-blvd-elegy",
+   "name": "Venturas BLVD Elegy",
+   "url": "https://gtatown.com/garage/vehicles/venturas-blvd-elegy",
+   "vehicleClass": "Standout: Street Racer",
+   "manufacturer": "Annis",
+   "stats": {
+    "speed": 7.6,
+    "acceleration": 8.6
+   }
+  },
+  {
+   "slug": "vice-vinyl-coquette",
+   "name": "Vice Vinyl Coquette",
+   "url": "https://gtatown.com/garage/vehicles/vice-vinyl-coquette",
+   "vehicleClass": "Standout: Street Racer",
+   "manufacturer": "Invetero",
+   "stats": {
+    "speed": 8.2,
+    "acceleration": 8.1
+   }
+  },
+  {
    "slug": "walter-cruiser",
    "name": "Walter Cruiser",
    "url": "https://gtatown.com/garage/vehicles/walter-cruiser",
@@ -5130,6 +5840,28 @@
    "stats": {
     "speed": 2.4,
     "acceleration": 1.6
+   }
+  },
+  {
+   "slug": "wymans-dominator-buggy-67",
+   "name": "Wyman's '67 Dominator Buggy",
+   "url": "https://gtatown.com/garage/vehicles/wymans-dominator-buggy-67",
+   "vehicleClass": "Standout: Mudder",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 4.9,
+    "acceleration": 6
+   }
+  },
+  {
+   "slug": "yagos-elegy",
+   "name": "Yago's Elegy",
+   "url": "https://gtatown.com/garage/vehicles/yagos-elegy",
+   "vehicleClass": "Standout: Street Racer",
+   "manufacturer": "Annis",
+   "stats": {
+    "speed": 7.4,
+    "acceleration": 8.4
    }
   },
   {
