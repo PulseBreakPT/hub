@@ -41,3 +41,11 @@ for (const [file, component] of [['../src/pages/Home.jsx','BlurText'],['../src/p
 
 // Ensure the requested component set is available without a second UI runtime.
 for (const name of ["accordion","alert","alert-dialog","aspect-ratio","attachment","avatar","badge","breadcrumb","bubble","button","button-group","calendar","card","carousel","chart","checkbox","code-block","collapsible","combobox","command","context-menu","data-table","date-picker","dialog","direction","drawer","dropdown-menu","empty","field","hover-card","input","input-group","input-otp","item","kbd","label","marker","menubar","message","message-scroller","native-select","navigation-menu","pagination","popover","progress","questionnaire","radio-group","resizable","scroll-area","select","separator","sheet","sidebar","skeleton","slider","spinner","switch","table","tabs","textarea","toast","toggle","toggle-group","tooltip","trace","typography"]) assert.ok(read('../src/components/ui/'+name+'.jsx').length>0,'Missing UI component '+name);
+
+// React Bits adapters are connected, bounded and opt out via OS and site motion settings.
+const rbMotion=read('../src/cinemaMotion.css');
+for(const effect of ['rb-menu-in','rb-sheen','rb-title-in','rb-dossier-art','rb-animated-list']) assert.ok(rbMotion.includes(effect),'Missing motion effect '+effect);
+assert.ok(rbMotion.includes('prefers-reduced-motion:reduce'));
+assert.ok(read('../src/pages/Home.jsx').includes('<DecryptedText'));
+assert.ok(read('../src/components/Chrome.jsx').includes('rb-staggered-menu'));
+assert.ok(read('../src/components/premium/surfaceMotion.js').includes('cancelAnimationFrame'));
