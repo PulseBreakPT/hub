@@ -65,3 +65,11 @@
 .sss-format-gallery .media-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:1000px){.sss-format-gallery .media-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:767px){.sss-personal .sss-dashboard-grid,.sss-format-gallery .media-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sss-dashboard-grid .saved-record{padding:15px}}
+
+/* In-card documented specifications, visible in grid and list modes. */
+.card-attributes{display:grid;gap:6px;margin:12px 0;min-width:0;font-size:11px;line-height:1.4}
+.card-attribute{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px 7px;align-items:baseline;padding:5px 0;border-bottom:1px solid #ffffff15}
+.card-attribute dt{color:var(--lav);overflow-wrap:anywhere}.card-attribute dd{margin:0;text-align:right;color:var(--cream);font-weight:600;overflow-wrap:anywhere;white-space:normal}
+.card-attribute-track{grid-column:1/-1;display:block;height:4px;border-radius:4px;background:#ffffff20;overflow:hidden}.card-attribute-track i{display:block;height:100%;border-radius:inherit;background:var(--pink)}
+.sss-card:has(.card-attributes) .directory-card-copy{min-width:0;overflow:visible}.sss-card:has(.card-attributes){height:auto;min-width:0}
+@media(max-width:767px){.card-attributes{font-size:10px;gap:4px}.card-attribute{gap:3px 4px}.card-attribute:not(.card-attribute-rating){grid-template-columns:minmax(0,1fr)}.card-attribute:not(.card-attribute-rating) dd{text-align:left}}
