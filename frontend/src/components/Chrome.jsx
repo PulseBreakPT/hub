@@ -47,7 +47,7 @@ export function Header({ onSearch }) {
     <>
       <header className={`site-header ${scrolled ? "is-scrolled" : ""}`} data-testid="site-header">
         <div className="header-inner">
-          <Link to="/" className="hub-home-link" aria-label="Home" data-testid="logo-link"><span className="hub-home-dot" aria-hidden="true" />Home</Link>
+          <Link to="/" aria-label="Home" data-testid="logo-link"><span className="brand-lockup"><span className="brand-monogram" aria-hidden="true">VI</span></span></Link>
           <nav className="desktop-nav" aria-label="Main navigation">
             {QUICK_NAV.map((n) => <NavLink key={n.to} to={n.to} className={({ isActive }) => isActive ? "active" : ""} data-testid={`nav-${n.to.slice(1)}`}>{n.label}</NavLink>)}
           </nav>
