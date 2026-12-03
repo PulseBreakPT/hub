@@ -3,8 +3,8 @@ import ReactDOM from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "@/index.css";
 import App from "@/App";
-// Load the shared visual contract after all feature styles.
-import "@/hudPalette.css";
+// Shared navigation is loaded after route styles.
+import "@/components/unifiedNavigation.css";
 
 const queryClient = new QueryClient({
   defaultOptions: {

@@ -17,7 +17,7 @@ export function VehicleStats({e, compact=false, hidden=false}) {
   {VEHICLE_METRICS.map(label=>{
    const n=e.stats?.[label+' rating / 10'];
    const valid=typeof n==='number'&&Number.isFinite(n)&&n>=0&&n<=10;
-   return <div className="vehicle-rating-row" data-hud-metric={label.toLowerCase()} key={label}>
+   return <div className="vehicle-rating-row" key={label}>
     <span className="vehicle-rating-label">{label}</span>
     <div className={`vehicle-rating-track ${valid?'':'unknown'}`} {...(valid?{role:'meter','aria-label':label,'aria-valuemin':0,'aria-valuemax':10,'aria-valuenow':n}:{'aria-hidden':true})}>{valid&&<i style={{width:`${n*10}%`}}/>}</div>
     <span className="vehicle-rating-number" title={valid?`${n} out of 10`:'Not documented'}>{valid?n.toFixed(1):'—'}</span>

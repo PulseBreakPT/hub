@@ -6,7 +6,6 @@ import { img } from '../lib/images';
 import { CharacterPhoto } from './CharacterMedia';
 import { useStore } from '../lib/store';
 import { VehiclePhoto } from './VehicleMedia';
-import { hudTone, recordHudTone } from '../lib/hudPalette.mjs';
 import { uniqueRecords } from '../lib/routeProfiles.mjs';
 import { CANONICAL_PAGES, PAGE_BY_PATH, pageLabel, pathId } from '../lib/site';
 import { SafeTitle } from './Directory';
@@ -22,8 +21,8 @@ export function useSearch(q) {
  const pages=q.trim().length<2?[]:CANONICAL_PAGES.filter(p=>`${p.title} ${p.path} ${p.description}`.toLowerCase().includes(q.trim().toLowerCase()));
  return {res,pages,loading,error};
 }
-export const ResultRow = ({ e, onClick, scope='search' }) => {const st=useStore();const hidden=e.spoiler&&!st.spoilers;return <Link data-hud-tone={hidden?"neutral":recordHudTone(e,entryPath(e))} to={entryPath(e)} onClick={onClick} className="search-result-row" data-testid={`${scope}-result-${e.slug}`}>{e.kind==='vehicles'?<VehiclePhoto e={e} hidden={hidden} compact/>:e.category==='personagens'?<CharacterPhoto e={e} hidden={hidden}/>:hidden?<span aria-hidden="true"/>:<img src={img(e.image)} alt=""/>}<div><small>{CAT_LABEL[e.category]||e.category}</small><strong><SafeTitle e={e}/></strong><span>{hidden?'Spoiler-protected record':e.subtitle}</span></div><ArrowUpRight size={18}/></Link>;};
-export const PageResult = ({ p, onClick, scope='search' }) => <Link data-hud-tone={hudTone(p.path,p.group)} to={p.path} onClick={onClick} className="page-search-result" data-testid={`${scope}-page-${pathId(p.path)}`}><div><small>{p.group} / PAGE</small><strong>{p.path.split('/').pop().replace(/-/g,' ')}</strong></div><ArrowUpRight size={17}/></Link>;
+export const ResultRow = ({ e, onClick, scope='search' }) => {const st=useStore();const hidden=e.spoiler&&!st.spoilers;return <Link to={entryPath(e)} onClick={onClick} className="search-result-row" data-testid={`${scope}-result-${e.slug}`}>{e.kind==='vehicles'?<VehiclePhoto e={e} hidden={hidden} compact/>:e.category==='personagens'?<CharacterPhoto e={e} hidden={hidden}/>:hidden?<span aria-hidden="true"/>:<img src={img(e.image)} alt=""/>}<div><small>{CAT_LABEL[e.category]||e.category}</small><strong><SafeTitle e={e}/></strong><span>{hidden?'Spoiler-protected record':e.subtitle}</span></div><ArrowUpRight size={18}/></Link>;};
+export const PageResult = ({ p, onClick, scope='search' }) => <Link to={p.path} onClick={onClick} className="page-search-result" data-testid={`${scope}-page-${pathId(p.path)}`}><div><small>{p.group} / PAGE</small><strong>{p.path.split('/').pop().replace(/-/g,' ')}</strong></div><ArrowUpRight size={17}/></Link>;
 // Curated quick destinations, not claimed traffic rankings.
 const JUMP=[
  {to:'/missions',title:'Story missions',category:'Story',icon:Flag},
@@ -64,7 +63,7 @@ function recentItem(path,entries,spoilers) {
 }
 export function SearchLink({item,onClick,compact=false,scope='shortcut'}) {
  const Icon=item.icon||MapPin;
- return <Link data-hud-tone={hudTone(item.to)} to={item.to} onClick={onClick} className={'fs-search-row '+(compact?'fs-search-jump':'')} data-testid={'search-'+scope+'-'+pathId(item.to)}>
+ return <Link to={item.to} onClick={onClick} className={'fs-search-row '+(compact?'fs-search-jump':'')} data-testid={'search-'+scope+'-'+pathId(item.to)}>
    <span className={'fs-search-icon '+(item.tone?'tone-'+item.tone:'')}><Icon size={22} strokeWidth={2}/></span>
    <span className="fs-search-copy"><strong>{item.title}</strong>{!compact&&item.category&&<small>{item.category}</small>}</span>
  </Link>;

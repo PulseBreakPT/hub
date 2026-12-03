@@ -1,15 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Dialog, DialogPortal, DialogTitle } from "./ui/dialog";
-import { X, Search, Heart, ChevronRight, ArrowLeft, Globe, UserRound, Eye, EyeOff, Map, CheckCircle2, Shirt, CarFront, BookOpen } from "lucide-react";
+import { X, Search, ChevronRight, ArrowLeft, Globe, UserRound, Eye, EyeOff, Map, CheckCircle2, Shirt, CarFront, BookOpen } from "lucide-react";
 import { useStore, computeProgress } from "../lib/store";
 import { useApi } from "../lib/api";
 import { buildMenuCounts } from "../lib/menuCounts.mjs";
 import cheats from "../data/cheats.json";
 import "./fullscreenMenu.css";
-import { hudTone } from '../lib/hudPalette.mjs';
+import { navigationContext } from "../lib/navigationContext.mjs";
 import { PAGES, SIDEBAR_NAV, pathId, PAGE_BY_PATH, canonicalPath } from '../lib/site';
 
 export const Logo = () => (
@@ -33,42 +33,27 @@ export const PromoBanner = () => (
   </Link>
 );
 
-const QUICK_NAV = [{to:'/explore',label:'Explore'},{to:'/garage',label:'Garage'},{to:'/story',label:'Story'},{to:'/style',label:'Style'}];
-
-const weaponDetailPath=path=>{const p=canonicalPath(path.replace(/\/$/,'')||'/');return /^\/weapons\/[^/]+$/.test(p)&&!PAGE_BY_PATH[p];};
-
+// One shared header for every route, including individual dossiers.
 export function Header({ onSearch }) {
   const [open, setOpen] = useState(false);
   const trigger = useRef(null);
-  const { favorites, spoilers, update } = useStore();
+  const { spoilers, update } = useStore();
   const loc = useLocation();
-  const weaponDetail=weaponDetailPath(loc.pathname);
+  const context = navigationContext(canonicalPath(loc.pathname.replace(/\/$/,'')||'/'), PAGES);
   useEffect(() => setOpen(false), [loc.pathname]);
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
   return (
     <>
-      <header className={`site-header ${scrolled ? "is-scrolled" : ""} ${weaponDetail?"weapon-detail-header":""}`} data-testid="site-header">
+      <header className="site-header unified-header" data-testid="site-header">
         <div className="header-inner">
-          <Link to="/" aria-label="Home" data-testid="logo-link"><span className="brand-lockup"><span className="brand-monogram" aria-hidden="true">VI</span></span></Link>
-          {weaponDetail&&<Link className="wd-header-context" to="/garage">Garage</Link>}
-          <nav className="desktop-nav" aria-label="Main navigation">
-            {QUICK_NAV.map((n) => <NavLink key={n.to} data-hud-tone={hudTone(n.to)} to={n.to} className={({ isActive }) => isActive ? "active" : ""} data-testid={`nav-${n.to.slice(1)}`}>{n.label}</NavLink>)}
-          </nav>
+          <div className="unified-identity">
+            <Link to="/" aria-label="Home" data-testid="logo-link"><span className="brand-lockup"><span className="brand-monogram" aria-hidden="true">VI</span></span></Link>
+            <Link className="unified-header-context" to={context.to} data-testid="header-context">{context.label}</Link>
+          </div>
           <div className="header-actions">
-            {weaponDetail&&<button className="header-icon wd-header-spoilers" aria-label="Toggle spoilers" aria-pressed={spoilers} onClick={()=>update("spoilers",!spoilers)}>{spoilers?<Eye size={21}/>:<EyeOff size={21}/>}<small>{spoilers?"On":"Off"}</small></button>}
-            <button onClick={onSearch} className="header-icon" aria-label="Search" data-testid="search-open-btn"><Search size={20} /></button>
-            <Link to="/favorites" className="header-icon header-favorites" aria-label={`Favorites: ${favorites.length}`} data-testid="header-favorites-link">
-              <Heart size={20} />{favorites.length > 0 && <span className="favorite-count" data-testid="header-favorites-count">{favorites.length}</span>}
-            </Link>
-            {weaponDetail&&<Link to="/workspace" className="header-icon wd-header-profile" aria-label="Your profile"><UserRound size={21}/></Link>}
-            <Link to="/progress" className="btn btn-pink header-progress" data-testid="header-progress-btn">Progress</Link>
-            <button ref={trigger} className="header-icon menu-trigger" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} aria-controls="site-menu" data-testid="menu-open-btn"><span /><span /></button>
+            <button type="button" className="header-icon unified-spoilers" data-testid="header-spoilers" aria-label="Toggle spoilers" aria-pressed={spoilers} onClick={()=>update("spoilers",!spoilers)}>{spoilers?<Eye size={21}/>:<EyeOff size={21}/>}<small>{spoilers?"On":"Off"}</small></button>
+            <button type="button" onClick={onSearch} className="header-icon" aria-label="Search" data-testid="search-open-btn"><Search size={22} /></button>
+            <Link to="/workspace" className="header-icon" aria-label="Your profile" data-testid="header-profile"><UserRound size={22}/></Link>
+            <button type="button" ref={trigger} className="header-icon menu-trigger" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} aria-controls="site-menu" data-testid="menu-open-btn"><span /><span /></button>
           </div>
         </div>
       </header>
@@ -112,19 +97,19 @@ function FullMenu({ open, onClose, trigger }) {
           <div className="menu-shell">
             <div className="menu-top">
               <div className="menu-identity">
-                {sub?<><button ref={heading} onClick={()=>setSub(null)} className="menu-back" data-testid="menu-back-btn"><ArrowLeft size={20}/>Back</button><span className="menu-divider"/><span className="menu-context" data-hud-tone={hudTone("/"+sub.label.toLowerCase(),sub.label)}>{sub.label}</span></>:<><Link to="/" onClick={onClose} className="menu-brand" aria-label="Leonida home"><span className="brand-monogram" aria-hidden="true">VI</span></Link><span className="menu-divider"/><span className="menu-context">Leonida Companion</span></>}
+                {sub?<><button ref={heading} onClick={()=>setSub(null)} className="menu-back" data-testid="menu-back-btn"><ArrowLeft size={20}/>Back</button><span className="menu-divider"/><span className="menu-context">{sub.label}</span></>:<><Link to="/" onClick={onClose} className="menu-brand" aria-label="Leonida home"><span className="brand-monogram" aria-hidden="true">VI</span></Link><span className="menu-divider"/><span className="menu-context">Leonida Companion</span></>}
               </div>
               <button onClick={onClose} className="menu-close" aria-label="Close menu" data-testid="menu-close-btn"><X size={25} strokeWidth={2}/></button>
             </div>
             <div className="menu-scroll" ref={scroll}>
               <nav aria-label={sub?sub.label+' sections':'All sections'}>
                 <ul className="menu-links" key={sub?.label||'root'}>
-                  {hub&&<li><Link data-hud-tone={hudTone(hub,sub.label)} to={hub} onClick={onClose} className="menu-link menu-overview" data-testid={'menu-link-'+hub.slice(1)}>{labelCount({to:hub,label:sub.label==='Explore'?'Explore all':sub.label+' overview'},pageCounts.get(hub))}</Link></li>}
+                  {hub&&<li><Link to={hub} onClick={onClose} className="menu-link menu-overview" data-testid={'menu-link-'+hub.slice(1)}>{labelCount({to:hub,label:sub.label==='Explore'?'Explore all':sub.label+' overview'},pageCounts.get(hub))}</Link></li>}
                   {items.map((n,i)=>{
                     const active=isActive(n);
                     const count=n.children?groupCounts.get(n.label):pageCounts.get(n.to);
                     return <motion.li key={n.to||n.label} initial={mo==='off'?false:{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:mo==='off'?0:0.18,delay:mo==='off'?0:Math.min(i,8)*0.018}}>
-                      {n.children?<button data-hud-tone={hudTone(n.to||"/"+n.label.toLowerCase(),n.label)} onClick={()=>setSub(n)} className={'menu-link '+(active?'active':'')} data-testid={'menu-group-'+n.label.toLowerCase()}>{labelCount(n,count)}<ChevronRight className="menu-chevron" size={23}/></button>:<Link data-hud-tone={hudTone(n.to,PAGE_BY_PATH[n.to]?.group)} to={n.to} onClick={onClose} className={'menu-link '+(active?'active':'')} aria-current={current===n.to?'page':undefined} data-testid={'menu-link-'+(n.to==='/'?'home':n.to.slice(1))}>{labelCount(n,count)}</Link>}
+                      {n.children?<button onClick={()=>setSub(n)} className={'menu-link '+(active?'active':'')} data-testid={'menu-group-'+n.label.toLowerCase()}>{labelCount(n,count)}<ChevronRight className="menu-chevron" size={23}/></button>:<Link to={n.to} onClick={onClose} className={'menu-link '+(active?'active':'')} aria-current={current===n.to?'page':undefined} data-testid={'menu-link-'+(n.to==='/'?'home':n.to.slice(1))}>{labelCount(n,count)}</Link>}
                     </motion.li>;
                   })}
                 </ul>
@@ -155,16 +140,19 @@ function FullMenu({ open, onClose, trigger }) {
 }
 
 const TABS = [
-  { to: '/', label: 'Home' }, { to: '/map', label: 'Map' }, { to: '/checklist', label: 'Checklist' },
-  { to: '/notes', label: 'Notes' }, { to: '/favorites', label: 'Saved' },
+ {to:'/map',label:'Map',icon:Map}, {to:'/progress',label:'Progress',icon:CheckCircle2},
+ {to:'/style',label:'Style',icon:Shirt}, {to:'/garage',label:'Garage',icon:CarFront},
+ {to:'/guides',label:'Guides',icon:BookOpen}
 ];
-
-const WEAPON_TABS=[{to:'/map',label:'Map',icon:Map},{to:'/progress',label:'Progress',icon:CheckCircle2},{to:'/style',label:'Style',icon:Shirt},{to:'/garage',label:'Garage',icon:CarFront},{to:'/guides',label:'Guides',icon:BookOpen}];
 export const MobileTabBar = () => {
  const {pathname}=useLocation();
- if(weaponDetailPath(pathname))return <nav className="mobile-dock wd-dock" aria-label="Shortcuts" data-testid="mobile-tab-bar"><div>{WEAPON_TABS.map(({to,label,icon:Icon})=><Link key={to} data-hud-tone={hudTone(to)} to={to} className={label==='Garage'?'active':''} data-testid={'tab-'+label.toLowerCase()}><Icon size={20}/><span>{label}</span></Link>)}</div></nav>;
- return <nav className="mobile-dock" aria-label="Shortcuts" data-testid="mobile-tab-bar">
-    <div>{TABS.map(({to,label})=><NavLink key={to} data-hud-tone={hudTone(to)} to={to} end={to==='/'} className={({isActive})=>isActive?'active':''} data-testid={'tab-'+label.toLowerCase()}>{label}</NavLink>)}</div>
+ const path=canonicalPath(pathname.replace(/\/$/,'')||'/');
+ const context=navigationContext(path,PAGES);
+ return <nav className="mobile-dock unified-dock" aria-label="Shortcuts" data-testid="mobile-tab-bar">
+  <div>{TABS.map(({to,label,icon:Icon})=>{
+   const active=context.tab===to;
+   return <Link key={to} to={to} className={active?'active':''} aria-current={path===to?'page':active?'location':undefined} data-testid={'tab-'+label.toLowerCase()}><Icon size={20} aria-hidden="true"/><span>{label}</span></Link>;
+  })}</div>
  </nav>;
 };
 
