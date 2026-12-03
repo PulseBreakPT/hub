@@ -14,11 +14,15 @@ export default function Category({ page, entries }) {
  const visibleLimit=Math.max(48,limit);
  const update=(k,v)=>{setLimit(48);setParams(p=>{const n=new URLSearchParams(p);v&&v!=='All'?n.set(k,v):n.delete(k);return n;},{replace:true});};
  const all=selectEntries(entries,page);
+ const factionCatalogue=page.path==='/gangs';
+ const gangGroups=factionCatalogue?all.filter(e=>Number.isInteger(e.gang_standard_operations)):[];
+ const gangTotal=gangGroups.reduce((n,e)=>n+e.gang_standard_operations,0);
+ const gangDone=gangGroups.reduce((n,e)=>n+(e.items||[]).filter((_,i)=>st.checks[`${e.slug}:${i}`]).length,0);
  const characterCatalogue=page.path==='/characters'||all.some(e=>e.category==='personagens')&&all.every(e=>e.category==='personagens');
  const base=all.filter(e=>!characterCatalogue||st.spoilers||!e.spoiler);
  const groups=['All',...[...new Set(base.map(e=>e.sub_group).filter(Boolean))].sort()];
  const regions=['All',...new Set(base.map(e=>e.region).filter(Boolean))];
- let shown=base.filter(e=>(group==='All'||e.sub_group===group)&&(region==='All'||e.region===region)&&(status==='All'||(status==='Saved'?st.favorites.includes(e.slug):e.verified===status))&&`${e.spoiler&&!st.spoilers?'':e.title+' '+e.summary+' '+(e.subtitle||'')}`.toLowerCase().includes(q.toLowerCase()));
+ let shown=base.filter(e=>(group==='All'||e.sub_group===group)&&(region==='All'||e.region===region)&&(status==='All'||(status==='Saved'?st.favorites.includes(e.slug):e.verified===status))&&`${e.spoiler&&!st.spoilers?'':e.title+' '+e.summary+' '+(e.subtitle||'')+(factionCatalogue?' '+(e.facts||[]).flat().join(' ')+' '+(e.items||[]).join(' ')+(st.spoilers?' '+(e.gang_story||[]).flat().join(' '):''):'')}`.toLowerCase().includes(q.toLowerCase()));
  shown=[...shown].sort((a,b)=>sort==='A–Z'?a.title.localeCompare(b.title):sort==='Z–A'?b.title.localeCompare(a.title):sort==='Newest'?(b.date||'').localeCompare(a.date||''):sort==='Speed'?(b.stats?.['Speed rating / 10']??-1)-(a.stats?.['Speed rating / 10']??-1):sort==='Acceleration'?(b.stats?.['Acceleration rating / 10']??-1)-(a.stats?.['Acceleration rating / 10']??-1):a.order-b.order);
  const chips=[['group','Category',group],['status','Source',status],['region','Region',region]].filter(([, ,value])=>value!=='All');
  const resetFilters=()=>{setLimit(48);setParams(previous=>{const next=new URLSearchParams(previous);for(const key of ['group','status','region'])next.delete(key);return next;},{replace:true});};
@@ -33,6 +37,7 @@ export default function Category({ page, entries }) {
  return <div className={`catalogue-v2 generic-catalogue sss-catalogue sss-format-${profile.format} ${page.layout==='editorial'?'editorial-catalogue':''} ${page.kind==='vehicles'?'vehicle-catalogue':''} ${characterCatalogue?'character-catalogue':''}`} data-testid={`category-page-${pathId(page.path)}`}>
   <PageHeading page={page} compact={profile.compact}/>
   <div className="directory-body">
+   {factionCatalogue&&<p className="catalogue-attribution" data-testid="gang-operation-progress"><strong>{gangDone} / {gangTotal} standard operations completed</strong> · 8 named gangs · 1 independent-criminal group · 1 optional Ultimate Edition site (not counted). Progress is saved on this device.</p>}
    <div className="catalogue-toolbar">
     <label className="field search-field">Search this collection<input data-testid="catalogue-search" value={q} onChange={e=>update('q',e.target.value)} placeholder="Find a name, category or detail…"/></label>
     <SiteSelectField className="catalogue-sort-field" label="Sort by" testId="catalogue-sort" value={sort} onValueChange={v=>update('sort',v)} options={['Featured','A–Z','Z–A','Newest']}/>
