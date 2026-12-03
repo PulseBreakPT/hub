@@ -25,3 +25,5 @@ export const OFFICIAL_STILLS = {
   "tattoos": {"title":"Electric Fang Tattoo 02","alt":"Characters at the Electric Fang tattoo shop","file":"/VI/_next/static/media/ULTIMATE_EDITION_ELECTRIC_FANG_02.0a0h59s0zvhgc.jpg","local":[{"width":420,"name":"tattoos-420.webp"},{"width":640,"name":"tattoos-640.webp"}]},
   "outfits": {"title":"Goodtime Gear","alt":"Two characters in Goodtime Gear T-shirts","file":"/VI/_next/static/media/ULTIMATE_EDITION_GOODTIME_GEAR_01.0t7de8dow381q.jpg","local":[{"width":420,"name":"outfits-420.webp"},{"width":640,"name":"outfits-640.webp"}]}
 };
+
+export const FEATURED_STILLS=['hero','duo','car','map','boat','west-coast','wild','property','music','style'];
