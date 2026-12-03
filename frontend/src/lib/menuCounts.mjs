@@ -9,7 +9,7 @@ const personalIds = (kind, rows) => new Set((rows || []).map(x=>kind+':'+(typeof
 function pageRecords(path, entries, state, cheats) {
  const page=PAGE_BY_PATH[path];
  if(path==='/cheats') return new Set(cheats.flatMap(g=>g.records.map((r,i)=>'cheat:'+g.id+':'+i)));
- if(path==='/favorites') return new Set((state.favorites||[]).filter(slug=>entries?.some(e=>e.slug===slug)).map(slug=>'record:'+slug));
+ if(path==='/favorites') return entries?new Set((state.favorites||[]).filter(slug=>entries.some(e=>e.slug===slug)).map(slug=>'record:'+slug)):null;
  if(path==='/notes') return personalIds('note',state.notes);
  if(path==='/pins') return personalIds('pin',state.pins);
  if(path==='/garage/builds') return personalIds('build',state.builds);
