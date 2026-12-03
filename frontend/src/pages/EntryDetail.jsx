@@ -56,26 +56,42 @@ function CharacterConnections({ entry, characterLink, internalLink }) {
 }
 
 function GangDetails({ entry, entries }) {
- const loot=entry.gang_loot||[], story=entry.gang_story||[];
+ const st=useStore();
+ const loot=entry.gang_loot||[], story=entry.gang_story||[], connections=entry.gang_connections||[];
  const resolve=name=>{
   const normalized=name.replace(/ \(reported\)$/,'').trim().toLowerCase();
   const match=entries.find(x=>x.published&&!x.spoiler&&['vehicles','weapons'].includes(x.kind)&&x.title.trim().toLowerCase()===normalized);
   return match?<Link to={entryPath(match)}>{name}</Link>:name;
  };
+ const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
  return <>
+  {entry.gang_reference_map&&<p><a className="text-link-row" href={entry.gang_reference_map} target="_blank" rel="noreferrer">Open the reported compound on GTA Town <MapPin size={16}/></a></p>}
   {loot.length>0&&<section className="dossier-section" data-testid="gang-loot">
-   <h2>Reported operation valuables</h2>
-   <p className="muted">Source-attributed rewards; empty fields mean the reviewed sources do not establish an item. The bonus site is not part of standard progress.</p>
-   <div className="vehicle-location-list">{loot.map(([site,weapon,vehicle,watch,bonus])=><div key={site}>
-    <MapPin size={16} aria-hidden="true"/><div><h3>{site}{bonus?' · Ultimate Edition only':''}</h3>
-     {entry.gang_operation_details?.[site]&&<><p>Area: {entry.gang_operation_details[site][0]}</p><p>In-game safe / door: {entry.gang_operation_details[site][1]}</p></>}
-     {weapon&&<p>Weapon: {resolve(weapon)}</p>}{vehicle&&<p>Standout vehicle: {resolve(vehicle)}</p>}{watch&&<p>Watch: {watch}</p>}
-     {!weapon&&!vehicle&&!watch&&<p className="muted">Specific valuables not documented here.</p>}
-    </div></div>)}</div>
+   <h2>Operation intelligence</h2>
+   <p className="muted">Community map markers are approximate. Estimated takes include reported valuables and are not guaranteed cash or net profit. Reported safe codes can differ: check the clue in your game.</p>
+   <div className="vehicle-location-list">{loot.map(([site,weapon,vehicle,watch,bonus])=>{
+    const intel=entry.gang_operation_intel?.[site]||{};
+    const partnerKey=entry.slug+':partner:'+site;
+    return <div key={site}>
+     <MapPin size={16} aria-hidden="true"/><div><h3>{site}{bonus?' · Ultimate Edition only':''}</h3>
+      {intel.type&&<p>{intel.type} · {intel.edition}</p>}
+      {intel.description&&<p>{intel.description}</p>}
+      {entry.gang_operation_details?.[site]&&<><p>Area: {entry.gang_operation_details[site][0]}</p><p>Reported in-game safe / door: {entry.gang_operation_details[site][1]}</p></>}
+      <p>Security: {intel.security||'Not documented'}</p>
+      <p>Estimated take: {Number.isFinite(intel.take_min)&&Number.isFinite(intel.take_max)?money(intel.take_min)+' – '+money(intel.take_max)+' GTA$':'Not documented'}</p>
+      {weapon&&<p>Weapon: {resolve(weapon)}</p>}{vehicle&&<p>Standout vehicle: {resolve(vehicle)}</p>}{watch&&<p>Watch: {watch}</p>}
+      {!weapon&&!vehicle&&!watch&&<p className="muted">Specific valuables not documented here.</p>}
+      {intel.map_url&&<a href={intel.map_url} target="_blank" rel="noreferrer">Open location on community map <ArrowUpRight size={14}/></a>}
+      {!bonus&&<div><button type="button" className={'check-pill '+(st.checks[partnerKey]?'checked':'')} aria-pressed={!!st.checks[partnerKey]} onClick={()=>st.toggleCheck(partnerKey)}>{st.checks[partnerKey]?'Partner clear recorded':'Record clear with partner'}</button></div>}
+     </div></div>;
+   })}</div>
+   {entry.gang_emblem_status&&<p className="muted">{entry.gang_emblem_status}</p>}
   </section>}
-  {story.length>0&&<section className="dossier-section" data-testid="gang-story"><h2>Story, members & connections</h2>
+  {entry.gang_unavailable_operations?.length>0&&<section className="dossier-section"><h2>Unavailable / research-only operations</h2>{entry.gang_unavailable_operations.map(x=><div key={x.name}><h3>{x.name}</h3><p>{x.status} Excluded from the standard and bonus counters.</p><a href={x.source} target="_blank" rel="noreferrer">Source evidence <ArrowUpRight size={14}/></a></div>)}</section>}
+  {(story.length>0||connections.length>0)&&<section className="dossier-section" data-testid="gang-story"><h2>Story, members & connections</h2>
    <SpoilerGate label="Faction relationships and mission details may contain story spoilers.">
     <div className="vehicle-location-list">{story.map(([label,value])=><div key={label}><div><h3>{label}</h3><p>{value}</p></div></div>)}</div>
+    {connections.length>0&&<><h3>Linked faction and character dossiers</h3>{connections.map(x=><Link className="text-link-row" key={x.label+':'+x.path} to={x.path}><span>{x.label} · {x.title}</span><ArrowUpRight size={16}/></Link>)}</>}
    </SpoilerGate>
   </section>}
  </>;
