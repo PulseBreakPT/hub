@@ -1,5 +1,6 @@
 """Conservative changed-path CI planner. Unknown executable changes run all checks."""
 import os
+from pathlib import Path
 import subprocess
 import sys
 import unittest
@@ -100,6 +101,17 @@ class Tests(unittest.TestCase):
         self.assertFalse(p["frontend"])
     def test_unknown(self):
         self.assertTrue(all(plan(["new-tool.sh"]).values()))
+    def test_workflow_build_dependency(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/pages.yml").read_text()
+        source = workflow.index("name: Run affected source contracts")
+        build = workflow.index("name: Production build for Pages")
+        compiled = workflow.index("run: node scripts/verify-cinema-css.cjs")
+        smoke = workflow.index("name: Smoke-test affected routes in Chromium")
+        self.assertLess(source, build)
+        self.assertLess(build, compiled)
+        self.assertLess(compiled, smoke)
+        self.assertEqual(workflow.count("node scripts/verify-cinema-css.cjs"), 1)
+        self.assertIn("if: needs.changes.outputs.cinema == 'true'", workflow[build:compiled])
     def test_manual(self):
         self.assertTrue(all(plan([], True).values()))
 
