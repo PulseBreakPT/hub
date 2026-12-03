@@ -14,3 +14,30 @@ assert.equal(documentedFree({vehicle_locations:[{description:'Unknown location'}
 assert.equal(documentedFree({facts:[['Price','$0']]}),true);
 assert.equal(PAGE_BY_PATH['/trophies'].presentation.locked,true);
 console.log('Route contracts, curated navigation, redirects, duplicate IDs and free acquisition evidence verified.');
+
+import { buildMenuCounts } from '../src/lib/menuCounts.mjs';
+import { readFileSync } from 'node:fs';
+const fixture=[
+ {slug:'v1',category:'veiculos-armas',kind:'vehicles',published:true},
+ {slug:'v1',category:'veiculos-armas',kind:'vehicles',published:true},
+ {slug:'w1',category:'veiculos-armas',kind:'weapons',published:true},
+ {slug:'archived',category:'veiculos-armas',kind:'vehicles',published:false},
+ {slug:'g1',category:'gangues',published:true},
+ {slug:'g2',category:'gangues',published:true},
+ {slug:'c1',category:'personagens',published:true,facts:[['Voice actor','Actor']]},
+ {slug:'c2',category:'personagens',published:true,spoiler:true,facts:[['Voice actor','Actor']]},
+ {slug:'region',category:'mapa',published:true},
+];
+const counts=buildMenuCounts(SIDEBAR_NAV,fixture,{spoilers:false});
+assert.equal(counts.pageCounts.get('/vehicles'),1);
+assert.equal(counts.pageCounts.get('/gangs'),2);
+assert.equal(counts.pageCounts.get('/characters'),1);
+assert.equal(counts.pageCounts.get('/cast'),1);
+assert.equal(counts.groupCounts.get('Garage'),2,'Overlapping vehicle catalogues must not be summed');
+assert.equal(counts.pageCounts.get('/map'),1);
+assert.equal(buildMenuCounts(SIDEBAR_NAV,null,{}).pageCounts.has('/vehicles'),false);
+const css=readFileSync(new URL('../src/components/fullscreenMenu.css',import.meta.url),'utf8');
+assert.match(css,/inset:0; width:100%/);
+assert.match(css,/height:100dvh/);
+assert.match(css,/overflow-y:auto/);
+console.log('Fullscreen menu and deduplicated record counts verified.');
