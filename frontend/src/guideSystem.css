@@ -70,7 +70,7 @@
 .sss-hub .hub-destination::after {background:linear-gradient(0deg,#0b0d1af2,transparent 82%)}
 .hub-page-frame :is(.atlas-viewport,.atlas-sidebar,.saved-record,.workspace-editor,.spoiler-gate,.dossier-factcard,.media-card,.home-editorial-tile,.home-trophy-tile) {border-radius:var(--radius-panel)}
 .hub-page-frame :is(.saved-record,.workspace-editor,.spoiler-gate,.dossier-factcard) {background:var(--surface);border:1px solid var(--edge)}
-.hub-page-frame :is(.data-error,.empty-directory) {padding:clamp(18px,3vw,32px);border:1px solid var(--edge);border-left:3px solid var(--pink);border-radius:var(--radius-control);background:var(--surface);color:var(--ui-muted)}
+.hub-page-frame :is(.data-error,.empty-directory) {padding:clamp(18px,3vw,32px);border:1px solid var(--edge);border-color:var(--ui-border);border-radius:var(--radius-control);background:var(--surface);color:var(--ui-muted)}
 .hub-page-frame :is(.data-error,.empty-directory) h2 {font:var(--weight-display) var(--type-section)/1.04 var(--font-display);color:var(--ui-heading);text-transform:uppercase}
 .guide-skeleton {background:var(--surface-raised);border-radius:var(--radius-control);max-width:100%}
 .guide-loading {display:grid;align-content:start;gap:12px;min-height:52vh}

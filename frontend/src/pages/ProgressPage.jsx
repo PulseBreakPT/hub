@@ -14,7 +14,7 @@ function Ring({ pct }) {
   return (
     <div className="relative w-56 h-56 md:w-64 md:h-64">
       <svg viewBox="0 0 200 200" className="w-full h-full -rotate-90">
-        <defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stopColor="#f5e7a0" /><stop offset="1" stopColor="#f4a3c4" /></linearGradient></defs>
+        <defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stopColor="var(--cream)" /><stop offset="1" stopColor="#f4a3c4" /></linearGradient></defs>
         <circle cx="100" cy="100" r={r} stroke="rgba(255,255,255,.08)" strokeWidth="14" fill="none" />
         <motion.circle cx="100" cy="100" r={r} stroke="url(#rg)" strokeWidth="14" fill="none" strokeLinecap="round" strokeDasharray={c} initial={{ strokeDashoffset: c }} animate={{ strokeDashoffset: c - (c * pct) / 100 }} transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }} />
       </svg>

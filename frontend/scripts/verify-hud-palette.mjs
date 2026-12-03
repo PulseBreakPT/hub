@@ -5,7 +5,7 @@ import {navigationContext} from '../src/lib/navigationContext.mjs';
 import {PAGES,canonicalPath} from '../src/lib/site.js';
 const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
 const colors=read('../src/index.css');
-for(const [token,value] of Object.entries({navy:'#0b0d1a',indigo:'#0f1020',plum:'#392943',pink:'#ffbfd0',cream:'#fff9cb',muted:'#b9b0d0'})){
+for(const [token,value] of Object.entries({navy:'#0b0d1a',indigo:'#0f1020',plum:'#392943',pink:'#ffbfd0',cream:'#e2e2e7',muted:'#b9b0d0'})){
  assert.ok(colors.includes('--'+token+': '+value+';'),token+' original colour changed');
 }
 assert.ok(!read('../src/index.js').includes('hudPalette.css'));
@@ -30,3 +30,8 @@ assert.ok(menuCss.includes('color:var(--muted)'));
 const tailwind=read('../tailwind.config.js');
 assert.ok(tailwind.includes("role('ui-text')") && tailwind.includes("role('ui-muted')"));
 console.log('Neutral reading roles, original menu and Tailwind palette verified.');
+
+// Guard the new neutral accent and its contrast on dark surfaces.
+const lum=hex=>{const [r,g,b]=hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b;};
+for(const bg of ['#0f1020','#392943','#0b0d1a']) assert.ok((lum('#e2e2e7')+.05)/(lum(bg)+.05)>=7,'Pearl gray contrast '+bg);
+for(const path of ['../src/index.css','../src/App.css','../src/pages/ProgressPage.jsx']) assert.doesNotMatch(read(path),/#(?:fff9cb|fff5ba|f5e7a0|ead59c)\b/i,path+' old yellow accent');

@@ -1,0 +1,30 @@
+name: Impeccable design audit
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'frontend/src/**'
+      - 'DESIGN.md'
+      - 'PRODUCT.md'
+      - 'scripts/impeccable-*.sh'
+      - '.github/workflows/design-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: impeccable-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned Impeccable skill in CI checkout
+        run: sh scripts/impeccable-setup.sh
+      - name: Scan source for design issues
+        run: sh scripts/impeccable-audit.sh --github
+        continue-on-error: true

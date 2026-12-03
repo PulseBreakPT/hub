@@ -59,7 +59,7 @@
   --violet: #4a2a55;
   --pink: #ffbfd0;
   --coral: #ff6b8b;
-  --cream: #fff9cb;
+  --cream: #e2e2e7; /* Pearl gray; legacy token name retained for every existing consumer. */
   --peach: #ffd8b8;
   --lime: #e5ff98;
   --lav: #ccc2f5;
@@ -177,3 +177,7 @@ body {
 [data-motion="off"] .marker-pulse, [data-motion="off"] .marquee { animation: none; }
 
 @media (max-width:767px){:root{--page-gutter:12px;--section-space:20px;--space-7:20px;--space-8:24px}}
+
+/* Browser affordances follow the existing dark visual system. */
+html {color-scheme:dark;scrollbar-color:var(--plum) var(--indigo)}
+input,textarea {caret-color:var(--pink)}
