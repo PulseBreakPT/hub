@@ -1,3 +1,5 @@
+// Shared menu palette; opacity modifiers remain supported by Tailwind.
+const role = name => ({ opacityValue } = {}) => opacityValue == null ? 'var(--' + name + ')' : 'color-mix(in srgb, var(--' + name + ') calc(' + opacityValue + ' * 100%), transparent)';
 /** @type {import('tailwindcss').Config} */
 module.exports = {
     // `overline` is a Tailwind utility; without this an app's own eyebrow-label class draws a line above the text.
@@ -15,39 +17,39 @@ module.exports = {
         sm: 'calc(var(--radius) - 4px)'
       },
       colors: {
-        background: 'hsl(var(--background))',
-        foreground: 'hsl(var(--foreground))',
+        background: role('ui-bg'),
+        foreground: role('ui-text'),
         card: {
-          DEFAULT: 'hsl(var(--card))',
-          foreground: 'hsl(var(--card-foreground))'
+          DEFAULT: role('ui-panel'),
+          foreground: role('ui-text')
         },
         popover: {
-          DEFAULT: 'hsl(var(--popover))',
-          foreground: 'hsl(var(--popover-foreground))'
+          DEFAULT: role('ui-bg'),
+          foreground: role('ui-text')
         },
         primary: {
-          DEFAULT: 'hsl(var(--primary))',
-          foreground: 'hsl(var(--primary-foreground))'
+          DEFAULT: role('ui-accent'),
+          foreground: role('ui-on-accent')
         },
         secondary: {
-          DEFAULT: 'hsl(var(--secondary))',
-          foreground: 'hsl(var(--secondary-foreground))'
+          DEFAULT: role('ui-raised'),
+          foreground: role('ui-text')
         },
         muted: {
-          DEFAULT: 'hsl(var(--muted))',
-          foreground: 'hsl(var(--muted-foreground))'
+          DEFAULT: role('ui-panel'),
+          foreground: role('ui-muted')
         },
         accent: {
-          DEFAULT: 'hsl(var(--accent))',
-          foreground: 'hsl(var(--accent-foreground))'
+          DEFAULT: role('ui-hover'),
+          foreground: role('ui-title')
         },
         destructive: {
-          DEFAULT: 'hsl(var(--destructive))',
-          foreground: 'hsl(var(--destructive-foreground))'
+          DEFAULT: role('coral'),
+          foreground: role('navy')
         },
-        border: 'hsl(var(--border))',
-        input: 'hsl(var(--input))',
-        ring: 'hsl(var(--ring))',
+        border: role('ui-border'),
+        input: role('ui-border'),
+        ring: role('ui-accent'),
         chart: {
           '1': 'hsl(var(--chart-1))',
           '2': 'hsl(var(--chart-2))',

@@ -5,43 +5,43 @@
 .vd-hero-art{height:clamp(115px,20vw,245px);position:relative;overflow:hidden}
 .vd-hero-art img{width:100%;height:100%;object-fit:cover;object-position:center 55%}
 .vd-hero-art::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 15%,var(--indigo))}
-.vd-hero-art>span{position:absolute;z-index:1;bottom:15px;right:var(--page-gutter);font-size:9px;color:var(--muted)}
+.vd-hero-art>span{position:absolute;z-index:1;bottom:15px;right:var(--page-gutter);font-size:9px;color:var(--ui-muted)}
 .vd-hero-content{position:relative;margin-top:-12px!important}
 .vd-hero-content [data-testid=breadcrumb]{font-size:11px;gap:6px;overflow-wrap:anywhere}
-.vd-kicker{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:12px;color:var(--muted)}
+.vd-kicker{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:12px;color:var(--ui-muted)}
 .vehicle-dossier h1{font-family:var(--font-display);font-weight:800;font-size:clamp(38px,7vw,72px);line-height:.98;text-transform:uppercase;letter-spacing:-.02em;color:var(--cream);margin:8px 0 16px;overflow-wrap:anywhere}
 .vd-quickfacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
 .vd-quickfacts div{display:flex;flex-direction:column;gap:4px;min-width:0}
-.vd-quickfacts small{font-size:11px;color:var(--muted)}
-.vd-quickfacts strong{font-size:14px;line-height:1.3;color:var(--cream);font-weight:600;overflow-wrap:anywhere}
+.vd-quickfacts small{font-size:11px;color:var(--ui-muted)}
+.vd-quickfacts strong{font-size:14px;line-height:1.3;color:var(--ui-text);font-weight:600;overflow-wrap:anywhere}
 .vd-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .vd-actions .btn,.vd-map-card .btn,.vd-section>.btn,.vd-note-form .btn{min-height:44px;font-size:13px;padding:8px 15px}
 .vd-actions .btn-circle{width:44px;height:44px}
-.vd-summary{font-size:15px;line-height:1.55;margin-top:14px;color:var(--lav)}
-.vd-mini-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;background:var(--ui-raised);border-radius:8px;padding:10px 12px;font-size:11px;color:var(--muted);margin:14px 0}
+.vd-summary{font-size:15px;line-height:1.55;margin-top:14px;color:var(--ui-text)}
+.vd-mini-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;background:var(--ui-raised);border-radius:8px;padding:10px 12px;font-size:11px;color:var(--ui-muted);margin:14px 0}
 .vd-body{padding-bottom:32px}
 .vd-overview{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
 .vd-photo,.vd-map-card{min-width:0;margin:0}
 .vd-photo>img,.vd-photo>.vehicle-photo-placeholder{width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:var(--navy);border:1px solid var(--line);border-radius:var(--radius-panel)}
-.vd-photo figcaption{font-size:11px;margin-top:5px;color:var(--muted)}
+.vd-photo figcaption{font-size:11px;margin-top:5px;color:var(--ui-muted)}
 .vd-map-card{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
 .vd-map-preview{width:100%;aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:16px;text-align:center;background:var(--ui-raised);border:1px solid var(--line);border-radius:var(--radius-panel)}
 .vd-map-preview strong{font-size:17px;color:var(--cream)}
-.vd-map-preview p{font-size:12px;line-height:1.5;color:var(--muted);max-width:260px}
+.vd-map-preview p{font-size:12px;line-height:1.5;color:var(--ui-muted);max-width:260px}
 .vd-jumps{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
 .vd-jumps a{padding:9px 13px;border-radius:8px;background:var(--ui-raised);font-size:12px;color:var(--lav)}
 .vd-jumps a:hover{color:var(--cream)}
 .vd-section{padding:18px 0;border-top:1px solid var(--line);scroll-margin-top:100px;min-width:0}
 .vd-section>header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
-.vd-section h2{color:var(--cream);font-size:clamp(20px,3vw,26px);font-weight:700;line-height:1.15;margin:0}
-.vd-section>header>span{color:var(--muted);font-size:12px;text-align:right}
+.vd-section h2{color:var(--ui-heading);font-size:clamp(20px,3vw,26px);font-weight:700;line-height:1.15;margin:0}
+.vd-section>header>span{color:var(--ui-muted);font-size:12px;text-align:right}
 .vd-section p,.vd-notes li{line-height:1.55;font-size:14px;overflow-wrap:anywhere}
-.vd-muted{color:var(--muted);font-size:12px!important;margin:8px 0}
+.vd-muted{color:var(--ui-muted);font-size:12px!important;margin:8px 0}
 .vd-facts{margin:0;display:grid;gap:0}
 .vd-facts>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start;font-size:13px}
-.vd-facts dt{color:var(--muted)}
-.vd-facts dd{margin:0;text-align:right;color:var(--cream);overflow-wrap:anywhere}
-.vd-facts dd small{color:var(--muted);font-size:11px}
+.vd-facts dt{color:var(--ui-muted)}
+.vd-facts dd{margin:0;text-align:right;color:var(--ui-text);overflow-wrap:anywhere}
+.vd-facts dd small{color:var(--ui-muted);font-size:11px}
 .vd-facts dd a{color:var(--pink)}
 .vd-section .vehicle-rating-list{margin:8px 0;max-width:none}
 .vd-section .vehicle-rating-row{min-height:28px;gap:10px}
@@ -54,9 +54,9 @@
 .vd-place{display:flex;align-items:flex-start;gap:12px;background:var(--ui-raised);border:1px solid var(--line);padding:12px;border-radius:var(--radius-panel);margin-bottom:5px}
 .vd-place-icon{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:50%;background:var(--violet);color:var(--pink)}
 .vd-place>div{min-width:0;flex:1}
-.vd-place h3,.vd-subtitle{color:var(--cream);font-size:15px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.vd-place h3,.vd-subtitle{color:var(--ui-heading);font-size:15px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
 .vd-subtitle{margin:14px 0 8px}
-.vd-place p{color:var(--muted);font-size:12px;margin-top:3px}
+.vd-place p{color:var(--ui-muted);font-size:12px;margin-top:3px}
 .vd-text-link{display:flex;align-items:center;gap:6px;width:fit-content;max-width:100%;font-size:13px;color:var(--pink);min-height:36px;overflow-wrap:anywhere}
 .vd-text-link svg{flex-shrink:0}
 .vd-place .vd-text-link{min-height:32px}
@@ -65,8 +65,8 @@
 .vd-related-photo{width:76px;height:48px;flex-shrink:0;overflow:hidden;border-radius:6px;background:var(--navy)}
 .vd-related-photo img,.vd-related-photo .vehicle-photo-placeholder{width:100%;height:100%;object-fit:contain;min-height:0}
 .vd-related-row>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.vd-related-row strong{color:var(--cream);font-size:14px;overflow-wrap:anywhere}
-.vd-related-row small{color:var(--muted);font-size:11px}
+.vd-related-row strong{color:var(--ui-text);font-size:14px;overflow-wrap:anywhere}
+.vd-related-row small{color:var(--ui-muted);font-size:11px}
 .vd-related-row>svg{flex-shrink:0}
 .vd-local-item{background:var(--ui-raised);border-radius:8px;padding:12px;margin:8px 0;overflow-wrap:anywhere}
 .vd-local-item strong{color:var(--cream)}
@@ -85,7 +85,7 @@
 .vd-guide b{display:inline-flex;align-items:center;gap:5px;background:var(--pink);color:var(--navy);border-radius:var(--radius-panel);padding:7px 12px;font-size:12px}
 .vd-section details{padding:12px 0;border-bottom:1px solid var(--line)}
 .vd-section summary{cursor:pointer;color:var(--cream);font-size:14px;font-weight:600}
-.vd-section details p{margin-top:8px;color:var(--muted)}
+.vd-section details p{margin-top:8px;color:var(--ui-muted)}
 .vd-media-link,.vd-pagination{display:flex;align-items:center;gap:12px;color:var(--pink)}
 .vd-pagination{justify-content:space-between;margin-top:16px}
 .vd-pagination a{display:flex;align-items:center;min-height:44px;gap:5px}

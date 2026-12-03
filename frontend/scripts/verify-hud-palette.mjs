@@ -19,3 +19,14 @@ for(const [path,label,tab] of [['/','Home',null],['/weapons/island-poacher-ff-50
  assert.equal(context.tab,tab,path);
 }
 console.log('Original palette, shared chrome and canonical navigation contracts verified.');
+
+// Content colours are neutral; the fullscreen menu still uses its original tokens.
+for (const [token,value] of Object.entries({'white-reading':'#f7f7fa','gray-reading':'#b7b7c2','ui-heading':'var(--lav)','ui-text':'var(--white-reading)','ui-muted':'var(--gray-reading)'})) {
+ assert.ok(colors.includes('--'+token+': '+value+';'),token+' is not mapped correctly');
+}
+const menuCss=read('../src/components/fullscreenMenu.css');
+assert.ok(menuCss.includes('background:var(--indigo); color:var(--lav)'));
+assert.ok(menuCss.includes('color:var(--muted)'));
+const tailwind=read('../tailwind.config.js');
+assert.ok(tailwind.includes("role('ui-text')") && tailwind.includes("role('ui-muted')"));
+console.log('Neutral reading roles, original menu and Tailwind palette verified.');

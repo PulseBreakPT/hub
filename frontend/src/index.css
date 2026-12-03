@@ -73,8 +73,11 @@
   --ui-line: var(--line);
   --ui-border: var(--edge);
   --ui-title: var(--cream);
-  --ui-text: var(--lav);
-  --ui-muted: var(--muted);
+  --white-reading: #f7f7fa;
+  --gray-reading: #b7b7c2;
+  --ui-heading: var(--lav);
+  --ui-text: var(--white-reading);
+  --ui-muted: var(--gray-reading);
   --ui-accent: var(--pink);
   --ui-on-accent: var(--navy);
   --ui-scrim: color-mix(in srgb, var(--navy) 78%, transparent);
@@ -90,7 +93,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 body {
   margin: 0;
   background: var(--indigo);
-  color: #fff;
+  color: var(--ui-text);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
