@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, ChevronDown, ExternalLink, MapPin } from "lucide-react";
 import { useApi, CAT_ROUTES, formatDate, entryPath } from "../lib/api";
@@ -8,33 +8,62 @@ import { Reveal, Skeleton, Bar } from "../components/kit";
 import { EntryCard, ContentNotice } from '../components/Directory';
 import { PAGES } from '../lib/site';
 
-const POSTER = [["wild", "style"], ["duo", "car"], ["boat", "music"], ["property", "west-coast"]];
 const HUBS = [["/explore", "Explore", "map"], ["/garage", "Garage", "garage"], ["/story", "Story", "crew"], ["/style", "Style", "style"]];
 const REGIONS = ["Vice City", "Leonida Keys", "Grassrivers", "Port Gellhorn", "Ambrosia", "Mount Kalaga"];
 
+const SCENES = [
+  { image: "hero", name: "Vice City", title: "Where the\nsun burns.", line: "The city is only the beginning.", position: "50% 48%" },
+  { image: "map", name: "Leonida Keys", title: "Beyond the\nshore.", line: "Discover the islands and waterways.", position: "54% 44%" },
+  { image: "west-coast", name: "Port Gellhorn", title: "Chase the\nhorizon.", line: "Every road leads somewhere.", position: "54% 48%" },
+  { image: "grassrivers", name: "Grassrivers", title: "Into the\nwild.", line: "Explore Leonida beyond the skyline.", position: "52% 48%" },
+];
+
 function Hero() {
+  const [selected, setSelected] = useState(0);
+  const [loaded, setLoaded] = useState(0);
+  const [visited, setVisited] = useState([0]);
+  const scene = SCENES[loaded];
+  function select(index) {
+    setSelected(index);
+    setVisited(previous => previous.includes(index) ? previous : [...previous, index]);
+  }
+  useEffect(() => {
+    if (visited.includes(selected)) {
+      const image = document.getElementById(`opening-scene-${selected}`);
+      if (image?.complete && image.naturalWidth) setLoaded(selected);
+    }
+  }, [selected, visited]);
   return (
-    <section className="vi-hero" data-testid="home-hero">
-      <div className="vi-hero-glow" />
-      <div className="vi-poster hub-opening-art">
-        {POSTER.map((col, i) => <div className="vi-poster-col" key={i}>{col.map((k) => <img key={k} {...stillProps(k,"(max-width: 700px) 29vw, 24vw")} alt="" />)}</div>)}
-        <div className="vi-poster-mark" aria-hidden="true">
-          <svg viewBox="0 0 500 300">
-            <defs><linearGradient id="vi-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#5b3fd0" /><stop offset=".5" stopColor="#e25cb0" /><stop offset="1" stopColor="#ffb057" /></linearGradient></defs>
-            <path d="M15 12 H115 L207 193 L300 12 H397 L207 286 Z M413 12 H485 V286 H413 Z" fill="url(#vi-mark)" stroke="#1d103f" strokeWidth="12" strokeLinejoin="round" />
-          </svg>
-          <span>Leonida Companion</span>
-        </div>
+    <section className="hub-film-hero" data-testid="home-hero" aria-label="Explore Leonida">
+      <div className="hub-film-backdrop" aria-hidden="true">
+        {visited.map(index => {
+          const item = SCENES[index];
+          return <img key={item.image} id={`opening-scene-${index}`} className={index === loaded ? "is-current" : ""}
+            {...stillProps(item.image, "100vw")} alt="" style={{ objectPosition: item.position }}
+            fetchPriority={index === 0 ? "high" : "auto"}
+            onLoad={() => { if (selected === index) setLoaded(index); }}
+            onError={() => { if (selected === index) setSelected(loaded); }} />;
+        })}
       </div>
-      <div className="vi-hero-bar hub-opening-copy">
-        <div>
-          <p className="vi-hero-status" data-testid="hero-eyebrow">Unofficial companion</p>
-          <h1 data-testid="hero-title">Welcome to Leonida</h1>
+      <div className="hub-film-shade" aria-hidden="true" />
+      <div className="hub-film-content">
+        <p className="hub-film-kicker" data-testid="hero-eyebrow"><span /> Independent fan guide <span className="hub-film-kicker-rule" /> GTA VI</p>
+        <div className="hub-film-story" key={scene.image} aria-live="polite">
+          <p className="hub-film-location"><MapPin size={14} /> {scene.name}</p>
+          <h1 data-testid="hero-title">{scene.title}</h1>
+          <p className="hub-film-description" data-testid="hero-description">{scene.line} Free to explore. No login.</p>
         </div>
-        <Link to="/map" className="btn btn-pink" data-testid="hero-map-btn">Explore Leonida</Link>
-        <p className="vi-hero-note" data-testid="hero-description">Independent fan guide<br />Free · No login</p>
+        <Link to="/map" className="hub-film-cta" data-testid="hero-map-btn">Explore Leonida <ArrowUpRight size={20} /></Link>
       </div>
-      <a href="#watch" className="vi-scroll" aria-label="Scroll for more content" data-testid="hero-explore-btn"><ChevronDown size={34} strokeWidth={3} /></a>
+      <div className="hub-film-footer">
+        <div className="hub-film-index" aria-hidden="true"><strong>{String(loaded + 1).padStart(2, "0")}</strong><span> / 04</span></div>
+        <div className="hub-film-chapters" role="group" aria-label="Choose a region">
+          {SCENES.map((item, index) => <button key={item.image} type="button" className={index === selected ? "is-selected" : ""}
+            aria-pressed={index === selected} onClick={() => select(index)}><span className="hub-film-chapter-line" /><span className="hub-film-chapter-name">{item.name}</span></button>)}
+        </div>
+        <a href="#watch" className="hub-film-scroll" aria-label="Scroll for more content" data-testid="hero-explore-btn"><ChevronDown size={25} /></a>
+      </div>
+      <a className="hub-film-credit" href="https://www.rockstargames.com/VI/media/screenshots" target="_blank" rel="noreferrer">Screenshots © Rockstar Games</a>
     </section>
   );
 }
