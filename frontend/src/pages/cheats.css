@@ -3,7 +3,7 @@
 .cheat-start > div { flex: 1 1 30rem; }
 .cheat-start h2, .cheat-row h3 { font-weight: 750; line-height: 1.2; margin: .35rem 0 .45rem; }
 .cheat-start h2 { font-size: clamp(1.35rem, 3vw, 1.85rem); }
-.cheat-start p:not(.cheat-kicker), .cheat-unlock, .cheat-sources { color: var(--ui-muted); line-height: 1.55; }
+.cheat-start p:not(.cheat-kicker), .cheat-unlock, .cheat-sources { color: var(--ui-text); line-height: 1.55; }
 .cheat-kicker { color: var(--cream); font-size: .73rem; }
 .cheat-platform { display: flex; flex-wrap: wrap; gap: .45rem; padding: 0; border: 0; margin: 0; }
 .cheat-platform legend { font-weight: 650; font-size: .82rem; padding-bottom: .45rem; }

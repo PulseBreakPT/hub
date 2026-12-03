@@ -59,7 +59,7 @@
 .sss-hidden-art{height:100%;display:grid;place-items:center;background:var(--ui-panel);color:var(--pink)}
 .sss-personal .sss-dashboard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4);margin-bottom:var(--space-6)}
 .sss-dashboard-grid .saved-record{display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px;min-width:0}
-.sss-dashboard-grid small{grid-column:1/-1;color:var(--lav);font-size:12px}
+.sss-dashboard-grid small{grid-column:1/-1;color:var(--ui-muted);font-size:12px}
 .sss-dashboard-grid strong{font:700 clamp(28px,4vw,48px)/1 'Barlow Condensed',sans-serif;color:var(--cream)}
 .sss-dashboard-grid svg{color:var(--pink)}
 .sss-format-gallery .media-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -69,7 +69,7 @@
 /* In-card documented specifications, visible in grid and list modes. */
 .card-attributes{display:grid;gap:var(--space-1);margin:var(--space-3) 0;min-width:0;font-size:11px;line-height:1.4}
 .card-attribute{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px 7px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--ui-line)}
-.card-attribute dt{color:var(--lav);overflow-wrap:anywhere}.card-attribute dd{margin:0;text-align:right;color:var(--cream);font-weight:600;overflow-wrap:anywhere;white-space:normal}
+.card-attribute dt{color:var(--ui-muted);overflow-wrap:anywhere}.card-attribute dd{margin:0;text-align:right;color:var(--ui-text);font-weight:600;overflow-wrap:anywhere;white-space:normal}
 .card-attribute-track{grid-column:1/-1;display:block;height:4px;border-radius:4px;background:var(--ui-border);overflow:hidden}.card-attribute-track i{display:block;height:100%;border-radius:inherit;background:var(--pink)}
 .sss-card:has(.card-attributes) .directory-card-copy{min-width:0;overflow:visible}.sss-card:has(.card-attributes){height:auto;min-width:0}
 @media(max-width:767px){.card-attributes{font-size:10px;gap:var(--space-1);margin:var(--space-3) 0;}.card-attribute{gap:3px 4px}.card-attribute:not(.card-attribute-rating){grid-template-columns:minmax(0,1fr)}.card-attribute:not(.card-attribute-rating) dd{text-align:left}}
@@ -83,7 +83,7 @@
 .generic-catalogue .catalogue-filter-fields .reset-filters,.catalogue-filter-sheet .reset-filters{min-height:var(--control-touch);text-align:left}
 .generic-catalogue .reset-filters:disabled,.catalogue-filter-sheet .reset-filters:disabled{opacity:.5;cursor:default}
 .generic-catalogue .result-heading{align-items:center;flex-wrap:wrap}
-.generic-catalogue .result-heading>[data-testid=catalogue-count]{font-size:12px;letter-spacing:normal;color:var(--lav);line-height:1.4}
+.generic-catalogue .result-heading>[data-testid=catalogue-count]{font-size:12px;letter-spacing:normal;color:var(--ui-muted);line-height:1.4}
 .generic-catalogue .result-heading>.btn{min-height:var(--control-touch);font-size:12px;letter-spacing:normal;color:inherit}
 .catalogue-active-filters{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:0 0 var(--space-3);padding:0;list-style:none}
 .catalogue-active-filters button{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:40px;padding:5px 10px;border:1px solid var(--ui-line);border-radius:20px;background:var(--ui-raised);color:var(--cream);font-size:12px;overflow-wrap:anywhere}
