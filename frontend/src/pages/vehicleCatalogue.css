@@ -22,3 +22,5 @@
 @media(max-width:365px){.vehicle-filter-sheet .vehicle-filter-fields{grid-template-columns:minmax(0,1fr)}.vehicle-toolbar{gap:.55rem}.vehicle-result-bar{align-items:flex-start}}
 
 .vehicle-filter-overlay{z-index:100;background:#0f0b18ba;backdrop-filter:blur(4px)}
+@media(min-width:851px){.vehicle-desktop-filters{position:sticky;top:94px;max-height:calc(100dvh - 112px);overflow:auto;overscroll-behavior:contain;scrollbar-color:#ad739b #221a32}}
+@media(prefers-reduced-motion:reduce){.vehicle-filter-accordion [data-state]{animation:none!important}}

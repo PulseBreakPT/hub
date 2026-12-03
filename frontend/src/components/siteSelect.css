@@ -14,3 +14,4 @@
 .hub-map-slider{min-height:44px}.hub-map-slider [data-orientation=horizontal]{background:#e8c9fb4a}.hub-map-slider [role=slider]{min-width:20px;min-height:20px;border-color:#ffc1e1;background:#ffd1e9}.hub-map-slider [role=slider]:focus-visible{outline:2px solid #ffd0e8;outline-offset:3px}
 .hub-select-menu[role="listbox"]{display:flex;flex-direction:column;overflow:hidden}
 .hub-select-menu [data-radix-select-viewport]{height:auto!important;min-height:0;flex:1 1 auto}
+html:has(.hub-select-trigger:focus),html:has(.hub-select-trigger[data-state="open"]){scroll-behavior:auto}
