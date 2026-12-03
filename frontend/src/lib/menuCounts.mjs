@@ -1,5 +1,6 @@
 // Full-screen navigation counts use the same published records and filters as the site.
 import { PAGE_BY_PATH, selectEntries } from './site.js';
+import { OFFICIAL_STILLS, FEATURED_STILLS } from '../data/officialStills.mjs';
 
 const CHECKLIST_CATEGORIES = new Set(['missoes','trofeus','mapa','wildlife','side-missions','story-missions','collectibles','secrets','challenges']);
 const recordId = e => 'record:' + e.slug;
@@ -8,6 +9,8 @@ const personalIds = (kind, rows) => new Set((rows || []).map(x=>kind+':'+(typeof
 
 function pageRecords(path, entries, state, cheats) {
  const page=PAGE_BY_PATH[path];
+ if(path==='/media'||path==='/media/artwork') return new Set(FEATURED_STILLS.map(key=>'still:'+key));
+ if(path==='/media/screenshots') return new Set(Object.keys(OFFICIAL_STILLS).map(key=>'still:'+key));
  if(path==='/cheats') return new Set(cheats.flatMap(g=>g.records.map((r,i)=>'cheat:'+g.id+':'+i)));
  if(path==='/favorites') return entries?new Set((state.favorites||[]).filter(slug=>entries.some(e=>e.slug===slug)).map(slug=>'record:'+slug)):null;
  if(path==='/notes') return personalIds('note',state.notes);
@@ -19,7 +22,7 @@ function pageRecords(path, entries, state, cheats) {
  if(path==='/checklist') return ids(entries.filter(e=>CHECKLIST_CATEGORIES.has(e.category)));
  if(path==='/missions') return ids(entries.filter(e=>e.category==='story-missions'||e.category==='missoes'));
  if(path==='/cast') return ids(entries.filter(e=>e.category==='personagens'&&(state.spoilers||!e.spoiler)&&creditedActor(e)));
- if(page?.type==='catalogue'&&page.categories) {
+ if((page?.type==='catalogue'||page?.type==='answers')&&page.categories) {
   const rows=selectEntries(entries,page);
   return ids(rows.filter(e=>path!=='/characters'||state.spoilers||!e.spoiler));
  }
