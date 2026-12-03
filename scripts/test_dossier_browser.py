@@ -46,6 +46,9 @@ with tempfile.TemporaryDirectory() as directory:
                 page.goto(base + entry["path"], wait_until="domcontentloaded")
                 page.get_by_test_id("entry-page-" + entry["slug"]).wait_for(state="visible", timeout=20000)
                 assert page.get_by_test_id("page-title").is_visible()
+                expected_tone = "blue" if entry["kind"] == "vehicles" else "red"
+                assert page.get_by_test_id("hub-page-frame").get_attribute("data-hud-tone") == expected_tone
+                assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(20, 19, 29)"
                 assert page.get_by_test_id("entry-summary").is_visible()
                 assert not page.get_by_test_id("dossier-fallback").count(), entry["slug"]
                 section = "vehicle-specifications" if entry["kind"] == "vehicles" else "weapon-stats"
@@ -61,6 +64,13 @@ with tempfile.TemporaryDirectory() as directory:
                     page.locator(".wd-garage-switch summary").click()
                 page.screenshot(path=str(root / f"dossier-{width}-{entry['slug']}.png"))
                 print(f"PASS {width}px {entry['path']}")
+            for path, tone in [("/explore", "turquoise"), ("/gangs", "yellow"), ("/progress", "lime"), ("/radio", "purple"), ("/search", "turquoise")]:
+                page.goto(base + path, wait_until="domcontentloaded")
+                page.get_by_test_id("directory-heading").wait_for(state="visible", timeout=20000)
+                assert page.get_by_test_id("hub-page-frame").get_attribute("data-hud-tone") == tone
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2"), path
+                assert not errors, (path, errors)
+                page.screenshot(path=str(root / f"dossier-palette-{width}-{path.strip('/')}.png"))
             context.close()
         browser.close()
     server.shutdown()

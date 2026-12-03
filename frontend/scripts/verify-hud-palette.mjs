@@ -7,3 +7,12 @@ for(const [path,tone] of Object.entries(cases)){assert.equal(hudTone(path),tone,
 assert.equal(hudTone('/new-guide','Guides'),'yellow');
 assert.equal(hudTone('/new-about','About'),'neutral');
 console.log('HUD palette route contracts passed');
+
+// Every saturated accent must remain readable on the neutral surface.
+const lum=hex=>{const c=hex.match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return c[0]*.2126+c[1]*.7152+c[2]*.0722};
+for(const tone of ['pink','purple','blue','turquoise','green','yellow','orange','red','lime','lilac','neutral']){
+ const match=css.match(new RegExp('--hud-'+tone+':#([0-9a-f]{6});'));
+ assert.ok(match,tone);
+ const ratio=(lum(match[1])+.05)/(lum('1d1b28')+.05);
+ assert.ok(ratio>=4.5,tone+' contrast '+ratio.toFixed(2));
+}

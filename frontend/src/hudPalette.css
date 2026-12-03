@@ -18,7 +18,7 @@
  --popover:249 19% 13%; --popover-foreground:0 0% 96%;
  --primary:335 100% 86%; --primary-foreground:253 29% 6%;
  --secondary:255 18% 17%; --secondary-foreground:0 0% 96%;
- --muted-foreground:255 11% 71%; --accent:255 18% 17%; --accent-foreground:0 0% 96%;
+ --muted-surface:255 18% 17%; --muted-foreground:255 11% 71%; --accent:255 18% 17%; --accent-foreground:0 0% 96%;
  --destructive:357 100% 69%; --destructive-foreground:253 29% 6%;
  --border:255 13% 25%; --input:255 13% 25%; --ring:177 61% 59%;
  color-scheme:dark;
@@ -119,3 +119,18 @@ body,.page-bg {background:var(--hud-bg);color:var(--hud-white)}
 [data-sonner-toast][data-type=warning] [data-icon]{color:var(--hud-orange)}
 [data-sonner-toast][data-type=info] [data-icon]{color:var(--hud-blue)}
 @media(max-width:700px){.directory-heading-art:after{background:linear-gradient(180deg,var(--hud-bg),transparent 75%)}}
+
+/* Feature-specific surfaces, including portalled filter drawers. */
+.vehicle-browser {--vf-pink:var(--hud-blue);--vf-panel:var(--hud-panel);--vf-edge:var(--hud-edge)}
+.vehicle-desktop-filters,.vehicle-filter-sheet {background:var(--hud-panel);border-color:var(--hud-edge)}
+.vehicle-search>span:focus-within,.vehicle-filter-chips button:focus-visible,.vehicle-clear:focus-visible {outline-color:var(--hud-turquoise)}
+.vehicle-filter-chips button,.catalogue-active-filters button {background:var(--hud-raised);border-color:var(--hud-edge);color:var(--hud-white)}
+.vehicle-clear,.vehicle-filter-heading svg,.vehicle-mobile-trigger svg {color:var(--hud-blue)}
+.vehicle-filter-heading span,.vehicle-mobile-trigger span {background:var(--hud-blue);color:var(--hud-ink)}
+.home-editorial-tile,.home-trophy-tile,.home-tile-media .vehicle-photo-placeholder,.home-tile-media .character-photo-placeholder {background:var(--hud-panel);border-color:var(--hud-edge)}
+.home-trophy-tile button.is-done {background:var(--hud-lime);border-color:var(--hud-lime);color:var(--hud-ink)}
+.home-progress-panel .home-mini-label {color:var(--hud-lime)}
+.dossier-title h1 {color:var(--cream)}
+.dossier-factcard {background:var(--hud-panel);border-color:var(--hud-edge)}
+.sss-dossier-nav a:hover,.text-link-row:hover,.aside-action:hover {color:var(--hud-accent)}
+.hub-fullscreen-menu .menu-link.active .menu-label {text-decoration:underline;text-decoration-color:var(--hud-accent);text-decoration-thickness:2px;text-underline-offset:.14em}
