@@ -10,3 +10,7 @@ for(const page of CANONICAL_PAGES){if(page.type==='chapter'||page.path==='/sitem
 const app=readFileSync(new URL('../src/App.js',import.meta.url),'utf8');
 assert.ok(!app.includes('pageSystem.css'),'Do not load the global inner-page override that regressed Locations and specialized layouts');
 console.log('Shared horizontal menus removed; routes remain accessible; original page-specific styles preserved.');
+
+const gangs=CANONICAL_PAGES.find(page=>page.path==='/gangs');
+assert.ok(gangs,'Gangs catalogue route missing');
+assert.deepEqual(gangs.presentation,{format:'list',view:'list',locked:true,compact:true,columns:1},'Gangs must stay in compact list mode on all devices');
