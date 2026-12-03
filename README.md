@@ -127,6 +127,10 @@ For first-time setup, select **GitHub Actions** as the source in **Settings → 
 
 Primary references: [Rockstar Games](https://www.rockstargames.com/VI), [PlayStation](https://www.playstation.com/en-us/games/grand-theft-auto-vi/). Community references include [GTA Town](https://gtatown.com/) and [GTABase](https://www.gtabase.com/).
 
+## Vehicle catalogue
+
+Vehicle identities and ratings use the [GTA Town vehicle data export](https://gtatown.com/creators/data/vehicles) (Data: GTA Town). Individual records link to their original source. Licensed [GTA Town stat cards](https://gtatown.com/creators/graphics/pack-vehicle-stat-cards) are credited under CC BY 4.0. GTABase is a complementary reference, not a bulk import. Unavailable statistics and locations remain undocumented. The checked-in connector snapshot remains available if upstream downloads fail.
+
 ## Contribute
 
 Use [Issues](https://github.com/PulseBreakPT/hub/issues) for bugs, content corrections and suggestions. Include the affected page, source URL where relevant, and steps to reproduce. Keep original content attribution and distinguish confirmed information from speculation.

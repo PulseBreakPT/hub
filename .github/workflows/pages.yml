@@ -24,6 +24,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Import licensed vehicle data and artwork
+        run: python scripts/sync_vehicle_data.py
       - name: Export and validate public catalogue
         run: python scripts/export_catalogue.py
       - uses: actions/setup-node@v4

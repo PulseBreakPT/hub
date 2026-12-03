@@ -9,17 +9,17 @@ export default function Category({ page, entries }) {
  const q=params.get('q')||'', group=params.get('group')||'All', status=params.get('status')||'All', region=params.get('region')||'All', sort=params.get('sort')||'Featured', view=params.get('view')|| (page.layout==='editorial'||page.layout==='checklist'?'list':'grid');
  const update=(k,v)=>setParams(p=>{const n=new URLSearchParams(p);v&&v!=='All'?n.set(k,v):n.delete(k);return n;},{replace:true});
  const base=selectEntries(entries,page);
- const groups=['All',...new Set(base.map(e=>e.sub_group).filter(Boolean))];
+ const groups=['All',...[...new Set(base.map(e=>e.sub_group).filter(Boolean))].sort()];
  const regions=['All',...new Set(base.map(e=>e.region).filter(Boolean))];
  let shown=base.filter(e=>(group==='All'||e.sub_group===group)&&(region==='All'||e.region===region)&&(status==='All'||(status==='Saved'?st.favorites.includes(e.slug):e.verified===status))&&`${e.spoiler&&!st.spoilers?'':e.title+' '+e.summary} ${e.subtitle}`.toLowerCase().includes(q.toLowerCase()));
- shown=[...shown].sort((a,b)=>sort==='A–Z'?a.title.localeCompare(b.title):sort==='Z–A'?b.title.localeCompare(a.title):sort==='Newest'?(b.date||'').localeCompare(a.date||''):a.order-b.order);
+ shown=[...shown].sort((a,b)=>sort==='A–Z'?a.title.localeCompare(b.title):sort==='Z–A'?b.title.localeCompare(a.title):sort==='Newest'?(b.date||'').localeCompare(a.date||''):sort==='Speed'?(b.stats?.['Speed rating / 10']??-1)-(a.stats?.['Speed rating / 10']??-1):sort==='Acceleration'?(b.stats?.['Acceleration rating / 10']??-1)-(a.stats?.['Acceleration rating / 10']??-1):a.order-b.order);
  const checkable=['trofeus','gangues','side-missions','challenges','collectibles','wildlife','secrets'].some(c=>page.categories?.includes(c))||page.layout==='checklist';
  return <div className={`catalogue-v2 ${page.layout==='editorial'?'editorial-catalogue':''}`} data-testid={`category-page-${pathId(page.path)}`}>
   <PageHeading page={page}/><SectionNav page={page}/>
   <div className="directory-body">
    <div className="catalogue-toolbar">
     <label className="field search-field">Search this collection<input data-testid="catalogue-search" value={q} onChange={e=>update('q',e.target.value)} placeholder="Find a name, category or detail…"/></label>
-    <label className="field">Sort by<select data-testid="catalogue-sort" value={sort} onChange={e=>update('sort',e.target.value)}>{['Featured','A–Z','Z–A','Newest'].map(s=><option key={s}>{s}</option>)}</select></label>
+    <label className="field">Sort by<select data-testid="catalogue-sort" value={sort} onChange={e=>update('sort',e.target.value)}>{['Featured','A–Z','Z–A','Newest',...(page.kind==='vehicles'?['Speed','Acceleration']:[])].map(s=><option key={s}>{s}</option>)}</select></label>
     <div className="view-switch" aria-label="Display mode"><button data-testid="catalogue-grid" aria-label="Grid view" aria-pressed={view==='grid'} onClick={()=>update('view','grid')}><LayoutGrid size={18}/></button><button data-testid="catalogue-list" aria-label="List view" aria-pressed={view==='list'} onClick={()=>update('view','list')}><List size={18}/></button></div>
    </div>
    <div className="catalogue-layout"><aside className="catalogue-filters" data-testid="catalogue-filters"><h2><SlidersHorizontal size={15}/> Narrow it down</h2>

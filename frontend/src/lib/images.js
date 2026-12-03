@@ -13,4 +13,8 @@ export const IMG = {
   style: B + "48bf4a63e88e4f4f5ecc725c036533ca1b13594fde29d183516cfb7ce3219acd.jpeg",
 };
 
-export const img = (k) => IMG[k] || IMG.hero;
+export const img = (k) => {
+  if (typeof k === 'string' && /^vehicle-card:[a-z0-9-]+$/.test(k)) return `${process.env.PUBLIC_URL || ''}/vehicle-cards/${k.slice(13)}.png`;
+  if (typeof k === 'string' && k.startsWith('https://tiles.gtatown.com/creators/graphics/')) return k;
+  return IMG[k] || IMG.hero;
+};

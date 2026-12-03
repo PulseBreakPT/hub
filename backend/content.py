@@ -202,4 +202,5 @@ def build_entries():
     for idx, x in enumerate(out):
         x["order"] = idx
     from verified_content import publish_records
-    return publish_records(out, record, slugify)
+    from vehicle_catalogue import extend_catalogue
+    return extend_catalogue(publish_records(out, record, slugify))
