@@ -29,7 +29,10 @@
  .page-bg:not([data-site-motion=off]) .vi-cinema:hover .hub-scene-image>img{transform:scale(1.028)}
  @supports(animation-timeline:view()){
   .page-bg:not([data-site-motion=off]) .hub-scene{view-timeline-name:--hub-scene;view-timeline-axis:block}
-  .page-bg:not([data-site-motion=off]) .hub-scene-image{animation:hub-scene-drift linear both;animation-timeline:--hub-scene;animation-range:entry 0% exit 100%}
+  .page-bg:not([data-site-motion=off]) .hub-scene-image{animation-name:hub-scene-drift;animation-duration:auto;animation-timing-function:linear;animation-fill-mode:both}
+  /* Keep the scroll timeline in a separate, more specific rule: an animation
+     shorthand reordered by the production optimizer otherwise resets it. */
+  .page-bg:not([data-site-motion=off]) .hub-scene>.hub-scene-image{animation-timeline:--hub-scene;animation-range:entry 0% exit 100%}
  }
 }
 /* In-app motion setting and OS accessibility both retain the fully visible art and controls. */
