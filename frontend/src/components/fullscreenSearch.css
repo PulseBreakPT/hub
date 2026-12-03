@@ -18,7 +18,7 @@
 .fs-search-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--plum) transparent;padding:4px 5px 12px 0}
 .fs-search-scroll section{margin:0 0 18px;min-width:0}
 .fs-search-heading{display:flex;align-items:baseline;gap:10px;font:var(--weight-display) clamp(21px,3vw,28px)/1.05 var(--font-display);text-transform:uppercase;letter-spacing:-.02em;color:var(--cream);margin:0 0 4px;padding:0 2px}
-.fs-search-count{font:500 12px/1 var(--font-data);color:var(--muted);letter-spacing:0;font-variant-numeric:tabular-nums}
+.fs-search-count{font:500 12px/1 var(--font-data);color:#FFFFFF;letter-spacing:0;font-variant-numeric:tabular-nums}
 .fs-search-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .fs-search-section-head button{font-size:13px;color:var(--lav);min-height:34px;padding:0 6px}
 .fs-search-section-head button:hover{color:var(--cream)}
