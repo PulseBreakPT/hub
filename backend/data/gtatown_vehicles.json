@@ -184,6 +184,17 @@
    "stats": {}
   },
   {
+   "slug": "anarchist-dominator",
+   "name": "Anarchist Dominator",
+   "url": "https://gtatown.com/garage/vehicles/anarchist-dominator",
+   "vehicleClass": "Standout: Ripped & Shredded",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 5.9,
+    "acceleration": 6.4
+   }
+  },
+  {
    "slug": "andrew-nodes-thrax",
    "name": "Andrew Node's Thrax",
    "url": "https://gtatown.com/garage/vehicles/andrew-nodes-thrax",
@@ -292,6 +303,17 @@
    "vehicleClass": "Standout: Ultra-Luxe",
    "manufacturer": "Buckingham",
    "stats": {}
+  },
+  {
+   "slug": "axanthic-transgressor",
+   "name": "Axanthic Transgressor",
+   "url": "https://gtatown.com/garage/vehicles/axanthic-transgressor",
+   "vehicleClass": "Standout: Ripped & Shredded",
+   "manufacturer": "Sirius",
+   "stats": {
+    "speed": 5.1,
+    "acceleration": 5.8
+   }
   },
   {
    "slug": "azalea-street-blazer",
@@ -589,6 +611,17 @@
    "stats": {}
   },
   {
+   "slug": "blazin-phoenix",
+   "name": "Blazin' Phoenix",
+   "url": "https://gtatown.com/garage/vehicles/blazin-phoenix",
+   "vehicleClass": "Standout: Ripped & Shredded",
+   "manufacturer": "Imponte",
+   "stats": {
+    "speed": 5,
+    "acceleration": 5.5
+   }
+  },
+  {
    "slug": "blazing-mallard",
    "name": "Blazing Mallard",
    "url": "https://gtatown.com/garage/vehicles/blazing-mallard",
@@ -621,6 +654,17 @@
    }
   },
   {
+   "slug": "bloodbath-phoenix",
+   "name": "Bloodbath Phoenix",
+   "url": "https://gtatown.com/garage/vehicles/bloodbath-phoenix",
+   "vehicleClass": "Standout: Ripped & Shredded",
+   "manufacturer": "Imponte",
+   "stats": {
+    "speed": 6.2,
+    "acceleration": 6.7
+   }
+  },
+  {
    "slug": "bloodless-jugular",
    "name": "Bloodless Jugular",
    "url": "https://gtatown.com/garage/vehicles/bloodless-jugular",
@@ -629,6 +673,17 @@
    "stats": {
     "speed": 7.4,
     "acceleration": 8.2
+   }
+  },
+  {
+   "slug": "blue-drake-penumbra",
+   "name": "Blue Drake Penumbra",
+   "url": "https://gtatown.com/garage/vehicles/blue-drake-penumbra",
+   "vehicleClass": "Standout: Stock Car",
+   "manufacturer": "Maibatsu",
+   "stats": {
+    "speed": 6.3,
+    "acceleration": 6.9
    }
   },
   {
@@ -1135,6 +1190,17 @@
    }
   },
   {
+   "slug": "bullion-gauntlet",
+   "name": "Bullion Gauntlet",
+   "url": "https://gtatown.com/garage/vehicles/bullion-gauntlet",
+   "vehicleClass": "Standout: Ripped & Shredded",
+   "manufacturer": "Bravado",
+   "stats": {
+    "speed": 5.5,
+    "acceleration": 5.3
+   }
+  },
+  {
    "slug": "burning-cypher",
    "name": "Burning Cypher",
    "url": "https://gtatown.com/garage/vehicles/burning-cypher",
@@ -1381,6 +1447,17 @@
    }
   },
   {
+   "slug": "cherry-bomb-chino",
+   "name": "Cherry Bomb Chino",
+   "url": "https://gtatown.com/garage/vehicles/cherry-bomb-chino",
+   "vehicleClass": "Standout: Ripped & Shredded",
+   "manufacturer": "Dundreary",
+   "stats": {
+    "speed": 6,
+    "acceleration": 6.6
+   }
+  },
+  {
    "slug": "cherry-popper-boxville",
    "name": "Cherry Popper Boxville",
    "url": "https://gtatown.com/garage/vehicles/cherry-popper-boxville",
@@ -1426,6 +1503,17 @@
    "stats": {
     "speed": 3.2,
     "acceleration": 3.1
+   }
+  },
+  {
+   "slug": "citrus-ganado",
+   "name": "Citrus Ganado",
+   "url": "https://gtatown.com/garage/vehicles/citrus-ganado",
+   "vehicleClass": "Standout: Ripped & Shredded",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 5,
+    "acceleration": 5.7
    }
   },
   {
@@ -1578,6 +1666,17 @@
    "stats": {
     "speed": 8.6,
     "acceleration": 8.9
+   }
+  },
+  {
+   "slug": "darkling-dominator",
+   "name": "Darkling Dominator",
+   "url": "https://gtatown.com/garage/vehicles/darkling-dominator",
+   "vehicleClass": "Standout: Stock Car",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 6.7,
+    "acceleration": 7.3
    }
   },
   {
@@ -2420,6 +2519,17 @@
    "stats": {
     "speed": 2.6,
     "acceleration": 2.5
+   }
+  },
+  {
+   "slug": "firebug-dominator",
+   "name": "Firebug Dominator",
+   "url": "https://gtatown.com/garage/vehicles/firebug-dominator",
+   "vehicleClass": "Standout: Ripped & Shredded",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 6.5,
+    "acceleration": 7.2
    }
   },
   {
@@ -3600,6 +3710,17 @@
    "stats": {}
   },
   {
+   "slug": "marthas-vamos",
+   "name": "Martha's Vamos",
+   "url": "https://gtatown.com/garage/vehicles/marthas-vamos",
+   "vehicleClass": "Standout: Ripped & Shredded",
+   "manufacturer": "Declasse",
+   "stats": {
+    "speed": 5.7,
+    "acceleration": 5.8
+   }
+  },
+  {
    "slug": "memorial-sanchez",
    "name": "Memorial Sanchez",
    "url": "https://gtatown.com/garage/vehicles/memorial-sanchez",
@@ -3788,6 +3909,17 @@
    "stats": {
     "speed": 3,
     "acceleration": 3.1
+   }
+  },
+  {
+   "slug": "murica-dominator",
+   "name": "Murica Dominator",
+   "url": "https://gtatown.com/garage/vehicles/murica-dominator",
+   "vehicleClass": "Standout: Stock Car",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 6.5,
+    "acceleration": 7
    }
   },
   {
@@ -4481,6 +4613,17 @@
    }
   },
   {
+   "slug": "revenant-gauntlet",
+   "name": "Revenant Gauntlet",
+   "url": "https://gtatown.com/garage/vehicles/revenant-gauntlet",
+   "vehicleClass": "Standout: Ripped & Shredded",
+   "manufacturer": "Bravado",
+   "stats": {
+    "speed": 6.3,
+    "acceleration": 6.2
+   }
+  },
+  {
    "slug": "revival-kit-car",
    "name": "Revival Kit Car",
    "url": "https://gtatown.com/garage/vehicles/revival-kit-car",
@@ -4836,6 +4979,17 @@
    "stats": {
     "speed": 4.7,
     "acceleration": 5.3
+   }
+  },
+  {
+   "slug": "soaring-phoenix",
+   "name": "Soaring Phoenix",
+   "url": "https://gtatown.com/garage/vehicles/soaring-phoenix",
+   "vehicleClass": "Standout: Ripped & Shredded",
+   "manufacturer": "Imponte",
+   "stats": {
+    "speed": 5.8,
+    "acceleration": 6.3
    }
   },
   {
