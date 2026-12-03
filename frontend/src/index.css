@@ -65,6 +65,25 @@
   --lav: #ccc2f5;
   --muted: #b9b0d0;
   --line: rgba(244, 163, 196, 0.16);
+  /* The existing fullscreen menu defines all semantic UI roles. */
+  --ui-bg: var(--indigo);
+  --ui-panel: var(--surface);
+  --ui-raised: var(--surface-raised);
+  --ui-hover: var(--plum);
+  --ui-line: var(--line);
+  --ui-border: var(--edge);
+  --ui-title: var(--cream);
+  --ui-text: var(--lav);
+  --ui-muted: var(--muted);
+  --ui-accent: var(--pink);
+  --ui-on-accent: var(--navy);
+  --ui-scrim: color-mix(in srgb, var(--navy) 78%, transparent);
+  --ui-focus: 2px solid var(--ui-accent);
+  --type-card-title: clamp(1.25rem, 2vw, 1.65rem);
+  --weight-display: 800;
+  --ease-ui: cubic-bezier(.2,.7,.25,1);
+  --duration-ui: 160ms;
+  --radius-sheet: 16px;
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 100px; }
@@ -85,7 +104,7 @@ body {
 .font-mono { font-family: 'JetBrains Mono', monospace; }
 
 .page-bg {
-  background: #0f1020;
+  background: var(--ui-bg);
   min-height: 100vh;
 }
 
@@ -99,13 +118,13 @@ body {
 .eyebrow { letter-spacing: .38em; text-transform: uppercase; font-weight: 700; }
 
 .card-glass {
-  background: rgba(58, 38, 84, .45);
-  border: 1px solid rgba(255, 255, 255, .06);
-  border-radius: 18px;
+  background: var(--ui-panel);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-panel);
   transition: background-color .3s ease, border-color .3s ease, transform .3s ease;
 }
-.card-glass:hover { background: rgba(72, 46, 102, .55); border-color: rgba(244, 163, 196, .22); }
-.card-solid { background: #272543; border-radius: 18px; }
+.card-glass:hover { background: var(--ui-raised); border-color: var(--ui-muted); }
+.card-solid { background: var(--ui-panel); border: 1px solid var(--ui-border); border-radius: var(--radius-panel); }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
@@ -114,24 +133,24 @@ body {
 }
 .btn:active { transform: scale(.97); }
 .btn-peach { background: var(--peach); color: #1c1b33; padding: .85rem 1.6rem; }
-.btn-peach:hover { background: #ffe6d1; box-shadow: 0 10px 30px -10px rgba(255, 216, 184, .6); }
+.btn-peach:hover { background: var(--cream); box-shadow: none; }
 .btn-pink { background: var(--pink); color: #1c1b33; padding: .5rem 1.15rem; }
 .btn-pink:hover { background: #f9c0d7; }
 .btn-lime { background: var(--lime); color: #1c1b33; padding: .6rem 1.15rem; }
 .btn-lime:hover { background: #ecfccb; }
-.btn-ghost { background: rgba(98, 66, 130, .45); color: #fff; padding: .75rem 1.4rem; }
-.btn-ghost:hover { background: rgba(120, 82, 160, .6); }
-.btn-circle { width: 2.6rem; height: 2.6rem; border-radius: 999px; background: rgba(98, 66, 130, .45); display: inline-flex; align-items: center; justify-content: center; transition: background-color .25s ease, transform .25s ease; }
-.btn-circle:hover { background: rgba(120, 82, 160, .7); transform: translateX(2px); }
+.btn-ghost { background: var(--ui-raised); color: #fff; padding: .75rem 1.4rem; }
+.btn-ghost:hover { background: var(--ui-hover); }
+.btn-circle { width: 2.6rem; height: 2.6rem; border-radius: 999px; background: var(--ui-raised); display: inline-flex; align-items: center; justify-content: center; transition: background-color .25s ease, transform .25s ease; }
+.btn-circle:hover { background: var(--ui-hover); transform: translateX(2px); }
 
 .badge-count {
-  font-family: 'JetBrains Mono', monospace; font-size: .7rem; font-weight: 600;
-  background: rgba(201, 191, 238, .18); color: #ddd6fe; border-radius: 6px; padding: .15rem .45rem;
+  font-family: var(--font-data); font-variant-numeric: tabular-nums; font-size: .7rem; font-weight: 600;
+  background: transparent; color: var(--ui-muted); border-radius: 6px; padding: .15rem .45rem;
 }
 
-.seg { display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(98, 66, 130, .35); gap: 2px; }
+.seg { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--ui-panel); gap: 2px; }
 .seg button { border-radius: 999px; padding: .6rem 1.2rem; font-weight: 600; color: #fff; transition: background-color .25s ease, color .25s ease; }
-.seg button[data-active="true"] { background: #fbd0dc; color: #1c1b33; }
+.seg button[data-active="true"] { background: var(--ui-accent); color: var(--ui-on-accent); }
 
 .link-under { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
 

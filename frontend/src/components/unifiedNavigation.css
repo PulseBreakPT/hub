@@ -15,7 +15,7 @@ html {scroll-padding-top:calc(var(--chrome-height) + env(safe-area-inset-top,0px
 .unified-identity {gap:8px;min-width:0}
 .unified-identity>a:first-child {flex:none;display:inline-flex;align-items:center;min-height:44px}
 .unified-header .brand-lockup {gap:10px}
-.unified-header .brand-monogram {font:800 31px/.95 var(--font-body);letter-spacing:-.16em;padding-right:4px;color:var(--ink)}
+.unified-header .brand-monogram {font:800 31px/.95 var(--font-body);letter-spacing:-.16em;padding-right:4px;color:var(--ui-title)}
 .guide-wordmark {font:700 21px/.85 var(--font-display);letter-spacing:.025em;text-transform:uppercase;color:var(--ink)}
 .guide-wordmark small {display:block;font:600 8px/1.45 var(--font-body);letter-spacing:.14em;color:var(--muted)}
 .unified-header-context {border-left:1px solid var(--edge);padding:0 0 0 8px;font-size:12px;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -31,11 +31,11 @@ html {scroll-padding-top:calc(var(--chrome-height) + env(safe-area-inset-top,0px
 #conteudo {padding-top:calc(var(--chrome-height) + env(safe-area-inset-top,0px))}
 .home-page {margin-top:0}
 .mobile-dock.unified-dock {display:flex;position:fixed;z-index:40;justify-content:center;bottom:max(7px,env(safe-area-inset-bottom,0px));left:8px;right:8px;pointer-events:none}
-.unified-dock>div {display:flex;width:min(100%,480px);padding:4px;border:1px solid var(--edge);border-radius:999px;background:var(--plum);box-shadow:0 3px 14px #0005;pointer-events:auto}
+.unified-dock>div {display:flex;width:min(100%,480px);padding:4px;border:1px solid var(--edge);border-radius:999px;background:var(--ui-raised);box-shadow:none;pointer-events:auto}
 .unified-dock a {display:flex;flex:1;min-width:0;min-height:44px;align-items:center;justify-content:center;flex-direction:column;gap:2px;border-radius:999px;padding:4px 2px;color:var(--cream);font:500 11px/1.2 var(--font-body)}
 .unified-dock svg {width:18px;height:18px;stroke-width:1.75}
 .unified-dock a:hover {background:var(--violet)}
-.unified-dock a.active {background:var(--cream);color:var(--navy)}
+.unified-dock a.active {background:var(--ui-hover);color:var(--ui-title);box-shadow:inset 0 -2px 0 var(--ui-accent)}
 [data-testid=site-footer] {padding-bottom:calc(var(--chrome-dock-space) + env(safe-area-inset-bottom,0px))}
 @media(max-width:359px) {.guide-wordmark{display:none}}
 @media(min-width:850px) {
