@@ -169,7 +169,7 @@ jobs:
           key: webpack-v1-${{ runner.os }}-${{ hashFiles('frontend/yarn.lock', 'frontend/package.json', 'frontend/craco.config.js') }}-${{ github.sha }}
           restore-keys: |
             webpack-v1-${{ runner.os }}-${{ hashFiles('frontend/yarn.lock', 'frontend/package.json', 'frontend/craco.config.js') }}-
-      - name: Run only affected frontend contracts
+      - name: Run affected source contracts
         working-directory: frontend
         run: |
           if [ "${{ needs.changes.outputs.stills }}" = true ]; then node scripts/verify-official-stills.mjs; fi
@@ -177,8 +177,7 @@ jobs:
           if [ "${{ needs.changes.outputs.pages }}" = true ]; then node scripts/verify-page-system.mjs; fi
           if [ "${{ needs.changes.outputs.compact }}" = true ]; then node scripts/verify-compact-layout.mjs; fi
           if [ "${{ needs.changes.outputs.vehicles }}" = true ]; then node scripts/verify-vehicle-filters.mjs; fi
-          if [ "${{ needs.changes.outputs.cinema }}" = true ]; then node scripts/verify-cinema-css.cjs; fi
-          if [ "${{ needs.changes.outputs.hud }}" = true ] && [ -f scripts/verify-hud-palette.mjs ]; then node scripts/verify-hud-palette.mjs; fi
+          if [ "${{ needs.changes.outputs.hud }}" = true ]; then node scripts/verify-hud-palette.mjs; fi
       - name: Production build for Pages
         working-directory: frontend
         env:
@@ -190,6 +189,10 @@ jobs:
           corepack enable
           yarn run craco build
           node scripts/prepare-guide.cjs
+      - name: Verify compiled cinematic CSS
+        if: needs.changes.outputs.cinema == 'true'
+        working-directory: frontend
+        run: node scripts/verify-cinema-css.cjs
       - name: Prepare SPA fallback and verify output
         run: |
           cp frontend/build/index.html frontend/build/404.html
