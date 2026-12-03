@@ -42,7 +42,7 @@ export const FavButton = ({ slug, className = "", size = 18 }) => {
   return (
     <button type="button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleFav(slug); }}
       aria-pressed={on} aria-label={on ? "Remove from favorites" : "Add to favorites"}
-      className={`btn-circle ${on ? "!bg-[var(--pink)] text-[#1c1b33]" : "text-white"} ${className}`} data-testid={`fav-btn-${slug}`}>
+      className={`btn-circle hud-favorite ${className}`} data-testid={`fav-btn-${slug}`}>
       <motion.span key={String(on)} initial={{ scale: 0.6 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 500, damping: 18 }}>
         <Heart size={size} fill={on ? "currentColor" : "none"} />
       </motion.span>
@@ -80,14 +80,14 @@ export const Counter = ({ slug, total, required }) => {
   );
 };
 
-export const Bar = ({ pct, tone = "var(--pink)", testid='progress-bar' }) => (
+export const Bar = ({ pct, tone = pct >= 100 ? "var(--hud-lime)" : "var(--hud-yellow)", testid='progress-bar' }) => (
   <div data-testid={testid} role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100} className="h-1.5 rounded-full bg-white/10 overflow-hidden">
     <motion.div className="h-full rounded-full" style={{ background: tone }} initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }} />
   </div>
 );
 
 export const VerifiedTag = ({ v, testid = 'verified-tag' }) => (
-  <span className={`content-label ${v === 'example' ? 'is-example' : ''}`} data-testid={testid}>
+  <span data-source-status={v || "community"} className={`content-label ${v === 'example' ? 'is-example' : ''}`} data-testid={testid}>
     {v === 'official' ? <ShieldCheck size={12}/> : <Users size={12}/>}
     {v === 'official' ? 'Official source' : v === 'editorial' ? 'Companion guide' : v === 'archived' ? 'Archived record' : 'Community source'}
   </span>
