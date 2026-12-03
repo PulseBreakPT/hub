@@ -203,4 +203,5 @@ def build_entries():
     from verified_content import publish_records
     from vehicle_catalogue import extend_catalogue
     from character_catalogue import extend_characters
-    return extend_characters(extend_catalogue(publish_records(out, record, slugify)))
+    from gang_catalogue import extend_gangs
+    return extend_gangs(extend_characters(extend_catalogue(publish_records(out, record, slugify))), record)
