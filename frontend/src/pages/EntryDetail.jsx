@@ -68,6 +68,7 @@ function GangDetails({ entry, entries }) {
    <p className="muted">Source-attributed rewards; empty fields mean the reviewed sources do not establish an item. The bonus site is not part of standard progress.</p>
    <div className="vehicle-location-list">{loot.map(([site,weapon,vehicle,watch,bonus])=><div key={site}>
     <MapPin size={16} aria-hidden="true"/><div><h3>{site}{bonus?' · Ultimate Edition only':''}</h3>
+     {entry.gang_operation_details?.[site]&&<><p>Area: {entry.gang_operation_details[site][0]}</p><p>In-game safe / door: {entry.gang_operation_details[site][1]}</p></>}
      {weapon&&<p>Weapon: {resolve(weapon)}</p>}{vehicle&&<p>Standout vehicle: {resolve(vehicle)}</p>}{watch&&<p>Watch: {watch}</p>}
      {!weapon&&!vehicle&&!watch&&<p className="muted">Specific valuables not documented here.</p>}
     </div></div>)}</div>
