@@ -107,3 +107,14 @@ for(const bg of ['pink','peach','lime','coral'])assert.ok(ratio(resolveColor('va
 assert.ok(ratio(resolveColor('var(--ui-on-image)'),resolveColor('var(--ui-image-backplate)'))>=7);
 assert.ok(read('../src/index.js').includes('visualContrast.css'));
 console.table(pairs.map(([role,surface,contrast])=>({role,surface,contrast})));
+
+import {initialScrollChrome,scrollChrome} from '../src/lib/scrollChrome.mjs';
+let sc=scrollChrome(initialScrollChrome,0);assert.equal(sc.top,true);
+sc=scrollChrome(sc,50);assert.equal(sc.top,false);assert.equal(sc.dock,false);
+const stable=sc;sc=scrollChrome(sc,54);assert.equal(sc,stable);
+sc=scrollChrome(sc,30);assert.equal(sc.top,false);assert.equal(sc.dock,true);
+sc=scrollChrome(sc,80);assert.equal(sc.dock,false);
+sc=scrollChrome(sc,0);assert.equal(sc.top,true);assert.equal(sc.dock,true);
+assert.match(chrome,/data-testid="menu-bubble"/);
+assert.match(dockCss,/data-scroll-chrome=compact/);
+console.log('Scroll chrome thresholds and menu bubble contracts verified.');
