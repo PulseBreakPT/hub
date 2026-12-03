@@ -6,6 +6,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      refresh_sources:
+        description: Refresh external catalogue sources and run full checks
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -15,7 +20,40 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  changes:
+    name: Select affected checks
+    runs-on: ubuntu-24.04
+    outputs:
+      frontend: ${{ steps.plan.outputs.frontend }}
+      backend: ${{ steps.plan.outputs.backend }}
+      catalogue: ${{ steps.plan.outputs.catalogue }}
+      vehicle_browser: ${{ steps.plan.outputs.vehicle_browser }}
+      weapon_browser: ${{ steps.plan.outputs.weapon_browser }}
+      palette_browser: ${{ steps.plan.outputs.palette_browser }}
+      full: ${{ steps.plan.outputs.full }}
+      stills: ${{ steps.plan.outputs.stills }}
+      sidebar: ${{ steps.plan.outputs.sidebar }}
+      pages: ${{ steps.plan.outputs.pages }}
+      compact: ${{ steps.plan.outputs.compact }}
+      vehicles: ${{ steps.plan.outputs.vehicles }}
+      cinema: ${{ steps.plan.outputs.cinema }}
+      hud: ${{ steps.plan.outputs.hud }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 scripts/ci_plan.py --test
+      - id: plan
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+          FULL_CI: ${{ github.event_name == 'workflow_dispatch' }}
+        run: python3 scripts/ci_plan.py
+
   frontend:
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true'
     name: Catalogue validation & frontend build
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -24,32 +62,94 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Restore generated vehicle catalogue and artwork
+        id: vehicle-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            backend/data/gtatown_vehicles_generated.json
+            frontend/public/vehicle-cards
+          key: vehicle-source-v1-${{ hashFiles('scripts/sync_vehicle_data.py', 'backend/data/gtatown_vehicles.json') }}-${{ inputs.refresh_sources && github.run_id || 'stable' }}
       - name: Import licensed vehicle data and artwork
+        if: steps.vehicle-cache.outputs.cache-hit != 'true'
         run: python scripts/sync_vehicle_data.py
+      - name: Restore vehicle photo index
+        id: photo-cache
+        uses: actions/cache@v4
+        with:
+          path: backend/data/vehicle_photos_generated.json
+          key: vehicle-photos-v1-${{ hashFiles('scripts/sync_vehicle_photos.py', 'backend/data/gtatown_vehicles.json', 'backend/data/gtatown_vehicles_generated.json') }}-${{ inputs.refresh_sources && github.run_id || 'stable' }}
       - name: Match public vehicle photo references
+        if: steps.photo-cache.outputs.cache-hit != 'true'
         run: python scripts/sync_vehicle_photos.py
+      - name: Restore character source index
+        id: character-cache
+        uses: actions/cache@v4
+        with:
+          path: backend/data/gtatown_characters_generated.json
+          key: character-source-v1-${{ hashFiles('scripts/sync_characters.py', 'backend/data/gtatown_characters.json') }}-${{ inputs.refresh_sources && github.run_id || 'stable' }}
       - name: Discover character dossiers and portraits
+        if: steps.character-cache.outputs.cache-hit != 'true'
         run: |
           python -m pip install beautifulsoup4
           python scripts/test_character_import.py
           python scripts/sync_characters.py
+      - name: Restore validated static catalogue
+        id: catalogue-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            frontend/public/catalogue.json
+            frontend/public/entries.json
+          key: catalogue-v1-${{ hashFiles('backend/*.py', 'backend/data/**/*.json', 'scripts/export_catalogue.py') }}
       - name: Export and validate public catalogue
+        if: steps.catalogue-cache.outputs.cache-hit != 'true' || needs.changes.outputs.catalogue == 'true'
         run: python scripts/export_catalogue.py
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Restore frontend dependencies
+        id: modules
+        uses: actions/cache@v4
+        with:
+          path: |
+            frontend/node_modules
+            ~/.cache/yarn
+          key: node-modules-v1-${{ runner.os }}-${{ runner.arch }}-22-${{ hashFiles('frontend/yarn.lock', 'frontend/package.json') }}
       - name: Install dependencies
+        if: steps.modules.outputs.cache-hit != 'true'
         working-directory: frontend
         run: |
           corepack enable
-          yarn install --non-interactive
+          yarn install --frozen-lockfile --non-interactive
+      - name: Restore compiler cache
+        uses: actions/cache@v4
+        with:
+          path: frontend/node_modules/.cache
+          key: webpack-v1-${{ runner.os }}-${{ hashFiles('frontend/yarn.lock', 'frontend/craco.config.js') }}-${{ github.sha }}
+          restore-keys: |
+            webpack-v1-${{ runner.os }}-${{ hashFiles('frontend/yarn.lock', 'frontend/craco.config.js') }}-
+      - name: Run only affected frontend contracts
+        working-directory: frontend
+        run: |
+          if [ "${{ needs.changes.outputs.stills }}" = true ]; then node scripts/verify-official-stills.mjs; fi
+          if [ "${{ needs.changes.outputs.sidebar }}" = true ]; then node scripts/verify-sidebar.mjs; fi
+          if [ "${{ needs.changes.outputs.pages }}" = true ]; then node scripts/verify-page-system.mjs; fi
+          if [ "${{ needs.changes.outputs.compact }}" = true ]; then node scripts/verify-compact-layout.mjs; fi
+          if [ "${{ needs.changes.outputs.vehicles }}" = true ]; then node scripts/verify-vehicle-filters.mjs; fi
+          if [ "${{ needs.changes.outputs.cinema }}" = true ]; then node scripts/verify-cinema-css.cjs; fi
+          if [ "${{ needs.changes.outputs.hud }}" = true ] && [ -f scripts/verify-hud-palette.mjs ]; then node scripts/verify-hud-palette.mjs; fi
       - name: Production build for Pages
         working-directory: frontend
         env:
           PUBLIC_URL: /${{ github.event.repository.name }}
           REACT_APP_STATIC_CATALOGUE: 'true'
           CI: 'false'
-        run: yarn build
+          GENERATE_SOURCEMAP: 'false'
+        run: |
+          corepack enable
+          yarn exec craco build
+          node scripts/prepare-guide.cjs
       - name: Prepare SPA fallback and verify output
         run: |
           cp frontend/build/index.html frontend/build/404.html
@@ -59,13 +159,18 @@ jobs:
           test -s frontend/build/index.html
           test -s frontend/build/404.html
           grep -q '/${{ github.event.repository.name }}/static/' frontend/build/index.html
-      - name: Smoke-test vehicle and weapon dossiers in Chromium
+      - name: Smoke-test affected routes in Chromium
+        if: needs.changes.outputs.vehicle_browser == 'true' || needs.changes.outputs.weapon_browser == 'true' || needs.changes.outputs.palette_browser == 'true'
+        env:
+          TEST_VEHICLES: ${{ needs.changes.outputs.vehicle_browser }}
+          TEST_WEAPONS: ${{ needs.changes.outputs.weapon_browser }}
+          TEST_PALETTE: ${{ needs.changes.outputs.palette_browser }}
         run: |
           python -m pip install playwright==1.51.0
           python -m playwright install --with-deps chromium
           python scripts/test_dossier_browser.py
       - name: Upload dossier test screenshots
-        if: always()
+        if: failure() || github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: dossier-browser-screenshots
@@ -78,6 +183,8 @@ jobs:
           path: frontend/build
 
   backend:
+    needs: changes
+    if: needs.changes.outputs.backend == 'true'
     name: FastAPI integration tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -130,8 +237,8 @@ jobs:
 
   deploy:
     name: Deploy to GitHub Pages
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: [frontend, backend]
+    if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.changes.result == 'success' && needs.frontend.result == 'success' && (needs.backend.result == 'success' || needs.backend.result == 'skipped')
+    needs: [changes, frontend, backend]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
