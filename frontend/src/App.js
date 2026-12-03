@@ -4,6 +4,8 @@ import "@/vi.css";
 import "@/cinemaMotion.css";
 import "@/cinematicHeader.css";
 import "@/routeArchitecture.css";
+import "@/hubMotion.css";
+import { useHubMotion } from "./components/premium/hubMotion";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 import { StoreProvider, useStore } from "./lib/store";
@@ -45,6 +47,7 @@ function AnimatedRoutes() {
 function Shell() {
   const [search, setSearch] = useState(false);
   const { motion: mo, storageError } = useStore();
+  useHubMotion(mo);
   useEffect(() => {
     const k = (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setSearch(true); } };
     window.addEventListener("keydown", k);

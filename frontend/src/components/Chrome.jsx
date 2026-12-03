@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
 import { still, stillProps } from "../lib/images";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Dialog, DialogPortal, DialogTitle } from "./ui/dialog";
@@ -153,13 +154,16 @@ const TABS = [
  {to:'/guides',label:'Guides',icon:BookOpen}
 ];
 export const MobileTabBar = () => {
+ const {motion: preference}=useStore();
+ const reduced=useReducedMotion();
+ const animated=preference!=='off'&&!reduced;
  const {pathname}=useLocation();
  const path=canonicalPath(pathname.replace(/\/$/,'')||'/');
  const context=navigationContext(path,PAGES);
  return <nav className="mobile-dock unified-dock" aria-label="Shortcuts" data-testid="mobile-tab-bar">
   <div>{TABS.map(({to,label,icon:Icon})=>{
    const active=context.tab===to;
-   return <Link key={to} to={to} className={active?'active':''} aria-current={path===to?'page':active?'location':undefined} data-testid={'tab-'+label.toLowerCase()}><Icon size={20} aria-hidden="true"/><span>{label}</span></Link>;
+   return <Link key={to} to={to} className={active?'active':''} aria-current={path===to?'page':active?'location':undefined} data-testid={'tab-'+label.toLowerCase()}>{active&&animated&&<motion.span aria-hidden="true" className="hub-dock-indicator" layoutId="hub-dock-indicator" initial={false} transition={{type:'spring',stiffness:460,damping:39,mass:.7}}/>}<Icon size={20} aria-hidden="true"/><span>{label}</span></Link>;
   })}</div>
  </nav>;
 };

@@ -1,0 +1,51 @@
+/* Hub motion system: progressive, finite, palette-neutral and mobile-first. */
+:root {
+  --motion-press: 100ms;
+  --motion-control: 180ms;
+  --motion-panel: 260ms;
+  --motion-scene: 360ms;
+  --motion-ease: cubic-bezier(.22,.75,.25,1);
+}
+@keyframes hub-soft-enter {from{opacity:.86;translate:0 6px}to{opacity:1;translate:0 0}}
+@keyframes hub-overlay-in {from{opacity:.72;translate:0 9px}to{opacity:1;translate:0 0}}
+@keyframes hub-overlay-out {from{opacity:1;translate:0 0}to{opacity:0;translate:0 6px}}
+@keyframes hub-art-focus {from{opacity:.82;scale:1.025}to{opacity:1;scale:1}}
+@keyframes hub-meter-in {from{scale:0 1}to{scale:1 1}}
+@keyframes hub-skeleton-in {from{opacity:.78}to{opacity:1}}
+.unified-dock a {position:relative}
+.unified-dock .hub-dock-indicator {position:absolute;inset:auto 18% 0;height:2px;background:var(--ui-accent);border-radius:2px;pointer-events:none}
+.unified-dock a.active:has(.hub-dock-indicator) {box-shadow:none}
+@media (prefers-reduced-motion:no-preference) {
+ .page-bg[data-site-motion=on] .hub-page-frame:not(.hub-page-home) {--hub-cut:var(--motion-panel);--hub-ease:var(--motion-ease)}
+ .page-bg[data-site-motion=on] .guide-heading-copy {animation:hub-soft-enter var(--motion-panel) var(--motion-ease) both}
+ .page-bg[data-site-motion=on] .guide-heading-media>img {animation:hub-art-focus var(--motion-scene) var(--motion-ease) both}
+ .page-bg[data-site-motion=on] .guide-loading {animation:hub-skeleton-in var(--motion-control) var(--motion-ease) both}
+ .page-bg[data-site-motion=on] :is(.vd-track,.wd-track,.card-attribute-track)>i {transform-origin:left center;animation:hub-meter-in var(--motion-scene) var(--motion-ease) both}
+ .page-bg[data-site-motion=on] :is(.entry-collection,.hub-destinations)>:nth-child(-n+6) {animation:hub-soft-enter var(--motion-panel) var(--motion-ease) both}
+ .page-bg[data-site-motion=on] :is(.entry-collection,.hub-destinations)>:nth-child(2) {animation-delay:18ms}
+ .page-bg[data-site-motion=on] :is(.entry-collection,.hub-destinations)>:nth-child(3) {animation-delay:36ms}
+ .page-bg[data-site-motion=on] :is(.entry-collection,.hub-destinations)>:nth-child(4) {animation-delay:54ms}
+ .page-bg[data-site-motion=on] :is(.entry-collection,.hub-destinations)>:nth-child(5) {animation-delay:72ms}
+ .page-bg[data-site-motion=on] :is(.entry-collection,.hub-destinations)>:nth-child(6) {animation-delay:90ms}
+ .page-bg[data-site-motion=on] :is(.unified-dock a,.header-icon,.btn,.btn-circle,.check-pill,.vd-pill,.wd-pill) {transition:background-color var(--motion-control) var(--motion-ease),color var(--motion-control) var(--motion-ease),scale var(--motion-press) var(--motion-ease),border-color var(--motion-control) var(--motion-ease)}
+ .page-bg[data-site-motion=on] :is(.unified-dock a,.header-icon,.btn,.btn-circle,.check-pill,.vd-pill,.wd-pill):active {scale:.97}
+ .page-bg[data-site-motion=on] :is(.vd-more-panel,.wd-more-panel) {animation:hub-soft-enter var(--motion-control) var(--motion-ease) both}
+ body:has(.page-bg[data-site-motion=on]) :is(.hub-fullscreen-search,.hub-fullscreen-menu)[data-state=open] {animation:hub-overlay-in var(--motion-panel) var(--motion-ease) both}
+ body:has(.page-bg[data-site-motion=on]) :is(.hub-fullscreen-search,.hub-fullscreen-menu)[data-state=closed] {animation:hub-overlay-out var(--motion-control) var(--motion-ease) both;pointer-events:none}
+ body:has(.page-bg[data-site-motion=on]) .hub-fullscreen-search .fs-search-top {animation:hub-soft-enter var(--motion-panel) var(--motion-ease) both}
+ body:has(.page-bg[data-site-motion=on]) .hub-fullscreen-search .fs-search-scroll section>a:nth-of-type(-n+4) {animation:hub-soft-enter var(--motion-control) var(--motion-ease) both}
+ body:has(.page-bg[data-site-motion=on]) .hub-fullscreen-search .fs-search-scroll section>a:nth-of-type(2) {animation-delay:18ms}
+ body:has(.page-bg[data-site-motion=on]) .hub-fullscreen-search .fs-search-scroll section>a:nth-of-type(3) {animation-delay:36ms}
+ body:has(.page-bg[data-site-motion=on]) .hub-fullscreen-search .fs-search-scroll section>a:nth-of-type(4) {animation-delay:54ms}
+ body:has(.page-bg[data-site-motion=on]) :is(.menu-link,.fs-search-row,.fs-search-close) {transition:background-color var(--motion-control) var(--motion-ease),color var(--motion-control) var(--motion-ease),scale var(--motion-press) var(--motion-ease)}
+ body:has(.page-bg[data-site-motion=on]) :is(.menu-link,.fs-search-row,.fs-search-close):active {scale:.985}
+}
+@media (hover:hover) and (pointer:fine) and (min-width:900px) and (prefers-reduced-motion:no-preference) {
+ .page-bg[data-site-motion=on] :is(.directory-card-image,.vd-related-photo,.wd-thumb) img {transition:scale var(--motion-scene) var(--motion-ease)}
+ .page-bg[data-site-motion=on] :is(.directory-card-image,.vd-related-photo,.wd-thumb):hover img {scale:1.025}
+ .page-bg[data-site-motion=on] :is(.hub-destination,.directory-card,.vd-related-row,.wd-related>a) {transition:border-color var(--motion-control) var(--motion-ease),background-color var(--motion-control) var(--motion-ease)}
+}
+@media(prefers-reduced-motion:reduce) {
+ :is(.hub-fullscreen-search,.hub-fullscreen-menu,.guide-heading-copy,.guide-heading-media>img,.guide-loading,.hub-dock-indicator) {animation:none!important;transition:none!important}
+}
+body:has(.page-bg[data-site-motion=off]) :is(.hub-fullscreen-search,.hub-fullscreen-menu,.guide-heading-copy,.guide-heading-media>img,.guide-loading,.hub-dock-indicator) {animation:none!important;transition:none!important}
