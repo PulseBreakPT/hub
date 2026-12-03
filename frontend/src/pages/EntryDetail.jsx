@@ -4,19 +4,18 @@ import { toast } from 'sonner';
 import { useStore } from '../lib/store';
 import { entryPath, CAT_LABEL } from '../lib/api';
 import { img } from '../lib/images';
+import { VehiclePhoto, VehicleStats, VehiclePhotoCredit } from '../components/VehicleMedia';
 import { Breadcrumb, Counter, FavButton, Sources, VerifiedTag } from '../components/kit';
 import { ContentNotice, EntryCard, SpoilerGate } from '../components/Directory';
 
 function VehicleDetails({e}) {
- const metrics=['Speed','Acceleration','Handling','Off-road','Strength'];
  return <section className="dossier-section" data-testid="vehicle-specifications">
   <h2>Performance</h2><p className="muted">Community-reported in-game ratings, on a 0–10 scale. Missing values are not estimated.</p>
-  <div className="vehicle-stat-grid">{metrics.map(label=>{const n=e.stats?.[label+' rating / 10'];return <div className="vehicle-stat" key={label}><div><strong>{label}</strong><span>{Number.isFinite(n)?n.toFixed(1)+' / 10':'Not documented'}</span></div>{Number.isFinite(n)&&<div className="vehicle-stat-track" role="meter" aria-label={label} aria-valuemin={0} aria-valuemax={10} aria-valuenow={n}><i style={{width:(n*10)+'%'}}/></div>}</div>})}</div>
+  <VehicleStats e={e}/>
   <h2>Where to find / how to obtain</h2>
   {e.vehicle_locations?.length?<div className="vehicle-location-list">{e.vehicle_locations.map((l,i)=><div key={i}><MapPin size={16}/><div><p>{l.description}</p>{l.url&&<a href={l.url} target="_blank" rel="noreferrer">Open source map <ArrowUpRight size={14}/></a>}</div></div>)}</div>:<p className="muted">A specific location has not been documented in this imported record. Consult the linked source for updates.</p>}
   {e.vehicle_notes?.length>0&&<><h2>Additional information</h2><ul>{e.vehicle_notes.map((n,i)=><li key={i}>{n}</li>)}</ul></>}
   <p className="muted">Data: <a href={e.vehicle_source} target="_blank" rel="noreferrer">GTA Town <ArrowUpRight size={14}/></a> · {e.vehicle_detail_level==='index'?'Index record; details not yet imported':'Source-attributed record'}</p>
-  {e.image_credit&&<p className="muted">Graphic: <a href={e.image_credit} target="_blank" rel="noreferrer">GTA Town</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></p>}
  </section>;
 }
 
@@ -29,9 +28,9 @@ function Dossier({ e, entries }) {
  const editorial=['noticias','guias','patches','fixes','reviews','sales','answers'].includes(e.category);
  const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);toast.success('Link copied');}catch{toast.error('Copy the link from your address bar.');}};
  return <article className={`dossier ${editorial?'editorial-dossier':''}`} data-testid={`entry-page-${e.slug}`}>
-  <div className="dossier-art"><img src={img(e.image)} alt={e.image_credit?`${e.title} — GTA Town stat card`:"Original companion illustration — not an in-game screenshot"}/><span>{e.image_credit?"GTA TOWN · CC BY 4.0":"ORIGINAL COMPANION ARTWORK"}</span></div>
+  <div className={`dossier-art ${e.kind==='vehicles'?'vehicle-dossier-photo':''}`}>{e.kind==='vehicles'?<VehiclePhoto e={e}/>:<img src={img(e.image)} alt="Original companion illustration — not an in-game screenshot"/>}{e.kind!=='vehicles'&&<span>ORIGINAL COMPANION ARTWORK</span>}</div>
   <div className="dossier-content"><Breadcrumb items={[{label:'Home',to:'/'},{label:CAT_LABEL[e.category]||e.category,to:'/sitemap'},{label:e.title}]}/>
-   <div className="dossier-title"><VerifiedTag v={e.verified}/><h1 data-testid="page-title">{e.title}</h1><p>{e.subtitle}</p></div>
+   <div className="dossier-title"><VerifiedTag v={e.verified}/><h1 data-testid="page-title">{e.title}</h1><p>{e.subtitle}</p>{e.kind==='vehicles'&&<VehiclePhotoCredit e={e}/>}</div>
    <div className="dossier-columns"><div className="dossier-main">
     {e.retired&&<ContentNotice text="This earlier record has been withdrawn from public listings because its claims were not verified. Your bookmark is preserved; it is not a published game fact."/>}
     <p className="dossier-summary" data-testid="entry-summary">{e.summary}</p>

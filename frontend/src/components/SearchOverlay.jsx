@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Search, ArrowUpRight } from 'lucide-react';
 import { api, entryPath, CAT_LABEL } from '../lib/api';
 import { img } from '../lib/images';
+import { VehiclePhoto } from './VehicleMedia';
 import { PAGES, pathId } from '../lib/site';
 import { SafeTitle } from './Directory';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from './ui/dialog';
@@ -13,7 +14,7 @@ export function useSearch(q) {
  const pages=q.trim().length<2?[]:PAGES.filter(p=>`${p.title} ${p.path} ${p.description}`.toLowerCase().includes(q.trim().toLowerCase()));
  return {res,pages,loading,error};
 }
-export const ResultRow = ({ e, onClick, scope='search' }) => <Link to={entryPath(e)} onClick={onClick} className="search-result-row" data-testid={`${scope}-result-${e.slug}`}><img src={img(e.image)} alt=""/><div><small>{CAT_LABEL[e.category]||e.category}</small><strong><SafeTitle e={e}/></strong><span>{e.subtitle}</span></div><ArrowUpRight size={18}/></Link>;
+export const ResultRow = ({ e, onClick, scope='search' }) => <Link to={entryPath(e)} onClick={onClick} className="search-result-row" data-testid={`${scope}-result-${e.slug}`}>{e.kind==='vehicles'?<VehiclePhoto e={e} compact/>:<img src={img(e.image)} alt=""/>}<div><small>{CAT_LABEL[e.category]||e.category}</small><strong><SafeTitle e={e}/></strong><span>{e.subtitle}</span></div><ArrowUpRight size={18}/></Link>;
 export const PageResult = ({ p, onClick, scope='search' }) => <Link to={p.path} onClick={onClick} className="page-search-result" data-testid={`${scope}-page-${pathId(p.path)}`}><div><small>{p.group} / PAGE</small><strong>{p.path.split('/').pop().replace(/-/g,' ')}</strong></div><ArrowUpRight size={17}/></Link>;
 const SUGGEST=['Lucia','Vice City','Vehicles','Radio','Trophies','Notes'];
 export function SearchOverlay({ open, onClose }) {

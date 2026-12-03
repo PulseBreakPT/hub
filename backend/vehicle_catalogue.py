@@ -5,6 +5,7 @@ from pathlib import Path
 
 DATA=Path(__file__).parent/"data"/"gtatown_vehicles.json"
 GENERATED=DATA.with_name("gtatown_vehicles_generated.json")
+PHOTOS=DATA.with_name("vehicle_photos.json")
 STATS={"speed":"Speed","acceleration":"Acceleration","handling":"Handling","offroad":"Off-road","strength":"Strength"}
 LEGACY={"truffade-thrax":"thrax","progen-emerus":"emerus","pegassi-vitello":"vitello","pfister-comet-s2":"comet-s2","bravado-gauntlet-hellfire":"gauntlet-hellfire","pegassi-tempesta":"tempesta","nagasaki-carbon-rs":"carbon-rs","principe-alvino-v1":"alvino-v1","grotti-cheetah-95":"95-grotti-cheetah","bf-injection-73":"73-bf-injection"}
 CROSSCHECK={s:"https://www.gtabase.com/gta-6/vehicles/"+s for s in ("preziosa-cheetah","vanessas-growler","typhoon-squalo")}
@@ -58,7 +59,23 @@ def extract(row):
         except (ValueError,TypeError):pass
     return ratings,facts,places,notes
 
+def load_photos():
+    if not PHOTOS.exists():return {}
+    entries=json.loads(PHOTOS.read_text(encoding='utf-8')).get('vehicles',{})
+    result={}
+    for slug,p in entries.items():
+        if not re.fullmatch(r'[a-z0-9-]+',slug) or not isinstance(p,dict):continue
+        path=p.get('path','')
+        source=p.get('source','')
+        if not isinstance(path,str) or not (re.fullmatch(r'vehicle-photos/[a-z0-9-]+\.(?:jpg|jpeg|png|webp|avif)',path) or path.startswith('https://')):continue
+        if path.startswith('vehicle-photos/') and Path(path).stem!=slug:continue
+        if not isinstance(source,str) or not source.startswith('https://'):continue
+        if not p.get('credit') or not p.get('license') or not p.get('permission_reference'):continue
+        result[slug]={k:p[k] for k in ('path','source','credit','license')}
+    return result
+
 def extend_catalogue(entries):
+    photos=load_photos()
     result={e["slug"]:e for e in entries}
     paths={e["path"] for e in entries if e.get("published")}
     old_titles={normal(e["title"]):e for e in entries if e.get("published") and e.get("kind")=="vehicles"}
@@ -87,6 +104,6 @@ def extend_catalogue(entries):
         card_source=card.get("source","")
         licensed=card_source.startswith("https://gtatown.com/creators/graphics/") and (card_url.startswith("https://tiles.gtatown.com/creators/graphics/") or card_url=="vehicle-card:"+src)
         sources=[url]+([CROSSCHECK[src]] if src in CROSSCHECK else [])
-        result[slug]={**(old or {}),"slug":slug,"path":path,"title":name,"category":"veiculos-armas","kind":"vehicles","subtitle":group,"sub_group":group,"manufacturer":maker,"summary":f"{name} is listed in the GTA Town vehicle catalogue. Community-reported specifications and acquisition information are shown where available.","image":card_url if licensed else ("boat" if row.get("type")=="boat" or group=="Watercraft" else "car"),"image_credit":card_source if licensed else None,"verified":"community","published":True,"retired":False,"checked_at":"2026-12-03","sources":sources,"stats":ratings,"facts":facts,"items":[],"vehicle_source":url,"vehicle_source_slug":src,"vehicle_detail_level":"individual" if row.get("detail") else ("dataset" if row.get("specifications") or row.get("locations") else "index"),"vehicle_locations":places,"vehicle_notes":notes,"vehicle_type":row.get("type"),"order":old.get("order",10000+i) if old else 10000+i}
+        result[slug]={**(old or {}),"slug":slug,"path":path,"title":name,"category":"veiculos-armas","kind":"vehicles","subtitle":group,"sub_group":group,"manufacturer":maker,"summary":f"{name} is listed in the GTA Town vehicle catalogue. Community-reported specifications and acquisition information are shown where available.","image":card_url if licensed else ("boat" if row.get("type")=="boat" or group=="Watercraft" else "car"),"image_credit":card_source if licensed else None,"verified":"community","published":True,"retired":False,"checked_at":"2026-12-03","sources":sources,"stats":ratings,"facts":facts,"items":[],"vehicle_source":url,"vehicle_source_slug":src,"vehicle_photo":photos.get(src),"vehicle_detail_level":"individual" if row.get("detail") else ("dataset" if row.get("specifications") or row.get("locations") else "index"),"vehicle_locations":places,"vehicle_notes":notes,"vehicle_type":row.get("type"),"order":old.get("order",10000+i) if old else 10000+i}
         paths.add(path)
     return list(result.values())

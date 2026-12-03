@@ -1,0 +1,4 @@
+{
+  "description": "Exact-model photos only; each entry must include path, source, credit, license and permission_reference. GTABase images require authorization for reuse. No inferred filenames or stat cards.",
+  "vehicles": {}
+}
