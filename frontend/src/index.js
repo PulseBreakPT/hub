@@ -6,6 +6,7 @@ import App from "@/App";
 // Shared navigation is loaded after route styles.
 import "@/guideSystem.css";
 import "@/components/unifiedNavigation.css";
+import "@/visualContrast.css";
 
 const queryClient = new QueryClient({
   defaultOptions: {

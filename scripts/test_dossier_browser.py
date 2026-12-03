@@ -29,6 +29,32 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 self.path = prefix + "/index.html"
         return super().do_GET()
 
+
+def check_contrast(page, selector, minimum=4.5):
+    """Measure computed colors, compositing transparent ancestors in sRGB.
+    Image/gradient backgrounds are not guessed; require a solid backplate for checked targets."""
+    rows = page.locator(selector).evaluate_all("""nodes => {
+      const canvas=document.createElement('canvas');canvas.width=canvas.height=1;
+      const ctx=canvas.getContext('2d',{willReadFrequently:true});
+      const parse=color=>{ctx.clearRect(0,0,1,1);ctx.fillStyle='rgba(0,0,0,0)';ctx.fillStyle=color;ctx.fillRect(0,0,1,1);return Array.from(ctx.getImageData(0,0,1,1).data).map(x=>x/255)};
+      const over=(a,b)=>{const alpha=a[3]+b[3]*(1-a[3]);return [...a.slice(0,3).map((v,i)=>alpha?(v*a[3]+b[i]*b[3]*(1-a[3]))/alpha:0),alpha]};
+      const lum=a=>a.slice(0,3).reduce((sum,v,i)=>sum+(v<=.04045?v/12.92:((v+.055)/1.055)**2.4)*[.2126,.7152,.0722][i],0);
+      return nodes.filter(n=>n.getClientRects().length&&getComputedStyle(n).visibility==='visible').map(n=>{
+        let bg=[0,0,0,0],opacity=1,complex=false;
+        for(let p=n;p;p=p.parentElement){const s=getComputedStyle(p);opacity*=Number(s.opacity);
+          if(bg[3]<.999){if(s.backgroundImage!=='none')complex=true;bg=over(bg,parse(s.backgroundColor));}
+        }
+        const fg=parse(getComputedStyle(n).color);fg[3]*=opacity;
+        const actual=over(fg,bg),a=lum(actual),b=lum(bg);
+        return {text:n.textContent.trim().slice(0,70),ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05),complex,opacity};
+      });
+    }""")
+    assert rows, selector
+    for row in rows:
+        assert not row["complex"], (selector, "unresolved background", row)
+        assert row["ratio"] >= minimum, (selector, minimum, row)
+    print("CONTRAST", selector, round(min(row["ratio"] for row in rows), 2))
+
 with tempfile.TemporaryDirectory() as directory:
     pathlib.Path(directory, prefix.lstrip("/")).symlink_to(build, target_is_directory=True)
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Handler, directory=directory))
@@ -36,7 +62,7 @@ with tempfile.TemporaryDirectory() as directory:
     base = f"http://127.0.0.1:{server.server_port}" + prefix
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
-        for width, height in [(393, 852), (1280, 900)]:
+        for width, height in [(393, 852), (768, 1024), (1280, 900)]:
             context = browser.new_context(viewport={"width": width, "height": height}, is_mobile=width<500, has_touch=width<500)
             # External images are not required to render the dossier.
             context.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
@@ -54,7 +80,7 @@ with tempfile.TemporaryDirectory() as directory:
                 page.get_by_test_id("entry-page-" + entry["slug"]).wait_for(state="visible", timeout=20000)
                 assert page.get_by_test_id("page-title").is_visible()
                 assert page.get_by_test_id("header-context").inner_text() == "Garage"
-                assert page.get_by_test_id("tab-garage").get_attribute("class") == "active"
+                assert page.get_by_test_id("tab-" + entry["kind"]).get_attribute("class") == "active"
                 assert page.get_by_test_id("header-spoilers").is_visible()
                 assert page.get_by_test_id("header-profile").is_visible()
                 assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--indigo').trim()") == "#0f1020"
@@ -78,11 +104,25 @@ with tempfile.TemporaryDirectory() as directory:
                 page.get_by_test_id("header-context").wait_for(state="visible", timeout=20000)
                 assert page.get_by_test_id("header-context").inner_text() == label, path
                 assert page.get_by_test_id("site-header").get_attribute("class") == "site-header unified-header"
-                assert page.get_by_test_id("mobile-tab-bar").locator("a").all_inner_texts() == ["Map", "Progress", "Style", "Garage", "Guides"]
+                assert page.get_by_test_id("mobile-tab-bar").locator("a").all_inner_texts() == ["Map", "Vehicles", "Weapons", "Missions", "Progress"]
                 assert page.get_by_test_id("header-spoilers").is_visible()
                 assert page.get_by_test_id("header-profile").is_visible()
                 if path == "/":
                     page.get_by_test_id("home-hero").wait_for(state="visible", timeout=20000)
+                    check_contrast(page, ".unified-dock .dock-label")
+                    page.get_by_test_id("menu-open-btn").click()
+                    page.get_by_test_id("menu-close-btn").wait_for(state="visible")
+                    page.wait_for_timeout(500)
+                    check_contrast(page, ".hub-fullscreen-menu .menu-label")
+                    page.get_by_test_id("menu-close-btn").click()
+                    page.get_by_test_id("menu-close-btn").wait_for(state="hidden")
+                    page.get_by_test_id("search-open-btn").click()
+                    page.get_by_test_id("search-input").wait_for(state="visible")
+                    page.wait_for_timeout(500)
+                    check_contrast(page, ".hub-fullscreen-search .fs-search-count", 7)
+                    check_contrast(page, ".hub-fullscreen-search .fs-search-copy strong", 7)
+                    page.get_by_test_id("search-overlay-close").click()
+                    page.get_by_test_id("search-overlay-close").wait_for(state="hidden")
                     menu = page.get_by_test_id("home-main-menu")
                     assert menu.locator("a[data-testid^='home-menu-']").count() == 7
                     assert page.locator("a[data-testid^='home-jump-']").count() == 4

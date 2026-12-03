@@ -21,7 +21,7 @@ for(const [path,label,tab] of [['/','Home',null],['/weapons/island-poacher-ff-50
 console.log('Original palette, shared chrome and canonical navigation contracts verified.');
 
 // Content colours are neutral; the fullscreen menu still uses its original tokens.
-for (const [token,value] of Object.entries({'white-reading':'#f7f7fa','gray-reading':'#b7b7c2','ui-heading':'var(--lav)','ui-text':'var(--white-reading)','ui-muted':'var(--gray-reading)'})) {
+for (const [token,value] of Object.entries({'white-reading':'#FFFFFF','gray-reading':'#b7b7c2','ui-heading':'var(--white-reading)','ui-title':'var(--white-reading)','ui-text':'var(--white-reading)','ui-muted':'var(--gray-reading)'})) {
  assert.ok(colors.includes('--'+token+': '+value+';'),token+' is not mapped correctly');
 }
 const menuCss=read('../src/components/fullscreenMenu.css');
@@ -74,3 +74,36 @@ assert.match(dockCss,/--chrome-dock-space:96px/);
 assert.match(dockCss,/font:800 clamp/);
 assert.match(dockCss,/min-height:68px/);
 console.log('Five player destinations, nested route selection, editorial type and dock clearance verified.');
+
+// Primary reading roles and secondary text must remain legible on dark surfaces.
+for(const bg of ['#0f1020','#392943','#0b0d1a']){
+ assert.ok((lum('#ffffff')+.05)/(lum(bg)+.05)>=7,'Pure white reading contrast '+bg);
+ assert.ok((lum('#b7b7c2')+.05)/(lum(bg)+.05)>=4.5,'Secondary text contrast '+bg);
+}
+assert.match(read('../src/guideSystem.css'),/\.directory-card-copy>p/);
+assert.match(read('../src/components/fullscreenSearch.css'),/\.fs-search-count\{[^}]*color:#FFFFFF/);
+console.log('Pure-white reading hierarchy and dark-surface contrast verified.');
+
+// Evaluate the actual token values, including sRGB mix and alpha compositing.
+const tokenMap=Object.fromEntries([...colors.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(m=>[m[1],m[2].trim()]));
+const resolveColor=(value,depth=0)=>{
+ assert.ok(depth<12,'Cyclic color token '+value);
+ const v=value.trim(),ref=v.match(/^var\(--([\w-]+)\)$/);
+ if(ref){assert.ok(tokenMap[ref[1]],ref[1]+' missing');return resolveColor(tokenMap[ref[1]],depth+1);}
+ const mix=v.match(/^color-mix\(in srgb, (var\(--[\w-]+\)) (\d+)%, (var\(--[\w-]+\))\)$/);
+ if(mix){const a=resolveColor(mix[1],depth+1),b=resolveColor(mix[3],depth+1),p=Number(mix[2])/100;return a.map((n,i)=>n*p+b[i]*(1-p));}
+ assert.match(v,/^#[0-9a-f]{6}$/i);return v.slice(1).match(/../g).map(n=>parseInt(n,16)/255);
+};
+const luma=rgb=>rgb.map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,n,i)=>sum+n*[.2126,.7152,.0722][i],0);
+const ratio=(a,b)=>{const x=luma(a),y=luma(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+const pairs=[];
+for(const bg of ['ui-bg','ui-panel','ui-raised','ui-hover','navy','violet']){
+ for(const [fg,min] of [['ui-text',7],['ui-title',7],['ui-heading',7],['ui-muted',4.5],['ui-placeholder',4.5],['ui-disabled',4.5],['ui-icon',3],['ui-focus-ring',3],['ui-accent',4.5]]){
+ const actual=ratio(resolveColor('var(--'+fg+')'),resolveColor('var(--'+bg+')'));assert.ok(actual>=min,fg+' on '+bg+': '+actual.toFixed(2)+' < '+min);pairs.push([fg,bg,actual.toFixed(2)]);
+ }
+}
+for(const bg of ['ui-bg','ui-panel','ui-raised','ui-hover'])assert.ok(ratio(resolveColor('var(--ui-control-border)'),resolveColor('var(--'+bg+')'))>=3,'Control border on '+bg);
+for(const bg of ['pink','peach','lime','coral'])assert.ok(ratio(resolveColor('var(--ui-on-accent)'),resolveColor('var(--'+bg+')'))>=4.5,'Accent foreground '+bg);
+assert.ok(ratio(resolveColor('var(--ui-on-image)'),resolveColor('var(--ui-image-backplate)'))>=7);
+assert.ok(read('../src/index.js').includes('visualContrast.css'));
+console.table(pairs.map(([role,surface,contrast])=>({role,surface,contrast})));

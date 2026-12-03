@@ -30,7 +30,7 @@
 .vi-poster-mark span{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-7deg);font-family:'Yellowtail',cursive;font-size:clamp(34px,5.4vw,84px);line-height:.85;text-align:center;color:#fff;text-shadow:0 0 0 #1d103f,3px 3px 0 #1d103f,-3px 3px 0 #1d103f,3px -3px 0 #1d103f,-3px -3px 0 #1d103f,0 6px 0 #1d103f}
 .vi-hero-bar{position:relative;width:min(1190px,100%);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;margin-top:30px;color:var(--lav)}
 .vi-hero-status{font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:-.005em}
-.vi-hero-bar h1{font-size:17px;font-weight:700;text-transform:uppercase;margin-top:6px;opacity:.85}
+.vi-hero-bar h1{font-size:17px;font-weight:700;text-transform:uppercase;margin-top:6px;opacity:1}
 .vi-hero-bar .btn{min-height:60px;padding:0 32px;font-size:17px}
 .vi-hero-note{text-align:right;font-size:13px;line-height:1.6;font-weight:500;text-transform:uppercase;letter-spacing:.08em}
 .vi-scroll{position:absolute;bottom:22px;left:50%;margin-left:-22px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#ffbfd0}
@@ -42,7 +42,7 @@
 .vi-cinema:before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0f1020 0%,rgba(15,16,32,.25) 18%,rgba(15,16,32,0) 45%,rgba(15,16,32,.55) 82%,#0f1020 100%)}
 .vi-cinema-copy{position:relative;z-index:2;text-align:center;padding:118px 24px 0}
 .vi-cinema-copy h2{margin-top:14px;font-size:clamp(30px,3.7vw,56px);font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.05}
-.vi-play{position:absolute;z-index:2;left:50%;top:50%;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;background:#fffafc;color:#c98aa6;display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.vi-play{position:absolute;z-index:2;left:50%;top:50%;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;background:#fffafc;color:var(--ui-on-accent);display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,1,.36,1)}
 .vi-cinema:hover .vi-play{transform:scale(1.1)}
 
 .vi-row{position:relative;z-index:3;margin-top:-150px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}

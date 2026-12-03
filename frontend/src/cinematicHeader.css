@@ -171,3 +171,9 @@
  .home-compact .home-feed [data-slot=item-actions]{max-width:42%}
  .home-compact .home-feed time{font-size:10px;text-align:right}
 }
+
+/* Primary homepage copy and counts are readable at a glance. */
+.home-compact .home-main-menu .field-index-links [data-slot=item-description],
+.home-compact .home-main-menu .home-menu-count,
+.home-compact .home-feed [data-slot=item-description],
+.home-compact .home-feed-description {color:var(--white-reading)}

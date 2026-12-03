@@ -61,3 +61,5 @@ html {scroll-padding-top:calc(var(--chrome-height) + env(safe-area-inset-top,0px
   .mobile-dock.unified-dock a {flex-direction:row;gap:7px;padding:8px 7px;font-size:17px;min-height:62px}
  .mobile-dock.unified-dock>div {width:min(100%,650px)}
 }
+
+.mobile-dock.unified-dock a:is(:hover,:active,:focus-visible,.active) {color:var(--white-reading)}
