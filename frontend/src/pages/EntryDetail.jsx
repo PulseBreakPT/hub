@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { useState } from 'react';
+import { Component, useState } from 'react';
 import { RadioTracklist } from './RadioPage';
 import VehicleDossier from './VehicleDossier';
 import WeaponDossier from './WeaponDossier';
@@ -161,7 +161,27 @@ function Dossier({ e, entries }) {
   </div>
  </article>;
 }
+// Keep the catalogue navigable even if a specialised dossier encounters unexpected data.
+class DossierBoundary extends Component {
+ constructor(props){super(props);this.state={failed:false};}
+ static getDerivedStateFromError(){return {failed:true};}
+ componentDidCatch(error){console.error('Dossier rendering failed',error);}
+ render(){
+  if(!this.state.failed)return this.props.children;
+  const e=this.props.entry;
+  const to=e.kind==='vehicles'?'/vehicles':e.kind==='weapons'?'/weapons':CAT_ROUTES[e.category]||'/sitemap';
+  return <article className="directory-body" data-testid="dossier-fallback" style={{minHeight:'60vh',paddingTop:32}}>
+   <Link to={to} className="btn btn-ghost">Back to catalogue</Link>
+   <h1 data-testid="page-title" style={{fontSize:'clamp(28px,6vw,48px)',margin:'20px 0'}}>{e.title||'Catalogue record'}</h1>
+   <p role="alert">The extended layout could not load. Basic information is available below.</p>
+   <p style={{margin:'12px 0'}}>{typeof e.summary==='string'?e.summary:''}</p>
+   <dl>{(Array.isArray(e.facts)?e.facts:[]).filter(row=>Array.isArray(row)&&row.length>=2).map(([k,v],i)=><div key={i} style={{padding:'6px 0'}}><dt>{String(k)}</dt><dd>{String(v??'Not documented')}</dd></div>)}</dl>
+   <button className="btn btn-pink" onClick={()=>this.setState({failed:false})}>Retry layout</button>
+  </article>;
+ }
+}
 export default function EntryDetail({ entry, entries }) {
  const detail=entry.kind==='vehicles'&&!entry.retired?<VehicleDossier key={entry.slug} e={entry} entries={entries}/>:entry.kind==='weapons'&&!entry.retired?<WeaponDossier key={entry.slug} e={entry} entries={entries}/>:<Dossier e={entry} entries={entries}/>;
- return entry.spoiler?<div className="directory-body"><SpoilerGate>{detail}</SpoilerGate></div>:detail;
+ const protectedDetail=<DossierBoundary key={entry.slug} entry={entry}>{detail}</DossierBoundary>;
+ return entry.spoiler?<div className="directory-body"><SpoilerGate>{protectedDetail}</SpoilerGate></div>:protectedDetail;
 }
