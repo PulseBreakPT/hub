@@ -13,8 +13,8 @@ if (process.env.REACT_APP_STATIC_CATALOGUE === 'true') {
  const build = path.resolve(__dirname, '../build');
  const entries = JSON.parse(fs.readFileSync(path.join(build, 'entries.json'), 'utf8'));
  const dossierPaths = entries.filter(row => row.category === 'personagens' || row.kind === 'vehicles').map(row => row.path);
- for (const route of ['/cheats', '/characters', '/vehicles', ...dossierPaths]) {
-  assert(/^\/(cheats|(?:characters|vehicles)(?:\/[a-z0-9-]+)?)$/.test(route), `Unexpected public guide route: ${route}`);
+ for (const route of ['/cheats', '/characters', '/vehicles', '/media', '/media/artwork', '/media/screenshots', '/media/videos', '/map', '/map/3d', ...dossierPaths]) {
+  assert(/^\/(cheats|media(?:\/(?:artwork|screenshots|videos))?|map(?:\/3d)?|(?:characters|vehicles)(?:\/[a-z0-9-]+)?)$/.test(route), `Unexpected public guide route: ${route}`);
   const folder = path.join(build, route.slice(1));
   fs.mkdirSync(folder, { recursive: true });
   fs.copyFileSync(path.join(build, 'index.html'), path.join(folder, 'index.html'));

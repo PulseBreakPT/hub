@@ -31,10 +31,12 @@ Leonida Companion brings GTA VI research, exploration and personal planning toge
 | Characters and regions | Vehicle comparisons | Personal progress |
 | Vehicles and weapons | Loadouts and outfits | Favourites and checklists |
 | Properties and gangs | Tier lists and notes | Discovery counters |
-| Wildlife and collectibles | Interactive illustrated map and pins | Local JSON backup and restore |
+| Wildlife and collectibles | Interactive region grid and pins | Local JSON backup and restore |
 | Story, news and [cheat codes](https://pulsebreakpt.github.io/hub/cheats/) | Search and spoiler controls | Browser-local preferences |
 
-Explore the world through detailed dossiers and editorial collections. The map is an original illustration with approximate markers, not official game terrain. Personal progress is stored in your browser and does not connect to your console or synchronize automatically.
+Explore the world through detailed dossiers and editorial collections. The region atlas keeps approximate points on a local coordinate grid; the GTA VI image behind it is decorative, not navigable game terrain. Personal progress is stored in your browser and does not connect to your console or synchronize automatically.
+
+Editorial imagery is a manually selected set of spoiler-light stills from the [official GTA VI screenshot gallery](https://www.rockstargames.com/VI/media/screenshots). The site serves resized stills for reliable, fast browsing, links to Rockstar’s source and credits the game imagery. No generated covers, downloadable third-party image pack, or fabricated portraits are included.
 
 ## Technology
 

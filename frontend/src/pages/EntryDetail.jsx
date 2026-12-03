@@ -3,7 +3,7 @@ import { ArrowUpRight, MapPin, FilePenLine, Check, Copy } from 'lucide-react';
 import { toast } from 'sonner';
 import { useStore } from '../lib/store';
 import { entryPath, CAT_LABEL } from '../lib/api';
-import { img } from '../lib/images';
+import { recordStill, still, stillProps } from '../lib/images';
 import { CharacterPhoto } from '../components/CharacterMedia';
 import { VehiclePhoto, VehicleStats } from '../components/VehicleMedia';
 import { Breadcrumb, Counter, FavButton, Sources, VerifiedTag } from '../components/kit';
@@ -70,7 +70,7 @@ function Dossier({ e, entries }) {
  const editorial=['noticias','guias','patches','fixes','reviews','sales','answers'].includes(e.category);
  const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);toast.success('Link copied');}catch{toast.error('Copy the link from your address bar.');}};
  return <article className={`dossier ${editorial?'editorial-dossier':''}`} data-testid={`entry-page-${e.slug}`}>
-  <div className={`dossier-art ${e.kind==='vehicles'?'vehicle-dossier-photo':e.category==='personagens'?'character-dossier-photo':''}`}>{e.kind==='vehicles'?<VehiclePhoto e={e}/>:e.category==='personagens'?<CharacterPhoto e={e}/>:<img src={img(e.image)} alt="Original companion illustration — not an in-game screenshot"/>}{e.kind!=='vehicles'&&e.category!=='personagens'&&<span>ORIGINAL COMPANION ARTWORK</span>}</div>
+  <div className={`dossier-art ${e.kind==='vehicles'?'vehicle-dossier-photo':e.category==='personagens'?'character-dossier-photo':''}`}>{e.kind==='vehicles'?<VehiclePhoto e={e}/>:e.category==='personagens'?<CharacterPhoto e={e}/>:<img {...stillProps(recordStill(e),"100vw")} alt={still(recordStill(e)).alt}/>}{e.kind!=='vehicles'&&e.category!=='personagens'&&<span>GTA VI SCREENSHOT · ROCKSTAR GAMES</span>}</div>
   <div className="dossier-content"><Breadcrumb items={[{label:'Home',to:'/'},{label:CAT_LABEL[e.category]||e.category,to:character?'/characters':e.kind==='vehicles'?'/vehicles':'/sitemap'},{label:e.title}]}/>
    <div className="dossier-title"><VerifiedTag v={e.verified}/><h1 data-testid="page-title">{e.title}</h1><p>{e.subtitle}</p></div>
    <div className="dossier-columns"><div className="dossier-main">

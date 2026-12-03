@@ -63,7 +63,7 @@
   "scripts": {
     "start": "craco start",
     "build": "craco build",
-    "postbuild": "node scripts/verify-sidebar.mjs && node scripts/verify-vehicle-filters.mjs && node scripts/verify-cinema-css.cjs && node scripts/prepare-guide.cjs",
+    "postbuild": "node scripts/verify-official-stills.mjs && node scripts/verify-sidebar.mjs && node scripts/verify-vehicle-filters.mjs && node scripts/verify-cinema-css.cjs && node scripts/prepare-guide.cjs",
     "test": "craco test"
   },
   "browserslist": {

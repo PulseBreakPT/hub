@@ -15,10 +15,10 @@ add('/workspace', 'Your corner of Leonida.', 'Private notes, saved discoveries a
 const catalogue = [
  ['/characters','Characters','Browse the people of Leonida: credited performances, mission appearances and verified portrait references.','Story','duo',['personagens']],
  ['/vehicles','Vehicles','Browse the research garage. Compare records and build your personal collection.','Garage','car',['veiculos-armas'],{kind:'vehicles'}],
- ['/weapons','Weapons','Browse the arsenal research catalogue and plan a loadout.','Garage','crew',['veiculos-armas'],{kind:'weapons'}],
+ ['/weapons','Weapons','Browse the arsenal research catalogue and plan a loadout.','Garage','weapons',['veiculos-armas'],{kind:'weapons'}],
  ['/locations','Locations','A region-by-region guide to the state. Map positions are illustrative.','Explore','map',['mapa']],
  ['/properties','Properties','Homes, businesses and garages to add to your research shortlist.','Explore','property',['propriedades','style-stores']],
- ['/shops','Shops','Explore business records. Prices and shop inventories remain unverified.','Explore','property',['propriedades','style-stores'],{groups:['Style stores']}],
+ ['/shops','Shops','Explore business records. Prices and shop inventories remain unverified.','Explore','shops',['propriedades','style-stores'],{groups:['Style stores']}],
  ['/gangs','Gangs & organizations','Track research objectives and read about the people behind them.','Story','crew',['gangues']],
  ['/side-missions','Side missions','A spoiler-aware place to organize optional story threads.','Story','guide',['side-missions']],
  ['/strangers-and-freaks','Strangers & freaks','The people you did not plan to meet. Research examples, not a verified mission list.','Story','crew',['side-missions','strangers-and-freaks']],
@@ -41,12 +41,12 @@ const moreCatalogue = [
  ['/wildlife/target-decks','Wildlife target decks','A personal observation deck, separate from official collectibles.','Explore','wild',['wildlife'],{groups:['Target decks']}],
  ['/style/outfits','Outfit ideas','Original concepts for your look book, clearly separated from verified game items.','Style','style',['vestuario','style'],{groups:['Clothing']}],
  ['/style/clothes','Clothing','Browse research clothing records and save your favorites.','Style','style',['vestuario','style'],{groups:['Clothing']}],
- ['/style/tattoos','Tattoos','A personal tattoo mood board. Availability in the game is not verified.','Style','style',['style'],{groups:['Tattoos']}],
+ ['/style/tattoos','Tattoos','A personal tattoo mood board. Availability in the game is not verified.','Style','tattoos',['style'],{groups:['Tattoos']}],
  ['/style/hairstyles','Hairstyles','Hair inspiration for your personal character look book.','Style','style',['style'],{groups:['Hairstyles']}],
  ['/style/hair-and-beauty','Hair & beauty','Hair, tattoos and appearance research in one place.','Style','style',['style','vestuario'],{groups:['Hairstyles','Tattoos','Appearance']}],
- ['/style/stores','Style stores','Research the businesses behind your next look.','Style','property',['propriedades','style-stores'],{groups:['Style stores']}],
+ ['/style/stores','Style stores','Research the businesses behind your next look.','Style','shops',['propriedades','style-stores'],{groups:['Style stores']}],
  ['/style/brands','Style brands','Fashion research and music-culture references. No invented price lists.','Style','style',['brands'],{groups:['Fashion']}],
- ['/radio','Radio & music','Editorial mood boards and source links. No unofficial audio streams.','Story','hero',['radio']],
+ ['/radio','Radio & music','Editorial mood boards and source links. No unofficial audio streams.','Story','music',['radio']],
  ['/brands','Brands','Manufacturers, music businesses and the names around Leonida.','Story','property',['brands']],
  ['/cast','Cast & characters','Character profiles. Voice-actor credits are omitted where not independently verified.','Story','duo',['personagens']],
  ['/challenges','Challenges','Personal companion objectives, not claimed in-game achievement requirements.','Progress','car',['challenges']],
@@ -73,17 +73,17 @@ for(let n=1;n<=5;n++) {
  add(`/walkthrough/chapter-${n}`,`Chapter ${n}`, 'A chapter research notebook. Reveal the outline only when you are ready.', 'Story','chapter','crew',{chapter:n});
  add(`/missions/chapter-${n}`,`Chapter ${n}`, 'A chapter research notebook with locally saved progress.', 'Story','chapter','crew',{chapter:n});
 }
-add('/map','Leonida, unfolded.','An original illustrated atlas with approximate regions and your own pins.','Explore','map','map');
-add('/map/3d','A different perspective.','Tilt and rotate the illustrated map. This is a perspective atlas, not reconstructed game terrain.','Explore','map','map',{perspective:true});
+add('/map','Leonida, unfolded.','Browse an approximate region grid and place your own pins. The official screenshot is a backdrop, not a map.','Explore','map','map');
+add('/map/3d','A different perspective.','Tilt and rotate the atlas grid. This is a perspective view, not reconstructed game terrain.','Explore','map','map',{perspective:true});
 add('/progress','Every discovery counts.','Your personal completion dashboard. Not the official in-game percentage.','Progress','progress','hero');
 add('/checklist','The master checklist.','Filter your objectives, check them off and pick up where you left off.','Progress','checklist','hero');
 add('/favorites','Worth coming back to.','Your saved dossiers, grouped by category and stored in this browser.','You','favorites','duo');
 add('/notes','Field notes.','Your ideas, your observations, your next move. Private on this device.','You','notes','guide');
-add('/pins','Places to remember.','Named waypoints on the illustrated atlas. Coordinates are percentages of the artwork, not GPS.','You','pins','map');
+add('/pins','Places to remember.','Named waypoints on the illustrated atlas. Coordinates are percentages of the atlas grid, not GPS.','You','pins','map');
 add('/search','Find your next story.','Search every page and record in the companion.','You','search','guide');
 add('/sitemap','All roads lead somewhere.','The complete page directory. Every section, in one place.','You','sitemap','map');
 add('/garage/compare','Side by side.','Compare up to four vehicles or two weapons. Missing specifications remain unknown, never zero.','Garage','compare','car');
-add('/garage/builds','Your garage builds.','Save personal build concepts. No public submissions or in-game modifications.','Garage','builds','car');
+add('/garage/builds','Your garage builds.','Save personal build concepts. No public submissions or in-game modifications.','Garage','builds','garage');
 add('/weapons/loadout','Pack for the plan.','Choose up to four research items for a personal loadout. This does not enforce game inventory rules.','Garage','loadout','crew');
 add('/style/wardrobe','Your wardrobe.','Tick the looks you want to collect. This is a personal list, not your game inventory.','Style','wardrobe','style');
 add('/style/create','Your next look.','Save an outfit idea with a character, title and pieces. Private on this device.','Style','outfits','style');
@@ -100,8 +100,8 @@ add('/editions','Know what you are buying.','A purchase-research checklist. Edit
 add('/online','Online, without the guesswork.','Official-service links and a clear separation between confirmed information and speculation.','News','status','hero',{statusKind:'online'});
 add('/pc','PC release watch.','Check official platform announcements. We do not invent a release date or system requirements.','News','status','car',{statusKind:'pc'});
 add('/status','Service status.','This companion does not monitor Rockstar servers. Open the official status page for live information.','News','status','guide',{statusKind:'status'});
-add('/media','A state of mind.','Original companion illustrations and official-source links. No claim of official game screenshots.','Explore','media','hero');
-for(const section of ['artwork','screenshots','videos']) add(`/media/${section}`,section==='artwork'?'Original artwork':`Official ${section} references`,'Original artwork is labelled. Official media opens at its source.','Explore','media','hero',{mediaTab:section});
+add('/media','A state of mind.','A curated selection of official GTA VI screenshots and links to Rockstar’s media.','Explore','media','hero');
+for(const section of ['artwork','screenshots','videos']) add(`/media/${section}`,section==='artwork'?'Featured images':`Official ${section} references`,'See official GTA VI imagery, with links to the source for downloads and video.','Explore','media','hero',{mediaTab:section});
 add('/creators','Made to share carefully.','A creator reference desk: attribution, spoiler etiquette and original companion media.','Guides','info','style');
 add('/creators/guide','A responsible creator guide','Plan your material, attribute sources and keep spoilers out of thumbnails.','Guides','info','guide');
 add('/developers/api','Public data reference','Read-only catalogue endpoints used by this companion. Personal progress never goes to this API.','Guides','info','guide');
@@ -111,7 +111,7 @@ const info = [
  ['editorial-policy','Our editorial policy','Clear labels, responsible sourcing and no invented verification.'],
  ['methodology','How we organize information','Source-linked records, original editorial guidance and clearly labelled research examples.'],
  ['corrections','Corrections','Prepare a correction report with the page, issue and supporting source.'],
- ['credits','Credits & attribution','Original companion artwork, reference sites and the people behind the game.'],
+ ['credits','Credits & attribution','GTA VI screenshot credits, reference sites and the people behind the game.'],
  ['press','Press & project information','A concise, downloadable description of this independent project.'],
  ['privacy','Privacy & local data','Understand what stays in your browser and what is requested from the catalogue.'],
  ['terms','Terms & disclaimer','An unofficial reference tool, not a game service or a Rockstar product.'],
