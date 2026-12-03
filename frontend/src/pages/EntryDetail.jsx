@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useState } from 'react';
 import { RadioTracklist } from './RadioPage';
 import { ArrowUpRight, MapPin, FilePenLine, Check, Copy } from 'lucide-react';
 import { toast } from 'sonner';
@@ -64,9 +65,17 @@ function GangDetails({ entry, entries }) {
   return match?<Link to={entryPath(match)}>{name}</Link>:name;
  };
  const card=entry.gang_card_reference;
+ const [showCard,setShowCard]=useState(false);
+ const [cardFailed,setCardFailed]=useState(false);
+ const standard=entry.items||[];
+ const cleared=standard.filter((_,i)=>st.checks[entry.slug+':'+i]).length;
+ const discovered=standard.filter((site,i)=>st.checks[entry.slug+':discovered:'+site]||st.checks[entry.slug+':partner:'+site]||st.checks[entry.slug+':'+i]).length;
+ const partner=standard.filter(site=>st.checks[entry.slug+':partner:'+site]).length;
+ const statFields=[['goods','Operation goods stolen (GTA$)'],['encounters','Encounters'],['members','Members / criminals killed']];
  const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
  return <>
-  {card&&<section className="dossier-section" data-testid="gang-card-reference"><h2>Original in-game emblem & gang card</h2><p>{card.emblem}. The source screenshot includes the original emblem and an example of the in-game statistics, not your personal save.</p><a className="text-link-row" href={card.url} target="_blank" rel="noreferrer">View original screenshot <ArrowUpRight size={16}/></a><p className="muted">{card.credit} · <a href={card.source} target="_blank" rel="noreferrer">Source article</a></p></section>}
+  {card&&<section className="dossier-section" data-testid="gang-card-reference"><h2>Original in-game emblem & gang card</h2><p>{card.emblem}. The source screenshot includes the original emblem and an example of the in-game statistics, not your personal save.</p><a className="text-link-row" href={card.url} target="_blank" rel="noreferrer">View original screenshot <ArrowUpRight size={16}/></a><button type="button" className="btn btn-ghost" aria-expanded={showCard} onClick={()=>setShowCard(v=>!v)}>{showCard?'Hide game capture':'Preview game capture'}</button>{showCard&&!cardFailed&&<figure><img src={card.url} alt={entry.title+' original in-game Progress menu and emblem'} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={()=>setCardFailed(true)} style={{width:'100%',height:'auto',borderRadius:8}}/></figure>}{showCard&&cardFailed&&<p className="muted">External screenshot unavailable. Use the source link above.</p>}<p className="muted">{card.credit} · <a href={card.source} target="_blank" rel="noreferrer">Source article</a></p></section>}
+  {Number.isInteger(entry.gang_standard_operations)&&<section className="dossier-section" data-testid="gang-local-stats"><h2>Personal gang statistics</h2><p>{discovered} / {standard.length} discovered · {cleared} / {standard.length} cleared · {partner} with partner</p><p className="muted">Enter the remaining counters manually from Progress → Gangs. This companion does not connect to your console.</p><div className="vehicle-location-list">{statFields.map(([key,label])=><label key={key} className="field">{label}<input type="number" min="0" step="1" value={st.counts[entry.slug+':stat:'+key]||0} onChange={event=>{const n=Number(event.target.value);if(Number.isFinite(n))st.setCount(entry.slug+':stat:'+key,Math.max(0,Math.floor(n)));}}/></label>)}</div></section>}
   {entry.gang_reference_map&&<p><a className="text-link-row" href={entry.gang_reference_map} target="_blank" rel="noreferrer">Open the reported compound on GTA Town <MapPin size={16}/></a></p>}
   {loot.length>0&&<section className="dossier-section" data-testid="gang-loot">
    <h2>Operation intelligence</h2>
