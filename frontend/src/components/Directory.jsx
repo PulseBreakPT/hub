@@ -7,6 +7,7 @@ import { VehiclePhoto, VehicleStats } from './VehicleMedia';
 import { CharacterPhoto } from './CharacterMedia';
 import { CANONICAL_PAGES, GROUPS, groupLinks, pathId, LABELS } from '../lib/site';
 import { HUB_DESTINATIONS, factValue, uniqueRecords } from '../lib/routeProfiles.mjs';
+import { cardAttributeRows } from '../lib/cardAttributes.mjs';
 import { entryPath } from '../lib/api';
 import { useStore } from '../lib/store';
 import { Breadcrumb, Counter, FavButton, VerifiedTag } from './kit';
@@ -35,31 +36,11 @@ export function SpoilerGate({ children, label='Story details are hidden.' }) {
 export const SafeTitle = ({ e }) => { const {spoilers}=useStore(); return e.spoiler&&!spoilers ? (e.chapter ? `Chapter ${e.chapter} · Hidden story entry` : 'Hidden story entry') : e.title; };
 
 // Show documented attributes without requiring a dossier visit.
-const attributeText = value => {
- if(typeof value==='string')return value.trim();
- if(typeof value==='number'&&Number.isFinite(value))return String(value);
- if(typeof value==='boolean')return value?'Yes':'No';
- if(Array.isArray(value))return value.map(attributeText).filter(Boolean).join(' · ');
- return '';
-};
 function CardAttributes({e, gear, spoilers}) {
- const rows=new Map();
- const add=(label,value)=>{
-  const name=String(label??'').trim(), display=attributeText(value);
-  if(!name||!display||/^(unknown|not documented|not available|n\/a|—|-)$/i.test(display))return;
-  if(!spoilers&&/spoiler|first mission|last mission|relationships|story outcome/i.test(name))return;
-  const key=name.toLowerCase().replace(/[^a-z0-9]/g,'');
-  if(!rows.has(key))rows.set(key,{label:name,display,value});
- };
- for(const [label,value] of Object.entries(e.stats||{}))add(label,value);
- if(gear){
-  add(e.kind==='vehicles'?'Manufacturer':'Brand',e.manufacturer);
-  add(e.kind==='vehicles'?'Class':'Type',e.sub_group);
-  for(const pair of e.facts||[])if(Array.isArray(pair)&&pair.length>=2)add(pair[0],pair[1]);
- }
- if(!rows.size)return null;
+ const rows=cardAttributeRows(e, gear, spoilers);
+ if(!rows.length)return null;
  return <dl className="card-attributes" aria-label="Documented attributes" data-testid={`card-attributes-${e.slug}`}>
-  {[...rows.values()].map(({label,display,value})=>{
+  {rows.map(({label,display,value})=>{
    const scale=label.match(/(?:rating\s*)?\/\s*(10|100)\s*$/i);
    const max=scale?Number(scale[1]):0;
    const meter=max>0&&typeof value==='number'&&value>=0&&value<=max;

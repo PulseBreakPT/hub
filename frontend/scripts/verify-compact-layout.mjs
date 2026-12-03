@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { cardAttributeRows, CARD_ATTRIBUTE_LIMIT, WEAPON_ATTRIBUTE_LIMIT } from '../src/lib/cardAttributes.mjs';
 const read=p=>readFileSync(new URL('../src/'+p,import.meta.url),'utf8');
 const root=read('index.css'),css=read('routeArchitecture.css'),cat=read('pages/Category.jsx');
 assert.match(root,/--space-4:\s*12px/);
@@ -15,3 +16,17 @@ assert.match(cat,/compact showAttributes/);
 assert.match(read('App.css'),/\.directory-body\{[^}]*padding:var\(--space-5\) var\(--page-gutter\)/);
 assert.match(read('cinematicHeader.css'),/\.home-editorial-section\{margin-top:var\(--section-space\)/);
 console.log('Compact root spacing and responsive catalogue contracts verified.');
+
+assert.equal(CARD_ATTRIBUTE_LIMIT,5);
+assert.equal(WEAPON_ATTRIBUTE_LIMIT,4);
+const vehicle={kind:'vehicles',manufacturer:'Grotti',sub_group:'Supercars',stats:{'Speed rating / 10':6.6,'Acceleration rating / 10':5.9,'Handling rating / 10':6.5,'Off-road rating / 10':4.4,'Strength rating / 10':3},facts:[['Seats',2],['Drivetrain','RWD']]};
+assert.deepEqual(cardAttributeRows(vehicle,true,false).map(x=>x.label),Object.keys(vehicle.stats));
+const boat={kind:'vehicles',manufacturer:'Shitzu',sub_group:'Watercraft',facts:[['Vehicle type','boat'],['Based on','Example'],['Seats',2],['Mode','story'],['Observed top speed','43+ mph']]};
+assert.equal(cardAttributeRows(boat,true,false).length,5);
+const weapon={kind:'weapons',stats:{Damage:0,Range:8,Accuracy:7,'Fire rate':6,Reload:5},facts:[['Capacity',12]]};
+assert.deepEqual(cardAttributeRows(weapon,true,false).map(x=>x.label),['Damage','Range','Accuracy','Fire rate']);
+assert.deepEqual(cardAttributeRows({kind:'weapons',stats:{Damage:0,Range:8,Accuracy:'unknown'},facts:[['First mission','Hidden'],['Capacity',12]]},true,false).map(x=>x.label),['Damage','Range','Capacity']);
+assert.equal(cardAttributeRows({stats:Object.fromEntries(Array.from({length:8},(_,i)=>['Attribute '+i,i]))},false,false).length,5);
+assert.equal(cardAttributeRows({},false,false).length,0);
+assert.match(read('components/Directory.jsx'),/cardAttributeRows\(e, gear, spoilers\)/);
+console.log('Maximum five vehicle and four weapon card attributes verified.');
