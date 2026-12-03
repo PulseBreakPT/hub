@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 
 const KEY = "leonida-companion-v1";
 const Ctx = createContext(null);
-const initial = { favorites: [], checks: {}, counts: {}, motion: "on", spoilers: false, notes: [], pins: [], builds: [], outfits: [], tiers: {}, loadout: [], wardrobe: [], money: { balance: 0, goal: 10000, earnings: 1000 } };
+const initial = { favorites: [], checks: {}, counts: {}, motion: "on", spoilers: false, platform: "ps5", notes: [], pins: [], builds: [], outfits: [], tiers: {}, loadout: [], wardrobe: [], money: { balance: 0, goal: 10000, earnings: 1000 } };
 
 function load() {
   try { return { ...initial, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { return initial; }
@@ -29,7 +29,7 @@ export function StoreProvider({ children }) {
     for (const key of ['notes','pins','builds','outfits']) if (!Array.isArray(next[key]) || next[key].length > 5000 || next[key].some(x => !x || typeof x.id !== 'string' || typeof x.title !== 'string' || (x.body !== undefined && typeof x.body !== 'string') || (key === 'pins' && (![x.x,x.y].every(n => Number.isFinite(n) && n >= 0 && n <= 100))))) throw new Error('Invalid saved records.');
     for (const key of ['checks','counts','tiers','money']) if (!next[key] || typeof next[key] !== 'object' || Array.isArray(next[key])) throw new Error('Invalid saved progress.');
     if (Object.values(next.checks).some(x => typeof x !== 'boolean') || Object.values(next.counts).some(x => !Number.isFinite(x) || x < 0) || Object.values(next.tiers).some(x => !['S','A','B','C','D',''].includes(x)) || ['balance','goal','earnings'].some(k => !Number.isFinite(next.money[k]) || next.money[k] < 0)) throw new Error('Invalid saved values.');
-    if (!['on','off'].includes(next.motion) || typeof next.spoilers !== 'boolean') throw new Error('Invalid preferences.');
+    if (!['on','off'].includes(next.motion) || typeof next.spoilers !== 'boolean' || !['ps5','xbox','pc'].includes(next.platform)) throw new Error('Invalid preferences.');
     set(Object.fromEntries(Object.keys(initial).map(k => [k,next[k]])));
   }, []);
   const backup = useCallback(() => JSON.stringify({ version: 1, savedAt: new Date().toISOString(), save: s }, null, 2), [s]);
