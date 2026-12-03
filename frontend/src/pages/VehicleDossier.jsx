@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, MapPin, Check, Copy, FilePenLine, CarFront, Wrench, Trophy, ChevronLeft, ChevronRight, Plus, Play, Map, ExternalLink } from 'lucide-react';
+import { ArrowUpRight, MapPin, Check, Copy, FilePenLine, Wrench, Trophy, ChevronLeft, ChevronRight, Plus, Play, Map as MapIcon, ExternalLink } from 'lucide-react';
 import { toast } from 'sonner';
 import { useStore } from '../lib/store';
 import { entryPath } from '../lib/api';
@@ -62,7 +62,7 @@ export default function VehicleDossier({e,entries}) {
    <div className="vd-overview">
     <figure className="vd-photo"><VehiclePhoto e={e}/><figcaption><VehiclePhotoCredit e={e}/></figcaption></figure>
     <div className="vd-map-card">
-     <div className="vd-map-preview"><Map size={50} strokeWidth={1}/><div><strong>{map?'Reported vehicle location':'Location not documented'}</strong><p>{map?'Open the community map for the source marker.':'No verified location marker is available for this vehicle.'}</p></div></div>
+     <div className="vd-map-preview"><MapIcon size={50} strokeWidth={1}/><div><strong>{map?'Reported vehicle location':'Location not documented'}</strong><p>{map?'Open the community map for the source marker.':'No verified location marker is available for this vehicle.'}</p></div></div>
      {map?<a href={map} target="_blank" rel="noreferrer" className="btn btn-pink"><MapPin size={16}/>Open the full map <ArrowUpRight size={15}/></a>:<Link to="/map" className="btn btn-ghost">Explore the Hub atlas <MapPin size={15}/></Link>}
     </div>
    </div>
