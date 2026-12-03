@@ -127,8 +127,8 @@
 .dossier-art{max-width:1440px;width:calc(100% - 80px);margin:14px auto 0;border-radius:30px}
 .dossier-art:after{background:linear-gradient(0deg,rgba(15,16,32,.75),transparent 60%)}
 .dossier-content{margin-top:34px}
-.section-ribbon{max-width:1440px}
-.section-ribbon a{font-size:14px;font-weight:500;color:var(--lav)}
+
+
 [data-testid=site-footer]{background:#0a0b17}
 
 @media(max-width:1199px){.vi-panel{padding:54px 54px;gap:50px}.vi-features{grid-template-columns:repeat(2,minmax(0,1fr))}.vi-row{margin-top:-110px;gap:18px}}

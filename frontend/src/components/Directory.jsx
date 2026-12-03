@@ -5,17 +5,24 @@ import { ArrowUpRight, Eye, Info, Check } from 'lucide-react';
 import { recordStill, still, stillProps } from '../lib/images';
 import { VehiclePhoto, VehicleStats } from './VehicleMedia';
 import { CharacterPhoto } from './CharacterMedia';
-import { PAGES, CANONICAL_PAGES, GROUPS, groupLinks, pathId, LABELS, pageLabel, byLabel } from '../lib/site';
+import { PAGE_BY_PATH, CANONICAL_PAGES, GROUPS, groupLinks, pathId, LABELS } from '../lib/site';
 import { HUB_DESTINATIONS, factValue, uniqueRecords } from '../lib/routeProfiles.mjs';
 import { entryPath } from '../lib/api';
 import { useStore } from '../lib/store';
 import { Breadcrumb, Counter, FavButton, VerifiedTag } from './kit';
 
+const GROUP_HOME={Explore:'/explore',Story:'/story',Garage:'/garage',Progress:'/progress',Guides:'/guides',Style:'/style',News:'/news',Media:'/media',You:'/workspace',About:'/about'};
+function pageCrumbs(page) {
+ const parent=page.path?.split('/').slice(0,-1).join('/');
+ const home=GROUP_HOME[page.group];
+ const target=parent&&PAGE_BY_PATH[parent]?parent:home;
+ return [{label:'Home',to:'/'},...(target&&target!==page.path?[{label:PAGE_BY_PATH[target]?.title||page.group,to:target}]:[]),{label:page.title}];
+}
 export const PageHeading = ({ page, children, compact = false }) => (
  <header className={`directory-heading ${compact ? 'compact' : ''}`} data-testid="directory-heading">
   <div className="directory-heading-copy">
-   <Breadcrumb items={[{label:'Home',to:'/'},{label:page.group || 'Companion',to:'/sitemap'},{label:page.path?.split('/').pop()?.replace(/-/g,' ') || page.title}]} />
-   <p className="eyebrow directory-kicker" data-testid="page-kicker">LEONIDA COMPANION / {page.group || 'FIELD GUIDE'}</p>
+   <Breadcrumb items={pageCrumbs(page)} />
+   <p className="eyebrow directory-kicker" data-testid="page-kicker">{page.group || 'FIELD GUIDE'}</p>
    <h1 data-testid="page-title">{page.title}</h1>
    <p className="directory-description" data-testid="page-description">{page.description}</p>
    {children}
@@ -23,12 +30,6 @@ export const PageHeading = ({ page, children, compact = false }) => (
   {!compact && <div className="directory-heading-art"><img {...stillProps(page.image,"(max-width: 700px) 100vw, 48vw")} alt={still(page.image).alt}/><span>ONLY IN LEONIDA</span></div>}
  </header>
 );
-export const SectionNav = ({ page }) => {
- const main=groupLinks(page.group).map(n=>n.to);
- const family=CANONICAL_PAGES.filter(p=>p.path!==page.path&&(p.path.startsWith(page.path+'/')||page.path.startsWith(p.path+'/'))&&!['chapter'].includes(p.type)).map(p=>p.path);
- const links=[...new Set([...family,...main])].map(path=>CANONICAL_PAGES.find(p=>p.path===path)).filter(p=>p&&p.path!==page.path);
- return <nav className="section-ribbon no-scrollbar" aria-label={`${page.group} sections`} data-testid="section-navigation">{links.map(p=><Link key={p.path} to={p.path} data-testid={`section-link-${pathId(p.path)}`}>{pageLabel(p)}<ArrowUpRight size={12}/></Link>)}</nav>;
-};
 export const ContentNotice = ({ text = 'Sources are labelled as official, community-reported or companion editorial. Missing measurements and unavailable evidence are never filled with invented values.' }) => <aside className="content-notice" data-testid="content-notice"><Info size={16}/><p>{text} <Link to="/methodology" data-testid="notice-methodology-link">Our methodology <ArrowUpRight size={12}/></Link></p></aside>;
 export const DataError = () => <div className="data-error" role="alert" data-testid="data-error"><h2>We could not load the catalogue.</h2><p>Your local data is still on this device. Reload to try the connection again.</p><button className="btn btn-peach" data-testid="retry-catalogue" onClick={()=>window.location.reload()}>Try again</button></div>;
 
@@ -103,7 +104,7 @@ export function HubLinks({ pages, id='hub' }) {
 export function HubPage({ page }) {
  const paths=HUB_DESTINATIONS[page.path]||groupLinks(page.group).map(n=>n.to).filter(p=>p!==page.path);
  const pages=paths.map(path=>CANONICAL_PAGES.find(p=>p.path===path)).filter(Boolean);
- return <div className="sss-hub" data-testid="hub-page"><PageHeading page={page} compact={page.presentation?.compact}/><SectionNav page={page}/><div className="directory-body"><div className="section-heading"><h2>Find your next obsession.</h2><span data-testid="hub-section-count">{pages.length} destinations</span></div><HubLinks pages={pages}/><ContentNotice/></div></div>;
+ return <div className="sss-hub" data-testid="hub-page"><PageHeading page={page} compact={page.presentation?.compact}/><div className="directory-body"><div className="section-heading"><h2>Find your next obsession.</h2><span data-testid="hub-section-count">{pages.length} destinations</span></div><HubLinks pages={pages}/><ContentNotice/></div></div>;
 }
 
 export function DirectoryPage({ entries }) {
