@@ -914,12 +914,16 @@ def extend_gangs(entries, record):
     additions = []
 
     def make(slug, title, group, territory, summary, facts, story, sources, region=None, spoiler=False, operations=None, loot=None):
+        route_slug = slug
         previous = by_slug.get(slug, {})
+        if previous and previous.get("category") != "gangues":
+            slug = "faction-" + slug
+            previous = by_slug.get(slug, {})
         facts = [["Territory / jurisdiction", territory]] + [[key, value] for key, value in facts.items()]
         if operations is not None:
             facts.insert(1, ["Standard operations", str(len(operations))])
         entry = record("gangues", slug, title, summary, "crew", group, "community",
-                       path="/gangs/" + slug, published=True, retired=False,
+                       path="/gangs/" + route_slug, published=True, retired=False,
                        checked_at=REVIEWED, sources=list(dict.fromkeys(sources)),
                        order=previous.get("order", len(entries) + len(additions)),
                        facts=facts, spoiler=spoiler,
@@ -973,5 +977,8 @@ def extend_gangs(entries, record):
     assert sum("gang_standard_operations" in entry for entry in additions) == 9
     assert sum(bool(row[4]) for entry in additions for row in entry.get("gang_loot", []) if len(row) > 4) == 1
     assert all(entry["sources"] for entry in additions)
+    assert all(len(entry["items"]) == entry["gang_standard_operations"] for entry in additions if "gang_standard_operations" in entry)
+    assert all(not entry["items"] for entry in additions if "gang_standard_operations" not in entry)
+    assert all(row[0] in entry["items"] or (len(row) > 4 and row[4] is True) for entry in additions for row in entry.get("gang_loot", []))
     result = [replacements.pop(entry["slug"], entry) for entry in entries]
     return result + list(replacements.values())
