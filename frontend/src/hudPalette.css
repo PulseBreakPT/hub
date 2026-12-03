@@ -134,3 +134,80 @@ body,.page-bg {background:var(--hud-bg);color:var(--hud-white)}
 .dossier-factcard {background:var(--hud-panel);border-color:var(--hud-edge)}
 .sss-dossier-nav a:hover,.text-link-row:hover,.aside-action:hover {color:var(--hud-accent)}
 .hub-fullscreen-menu .menu-link.active .menu-label {text-decoration:underline;text-decoration-color:var(--hud-accent);text-decoration-thickness:2px;text-underline-offset:.14em}
+
+/* Editorial refinement: neutral base, functional colour only.
+   These rules also cover mixed collections and the portal-based chrome. */
+:root {
+ --hud-surface-low:#191722;
+ --hud-surface-high:#272333;
+ --hud-on-accent:#0d0b14;
+ --hud-divider:rgba(245,245,245,.12);
+ --hud-brand-soft:#ffb6d2;
+}
+[data-testid=site-footer] {background:var(--hud-ink);border-color:var(--hud-divider)}
+.site-header .brand-monogram,.menu-brand .brand-monogram {color:var(--hud-brand-soft)}
+.desktop-nav a {color:var(--hud-muted)}
+.desktop-nav a.active,.desktop-nav a:hover {color:var(--hud-white);text-decoration:underline;text-decoration-color:var(--hud-accent);text-underline-offset:.45em;text-decoration-thickness:2px}
+.header-icon[aria-label=Search]:hover {color:var(--hud-turquoise)}
+.header-favorites:hover {color:var(--hud-pink)}
+.header-progress {background:var(--hud-raised);color:var(--hud-lime);box-shadow:inset 0 0 0 1px var(--hud-divider)}
+.header-progress:hover {background:var(--hud-panel);color:var(--hud-lime);box-shadow:inset 0 0 0 1px var(--hud-lime)}
+.mobile-dock a.active,.wd-dock a.active {background:var(--hud-raised);color:var(--hud-accent);box-shadow:inset 0 0 0 1px var(--hud-divider)}
+.hub-fullscreen-menu .menu-context[data-hud-tone] {color:var(--hud-accent)}
+.hub-fullscreen-menu .menu-link .menu-record-count {font-variant-numeric:tabular-nums}
+.hub-fullscreen-menu .menu-link.active .menu-label {text-decoration-color:var(--hud-accent)}
+.hub-fullscreen-menu .menu-switch[aria-checked=true] .menu-switch-track {background:var(--hud-brand-soft)}
+.hub-fullscreen-menu .menu-spoilers[aria-checked=true] .menu-switch-track {background:var(--hud-orange)}
+.hub-fullscreen-search .fs-search-icon,.hub-fullscreen-search .fs-search-icon.tone-lime,.hub-fullscreen-search .fs-search-icon.tone-pink {background:var(--hud-panel);color:var(--hud-accent)}
+.hub-fullscreen-search .search-result-row>svg,.search-result-row>svg,.page-search-result>svg {color:var(--hud-muted)}
+.hub-fullscreen-search .search-result-row:hover>svg,.search-result-row:hover>svg,.page-search-result:hover>svg {color:var(--hud-accent)}
+.search-result-row small,.page-search-result small,.hub-fullscreen-search .search-result-row small {color:var(--hud-accent)}
+.hub-fullscreen-search .fs-search-row:hover,.hub-fullscreen-search .search-result-row:hover,.page-search-result:hover {background:var(--hud-raised)}
+.home-editorial-tile .home-tile-label svg {color:var(--hud-accent)}
+.home-editorial-tile:hover,.directory-card:hover {box-shadow:inset 0 0 0 1px var(--hud-divider)}
+.directory-heading .directory-kicker {display:flex;align-items:center;gap:8px}
+.directory-heading .directory-kicker::before {content:"";width:13px;height:2px;background:var(--hud-accent);flex:none}
+.directory-card .entry-topline>span {color:var(--hud-muted)}
+.directory-card:hover .entry-title {color:var(--hud-accent)}
+.content-notice>svg {color:var(--hud-blue)}
+.content-notice a {color:var(--hud-lilac)}
+.content-label[data-source-status=official] {color:var(--hud-white)}
+.content-label[data-source-status=official]>svg {color:var(--hud-turquoise)}
+.content-label[data-source-status=editorial]>svg {color:var(--hud-lilac)}
+.content-label[data-source-status=example]>svg {color:var(--hud-yellow)}
+.content-label[data-source-status=archived] {color:var(--hud-muted)}
+.hud-favorite[aria-pressed=true],.entry-topline .hud-favorite[aria-pressed=true] {background:var(--hud-panel)!important;color:var(--hud-pink)}
+.hud-favorite[aria-pressed=false] {color:var(--hud-white)}
+.hud-favorite:hover {color:var(--hud-pink)}
+.objective-list li,.workspace-editor,.compare-picker,.rank-option,.atlas-sidebar,.status-callout {background:var(--hud-panel);border-color:var(--hud-divider)}
+.dossier-art:after {background:linear-gradient(0deg,var(--hud-bg),transparent 70%)}
+.tier-row {background:var(--hud-surface-low)}
+.tier-row>strong {background:var(--hud-raised);color:var(--tier-tone,var(--hud-neutral));box-shadow:inset 3px 0 0 var(--tier-tone,var(--hud-neutral))}
+.tier-S {--tier-tone:var(--hud-pink)}
+.tier-A {--tier-tone:var(--hud-lilac)}
+.tier-B {--tier-tone:var(--hud-blue)}
+.tier-C {--tier-tone:var(--hud-turquoise)}
+.tier-D {--tier-tone:var(--hud-neutral)}
+.money-result {background:var(--hud-panel);color:var(--hud-white);border:1px solid var(--hud-divider)}
+.money-result>strong {color:var(--hud-green)}
+.money-result[data-goal-reached=true]>strong,.money-result[data-goal-reached=true]>h3 {color:var(--hud-lime)}
+.money-result>hr {border-color:var(--hud-divider)}
+.money-result>span,.money-result>p {color:var(--hud-muted)}
+.atlas-region-list button.active {background:var(--hud-raised);color:var(--hud-turquoise);box-shadow:inset 2px 0 0 var(--hud-turquoise)}
+.atlas-selected>span {color:var(--hud-turquoise)}
+.atlas-controls {background:var(--hud-panel);border-color:var(--hud-divider)}
+.atlas-controls button:hover {background:var(--hud-raised);color:var(--hud-turquoise)}
+.atlas-marker>span {background:var(--hud-neutral)}
+.atlas-marker[data-visited=true]>span {background:var(--hud-lime)}
+.atlas-marker.selected>span {background:var(--hud-turquoise);border-color:var(--hud-white)}
+.atlas-marker.custom-marker {color:var(--hud-yellow)}
+.atlas-marker.custom-marker.selected {color:var(--hud-turquoise)}
+.atlas-marker.selected b {background:var(--hud-ink);color:var(--hud-turquoise);box-shadow:inset 0 0 0 1px var(--hud-turquoise)}
+.atlas-marker b {background:#0d0b14e8;color:var(--hud-white)}
+.map-toolbar .seg a.active {color:var(--hud-turquoise);background:var(--hud-raised)}
+/* In forced-colour mode keep native state visibility and do not rely on hue. */
+@media(forced-colors:active){
+ .directory-heading .directory-kicker::before {background:CanvasText}
+ .atlas-marker.selected>span {border-color:Highlight}
+ .tier-row>strong,.mobile-dock a.active,.wd-dock a.active {outline:1px solid Highlight;outline-offset:-1px}
+}

@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, ChevronDown, ExternalLink, MapPin, Check } fr
 import { useApi, formatDate, entryPath } from "../lib/api";
 import { still, stillProps, regionStill } from "../lib/images";
 import { computeProgress, useStore } from "../lib/store";
+import { hudTone } from "../lib/hudPalette.mjs";
 import { Skeleton, Bar } from "../components/kit";
 import { ContentNotice } from '../components/Directory';
 import { VehiclePhoto } from '../components/VehicleMedia';
@@ -97,7 +98,7 @@ function HomeSection({ id, title, to, cta, children }) {
   return <section className="home-editorial-section" data-testid={id}><SectionHead title={title} to={to} cta={cta} testid={id}/>{children}</section>;
 }
 function Tile({ to, title, image, children, note, testid }) {
-  return <Link to={to} className="home-editorial-tile" data-testid={testid}>
+  return <Link data-hud-tone={hudTone(to)} to={to} className="home-editorial-tile" data-testid={testid}>
     <div className="home-tile-media">{children || <img {...stillProps(image,"(max-width: 700px) 48vw, 33vw")} alt="" loading="lazy"/>}</div>
     <div className="home-tile-label">{note && <small>{note}</small>}<span>{title}</span><ArrowUpRight size={17} aria-hidden="true"/></div>
   </Link>;
@@ -111,7 +112,7 @@ function ProgressPanel({ progress, ready }) {
     </div>
     <div className="home-progress-meter">
       <div><strong data-testid="home-progress-value">{ready ? progress+"%" : "—"}</strong><span>Complete</span></div>
-      <Bar pct={progress} tone="#ffc4d4"/>
+      <Bar pct={progress} tone="var(--hud-lime)"/>
     </div>
   </section>;
 }

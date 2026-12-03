@@ -58,7 +58,7 @@ export function Header({ onSearch }) {
           <Link to="/" aria-label="Home" data-testid="logo-link"><span className="brand-lockup"><span className="brand-monogram" aria-hidden="true">VI</span></span></Link>
           {weaponDetail&&<Link className="wd-header-context" to="/garage">Garage</Link>}
           <nav className="desktop-nav" aria-label="Main navigation">
-            {QUICK_NAV.map((n) => <NavLink key={n.to} to={n.to} className={({ isActive }) => isActive ? "active" : ""} data-testid={`nav-${n.to.slice(1)}`}>{n.label}</NavLink>)}
+            {QUICK_NAV.map((n) => <NavLink key={n.to} data-hud-tone={hudTone(n.to)} to={n.to} className={({ isActive }) => isActive ? "active" : ""} data-testid={`nav-${n.to.slice(1)}`}>{n.label}</NavLink>)}
           </nav>
           <div className="header-actions">
             {weaponDetail&&<button className="header-icon wd-header-spoilers" aria-label="Toggle spoilers" aria-pressed={spoilers} onClick={()=>update("spoilers",!spoilers)}>{spoilers?<Eye size={21}/>:<EyeOff size={21}/>}<small>{spoilers?"On":"Off"}</small></button>}
@@ -112,14 +112,14 @@ function FullMenu({ open, onClose, trigger }) {
           <div className="menu-shell">
             <div className="menu-top">
               <div className="menu-identity">
-                {sub?<><button ref={heading} onClick={()=>setSub(null)} className="menu-back" data-testid="menu-back-btn"><ArrowLeft size={20}/>Back</button><span className="menu-divider"/><span className="menu-context">{sub.label}</span></>:<><Link to="/" onClick={onClose} className="menu-brand" aria-label="Leonida home"><span className="brand-monogram" aria-hidden="true">VI</span></Link><span className="menu-divider"/><span className="menu-context">Leonida Companion</span></>}
+                {sub?<><button ref={heading} onClick={()=>setSub(null)} className="menu-back" data-testid="menu-back-btn"><ArrowLeft size={20}/>Back</button><span className="menu-divider"/><span className="menu-context" data-hud-tone={hudTone("/"+sub.label.toLowerCase(),sub.label)}>{sub.label}</span></>:<><Link to="/" onClick={onClose} className="menu-brand" aria-label="Leonida home"><span className="brand-monogram" aria-hidden="true">VI</span></Link><span className="menu-divider"/><span className="menu-context">Leonida Companion</span></>}
               </div>
               <button onClick={onClose} className="menu-close" aria-label="Close menu" data-testid="menu-close-btn"><X size={25} strokeWidth={2}/></button>
             </div>
             <div className="menu-scroll" ref={scroll}>
               <nav aria-label={sub?sub.label+' sections':'All sections'}>
                 <ul className="menu-links" key={sub?.label||'root'}>
-                  {hub&&<li><Link to={hub} onClick={onClose} className="menu-link menu-overview" data-testid={'menu-link-'+hub.slice(1)}>{labelCount({to:hub,label:sub.label==='Explore'?'Explore all':sub.label+' overview'},pageCounts.get(hub))}</Link></li>}
+                  {hub&&<li><Link data-hud-tone={hudTone(hub,sub.label)} to={hub} onClick={onClose} className="menu-link menu-overview" data-testid={'menu-link-'+hub.slice(1)}>{labelCount({to:hub,label:sub.label==='Explore'?'Explore all':sub.label+' overview'},pageCounts.get(hub))}</Link></li>}
                   {items.map((n,i)=>{
                     const active=isActive(n);
                     const count=n.children?groupCounts.get(n.label):pageCounts.get(n.to);
@@ -162,9 +162,9 @@ const TABS = [
 const WEAPON_TABS=[{to:'/map',label:'Map',icon:Map},{to:'/progress',label:'Progress',icon:CheckCircle2},{to:'/style',label:'Style',icon:Shirt},{to:'/garage',label:'Garage',icon:CarFront},{to:'/guides',label:'Guides',icon:BookOpen}];
 export const MobileTabBar = () => {
  const {pathname}=useLocation();
- if(weaponDetailPath(pathname))return <nav className="mobile-dock wd-dock" aria-label="Shortcuts" data-testid="mobile-tab-bar"><div>{WEAPON_TABS.map(({to,label,icon:Icon})=><Link key={to} to={to} className={label==='Garage'?'active':''} data-testid={'tab-'+label.toLowerCase()}><Icon size={20}/><span>{label}</span></Link>)}</div></nav>;
+ if(weaponDetailPath(pathname))return <nav className="mobile-dock wd-dock" aria-label="Shortcuts" data-testid="mobile-tab-bar"><div>{WEAPON_TABS.map(({to,label,icon:Icon})=><Link key={to} data-hud-tone={hudTone(to)} to={to} className={label==='Garage'?'active':''} data-testid={'tab-'+label.toLowerCase()}><Icon size={20}/><span>{label}</span></Link>)}</div></nav>;
  return <nav className="mobile-dock" aria-label="Shortcuts" data-testid="mobile-tab-bar">
-    <div>{TABS.map(({to,label})=><NavLink key={to} to={to} end={to==='/'} className={({isActive})=>isActive?'active':''} data-testid={'tab-'+label.toLowerCase()}>{label}</NavLink>)}</div>
+    <div>{TABS.map(({to,label})=><NavLink key={to} data-hud-tone={hudTone(to)} to={to} end={to==='/'} className={({isActive})=>isActive?'active':''} data-testid={'tab-'+label.toLowerCase()}>{label}</NavLink>)}</div>
  </nav>;
 };
 
