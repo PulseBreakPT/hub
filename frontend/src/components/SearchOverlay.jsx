@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Search, ArrowUpRight, ChevronRight, X, Trophy, Car, Gamepad2, CircleDollarSign, LockKeyhole, CheckCircle2, Diamond, Map, Flag, Users, Crosshair, Music2, Shirt, BookOpen, MapPin, FileText } from 'lucide-react';
-import { api, entryPath, CAT_LABEL, useApi } from '../lib/api';
+import { Search, ArrowUpRight, ChevronRight, X, Trophy, Car, Gamepad2, CircleDollarSign, LockKeyhole, Diamond, Map, Flag, Users, Crosshair, Music2, Shirt, BookOpen, MapPin, FileText } from 'lucide-react';
+import { entryPath, CAT_LABEL, useApi } from '../lib/api';
 import { img } from '../lib/images';
 import { WeaponPhoto } from './WeaponMedia';
 import { CharacterPhoto } from './CharacterMedia';
@@ -10,6 +10,8 @@ import { VehiclePhoto } from './VehicleMedia';
 import { uniqueRecords } from '../lib/routeProfiles.mjs';
 import { CANONICAL_PAGES, PAGE_BY_PATH, pageLabel, pathId } from '../lib/site';
 import { SafeTitle } from './Directory';
+import { ranked, recordGroup, recordSearchText } from '../lib/searchRank.mjs';
+import { recentSearches, rememberSearch, clearSearches } from '../lib/recentSearches';
 import { Dialog, DialogPortal, DialogTitle, DialogDescription } from './ui/dialog';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { recentVisits, clearVisits } from '../lib/recentVisits';
@@ -17,29 +19,37 @@ import cheats from '../data/cheats.json';
 import './fullscreenSearch.css';
 
 export function useSearch(q) {
- const [res,setRes]=useState([]),[loading,setLoading]=useState(false),[error,setError]=useState(false);
- useEffect(()=>{const term=q.trim();const abort=new AbortController();setError(false);setRes([]);if(term.length<2){setLoading(false);return;}setLoading(true);const timer=setTimeout(()=>api.get('/search',{params:{q:term.slice(0,80)},signal:abort.signal}).then(r=>{if(!abort.signal.aborted)setRes(uniqueRecords(r.data));}).catch(e=>{if(!abort.signal.aborted)setError(true);}).finally(()=>{if(!abort.signal.aborted)setLoading(false);}),180);return()=>{clearTimeout(timer);abort.abort();};},[q]);
- const pages=q.trim().length<2?[]:CANONICAL_PAGES.filter(p=>`${p.title} ${p.path} ${p.description}`.toLowerCase().includes(q.trim().toLowerCase()));
- return {res,pages,loading,error};
+ const term=q.trim().slice(0,80);
+ const {data,loading,error}=useApi(term.length>=2?'/entries':null);
+ const {spoilers}=useStore();
+ const records=useMemo(()=>term.length<2||!data?[]:ranked(uniqueRecords(data).filter(e=>e.published!==false&&!e.retired&&(spoilers||!e.spoiler)),term,e=>e.title,recordSearchText),[data,term,spoilers]);
+ const pageMatches=useMemo(()=>term.length<2?[]:ranked(CANONICAL_PAGES,term,p=>pageLabel(p),p=>[p.title,p.path,p.description].join(' ')),[term]);
+ return {res:records.map(x=>x.row),pages:pageMatches.map(x=>x.row),records,pageMatches,loading:term.length>=2&&loading,error:term.length>=2&&error};
 }
-export const ResultRow = ({ e, onClick, scope='search' }) => {const st=useStore();const hidden=e.spoiler&&!st.spoilers;return <Link to={entryPath(e)} onClick={onClick} className="search-result-row" data-testid={`${scope}-result-${e.slug}`}>{e.kind==='vehicles'?<VehiclePhoto e={e} hidden={hidden} compact/>:!hidden&&e.kind==='weapons'?<WeaponPhoto e={e} compact/>:e.category==='personagens'?<CharacterPhoto e={e} hidden={hidden}/>:hidden?<span aria-hidden="true"/>:<img src={img(e.image)} alt=""/>}<div><small>{CAT_LABEL[e.category]||e.category}</small><strong><SafeTitle e={e}/></strong><span>{hidden?'Spoiler-protected record':e.subtitle}</span></div><ArrowUpRight size={18}/></Link>;};
+function Highlight({text,query}){
+ const value=String(text??''),term=String(query??'').trim();
+ if(term.length<2)return value;
+ const index=value.toLowerCase().indexOf(term.toLowerCase());
+ if(index<0)return value;
+ return <>{value.slice(0,index)}<mark className="fs-search-highlight">{value.slice(index,index+term.length)}</mark>{value.slice(index+term.length)}</>;
+}
+export const ResultRow = ({ e, onClick, scope='search', query='' }) => {const st=useStore();const hidden=e.spoiler&&!st.spoilers;return <Link to={entryPath(e)} onClick={onClick} className="search-result-row" data-testid={`${scope}-result-${e.slug}`}>{e.kind==='vehicles'?<VehiclePhoto e={e} hidden={hidden} compact/>:!hidden&&e.kind==='weapons'?<WeaponPhoto e={e} compact/>:e.category==='personagens'?<CharacterPhoto e={e} hidden={hidden}/>:hidden?<span aria-hidden="true"/>:<img src={img(e.image)} alt="" loading="lazy"/>}<div><small>{CAT_LABEL[e.category]||e.category}</small><strong>{query&&!hidden?<Highlight text={e.title} query={query}/>:<SafeTitle e={e}/>}</strong><span>{hidden?'Spoiler-protected record':e.subtitle}</span></div><ArrowUpRight size={18}/></Link>;};
 export const PageResult = ({ p, onClick, scope='search' }) => <Link to={p.path} onClick={onClick} className="page-search-result" data-testid={`${scope}-page-${pathId(p.path)}`}><div><small>{p.group} / PAGE</small><strong>{p.path.split('/').pop().replace(/-/g,' ')}</strong></div><ArrowUpRight size={17}/></Link>;
 // Curated quick destinations, not claimed traffic rankings.
 const JUMP=[
- {to:'/missions',title:'Story missions',category:'Story',icon:Flag},
- {to:'/trophies',title:'Trophies',category:'Progress',icon:Trophy},
- {to:'/garage/free-cars',title:'Free cars',category:'Garage',icon:Car},
- {to:'/cheats',title:'Cheats',category:'Guides',icon:Gamepad2},
- {to:'/money',title:'Making money',category:'Guides · savings planner',icon:CircleDollarSign},
-];
-const POPULAR=[
- {...JUMP[2],tone:'lime'},
- JUMP[3],
- {to:'/gangs?q=Standard%20operations',title:'Safe codes',category:'Gang operations',icon:LockKeyhole,tone:'pink'},
- {to:'/checklist',title:'Checklist',category:'Progress',icon:CheckCircle2},
- {to:'/collectibles/cards',title:'Collectible cards',category:'Progress',icon:Diamond},
+ {to:'/vehicles',title:'Vehicles',category:'Garage',icon:Car},
+ {to:'/weapons',title:'Weapons',category:'Garage',icon:Crosshair},
+ {to:'/characters',title:'Characters',category:'Story',icon:Users},
+ {to:'/map',title:'Map',category:'Explore',icon:Map},
  {to:'/gangs',title:'Gangs & factions',category:'Story',icon:Users},
- {to:'/map',title:'Open the map',category:'Explore',icon:Map},
+ {to:'/missions',title:'Missions',category:'Story',icon:Flag},
+];
+const SUGGESTED=[
+ {query:'Free cars',icon:Car},
+ {query:'Safe codes',icon:LockKeyhole},
+ {query:'Cheats',icon:Gamepad2},
+ {query:'Making money',icon:CircleDollarSign},
+ {query:'Trophies',icon:Trophy},
 ];
 function iconFor(path,entry) {
  if(entry?.kind==='vehicles'||/vehicle|garage/.test(path))return Car;
@@ -62,11 +72,11 @@ function recentItem(path,entries,spoilers) {
  if(!e)return null;
  return {to:path,title:e.spoiler&&!spoilers?'Hidden story entry':e.title,category:CAT_LABEL[e.category]||e.category,icon:iconFor(path,e)};
 }
-export function SearchLink({item,onClick,compact=false,scope='shortcut'}) {
+export function SearchLink({item,onClick,compact=false,scope='shortcut',query=''}) {
  const Icon=item.icon||MapPin;
  return <Link to={item.to} onClick={onClick} className={'fs-search-row '+(compact?'fs-search-jump':'')} data-testid={'search-'+scope+'-'+pathId(item.to)}>
    <span className={'fs-search-icon '+(item.tone?'tone-'+item.tone:'')}><Icon size={22} strokeWidth={2}/></span>
-   <span className="fs-search-copy"><strong>{item.title}</strong>{!compact&&item.category&&<small>{item.category}</small>}</span>
+   <span className="fs-search-copy"><strong><Highlight text={item.title} query={query}/></strong>{!compact&&item.category&&<small>{item.category}</small>}</span>
    <ChevronRight className="fs-search-chevron" size={20} aria-hidden="true"/>
  </Link>;
 }
@@ -77,7 +87,8 @@ export function findCheats(q) {
 export function SearchOverlay({ open, onClose }) {
  const [q,setQ]=useState('');
  const [history,setHistory]=useState([]);
- const {res,pages,loading,error}=useSearch(q);
+ const [queries,setQueries]=useState([]);
+ const {res,pages,records,pageMatches,loading,error}=useSearch(q);
  const {data:entries}=useApi(open?'/entries':null);
  const {spoilers}=useStore();
  const navigate=useNavigate();
@@ -87,6 +98,7 @@ export function SearchOverlay({ open, onClose }) {
  useEffect(()=>{
   if(!open){setQ('');return;}
   setHistory(recentVisits());
+  setQueries(recentSearches());
  },[open]);
  useEffect(()=>{
   if(previousPath.current!==loc.pathname&&open)onClose();
@@ -96,11 +108,35 @@ export function SearchOverlay({ open, onClose }) {
  const recent=history.map(p=>recentItem(p,entries,spoilers)).filter(Boolean).slice(0,5);
  const term=q.trim().toLowerCase();
  const cheatResults=findCheats(q);
- const visibleRecords=res.filter(e=>spoilers||!e.spoiler);
+ const visibleRecords=res;
  const hasQuery=term.length>=2;
+ const bestRecord=records[0],bestPage=pageMatches[0];
+ const best=hasQuery&&!loading&&Math.max(bestRecord?.score||0,bestPage?.score||0)>=82
+  ? (bestRecord?.score||0)>=(bestPage?.score||0)?{record:bestRecord.row}:{page:bestPage.row}:null;
+ const groups=new Map();
+ for(const e of visibleRecords){if(e===best?.record)continue;const key=recordGroup(e);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(e);}
+ const pageRows=pages.filter(x=>x!==best?.page);
+ const select=()=>{rememberSearch(q);onClose();};
+ const suggest=value=>{setQ(value);input.current?.focus();};
+ const keyboard=e=>{
+  if(!['ArrowDown','ArrowUp'].includes(e.key)||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  const rows=Array.from(scroll.current?.querySelectorAll('a[href],button:not([disabled])')||[]);
+  const i=rows.indexOf(document.activeElement);
+  if(document.activeElement!==input.current&&i<0)return;
+  if(!rows.length)return;
+  e.preventDefault();
+  if(e.key==='ArrowDown')rows[Math.min(i+1,rows.length-1)]?.focus();
+  else if(i<=0)input.current?.focus();
+  else rows[i-1]?.focus();
+ };
+ const heading=(name,count)=><h2 className="fs-search-heading">{name}<span className="fs-search-count" aria-label={count+' results'}>{count}</span></h2>;
+ const renderPage=p=><SearchLink key={p.path} item={{to:p.path,title:pageLabel(p),category:p.group,icon:iconFor(p.path)}} scope="page" query={q} onClick={select}/>;
+ const renderRecord=e=><ResultRow key={e.slug} e={e} onClick={select} scope="overlay" query={q}/>;
+ const renderQuery=(value,Icon,scope)=><button type="button" className="fs-search-row fs-search-query" key={value} onClick={()=>suggest(value)} data-testid={'search-'+scope+'-'+pathId(value)}><span className="fs-search-icon"><Icon size={20} aria-hidden="true"/></span><span className="fs-search-copy"><strong>{value}</strong></span><ChevronRight size={20} className="fs-search-chevron" aria-hidden="true"/></button>;
+
  return <Dialog open={open} onOpenChange={v=>!v&&onClose()}><DialogPortal>
    <DialogPrimitive.Overlay className="fs-search-backdrop"/>
-   <DialogPrimitive.Content className="hub-fullscreen-search" data-testid="search-overlay" onOpenAutoFocus={event=>{
+   <DialogPrimitive.Content className="hub-fullscreen-search" data-testid="search-overlay" onKeyDown={keyboard} onOpenAutoFocus={event=>{
     event.preventDefault();returnFocus.current=document.activeElement;
     if(window.matchMedia('(pointer:coarse)').matches)close.current?.focus({preventScroll:true});else input.current?.focus();
    }} onCloseAutoFocus={event=>{event.preventDefault();if(returnFocus.current?.isConnected&&typeof returnFocus.current.focus==='function')returnFocus.current.focus();else document.querySelector('[data-testid="search-open-btn"]')?.focus();}}>
@@ -111,25 +147,27 @@ export function SearchOverlay({ open, onClose }) {
       <button ref={close} type="button" onClick={onClose} className="fs-search-close" aria-label="Close search" data-testid="search-overlay-close"><X size={25} strokeWidth={2}/></button>
      </header>
      <div className="fs-search-controls">
-      <form className="global-search-form fs-search-form" role="search" onSubmit={event=>{event.preventDefault();if(hasQuery){navigate('/search?q='+encodeURIComponent(q.trim()));onClose();}}}>
-       <Search size={23} aria-hidden="true"/><input ref={input} aria-label="Search the companion" data-testid="search-input" placeholder="Search spots, cars, cheats" value={q} maxLength={80} onChange={event=>setQ(event.target.value)} autoComplete="off" autoCorrect="off" enterKeyHint="search"/>
+      <form className="global-search-form fs-search-form" role="search" onSubmit={event=>{event.preventDefault();if(hasQuery){navigate('/search?q='+encodeURIComponent(q.trim()));select();}}}>
+       <Search size={23} aria-hidden="true"/><input ref={input} aria-label="Search the companion" data-testid="search-input" placeholder="Search vehicles, weapons, places…" value={q} maxLength={80} onChange={event=>setQ(event.target.value)} autoComplete="off" autoCorrect="off" enterKeyHint="search"/>
        {q&&<button type="button" className="fs-search-reset" aria-label="Clear search" onClick={()=>{setQ('');input.current?.focus();}}><X size={17}/></button>}
       </form>
      </div>
      <div className={`fs-search-scroll ${hasQuery ? '' : 'fs-search-discovery'}`} ref={scroll}>
       {!hasQuery?<>{q.trim()&&<p className="fs-search-message">Enter at least two characters to search.</p>}
-       <section aria-label="Jump to"><h2 className="fs-search-heading">Jump to <span className="fs-search-count" aria-label={JUMP.length+" shortcuts"}>{JUMP.length}</span></h2>{JUMP.map(item=><SearchLink key={item.to} item={item} compact scope="jump" onClick={onClose}/>)}</section>
-       {history.length>0&&<section aria-label="Recent visits"><div className="fs-search-section-head"><h2 className="fs-search-heading">Recent <span className="fs-search-count" aria-label={recent.length+" available recent pages"}>{recent.length}</span></h2><button type="button" data-testid="search-clear-recent" onClick={()=>{clearVisits();setHistory([]);}}>Clear</button></div>{recent.map(item=><SearchLink key={item.to} item={item} scope="recent" onClick={onClose}/>)}{!recent.length&&<p className="fs-search-message">No available recent pages.</p>}</section>}
-       <section aria-label="Popular shortcuts"><h2 className="fs-search-heading">Popular <span className="fs-search-count" aria-label={POPULAR.length+" shortcuts"}>{POPULAR.length}</span></h2>{POPULAR.map(item=><SearchLink key={item.to} item={item} scope="popular" onClick={onClose}/>)}</section>
+       <section aria-label="Jump to">{heading('Quick access',JUMP.length)}{JUMP.map(item=><SearchLink key={item.to} item={item} compact scope="jump" onClick={onClose}/>)}</section>
+       {queries.length>0&&<section aria-label="Recent searches"><div className="fs-search-section-head">{heading('Recent searches',queries.length)}<button type="button" onClick={()=>{clearSearches();setQueries([]);}}>Clear</button></div>{queries.slice(0,5).map(value=>renderQuery(value,Search,'history'))}</section>}
+       {history.length>0&&<section aria-label="Recent visits"><div className="fs-search-section-head">{heading('Recently viewed',recent.length)}<button type="button" data-testid="search-clear-recent" onClick={()=>{clearVisits();setHistory([]);}}>Clear</button></div>{recent.map(item=><SearchLink key={item.to} item={item} scope="recent" onClick={onClose}/>)}{!recent.length&&<p className="fs-search-message">No available recent pages.</p>}</section>}
+       <section aria-label="Suggested searches">{heading('Suggested searches',SUGGESTED.length)}{SUGGESTED.map(item=>renderQuery(item.query,item.icon,'suggestion'))}</section>
       </>:<>
-       <section aria-label="Search results"><h2 className="fs-search-heading">Results {!loading&&!error&&<span className="fs-search-count" aria-label={(pages.length+cheatResults.length+visibleRecords.length)+" matches across search groups"}>{pages.length+cheatResults.length+visibleRecords.length}</span>}</h2>
-       {pages.slice(0,6).map(p=><SearchLink key={p.path} item={{to:p.path,title:pageLabel(p),category:p.group,icon:iconFor(p.path)}} onClick={onClose}/>)}
-       {cheatResults.slice(0,6).map(item=><SearchLink key={item.to} item={item} onClick={onClose}/>)}
-       {loading?<p data-testid="search-loading" role="status" className="fs-search-message">Searching records…</p>:visibleRecords.slice(0,18).map(e=><ResultRow key={e.slug} e={e} onClick={onClose} scope="overlay"/>)}
+       <section aria-label="Search results" className="fs-search-summary"><div role="status" aria-live="polite">{heading('Results',pages.length+cheatResults.length+visibleRecords.length)}{loading&&<p data-testid="search-loading" className="fs-search-message">Searching records…</p>}</div>
        {error&&<p role="alert" data-testid="search-error" className="fs-search-message">Records could not be loaded. Page and cheat results are still available.</p>}
-       {!loading&&!error&&!visibleRecords.length&&!pages.length&&!cheatResults.length&&<p data-testid="search-no-results" className="fs-search-message">No results for “{q}”. Try a name or another term.</p>}
-       <Link className="fs-search-all" data-testid="search-all-results" to={'/search?q='+encodeURIComponent(q.trim())} onClick={onClose}>View all results <ArrowUpRight size={17}/></Link>
+       {!loading&&!error&&!visibleRecords.length&&!pages.length&&!cheatResults.length&&<p data-testid="search-no-results" className="fs-search-message">No results for “{q}”. Try a shorter name or another term.</p>}
        </section>
+       {best&&<section aria-label="Best match" className="fs-search-best">{heading('Best match',1)}{best.record?renderRecord(best.record):renderPage(best.page)}</section>}
+       {Array.from(groups,([name,items])=><section key={name} aria-label={name}>{heading(name,items.length)}{items.slice(0,4).map(renderRecord)}</section>)}
+       {pageRows.length>0&&<section aria-label="Matching pages">{heading('Pages',pageRows.length)}{pageRows.slice(0,4).map(renderPage)}</section>}
+       {cheatResults.length>0&&<section aria-label="Matching cheats">{heading('Cheats',cheatResults.length)}{cheatResults.slice(0,4).map(item=><SearchLink key={item.to} item={item} query={q} onClick={select}/>)}</section>}
+       <Link className="fs-search-all" data-testid="search-all-results" to={'/search?q='+encodeURIComponent(q.trim())} onClick={select}>View all results <ArrowUpRight size={17}/></Link>
       </>}
      </div>
     </div>
