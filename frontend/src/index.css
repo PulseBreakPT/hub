@@ -4,6 +4,18 @@
 @tailwind utilities;
 
 :root {
+  /* Compact shared spacing scale: use these tokens for layout, never font sizes or artwork. */
+  --space-1: 4px;
+  --space-2: 6px;
+  --space-3: 8px;
+  --space-4: 12px;
+  --space-5: 16px;
+  --space-6: 20px;
+  --space-7: 24px;
+  --space-8: 32px;
+  --page-gutter: clamp(16px, 2vw, 28px);
+  --section-space: 32px;
+  --control-touch: 44px;
   --navy: #0b0d1a;
   --indigo: #0f1020;
   --plum: #392943;
@@ -104,3 +116,5 @@ body {
   html { scroll-behavior: auto; }
 }
 [data-motion="off"] .marker-pulse, [data-motion="off"] .marquee { animation: none; }
+
+@media (max-width:767px){:root{--page-gutter:12px;--section-space:20px;--space-7:20px;--space-8:24px}}

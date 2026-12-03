@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const read=p=>readFileSync(new URL('../src/'+p,import.meta.url),'utf8');
+const root=read('index.css'),css=read('routeArchitecture.css'),cat=read('pages/Category.jsx');
+assert.match(root,/--space-4:\s*12px/);
+assert.match(root,/--page-gutter:\s*12px/);
+assert.match(root,/--control-touch:\s*44px/);
+assert.match(css,/\.generic-catalogue \.catalogue-desktop-filters\{display:none\}/);
+assert.match(css,/\.generic-catalogue \.catalogue-toolbar\{display:grid/);
+assert.match(cat,/data-testid="catalogue-open-filters"/);
+assert.match(cat,/data-testid="catalogue-show-results"/);
+assert.match(cat,/filterFields\('catalogue-mobile'\)/);
+assert.doesNotMatch(cat,/sss-filter-disclosure/);
+assert.match(cat,/compact showAttributes/);
+assert.match(read('App.css'),/\.directory-body\{[^}]*padding:var\(--space-5\) var\(--page-gutter\)/);
+assert.match(read('cinematicHeader.css'),/\.home-editorial-section\{margin-top:var\(--section-space\)/);
+console.log('Compact root spacing and responsive catalogue contracts verified.');

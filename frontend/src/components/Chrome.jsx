@@ -124,19 +124,19 @@ export const MobileTabBar = () => (
 );
 
 export const Footer = () => (
-  <footer className="relative mt-24 border-t border-white/5 bg-[#121124] pb-28 lg:pb-12" data-testid="site-footer">
-    <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10 pt-14 grid gap-10 md:grid-cols-[1.2fr_2fr]">
+  <footer className="relative mt-8 border-t border-white/5 bg-[#121124] pb-24 lg:pb-6" data-testid="site-footer">
+    <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10 pt-6 grid gap-5 md:grid-cols-[1.2fr_2fr]">
       <div>
         <Logo />
-        <p className="mt-5 text-sm text-white/60 max-w-sm leading-relaxed">Your independent field guide to Grand Theft Auto VI. Official GTA VI screenshots, clear sources and a place for your own discoveries.</p>
+        <p className="mt-3 text-sm text-white/60 max-w-sm leading-relaxed">Your independent field guide to Grand Theft Auto VI. Official GTA VI screenshots, clear sources and a place for your own discoveries.</p>
       </div>
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-6 text-sm">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
         {PAGES.filter(p => ['/explore','/garage','/story','/style','/progress','/guides','/news','/sitemap','/about','/contact','/editorial-policy','/methodology','/corrections','/credits','/press','/privacy','/terms','/developers/api'].includes(p.path)).map((p) => (
           <Link key={p.path} to={p.path} className="text-white/70 hover:text-[var(--pink)] transition-colors capitalize" data-testid={`footer-link-${pathId(p.path)}`}>{p.path.slice(1).replace(/-/g,' ')}</Link>
         ))}
       </div>
     </div>
-    <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10 mt-12 pt-6 border-t border-white/5 text-xs text-white/40 leading-relaxed" data-testid="disclaimer">
+    <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10 mt-6 pt-3 border-t border-white/5 text-xs text-white/40 leading-relaxed" data-testid="disclaimer">
       <a className="official-still-credit" href="https://www.rockstargames.com/VI/media/screenshots" target="_blank" rel="noreferrer">Editorial GTA VI screenshots © Rockstar Games.</a>{' '}
       Leonida Companion is an independent fan project. Not affiliated with, sponsored by or approved by Rockstar Games or Take-Two Interactive. Grand Theft Auto and related marks belong to their respective owners. Community reports are attributed and are not official confirmation.
     </div>
