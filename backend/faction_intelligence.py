@@ -108,8 +108,44 @@ DESCRIPTIONS = {
 MAP_PINS = {
     "Casa Guardia": "https://www.gtasixmap.com/?marker=ign-1091978",
     "Cigar Import Front": "https://www.gtasixmap.com/?marker=ign-1091990",
-    "Watson Bay Safehouse": "https://gtatown.com/map?m=gang-compound-watson-bay-ogangcompound003",
-    "Illegal Goods Store": "https://gtatown.com/map?m=gang-compound-southside-ogangcompound001",
+    "JanJak's Garage": "https://www.gtasixmap.com/?marker=ign-1091969",
+    "Leonida Carrier Warehouse": "https://www.gtasixmap.com/?marker=ign-1091982",
+    "Parlor Apartments": "https://www.gtasixmap.com/?marker=ign-1091971",
+    "Saber Shipping Facility": "https://www.gtasixmap.com/?marker=ign-1091977",
+    "Saber Shipping Yard": "https://www.gtasixmap.com/?marker=ign-1091976",
+    "Backroom Weed Front": "https://www.gtasixmap.com/?marker=ign-1091983",
+    "Brooks Boatworks": "https://www.gtasixmap.com/?marker=ign-1091955",
+    "June Warehouse": "https://www.gtasixmap.com/?marker=ign-1091959",
+    "Kingpin Bowling": "https://www.gtasixmap.com/?marker=ign-1091956",
+    "La Cascara Motel": "https://www.gtasixmap.com/?marker=ign-1091957",
+    "Stash House": "https://www.gtasixmap.com/?marker=ign-1091958",
+    "Illegal Goods Store": "https://www.gtasixmap.com/?marker=ign-1091975",
+    "Kamar Devon Community Center": "https://www.gtasixmap.com/?marker=ign-1091973",
+    "Slator Towing Inc": "https://www.gtasixmap.com/?marker=ign-1091979",
+    "Southside Trap House": "https://www.gtasixmap.com/?marker=ign-1091974",
+    "Illegal Sneaker Trade": "https://www.gtasixmap.com/?marker=ign-1091972",
+    "La Perle Trap House": "https://www.gtasixmap.com/?marker=ign-1091968",
+    "Sound4Sond Studio": "https://www.gtasixmap.com/?marker=ign-1091970",
+    "Mill Station Radar Base": "https://www.gtasixmap.com/?marker=ign-1091986",
+    "Palmer Fishing Warehouse": "https://www.gtasixmap.com/?marker=ign-1091962",
+    "Watson Bay Safehouse": "https://www.gtasixmap.com/?marker=ign-1091963",
+    "Manatee Motel": "https://www.gtasixmap.com/?marker=ign-1091953",
+    "Sunrise RV Park": "https://www.gtasixmap.com/?marker=ign-1091952",
+    "Hog Stars Garage": "https://www.gtasixmap.com/?marker=ign-1091964",
+    "Irons Building Supply": "https://www.gtasixmap.com/?marker=ign-1091965",
+    "Gas Station Meth Front": "https://www.gtasixmap.com/?marker=ign-1091984",
+    "Walker Farm": "https://www.gtasixmap.com/?marker=ign-1091989",
+    "Farm Fix Meth Lab": "https://www.gtasixmap.com/?marker=ign-1091966",
+    "Industrial Weed Grow": "https://www.gtasixmap.com/?marker=ign-1091981",
+    "Fishing Shacks": "https://www.gtasixmap.com/?marker=ign-1091954",
+    "M7 Compound": "https://www.gtasixmap.com/?marker=ign-1091960",
+    "Exotic Animals Front": "https://www.gtasixmap.com/?marker=ign-1091987",
+    "Biker Hideout": "https://www.gtasixmap.com/?marker=ign-1091967",
+    "Ocean Beach Lab": "https://www.gtasixmap.com/?marker=ign-1091991",
+    "Carter Mining Boathouse": "https://www.gtasixmap.com/?marker=ign-1091988",
+    "Vespucci Mansion": "https://www.gtasixmap.com/?marker=ign-1091980",
+    "Weed Grow": "https://www.gtasixmap.com/?marker=ign-1091961",
+    "Chatfield Storage & Logistics": "https://www.gtasixmap.com/?marker=ign-1091985"
 }
 RELATIONS = {
     "kingfishers": [("Rival", "brian-heder-network"), ("Rival", "brian-heder")],
@@ -212,6 +248,8 @@ def enrich_gangs(entries, record):
         "https://steamcommunity.com/sharedfiles/filedetails/?id=3846551457"]))
     standard = [item for e in entries for item in e.get("gang_operation_intel", {}).values() if item["edition"] == "Standard"]
     assert len(standard) == 39
+    assert len(MAP_PINS) == 40
+    assert all(item["map_url"] for e in entries for item in e.get("gang_operation_intel", {}).values())
     assert sum(i["type"] == "Front" for i in standard) == 6
     assert sum(i["type"] == "Compound" for i in standard) == 33
     assert len({e["slug"] for e in entries}) == len(entries)
