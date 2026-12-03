@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, LayoutGrid, List, Search, SlidersHorizontal, X } from 'lucide-react';
-import { ContentNotice, EntryCard, PageHeading, SectionNav } from '../components/Directory';
+import { ContentNotice, EntryCard, PageHeading } from '../components/Directory';
 import { SiteSelectField } from '../components/SiteSelect';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
@@ -55,7 +55,7 @@ export default function VehicleCatalogue({ page, entries }) {
  const compare=<Link to="/garage/compare?kind=vehicles" className="btn btn-ghost" data-testid="catalogue-compare">Compare <ArrowUpRight size={14}/></Link>;
 
  return <div className="catalogue-v2 vehicle-catalogue sss-catalogue" data-testid={`category-page-${pathId(page.path)}`}>
-  <PageHeading page={page} compact/><SectionNav page={page}/>
+  <PageHeading page={page} compact/>
   <div className="directory-body vehicle-browser">
    <div className="vehicle-toolbar">
     <label className="field vehicle-search">Search vehicles

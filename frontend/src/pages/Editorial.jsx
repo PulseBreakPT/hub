@@ -104,11 +104,6 @@ export function MediaPage({ page }) {
  const [active,setActive]=useState(null);
  const activeKey=active===null?null:keys[active];
  return <section data-testid="media-page">
-  <nav className="section-ribbon" aria-label="GTA VI media">
-   <Link to="/media/artwork" data-testid="media-tab-artwork">Featured images</Link>
-   <Link to="/media/screenshots" data-testid="media-tab-screenshots">Official screenshots</Link>
-   <Link to="/media/videos" data-testid="media-tab-videos">Official videos</Link>
-  </nav>
   {tab==='videos'?<div className="official-media-panel">
    <img {...stillProps('duo')} alt={still('duo').alt}/>
    <div><span>OFFICIAL SOURCE DESK</span><h2>Watch at the source.</h2><p>Open Rockstar Games for official GTA VI trailers and videos.</p>

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { SiteSelectField } from '../components/SiteSelect';
 import { useSearchParams, Link } from 'react-router-dom';
 import { LayoutGrid, List, SlidersHorizontal, ArrowUpRight } from 'lucide-react';
-import { PageHeading, SectionNav, ContentNotice, EntryCard } from '../components/Directory';
+import { PageHeading, ContentNotice, EntryCard } from '../components/Directory';
 import { selectEntries, pathId } from '../lib/site';
 import { useStore } from '../lib/store';
 
@@ -21,7 +21,7 @@ export default function Category({ page, entries }) {
  shown=[...shown].sort((a,b)=>sort==='A–Z'?a.title.localeCompare(b.title):sort==='Z–A'?b.title.localeCompare(a.title):sort==='Newest'?(b.date||'').localeCompare(a.date||''):sort==='Speed'?(b.stats?.['Speed rating / 10']??-1)-(a.stats?.['Speed rating / 10']??-1):sort==='Acceleration'?(b.stats?.['Acceleration rating / 10']??-1)-(a.stats?.['Acceleration rating / 10']??-1):a.order-b.order);
  const checkable=profile.format==='checklist'||['trofeus','gangues','side-missions','challenges','collectibles','wildlife','secrets'].some(c=>page.categories?.includes(c))||page.layout==='checklist';
  return <div className={`catalogue-v2 sss-catalogue sss-format-${profile.format} ${page.layout==='editorial'?'editorial-catalogue':''} ${page.kind==='vehicles'?'vehicle-catalogue':''} ${characterCatalogue?'character-catalogue':''}`} data-testid={`category-page-${pathId(page.path)}`}>
-  <PageHeading page={page} compact={profile.compact}/><SectionNav page={page}/>
+  <PageHeading page={page} compact={profile.compact}/>
   <div className="directory-body">
    <div className="catalogue-toolbar">
     <label className="field search-field">Search this collection<input data-testid="catalogue-search" value={q} onChange={e=>update('q',e.target.value)} placeholder="Find a name, category or detail…"/></label>

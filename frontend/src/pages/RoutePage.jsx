@@ -3,7 +3,7 @@ import { Navigate, useLocation, Link } from 'react-router-dom';
 import { useApi } from '../lib/api';
 import { canonicalPath, PAGE_BY_PATH, PAGES } from '../lib/site';
 import { Skeleton } from '../components/kit';
-import { PageHeading, SectionNav, HubPage, DataError, DirectoryPage } from '../components/Directory';
+import { PageHeading, HubPage, DataError, DirectoryPage } from '../components/Directory';
 import { useStore } from '../lib/store';
 import Category from './Category';
 import RadioPage from './RadioPage';
@@ -60,7 +60,7 @@ export default function RoutePage() {
  const entry=entries?.find(e=>e.path===path);
  useEffect(()=>{document.title=`${page?.title||((entry?.spoiler&&!st.spoilers)?'Story dossier':entry?.title)||'Explore'} · Leonida Companion`;},[page,entry,st.spoilers]);
  if(path!==loc.pathname)return <Navigate to={path+loc.search+loc.hash} replace/>;
- if(page?.type==='cheats')return <div data-testid="route-page-cheats"><PageHeading page={page} compact/><SectionNav page={page}/><div className="directory-body"><CheatsPage/></div></div>;
+ if(page?.type==='cheats')return <div data-testid="route-page-cheats"><PageHeading page={page} compact/><div className="directory-body"><CheatsPage/></div></div>;
  if(error)return <DataError/>;
  if(loading||!entries)return <div className="directory-body" data-testid="page-loading"><Skeleton className="h-72"/></div>;
  if(!page){if(entry)return <EntryDetail entry={entry} entries={entries}/>;const prefix=PAGES.some(p=>path.startsWith(p.path+'/'))||path.startsWith('/archive/');return prefix?<EarlierRecord path={path} entries={entries}/>:<NotFound/>;}
@@ -72,5 +72,5 @@ export default function RoutePage() {
  if(page.type==='map')return <MapPage page={page} entries={entries}/>;
  if(page.type==='progress')return <ProgressPage page={page} entries={entries}/>;
  const compact=page.presentation?.compact;
- return <div className={`sss-route sss-format-${page.presentation?.format||page.type}`} data-testid={`route-page-${page.type}`}><PageHeading page={page} compact={compact}/>{!['You','About'].includes(page.group)&&<SectionNav page={page}/>}<div className="directory-body"><PageBody page={page} entries={entries}/></div></div>;
+ return <div className={`sss-route sss-format-${page.presentation?.format||page.type}`} data-testid={`route-page-${page.type}`}><PageHeading page={page} compact={compact}/><div className="directory-body"><PageBody page={page} entries={entries}/></div></div>;
 }

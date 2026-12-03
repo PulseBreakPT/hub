@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Radio, Music2, Mic2, ArrowUpRight, Search } from 'lucide-react';
-import { PageHeading, SectionNav } from '../components/Directory';
+import { PageHeading } from '../components/Directory';
 import { FavButton } from '../components/kit';
 import { entryPath } from '../lib/api';
 import './radio.css';
@@ -36,7 +36,7 @@ export default function RadioPage({page,entries}){
  const tracks=useMemo(()=>stations.filter(e=>filter==='All'||e.radio_filter===filter).flatMap(station=>(station.radio_tracks||[]).filter(t=>matches(q,t.title,t.artist,station.title)).map(t=>({...t,station}))),[stations,q,filter]);
  const total=stations.reduce((n,e)=>n+(e.radio_tracks?.length||0),0);
  const choose=()=>{const pool=stations.filter(e=>e.radio_group==='Stations');if(pool.length)setSpin(pool[Math.floor(Math.random()*pool.length)]);};
- return <div className="radio-page" data-testid="radio-directory"><PageHeading page={page} compact/><SectionNav page={page}/><div className="directory-body">
+ return <div className="radio-page" data-testid="radio-directory"><PageHeading page={page} compact/><div className="directory-body">
   <section className="radio-banner"><div><p className="eyebrow">LEONIDA ON AIR</p><h2>Find your frequency.</h2><p>{stations.filter(e=>e.radio_group==='Stations').length} stations · {total} imported track credits · {stations.filter(e=>e.radio_group==='Podcasts').length} podcasts</p><a href={SPOTIFY} className="btn btn-peach" target="_blank" rel="noopener">Official Spotify hub <ArrowUpRight size={16}/></a></div><div className="radio-spin"><Radio size={30}/><p>{spin?spin.title:'Find a station for your next drive'}</p><button className="btn btn-ghost" onClick={choose}>Spin the dial</button>{spin&&<Link to={entryPath(spin)}>Open station <ArrowUpRight size={14}/></Link>}</div></section>
   <div className="radio-toolbar"><label className="field">Search stations, songs or artists<div className="radio-input"><Search size={16}/><input type="search" value={q} onChange={e=>{setQ(e.target.value);setLimit(60);}} placeholder="Search music…"/></div></label><div className="radio-tabs" role="group" aria-label="Radio display">{[['stations','Stations & shows'],['tracks','All tracks']].map(([key,title])=><button type="button" aria-pressed={view===key} key={key} onClick={()=>{setView(key);setLimit(60);}}>{title}</button>)}</div></div>
   <div className="radio-filters" role="group" aria-label="Music genre">{FILTERS.map(v=><button type="button" key={v} aria-pressed={filter===v} onClick={()=>{setFilter(v);setLimit(60);}}>{v}</button>)}</div>
