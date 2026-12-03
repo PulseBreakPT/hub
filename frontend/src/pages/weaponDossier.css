@@ -60,22 +60,3 @@
 .weapon-dossier [data-testid=sources]{margin-top:12px;padding-top:12px}
 @media(max-width:639px){.wd-container{padding-inline:16px}.wd-hero{height:180px}.weapon-dossier h1{font-size:clamp(39px,10.5vw,62px);margin:10px 0 18px}.wd-pill{font-size:15px;min-height:44px;padding:9px 16px}.wd-more{width:44px;padding:0}.wd-garage-switch summary{padding:13px 10px;gap:6px}.wd-garage-title{font-size:15px;gap:6px}.wd-garage-more{font-size:12px;gap:4px}.wd-photo .wd-weapon-img,.wd-photo .wd-photo-placeholder{border-radius:16px}.wd-description{margin:12px 0 20px}.wd-section{padding:16px 0}}
 
-.weapon-detail-header .wd-header-context{display:flex;align-items:center;padding-left:9px;border-left:1px solid var(--line);font-size:16px;color:var(--cream)}
-.weapon-detail-header .wd-header-spoilers{display:flex;flex-direction:column;gap:1px;background:var(--plum)}
-.weapon-detail-header .wd-header-spoilers[aria-pressed=true]{background:var(--pink);color:var(--navy)}
-.weapon-detail-header .wd-header-spoilers small{font-size:10px;line-height:1}
-.weapon-detail-header .header-favorites,.weapon-detail-header .header-progress{display:none}
-@media(max-width:767px){
- .site-header.weapon-detail-header{position:absolute;inset:0 0 auto;background:transparent;backdrop-filter:none;border:0;box-shadow:none}
- .weapon-detail-header .header-inner{height:76px;padding-inline:12px;gap:7px}
- .weapon-detail-header .wd-header-context{font-size:14px;padding-left:7px;white-space:nowrap}
- .weapon-detail-header .desktop-nav{display:none}
- .weapon-detail-header .header-actions{display:flex;gap:6px;align-items:center;margin-left:auto}
- .weapon-detail-header .header-actions .header-icon{width:40px;height:40px;min-width:40px;background:var(--navy);color:var(--cream)}
- .weapon-detail-header .header-actions .wd-header-spoilers[aria-pressed=true]{background:var(--pink);color:var(--navy)}
- .weapon-detail-header .brand-monogram{font-size:27px}
- .wd-dock>div{width:min(100%,520px);justify-content:space-between;background:var(--plum)}
- .wd-dock a{display:flex;flex:1;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:8px 4px;min-height:54px;font-size:11px}
- .wd-dock a.active{background:var(--cream);color:var(--navy)}
-}
-@media(max-width:360px){.weapon-detail-header .header-actions{gap:4px}.weapon-detail-header .header-actions .header-icon{width:36px;min-width:36px}.weapon-detail-header .wd-header-context{font-size:12px}}

@@ -53,9 +53,11 @@ with tempfile.TemporaryDirectory() as directory:
                 page.goto(base + entry["path"], wait_until="domcontentloaded")
                 page.get_by_test_id("entry-page-" + entry["slug"]).wait_for(state="visible", timeout=20000)
                 assert page.get_by_test_id("page-title").is_visible()
-                expected_tone = "blue" if entry["kind"] == "vehicles" else "red"
-                assert page.get_by_test_id("hub-page-frame").get_attribute("data-hud-tone") == expected_tone
-                assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(20, 19, 29)"
+                assert page.get_by_test_id("header-context").inner_text() == "Garage"
+                assert page.get_by_test_id("tab-garage").get_attribute("class") == "active"
+                assert page.get_by_test_id("header-spoilers").is_visible()
+                assert page.get_by_test_id("header-profile").is_visible()
+                assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--indigo').trim()") == "#0f1020"
                 assert page.get_by_test_id("entry-summary").is_visible()
                 assert not page.get_by_test_id("dossier-fallback").count(), entry["slug"]
                 section = "vehicle-specifications" if entry["kind"] == "vehicles" else "weapon-stats"
@@ -71,13 +73,21 @@ with tempfile.TemporaryDirectory() as directory:
                     page.locator(".wd-garage-switch summary").click()
                 page.screenshot(path=str(root / f"dossier-{width}-{entry['slug']}.png"))
                 print(f"PASS {width}px {entry['path']}")
-            for path, tone in ([("/explore", "turquoise"), ("/gangs", "yellow"), ("/progress", "lime"), ("/radio", "purple"), ("/search", "turquoise")] if TEST_PALETTE else []):
+            for path, label in ([("/", "Home"), ("/explore", "Explore"), ("/gangs", "Story"), ("/progress", "Progress"), ("/radio", "Story"), ("/search", "You"), ("/style", "Style"), ("/guides", "Guides")] if TEST_PALETTE else []):
                 page.goto(base + path, wait_until="domcontentloaded")
-                page.get_by_test_id("directory-heading").wait_for(state="visible", timeout=20000)
-                assert page.get_by_test_id("hub-page-frame").get_attribute("data-hud-tone") == tone
+                page.get_by_test_id("header-context").wait_for(state="visible", timeout=20000)
+                assert page.get_by_test_id("header-context").inner_text() == label, path
+                assert page.get_by_test_id("site-header").get_attribute("class") == "site-header unified-header"
+                assert page.get_by_test_id("mobile-tab-bar").locator("a").all_inner_texts() == ["Map", "Progress", "Style", "Garage", "Guides"]
+                assert page.get_by_test_id("header-spoilers").is_visible()
+                assert page.get_by_test_id("header-profile").is_visible()
+                if path == "/":
+                    page.get_by_test_id("home-hero").wait_for(state="visible", timeout=20000)
+                else:
+                    page.get_by_test_id("directory-heading").wait_for(state="visible", timeout=20000)
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2"), path
                 assert not errors, (path, errors)
-                page.screenshot(path=str(root / f"dossier-palette-{width}-{path.strip('/')}.png"))
+                page.screenshot(path=str(root / f"dossier-palette-{width}-{(path.strip('/') or 'home')}.png"))
             context.close()
         browser.close()
     server.shutdown()

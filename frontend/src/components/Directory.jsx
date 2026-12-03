@@ -7,7 +7,6 @@ import { VehiclePhoto, VehicleStats } from './VehicleMedia';
 import { CharacterPhoto } from './CharacterMedia';
 import { CANONICAL_PAGES, GROUPS, groupLinks, pathId, LABELS } from '../lib/site';
 import { HUB_DESTINATIONS, factValue, uniqueRecords } from '../lib/routeProfiles.mjs';
-import { hudTone, recordHudTone } from '../lib/hudPalette.mjs';
 import { cardAttributeRows } from '../lib/cardAttributes.mjs';
 import { entryPath } from '../lib/api';
 import { useStore } from '../lib/store';
@@ -46,7 +45,7 @@ function CardAttributes({e, gear, spoilers}) {
    const max=scale?Number(scale[1]):0;
    const meter=max>0&&typeof value==='number'&&value>=0&&value<=max;
    const name=meter?label.replace(/\s*(?:rating\s*)?\/\s*(10|100)\s*$/i,'').trim():label;
-   return <div className={`card-attribute ${meter?'card-attribute-rating':''}`} data-hud-metric={name.toLowerCase().replace(/\s+/g,"-")} key={label}>
+   return <div className={`card-attribute ${meter?'card-attribute-rating':''}`} key={label}>
     <dt>{name}</dt><dd>{display}{meter?` / ${max}`:''}</dd>
     {meter&&<span className="card-attribute-track" aria-hidden="true"><i style={{width:`${value/max*100}%`}}/></span>}
    </div>;
@@ -61,7 +60,7 @@ export function EntryCard({ e, list = false, checkable = false, compact = false,
  const character=e.category==='personagens';
  const gear=vehicle||e.kind==='weapons';
  const attributes=showAttributes&&!hidden;
- return <article data-hud-tone={hidden?"neutral":recordHudTone(e,entryPath(e))} className={`directory-card ${compact?'sss-card':''} ${textOnly?'sss-text-row':''} ${list?'is-list':''} ${vehicle?'vehicle-directory-card':character?'character-directory-card':''}`} data-testid={`entry-card-${e.slug}`}>
+ return <article className={`directory-card ${compact?'sss-card':''} ${textOnly?'sss-text-row':''} ${list?'is-list':''} ${vehicle?'vehicle-directory-card':character?'character-directory-card':''}`} data-testid={`entry-card-${e.slug}`}>
   {!textOnly&&<Link to={entryPath(e)} className="directory-card-image" data-testid={`entry-image-${e.slug}`}>{vehicle?<VehiclePhoto e={e} hidden={hidden}/>:character?<CharacterPhoto e={e} hidden={hidden}/>:hidden?<div className="sss-hidden-art" aria-label="Spoiler-protected image"><Eye size={26}/></div>:<img {...stillProps(recordStill(e),"(max-width: 700px) 52vw, 34vw")} alt="" loading="lazy"/>}<span className="round-arrow"><ArrowUpRight size={19}/></span></Link>}
   <div className="directory-card-copy">
    <div className="entry-topline"><span>{hidden?'Spoiler-protected':e.subtitle || LABELS[e.category]}{!hidden&&vehicle&&e.manufacturer?` · ${e.manufacturer}`:""}</span><FavButton slug={e.slug} size={15}/></div>
@@ -74,7 +73,7 @@ export function EntryCard({ e, list = false, checkable = false, compact = false,
  </article>;
 }
 export function HubLinks({ pages, id='hub' }) {
- return <div className="hub-destinations">{pages.map((p,i)=><Link data-hud-tone={hudTone(p.path,p.group)} to={p.path} key={p.path} className={`hub-destination ${i===0?'lead':''}`} data-testid={`${id}-link-${pathId(p.path)}`}><img {...stillProps(p.image)} alt="" loading="lazy"/><div><span className="eyebrow">{p.group} / {String(i+1).padStart(2,'0')}</span><h2>{p.path.split('/').pop().replace(/-/g,' ')}</h2><p>{p.description}</p><span className="round-arrow"><ArrowUpRight size={22}/></span></div></Link>)}</div>;
+ return <div className="hub-destinations">{pages.map((p,i)=><Link to={p.path} key={p.path} className={`hub-destination ${i===0?'lead':''}`} data-testid={`${id}-link-${pathId(p.path)}`}><img {...stillProps(p.image)} alt="" loading="lazy"/><div><span className="eyebrow">{p.group} / {String(i+1).padStart(2,'0')}</span><h2>{p.path.split('/').pop().replace(/-/g,' ')}</h2><p>{p.description}</p><span className="round-arrow"><ArrowUpRight size={22}/></span></div></Link>)}</div>;
 }
 export function HubPage({ page }) {
  const paths=HUB_DESTINATIONS[page.path]||groupLinks(page.group).map(n=>n.to).filter(p=>p!==page.path);

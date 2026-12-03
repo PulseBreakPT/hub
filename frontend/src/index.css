@@ -48,7 +48,7 @@ body {
 .font-mono { font-family: 'JetBrains Mono', monospace; }
 
 .page-bg {
-  background: var(--indigo);
+  background: #0f1020;
   min-height: 100vh;
 }
 
