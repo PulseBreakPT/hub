@@ -19,6 +19,7 @@ export default function Category({ page, entries }) {
  const gangTotal=gangGroups.reduce((n,e)=>n+e.gang_standard_operations,0);
  const gangDone=gangGroups.reduce((n,e)=>n+(e.items||[]).filter((_,i)=>st.checks[`${e.slug}:${i}`]).length,0);
  const partnerDone=gangGroups.reduce((n,e)=>n+(e.items||[]).filter(site=>st.checks[e.slug+':partner:'+site]).length,0);
+ const gangDiscovered=gangGroups.reduce((n,e)=>n+(e.items||[]).filter((site,i)=>st.checks[e.slug+':discovered:'+site]||st.checks[e.slug+':partner:'+site]||st.checks[`${e.slug}:${i}`]).length,0);
  const characterCatalogue=page.path==='/characters'||all.some(e=>e.category==='personagens')&&all.every(e=>e.category==='personagens');
  const base=all.filter(e=>!characterCatalogue||st.spoilers||!e.spoiler);
  const groups=['All',...[...new Set(base.map(e=>e.sub_group).filter(Boolean))].sort()];
@@ -38,7 +39,7 @@ export default function Category({ page, entries }) {
  return <div className={`catalogue-v2 generic-catalogue sss-catalogue sss-format-${profile.format} ${page.layout==='editorial'?'editorial-catalogue':''} ${page.kind==='vehicles'?'vehicle-catalogue':''} ${characterCatalogue?'character-catalogue':''}`} data-testid={`category-page-${pathId(page.path)}`}>
   <PageHeading page={page} compact={profile.compact}/>
   <div className="directory-body">
-   {factionCatalogue&&<p className="catalogue-attribution" data-testid="gang-operation-progress"><strong>{gangDone} / {gangTotal} standard operations completed</strong> · 33 compounds · 6 fronts · 1 optional Ultimate Edition site (not counted). <span data-testid="gang-partner-progress">Partner clears: {partnerDone} / 25 for Pinhole (reported challenge).</span> Progress is saved on this device.</p>}
+   {factionCatalogue&&<p className="catalogue-attribution" data-testid="gang-operation-progress"><strong>{gangDone} / {gangTotal} standard operations completed</strong> · {gangDiscovered} / {gangTotal} discovered · 33 compounds · 6 fronts · 1 optional Ultimate Edition site (not counted). <span data-testid="gang-partner-progress">Partner clears: {partnerDone} / 25 for Pinhole (reported challenge).</span> Progress is saved on this device.</p>}
    <div className="catalogue-toolbar">
     <label className="field search-field">Search this collection<input data-testid="catalogue-search" value={q} onChange={e=>update('q',e.target.value)} placeholder="Find a name, category or detail…"/></label>
     <SiteSelectField className="catalogue-sort-field" label="Sort by" testId="catalogue-sort" value={sort} onValueChange={v=>update('sort',v)} options={['Featured','A–Z','Z–A','Newest']}/>
