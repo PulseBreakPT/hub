@@ -1143,7 +1143,7 @@ def extend_gangs(entries, record):
           "Series continuity": "Classic Vice City organizations and GTA V gangs are not automatically present in GTA VI.",
           "Power rankings": "There is no official gang power tier list. International reach, local influence and operation counts are different measures.",
           "Unresolved groups": "Mount Kalaga radicals and mystics, unnamed lowrider and bike groups, and possible returning gangs are not catalogued as identified criminal organizations."},
-         {}, BASE_SOURCES + [R, T])
+         {}, BASE_SOURCES + ["https://www.rockstargames.com/VI", "https://gtatracker.gg/vi/db/gangs"])
     # Existing overview remains a valid bookmark but is not a duplicate faction.
     old = by_slug.get("crew-background")
     if old:
