@@ -1,10 +1,14 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Dialog, DialogPortal, DialogTitle } from "./ui/dialog";
-import { X, Search, Heart, ChevronRight, ChevronDown, Globe } from "lucide-react";
-import { useStore } from "../lib/store";
+import { X, Search, Heart, ChevronRight, ArrowLeft, Globe, UserRound } from "lucide-react";
+import { useStore, computeProgress } from "../lib/store";
+import { useApi } from "../lib/api";
+import { buildMenuCounts } from "../lib/menuCounts.mjs";
+import cheats from "../data/cheats.json";
+import "./fullscreenMenu.css";
 import { PAGES, SIDEBAR_NAV, pathId } from '../lib/site';
 
 export const Logo = () => (
@@ -66,42 +70,77 @@ export function Header({ onSearch }) {
   );
 }
 
+const formatCount = new Intl.NumberFormat("en-US");
+const hubPaths={Explore:'/explore',Story:'/story',Garage:'/garage',Style:'/style',Progress:'/progress',Guides:'/guides',News:'/news',Media:'/media',You:'/workspace'};
+const menuLabel = n => n.to==='/map'?'Open the map':n.to==='/map/3d'?'3D map':n.label;
+
 function FullMenu({ open, onClose, trigger }) {
   const { pathname } = useLocation();
-  const { motion: mo, setMotion, spoilers, update } = useStore();
+  const st = useStore();
+  const { motion: mo, setMotion, spoilers, update, platform } = st;
   const [sub, setSub] = useState(null);
+  const scroll = useRef(null);
+  const heading = useRef(null);
+  const { data: entries, loading, error } = useApi(open?'/entries':null);
+  const {pageCounts,groupCounts}=useMemo(()=>buildMenuCounts(SIDEBAR_NAV,entries,st,cheats),[entries,st]);
+  const progress=Array.isArray(entries)?computeProgress(entries,st).overall:null;
+  const current=pathname.replace(/\/$/,'')||'/';
+  const hub=sub&&hubPaths[sub.label];
+  const items=sub?sub.children.filter(n=>n.to!==hub):SIDEBAR_NAV;
   useEffect(() => { if (!open) setSub(null); }, [open]);
-  const items = sub ? sub.children : SIDEBAR_NAV;
+  useEffect(() => {
+    if(!open)return;
+    scroll.current?.scrollTo({top:0,behavior:'instant'});
+    if(sub)heading.current?.focus({preventScroll:true});
+  }, [sub,open]);
+  const isActive=n=>n.to?current===n.to||n.to!=='/'&&current.startsWith(n.to+'/'):n.children?.some(isActive);
+  const switchMotion=()=>setMotion(mo==='on'?'off':'on');
+  const labelCount=(n,count)=><span className="menu-link-copy"><span className="menu-label">{menuLabel(n)}</span>{Number.isInteger(count)&&<span className="menu-record-count" aria-label={formatCount.format(count)+' records'} data-testid={'menu-count-'+(n.to?pathId(n.to):n.label.toLowerCase())}>{formatCount.format(count)}</span>}</span>;
   return (
-    <Dialog open={open} onOpenChange={(value) => { if (!value) onClose(); }}>
+    <Dialog open={open} onOpenChange={value=>{if(!value)onClose();}}>
       <DialogPortal>
         <DialogPrimitive.Overlay className="menu-backdrop" data-testid="menu-backdrop" />
-        <DialogPrimitive.Content id="site-menu" className="full-menu" aria-describedby={undefined} onCloseAutoFocus={(e) => { e.preventDefault(); trigger.current?.focus(); }} data-testid="full-menu">
+        <DialogPrimitive.Content id="site-menu" className="full-menu hub-fullscreen-menu" aria-describedby={undefined} onCloseAutoFocus={e=>{e.preventDefault();trigger.current?.focus();}} data-testid="full-menu">
           <DialogTitle className="sr-only">Leonida Companion navigation</DialogTitle>
-          <div className="menu-settings">
-            <span className="menu-language" data-testid="menu-language"><Globe size={17} />English</span>
-            <button onClick={() => setMotion(mo === "on" ? "off" : "on")} aria-pressed={mo === "off"} className="menu-motion" data-testid="motion-toggle">{mo === "on" ? "Motion on" : "Motion off"}<ChevronDown size={17} /></button>
-            <button onClick={onClose} className="menu-close" aria-label="Close menu" data-testid="menu-close-btn"><X size={27} strokeWidth={2.5} /></button>
+          <div className="menu-shell">
+            <div className="menu-top">
+              <div className="menu-identity">
+                {sub?<><button ref={heading} onClick={()=>setSub(null)} className="menu-back" data-testid="menu-back-btn"><ArrowLeft size={20}/>Back</button><span className="menu-divider"/><span className="menu-context">{sub.label}</span></>:<><Link to="/" onClick={onClose} className="menu-brand" aria-label="Leonida home"><span className="brand-monogram" aria-hidden="true">VI</span></Link><span className="menu-divider"/><span className="menu-context">Leonida Companion</span></>}
+              </div>
+              <button onClick={onClose} className="menu-close" aria-label="Close menu" data-testid="menu-close-btn"><X size={25} strokeWidth={2}/></button>
+            </div>
+            <div className="menu-scroll" ref={scroll}>
+              <nav aria-label={sub?sub.label+' sections':'All sections'}>
+                <ul className="menu-links" key={sub?.label||'root'}>
+                  {hub&&<li><Link to={hub} onClick={onClose} className="menu-link menu-overview" data-testid={'menu-link-'+hub.slice(1)}>{sub.label==='Explore'?'Explore all':sub.label+' overview'}</Link></li>}
+                  {items.map((n,i)=>{
+                    const active=isActive(n);
+                    const count=n.children?groupCounts.get(n.label):pageCounts.get(n.to);
+                    return <motion.li key={n.to||n.label} initial={mo==='off'?false:{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:mo==='off'?0:0.18,delay:mo==='off'?0:Math.min(i,8)*0.018}}>
+                      {n.children?<button onClick={()=>setSub(n)} className={'menu-link '+(active?'active':'')} data-testid={'menu-group-'+n.label.toLowerCase()}>{labelCount(n,count)}<ChevronRight className="menu-chevron" size={23}/></button>:<Link to={n.to} onClick={onClose} className={'menu-link '+(active?'active':'')} aria-current={current===n.to?'page':undefined} data-testid={'menu-link-'+(n.to==='/'?'home':n.to.slice(1))}>{labelCount(n,count)}</Link>}
+                    </motion.li>;
+                  })}
+                </ul>
+              </nav>
+              <div className="menu-count-note" role="status">{error?'Catalogue counts unavailable':loading?'Loading catalogue counts…':'Counts reflect records available in this companion.'}</div>
+            </div>
+            <div className="menu-bottom">
+              <Link to="/progress" onClick={onClose} className="menu-profile" data-testid="menu-profile">
+                <span className="menu-avatar"><UserRound size={23}/></span>
+                <span className="menu-profile-copy"><strong>You</strong><small>Your save on this device · {platform==='xbox'?'Xbox':platform==='pc'?'PC':'PS5'}</small></span>
+                <strong className="menu-percent" aria-label="Personal companion progress">{progress===null?'—':progress+'%'}</strong>
+              </Link>
+              <div className="menu-settings">
+                <span className="menu-language" data-testid="menu-language"><Globe size={17}/>English</span>
+                <div className="menu-platforms" role="group" aria-label="Preferred platform">
+                  {[['ps5','PS5'],['xbox','Xbox'],['pc','PC']].map(([value,label])=><button key={value} type="button" className="menu-platform" aria-pressed={(platform||'ps5')===value} onClick={()=>update('platform',value)}>{label}</button>)}
+                </div>
+                <button onClick={()=>update('spoilers',!spoilers)} role="switch" aria-checked={spoilers} aria-pressed={spoilers} className="menu-switch menu-spoilers" data-testid="spoiler-toggle"><span className="menu-switch-track" aria-hidden="true"/><span>Spoilers</span></button>
+                <button onClick={switchMotion} role="switch" aria-checked={mo==='on'} aria-pressed={mo==='off'} className="menu-switch menu-motion" data-testid="motion-toggle"><span className="menu-switch-track" aria-hidden="true"/><span>Motion</span></button>
+              </div>
+              <p className="menu-disclaimer" data-testid="menu-disclaimer">Independent fan guide · Not affiliated with Rockstar Games or Take-Two Interactive.</p>
+            </div>
           </div>
-          <button onClick={() => update('spoilers', !spoilers)} aria-pressed={spoilers} className="menu-spoilers" data-testid="spoiler-toggle">Spoilers {spoilers ? 'on' : 'off'}</button>
-          <div className="menu-identity">
-            {sub ? <button onClick={() => setSub(null)} className="menu-back" data-testid="menu-back-btn"><ChevronRight className="rotate-180" size={18} />Back</button>
-              : <span>Grand Theft Auto VI<small>Independent fan guide</small></span>}
-          </div>
-          <nav aria-label="All sections">
-            <ul className="menu-links" key={sub?.label || "root"}>
-              {items.map((n, i) => {
-                const active = n.to === (pathname.replace(/\/$/, '') || '/');
-                return (
-                  <motion.li key={n.to || n.label} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: mo === "off" ? 0 : Math.min(i, 8) * 0.025 }}>
-                    {n.children ? <button onClick={() => setSub(n)} className="menu-link" data-testid={`menu-group-${n.label.toLowerCase()}`}>{n.label}<ChevronRight size={26} /></button>
-                      : <Link to={n.to} onClick={onClose} className={`menu-link ${active ? "active" : ""}`} aria-current={active ? "page" : undefined} data-testid={`menu-link-${n.to === "/" ? "home" : n.to.slice(1)}`}>{n.label}</Link>}
-                  </motion.li>
-                );
-              })}
-            </ul>
-          </nav>
-          <p className="menu-disclaimer" data-testid="menu-disclaimer">Independent fan project. Not affiliated with Rockstar Games or Take-Two Interactive.</p>
         </DialogPrimitive.Content>
       </DialogPortal>
     </Dialog>
