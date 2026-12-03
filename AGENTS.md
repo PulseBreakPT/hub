@@ -1,0 +1,3 @@
+# Hub development instructions
+
+Read `DESIGN_CONSTITUTION.md`, `DESIGN.md` and `design/rules.json` before any UI work. Preserve approved chrome, palette, catalogue data, route behavior and images. Prefer semantic tokens in `frontend/src/index.css`; do not add another theme. Run source validator and affected browser checks; shared styling changes require broad route coverage. Never bypass confirmed critical failures or fabricate scores, field metrics, screenshots or approvals. Document exceptions with reason, scope and validation. Review visual diffs before accepting new baselines. Do not merge until mandatory CI passes.

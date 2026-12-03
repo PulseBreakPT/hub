@@ -70,7 +70,7 @@ assert.deepEqual([...dock.matchAll(/to:'([^']+)'/g)].map(x=>x[1]),['/map','/vehi
 for(const [path,tab] of [['/map/3d','/map'],['/locations/vice-city','/map'],['/vehicles/car','/vehicles'],['/garage/free-cars','/vehicles'],['/weapons/example','/weapons'],['/missions/chapter-1','/missions'],['/side-missions','/missions'],['/progress','/progress'],['/style/clothes',null],['/characters/a',null],['/',null]])assert.equal(playerDockTab(path,PAGES),tab,path);
 const dockCss=read('../src/components/unifiedNavigation.css');
 assert.match(dockCss,/grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
-assert.match(dockCss,/--chrome-dock-space:96px/);
+assert.match(colors,/--chrome-dock-space:96px/);
 assert.match(dockCss,/font:800 clamp/);
 assert.match(dockCss,/min-height:68px/);
 console.log('Five player destinations, nested route selection, editorial type and dock clearance verified.');
