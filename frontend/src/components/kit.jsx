@@ -1,3 +1,4 @@
+import { Button } from './ui/button';
 import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, Heart, Minus, Plus, Check, ShieldCheck, Users, ExternalLink } from "lucide-react";
@@ -67,8 +68,8 @@ export const Counter = ({ slug, total, required }) => {
           <span data-testid={`counter-value-${slug}`}>{n}</span><span className="text-white/40 text-2xl"> / {total}</span>
         </div>
         <div className="flex items-center gap-2">
-          <button type="button" className="btn-circle" aria-label="Decrease" onClick={(e) => { e.preventDefault(); setCount(slug, n - 1); }} data-testid={`counter-minus-${slug}`}><Minus size={16} /></button>
-          <button type="button" className="btn-circle !bg-[var(--pink)] text-[#1c1b33]" aria-label="Increase" onClick={(e) => { e.preventDefault(); setCount(slug, Math.min(cap, n + 1)); }} data-testid={`counter-plus-${slug}`}><Plus size={16} /></button>
+          <Button variant="ghost" size="icon" type="button" className="btn-circle" aria-label="Decrease" onClick={(e) => { e.preventDefault(); setCount(slug, n - 1); }} data-testid={`counter-minus-${slug}`}><Minus size={16} /></Button>
+          <Button variant="default" size="icon" type="button" className="btn-circle !bg-[var(--pink)] text-[#1c1b33]" aria-label="Increase" onClick={(e) => { e.preventDefault(); setCount(slug, Math.min(cap, n + 1)); }} data-testid={`counter-plus-${slug}`}><Plus size={16} /></Button>
         </div>
       </div>
       <Bar pct={pct} testid={`counter-bar-${slug}`} />

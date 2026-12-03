@@ -1,3 +1,4 @@
+import { AutosizeTextarea } from '../components/premium/AutosizeTextarea';
 import { SiteSelectField, SiteSelect } from '../components/SiteSelect';
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -32,7 +33,7 @@ export function RecordsWorkspace({ type, entries }) {
     {key==='outfits'&&<SiteSelectField searchable label="Character" testId="record-character" value={draft.character} onValueChange={v=>patch('character',v)} options={['Lucia','Jason','Both']}/>}
     {key==='builds'&&<SiteSelectField searchable label="Base vehicle" testId="record-vehicle" value={draft.vehicle} onValueChange={v=>patch('vehicle',v)} options={[{value:'',label:'Choose a vehicle'},...entries.filter(e=>e.kind==='vehicles'&&(!e.spoiler||st.spoilers)).map(e=>({value:e.slug,label:e.title}))]}/>}
     {key==='notes'&&<SiteSelectField searchable label="Linked dossier (optional)" testId="record-entry" value={draft.entry} onValueChange={v=>patch('entry',v)} options={[{value:'',label:'No linked entry'},...entries.map(e=>({value:e.slug,label:e.spoiler&&!st.spoilers?'Hidden story entry':e.title}))]}/>}
-    <label className="field">{key==='outfits'?'Pieces, colours and inspiration':key==='builds'?'Modifications and plans':'Your note'}<textarea rows={7} maxLength={6000} data-testid="record-body" value={draft.body} onChange={e=>patch('body',e.target.value)} placeholder="Keep your own observations here…"/></label>
+    <label className="field">{key==='outfits'?'Pieces, colours and inspiration':key==='builds'?'Modifications and plans':'Your note'}<AutosizeTextarea minHeight={140} maxHeight={360} rows={7} maxLength={6000} data-testid="record-body" value={draft.body} onChange={e=>patch('body',e.target.value)} placeholder="Keep your own observations here…"/></label>
     <div className="form-actions"><button type="submit" className="btn btn-peach" data-testid="record-save"><Plus size={16}/>{editing?'Save changes':'Save locally'}</button>{editing&&<button type="button" data-testid="record-cancel-edit" className="btn btn-ghost" onClick={()=>{setDraft(empty);setEditing(false);}}>Cancel edit</button>}</div><p className="local-caption">Private, browser-only storage. Nothing is published or sent.</p>
    </form>
   </section>

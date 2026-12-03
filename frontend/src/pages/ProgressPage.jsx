@@ -1,3 +1,4 @@
+import { NumberTicker } from '../components/premium/NumberTicker';
 import { SiteSelectField } from '../components/SiteSelect';
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -19,7 +20,7 @@ function Ring({ pct }) {
         <motion.circle cx="100" cy="100" r={r} stroke="url(#rg)" strokeWidth="14" fill="none" strokeLinecap="round" strokeDasharray={c} initial={{ strokeDashoffset: c }} animate={{ strokeDashoffset: c - (c * pct) / 100 }} transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }} />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-display text-7xl font-black leading-none" data-testid="overall-progress">{pct}%</span>
+        <span className="font-display text-7xl font-black leading-none" data-testid="overall-progress"><NumberTicker value={pct} suffix="%"/></span>
         <span className="eyebrow text-[10px] text-white/55 mt-1">Personal progress</span>
       </div>
     </div>
