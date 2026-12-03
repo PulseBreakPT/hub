@@ -117,3 +117,13 @@ def test_cheats_are_not_public_dossiers(s, entries):
         retired = s.get(f"{API}/entries/{slug}").json()
         assert retired["retired"] and not retired["published"]
         assert not retired.get("code")
+
+
+def test_radio_catalogue(entries):
+    radio = [e for e in entries if e["category"] == "radio"]
+    assert len(radio) == 34
+    assert sum(e["radio_group"] == "Stations" for e in radio) == 20
+    assert all(e["radio_source"] in e["sources"] for e in radio)
+    flash = next(e for e in radio if e["title"] == "Flash FM")
+    assert len(flash["radio_tracks"]) == 80
+    assert all(t["source"] == "https://www.rockstargames.com/VI/credits" for e in radio for t in e["radio_tracks"])

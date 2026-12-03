@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { RadioTracklist } from './RadioPage';
 import { ArrowUpRight, MapPin, FilePenLine, Check, Copy } from 'lucide-react';
 import { toast } from 'sonner';
 import { useStore } from '../lib/store';
@@ -80,6 +81,7 @@ function Dossier({ e, entries }) {
    <nav className="sss-dossier-nav" aria-label="Dossier sections"><a href="#dossier-overview">Overview</a><a href="#dossier-facts">Details</a>{(e.kind==='vehicles'&&e.vehicle_source)&&<a href="#dossier-performance">Performance & acquisition</a>}{related.length>0&&<a href="#dossier-related">Related</a>}<a href="#dossier-sources">Sources</a></nav><div className="dossier-columns" id="dossier-overview"><div className="dossier-main">
     {e.retired&&<ContentNotice text="This earlier record has been withdrawn from public listings because its claims were not verified. Your bookmark is preserved; it is not a published game fact."/>}
     <p className="dossier-summary" data-testid="entry-summary">{e.summary}</p>
+    {e.radio_source&&<RadioTracklist entry={e}/>}
     {e.checked_at&&<p className="source-date" data-testid="source-checked-date">Sources reviewed December 3, 2026 · {e.verified==='official'?'Primary-source reference':e.verified==='editorial'?'Original companion guidance':'Attributed community report'}</p>}
     {e.code&&<section className="dossier-section"><h2>Source-reported input</h2><div className="cheat-sequence" data-testid="cheat-sequence">{e.code.map((key,i)=><kbd key={i}>{({U:'↑',D:'↓',L:'←',R:'→'})[key]}</kbd>)}</div><p className="muted">Read the source and platform instructions. These codes have not been independently tested by this companion.</p></section>}
     {e.items?.length>0&&<section className="dossier-section"><h2>{e.category==='guias'?'Step by step':'Notes & objectives'}</h2><ol className="objective-list">{e.items.map((item,i)=><li key={i}><span>{String(i+1).padStart(2,'0')}</span><p>{item}</p><button data-testid={`objective-check-${i}`} aria-pressed={!!st.checks[`${e.slug}:${i}`]} aria-label={`Mark objective ${i+1} complete`} onClick={()=>st.toggleCheck(`${e.slug}:${i}`)} className={`check-pill ${st.checks[`${e.slug}:${i}`]?'checked':''}`}><Check size={17}/></button></li>)}</ol></section>}

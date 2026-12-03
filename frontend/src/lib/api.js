@@ -25,7 +25,7 @@ export function useApi(path) {
 export const CAT_ROUTES = {
   personagens: '/characters', 'veiculos-armas': '/garage', missoes: '/missions', propriedades: '/properties',
   vestuario: '/style', gangues: '/gangs', fauna: '/wildlife', colecionaveis: '/collectibles', trofeus: '/trophies',
-  guias: '/guides', noticias: '/news', mapa: '/locations',
+  guias: '/guides', noticias: '/news', mapa: '/locations', radio: '/radio',
 };
 export { LABELS as CAT_LABEL } from './site';
 export const entryPath = e => e.path || `${CAT_ROUTES[e.category] || '/' + e.category}/${e.slug}`;

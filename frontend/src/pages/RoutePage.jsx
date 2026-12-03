@@ -6,6 +6,7 @@ import { Skeleton } from '../components/kit';
 import { PageHeading, SectionNav, HubPage, DataError, DirectoryPage } from '../components/Directory';
 import { useStore } from '../lib/store';
 import Category from './Category';
+import RadioPage from './RadioPage';
 import VehicleCatalogue from './VehicleCatalogue';
 import EntryDetail from './EntryDetail';
 import MapPage, { PinsPage } from './MapPage';
@@ -22,7 +23,7 @@ function EarlierRecord({ path, entries }) {
  if(loading)return <div className="directory-body"><Skeleton className="h-72"/></div>;
  if(error)return error.response?.status===404?<NotFound/>:<DataError/>;
  if(!data)return <NotFound/>;
- const oldRouteAllowed=/^\/(archive|garage|missions|style|locations|characters|vehicles|weapons|properties|wildlife|trophies|guides|news|collectibles|gangs)\//.test(path);
+ const oldRouteAllowed=/^\/(archive|garage|missions|style|locations|characters|vehicles|weapons|properties|wildlife|trophies|guides|news|collectibles|gangs|radio)\//.test(path);
  if(!oldRouteAllowed&&data.path!==path)return <NotFound/>;
  if(!data.retired&&data.path!==path)return <Navigate to={data.path} replace/>;
  return <EntryDetail entry={data} entries={entries}/>;
@@ -65,6 +66,7 @@ export default function RoutePage() {
  if(!page){if(entry)return <EntryDetail entry={entry} entries={entries}/>;const prefix=PAGES.some(p=>path.startsWith(p.path+'/'))||path.startsWith('/archive/');return prefix?<EarlierRecord path={path} entries={entries}/>:<NotFound/>;}
  if(page.type==='chapter'){const chapter=entries.find(e=>e.category==='missoes'&&e.chapter===page.chapter);return chapter?<EntryDetail entry={chapter} entries={entries}/>:<NotFound/>;}
  if(page.type==='hub')return <HubPage page={page}/>;
+ if(page.path==='/radio')return <RadioPage page={page} entries={entries}/>;
  if(page.type==='catalogue'&&page.kind==='vehicles')return <VehicleCatalogue page={page} entries={entries}/>;
  if(page.type==='catalogue')return <Category page={page} entries={entries}/>;
  if(page.type==='map')return <MapPage page={page} entries={entries}/>;
