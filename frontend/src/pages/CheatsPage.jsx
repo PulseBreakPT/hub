@@ -1,6 +1,7 @@
 import { RadioGroup, RadioGroupItem } from '../components/ui/radio-group';
 import { SiteSelectField } from '../components/SiteSelect';
 import { useState } from 'react';
+import { useStore } from '../lib/store';
 import { Info } from 'lucide-react';
 import groups from '../data/cheats.json';
 import './cheats.css';
@@ -13,7 +14,9 @@ const platforms = {
 };
 
 export default function CheatsPage() {
- const [platform, setPlatform] = useState('ps5');
+ const {platform:preferredPlatform,update}=useStore();
+ const platform=preferredPlatform==='xbox'?'xbox':'ps5';
+ const setPlatform=value=>update('platform',value);
  const [category, setCategory] = useState('');
  const [query, setQuery] = useState('');
  const selected = platforms[platform];
