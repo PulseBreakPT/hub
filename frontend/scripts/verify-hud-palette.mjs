@@ -21,7 +21,7 @@ for(const [path,label,tab] of [['/','Home',null],['/weapons/island-poacher-ff-50
 console.log('Original palette, shared chrome and canonical navigation contracts verified.');
 
 // Content colours are neutral; the fullscreen menu still uses its original tokens.
-for (const [token,value] of Object.entries({'white-reading':'#f7f7fa','gray-reading':'#b7b7c2','ui-heading':'var(--lav)','ui-text':'var(--white-reading)','ui-muted':'var(--gray-reading)'})) {
+for (const [token,value] of Object.entries({'white-reading':'#FFFFFF','gray-reading':'#b7b7c2','ui-heading':'var(--white-reading)','ui-title':'var(--white-reading)','ui-text':'var(--white-reading)','ui-muted':'var(--gray-reading)'})) {
  assert.ok(colors.includes('--'+token+': '+value+';'),token+' is not mapped correctly');
 }
 const menuCss=read('../src/components/fullscreenMenu.css');
@@ -74,3 +74,12 @@ assert.match(dockCss,/--chrome-dock-space:96px/);
 assert.match(dockCss,/font:800 clamp/);
 assert.match(dockCss,/min-height:68px/);
 console.log('Five player destinations, nested route selection, editorial type and dock clearance verified.');
+
+// Primary reading roles and secondary text must remain legible on dark surfaces.
+for(const bg of ['#0f1020','#392943','#0b0d1a']){
+ assert.ok((lum('#ffffff')+.05)/(lum(bg)+.05)>=7,'Pure white reading contrast '+bg);
+ assert.ok((lum('#b7b7c2')+.05)/(lum(bg)+.05)>=4.5,'Secondary text contrast '+bg);
+}
+assert.match(read('../src/guideSystem.css'),/\.directory-card-copy>p/);
+assert.match(read('../src/components/fullscreenSearch.css'),/\.fs-search-count\{[^}]*color:#FFFFFF/);
+console.log('Pure-white reading hierarchy and dark-surface contrast verified.');

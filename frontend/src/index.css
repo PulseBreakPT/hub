@@ -72,10 +72,10 @@
   --ui-hover: var(--plum);
   --ui-line: var(--line);
   --ui-border: var(--edge);
-  --ui-title: var(--cream);
-  --white-reading: #f7f7fa;
+  --ui-title: var(--white-reading);
+  --white-reading: #FFFFFF;
   --gray-reading: #b7b7c2;
-  --ui-heading: var(--lav);
+  --ui-heading: var(--white-reading);
   --ui-text: var(--white-reading);
   --ui-muted: var(--gray-reading);
   --ui-accent: var(--pink);

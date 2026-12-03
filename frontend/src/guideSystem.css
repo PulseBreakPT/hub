@@ -175,3 +175,14 @@
 .field-index-links [data-slot=item-description]{font-size:12px;color:var(--ui-muted);line-height:1.35}
 [data-motion=off] [data-slot=spinner],[data-site-motion=off] [data-slot=spinner]{animation:none}
 [data-motion=off] [role=progressbar]>div,[data-site-motion=off] [role=progressbar]>div{transition:none}
+
+/* White for primary reading and actionable labels, muted for metadata.
+   Scope legacy overrides to known dark surfaces; preserve accent buttons and map artwork. */
+.hub-page-frame :is(.directory-card-copy>p,.trophy-description,.hub-destination p,.guide-description,.directory-description,.dossier-summary,.vd-summary,.wd-description,.article-body .article-summary,.saved-record>p) {color:var(--ui-text)}
+.hub-page-frame :is(.guide-crumbs a,.field,.vd-facts dd,.wd-facts dd,.card-attribute dd,.vd-quickfacts strong,.wd-stat b) {color:var(--ui-text)}
+.hub-page-frame :is(.guide-crumbs a,.entry-title):hover {color:var(--pink)}
+.hub-page-frame :is(.vehicle-result-bar,.result-heading,.section-heading)>:is(strong,[data-testid=catalogue-count]),
+.hub-page-frame :is(.vehicle-result-bar>p,.result-heading)>strong {color:var(--white-reading)}
+.hub-page-frame :is(.dossier-section,.vd-section,.wd-section)>:is(p,ul,ol):not(.muted):not(.vd-muted):not(.wd-muted):not(.source-date):not(.catalogue-attribution) {color:var(--ui-text)}
+.hub-page-frame :is(.search-result-row,.page-search-result)>div>strong {color:var(--ui-text)}
+.hub-page-frame :is(.search-result-row,.page-search-result)>div>span {color:var(--ui-text)}

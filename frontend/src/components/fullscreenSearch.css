@@ -65,3 +65,7 @@ body:has(.page-bg[data-site-motion=off]) .hub-fullscreen-search :is(.fs-search-r
 .hub-fullscreen-search :is(.fs-search-row,.search-result-row,.fs-search-all):focus-visible{outline:2px solid var(--cream);outline-offset:-2px}
 @media(min-width:800px){.fs-search-discovery>section[aria-label="Suggested searches"]{grid-column:2;grid-row:1/span 2}.fs-search-discovery:has(>p)>section[aria-label="Suggested searches"]{grid-row:2/span 2}}
 @media(prefers-reduced-motion:no-preference){body:has(.page-bg[data-site-motion=on]) .fs-search-scroll section>.fs-search-query:nth-of-type(-n+4){animation:hub-soft-enter var(--motion-control) var(--motion-ease) both}}
+
+.hub-fullscreen-search :is(.fs-search-row,.search-result-row),
+.hub-fullscreen-search :is(.fs-search-row,.search-result-row):is(:hover,:focus-visible),
+.hub-fullscreen-search .search-result-row>div>span {color:var(--white-reading)}

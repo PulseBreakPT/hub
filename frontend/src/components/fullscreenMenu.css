@@ -108,3 +108,5 @@
   .menu-art figcaption {position:absolute;bottom:12px;left:12px;max-width:calc(100% - 24px);padding:5px 9px;background:var(--navy);color:var(--ink);font-size:12px}
   .menu-art figcaption span {color:var(--muted);margin-left:8px}
 }
+
+.hub-fullscreen-menu .menu-links .menu-link:is(:hover,:focus-visible,:active,.active,.menu-overview) {color:var(--white-reading)}
