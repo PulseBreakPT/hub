@@ -1,0 +1,42 @@
+/* Hub motion tokens: quick on controls, unhurried on editorial artwork. */
+.page-bg{--hub-ease:cubic-bezier(.2,.7,.3,1);--hub-cut:.28s;--hub-enter:.68s;--hub-response:.2s}
+.hub-page-frame{position:relative;min-width:0}
+.hub-scene{isolation:isolate;overflow:hidden}
+.hub-scene-image{position:absolute;inset:0;pointer-events:none}
+.hub-scene-image>img{width:100%;height:100%;object-fit:cover;object-position:center}
+.vi-cinema .hub-scene-image>img{object-position:50% 60%}
+@keyframes hub-page-cut{from{opacity:.83}to{opacity:1}}
+@keyframes hub-opening-art{from{opacity:.62;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
+@keyframes hub-opening-copy{from{opacity:.82;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hub-light-in{from{opacity:.35}to{opacity:1}}
+@keyframes hub-scene-drift{from{transform:translate3d(0,-1.7%,0) scale(1.07)}to{transform:translate3d(0,1.7%,0) scale(1.04)}}
+
+@media(prefers-reduced-motion:no-preference){
+ .page-bg:not([data-site-motion=off]) .hub-page-frame:not(.hub-page-home){animation:hub-page-cut var(--hub-cut) var(--hub-ease) backwards}
+ .page-bg:not([data-site-motion=off]) .hub-opening-art{animation:hub-opening-art var(--hub-enter) var(--hub-ease) backwards}
+ .page-bg:not([data-site-motion=off]) .hub-opening-copy{animation:hub-opening-copy .48s .07s var(--hub-ease) backwards}
+ .page-bg:not([data-site-motion=off]) .vi-hero-glow{animation:hub-light-in .82s ease-out backwards}
+ .page-bg:not([data-site-motion=off]) .vi-scroll svg{animation:vi-bob 1.6s .45s ease-in-out 2}
+ .page-bg:not([data-site-motion=off]) :is(.btn,.hub-editorial-link,.vi-cinema,.directory-card,.hub-destination){
+  transition-property:background-color,border-color,color,box-shadow;transition-duration:var(--hub-response);transition-timing-function:var(--hub-ease);
+ }
+}
+@media(min-width:900px) and (hover:hover) and (prefers-reduced-motion:no-preference){
+ .page-bg:not([data-site-motion=off]) :is(.btn,.hub-editorial-link,.directory-card,.hub-destination):hover{
+  box-shadow:0 12px 30px color-mix(in oklch,var(--plum) 65%,transparent);
+ }
+ .page-bg:not([data-site-motion=off]) .hub-scene-image>img{transition:transform .65s var(--hub-ease)}
+ .page-bg:not([data-site-motion=off]) .vi-cinema:hover .hub-scene-image>img{transform:scale(1.028)}
+ @supports(animation-timeline:view()){
+  .page-bg:not([data-site-motion=off]) .hub-scene{view-timeline-name:--hub-scene;view-timeline-axis:block}
+  .page-bg:not([data-site-motion=off]) .hub-scene-image{animation:hub-scene-drift linear both;animation-timeline:--hub-scene;animation-range:entry 0% exit 100%}
+ }
+}
+/* In-app motion setting and OS accessibility both retain the fully visible art and controls. */
+html:has([data-site-motion=off]){scroll-behavior:auto}
+.page-bg[data-site-motion=off] :is(.vi-scroll,.vi-scroll svg,.full-menu,.hub-page-frame,.hub-opening-art,.hub-opening-copy,.hub-scene-image,.vi-hero-glow){animation:none!important;transition:none!important}
+body:has([data-site-motion=off]) :is(.full-menu,.hub-select-menu,.vehicle-filter-overlay,.vehicle-filter-sheet){animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ :is(.vi-scroll,.vi-scroll svg,.full-menu,.hub-page-frame,.hub-opening-art,.hub-opening-copy,.hub-scene-image,.vi-hero-glow,.vehicle-filter-overlay){animation:none!important;transition:none!important}
+}

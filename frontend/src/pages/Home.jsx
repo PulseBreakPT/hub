@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, ChevronDown, ExternalLink, MapPin } from "lucide-react";
 import { useApi, CAT_ROUTES, formatDate, entryPath } from "../lib/api";
 import { img } from "../lib/images";
@@ -17,7 +16,7 @@ function Hero() {
   return (
     <section className="vi-hero" data-testid="home-hero">
       <div className="vi-hero-glow" />
-      <motion.div className="vi-poster" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}>
+      <div className="vi-poster hub-opening-art">
         {POSTER.map((col, i) => <div className="vi-poster-col" key={i}>{col.map((k) => <img key={k} src={img(k)} alt="" />)}</div>)}
         <div className="vi-poster-mark" aria-hidden="true">
           <svg viewBox="0 0 500 300">
@@ -26,8 +25,8 @@ function Hero() {
           </svg>
           <span>Leonida Companion</span>
         </div>
-      </motion.div>
-      <div className="vi-hero-bar">
+      </div>
+      <div className="vi-hero-bar hub-opening-copy">
         <div>
           <p className="vi-hero-status" data-testid="hero-eyebrow">Unofficial companion</p>
           <h1 data-testid="hero-title">Welcome to Leonida</h1>
@@ -41,9 +40,9 @@ function Hero() {
 }
 
 const Cinema = () => (
-  <Link to="/map" id="watch" className="vi-cinema" data-testid="featured-map-card">
-    <img src={img("hero")} alt="Sunset over a coastal city, original companion illustration" />
-    <div className="vi-cinema-copy"><p className="vi-label">Explore</p><h2>The Leonida Map</h2></div>
+  <Link to="/map" id="watch" className="vi-cinema hub-scene" data-testid="featured-map-card">
+    <div className="hub-scene-image"><img src={img("hero")} alt="Sunset over a coastal city, original companion illustration" loading="lazy" decoding="async" /></div>
+    <div className="vi-cinema-copy hub-scene-copy"><p className="vi-label">Explore</p><h2>The Leonida Map</h2></div>
     <span className="vi-play" aria-hidden="true"><MapPin size={50} fill="currentColor" stroke="#fffafc" /></span>
   </Link>
 );
@@ -52,7 +51,7 @@ const HubRow = () => (
   <div className="vi-wrap"><div className="vi-row">
     {HUBS.map(([path, label, image], i) => (
       <Reveal key={path} delay={i * 0.06}>
-        <Link to={path} className="vi-tall" data-testid={`home-hub-${path.slice(1)}`}>
+        <Link to={path} className="vi-tall hub-editorial-link" data-testid={`home-hub-${path.slice(1)}`}>
           <img src={img(image)} alt="" loading="lazy" />
           <div><p className="vi-label">Browse</p><h3 className="vi-display">{label}</h3></div>
         </Link>
@@ -87,7 +86,7 @@ const Panels = ({ progress }) => (
       </Link>
     </Reveal>
     <Reveal>
-      <section className="vi-synopsis" data-testid="home-synopsis">
+      <section className="vi-synopsis hub-editorial-link" data-testid="home-synopsis">
         <img src={img("duo")} alt="" loading="lazy" />
         <div>
           <h2 className="vi-display">Vice City, USA.</h2>
@@ -120,7 +119,7 @@ const News = ({ list }) => (
   <div className="vi-news">
     {list.slice(0, 3).map((n, i) => (
       <Reveal key={n.slug} delay={i * 0.06}>
-        <Link to={entryPath(n)} className="vi-news-card block" data-testid={`news-card-${n.slug}`}>
+        <Link to={entryPath(n)} className="vi-news-card hub-editorial-link block" data-testid={`news-card-${n.slug}`}>
           <div><img src={img(n.image)} alt="" loading="lazy" /></div>
           <h3>{n.title}</h3>
           <p>{formatDate(n.date)}</p>
@@ -164,8 +163,8 @@ export default function Home() {
           <Head title="Trophies" to="/trophies" cta="View all trophies" testid="section-trophies" />
           <div className="vi-trophies">{troph.data ? troph.data.slice(0, 6).map((t) => <EntryCard key={t.slug} e={t} list checkable />) : <Skeleton className="h-64" />}</div>
         </section>
-        <section className="vi-regions" data-testid="home-regions-cta">
-          <img src={img("boat")} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+        <section className="vi-regions hub-scene" data-testid="home-regions-cta">
+          <div className="hub-scene-image" aria-hidden="true"><img src={img("boat")} alt="" loading="lazy" decoding="async" /></div>
           <div className="absolute inset-0 bg-gradient-to-r from-[#251e4e]/95 via-[#251e4e]/60 to-transparent" />
           <div className="relative p-8 md:p-16 max-w-xl">
             <p className="vi-label">People & Places</p>
