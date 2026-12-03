@@ -940,9 +940,12 @@ def extend_gangs(entries, record):
     for row in DATA["primary"]:
         operations = original_operations[row["slug"]]
         group = row["type"]
+        loot_by_site = {loot[0]: loot for loot in row.get("loot", [])}
+        loot = [loot_by_site.get(site, [site, "", ""]) for site in operations]
+        loot += [item for item in row.get("loot", []) if len(item) > 4 and item[4] is True]
         make(row["slug"], row["title"], group, row["territory"], row["summary"],
              row.get("facts", {}), row.get("story", {}), BASE_SOURCES + row.get("extra", []),
-             row.get("region"), operations=operations, loot=row.get("loot", []))
+             row.get("region"), operations=operations, loot=loot)
 
     for row in DATA["secondary"]:
         slug, title, group, territory, summary, facts, story, sources, *flags = row
@@ -976,6 +979,7 @@ def extend_gangs(entries, record):
     assert sum(entry.get("gang_standard_operations", 0) for entry in additions) == 39
     assert sum("gang_standard_operations" in entry for entry in additions) == 9
     assert sum(bool(row[4]) for entry in additions for row in entry.get("gang_loot", []) if len(row) > 4) == 1
+    assert sum(len(entry.get("gang_loot", [])) for entry in additions) == 40
     assert all(entry["sources"] for entry in additions)
     assert all(len(entry["items"]) == entry["gang_standard_operations"] for entry in additions if "gang_standard_operations" in entry)
     assert all(not entry["items"] for entry in additions if "gang_standard_operations" not in entry)
