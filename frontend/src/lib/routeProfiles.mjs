@@ -13,7 +13,7 @@ export const HUB_DESTINATIONS = {
  '/tools':['/garage/compare','/weapons/loadout','/money','/tier-lists','/notes','/pins','/cheats','/guides','/answers'],
  '/workspace':['/favorites','/notes','/pins','/garage/builds','/style/creators','/progress','/checklist','/search'],
 };
-const LIST = new Set(['/cast','/side-missions','/encounters','/collectibles/stashes','/patches','/fixes','/news/guides','/news/industry','/news/rumours']);
+const LIST = new Set(['/gangs','/cast','/side-missions','/encounters','/collectibles/stashes','/patches','/fixes','/news/guides','/news/industry','/news/rumours']);
 const CHECK = new Set(['/trophies','/challenges','/wildlife/target-decks','/garage/collections']);
 const EDITORIAL = new Set(['/news','/reviews','/news/community','/guides']);
 const DENSE = new Set(['/style/clothes','/style/hairstyles','/style/tattoos']);
