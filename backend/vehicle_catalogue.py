@@ -133,7 +133,11 @@ def extend_catalogue(entries):
         if proof and normal(proof["name"])!=normal(name):
             # A renamed or variant-like row must be reviewed again, not force-associated.
             proof={"photo": proof.get("photo")}
-        ratings={**ratings,**proof.get("stats",{})}
+        ratings={**proof.get("stats",{}),**ratings}
+        # Prefer fresh source values for supplied fields; keep richer earlier evidence for gaps.
+        for key,value in row.get("stats",{}).items():
+            if key in STATS and isinstance(value,(int,float)) and 0<=value<=10:ratings[STATS[key]+" rating / 10"]=value
+        specs.update(row.get("specifications",{}))
         for label, value in proof.get("facts",{}).items():
             if label == "Real-life inspiration" and "Based on" in specs:continue
             specs.setdefault(label,value)
@@ -152,7 +156,7 @@ def extend_catalogue(entries):
         exact_photo=reviewed_photo(src,proof.get("photo"))
         notes=[*notes,*proof.get("notes",[])]
         picture=photos.get(src) or exact_photo
-        source_level="individual" if proof.get("reviewed") or row.get("detail") else ("dataset" if row.get("specifications") or row.get("locations") else "index")
+        source_level="individual" if proof.get("reviewed") or row.get("detail") or row.get("detail_reviewed") else ("dataset" if row.get("specifications") or row.get("locations") else "index")
         summary=f"{name} is listed in the GTA Town vehicle catalogue. Community-reported specifications and acquisition information are shown where available."
         if proof.get("reviewed"):
             vehicle_type=(row.get("type") or "vehicle").casefold()
@@ -161,6 +165,7 @@ def extend_catalogue(entries):
             if inspiration:summary+=f" Its design is documented as being based on the {inspiration}."
             if specs.get("Registration cost") or specs.get("Sell value"):summary+=" Listed amounts refer to registration or resale, not dealership purchase."
 
+        summary=row.get("summary") or summary
         facts=[["Manufacturer",maker or "Not documented"],["Class",group]]
         if row.get("type"):facts.append(["Vehicle type",row["type"]])
         facts.extend([str(k),str(v)] for k,v in specs.items() if v is not None and v!="")
@@ -171,6 +176,6 @@ def extend_catalogue(entries):
         sources=[url]+([CROSSCHECK[src]] if src in CROSSCHECK else [])
         reference=proof.get("crosscheck","")
         if reference.startswith(("https://www.gtabase.com/gta-6/vehicles/", "https://www.gtabase.com/gta-6/map/?feature=")) and reference not in sources:sources.append(reference)
-        result[slug]={**(old or {}),"slug":slug,"path":path,"title":name,"category":"veiculos-armas","kind":"vehicles","subtitle":group,"sub_group":group,"manufacturer":maker,"summary":summary,"image":card_url if licensed else ("boat" if row.get("type")=="boat" or group=="Watercraft" else "car"),"image_credit":card_source if licensed else None,"verified":"community","published":True,"retired":False,"checked_at":"2026-12-03","sources":sources,"stats":ratings,"facts":facts,"items":[],"vehicle_source":url,"vehicle_source_slug":src,"vehicle_photo":picture,"vehicle_detail_level":source_level,"vehicle_locations":places,"vehicle_notes":notes,"vehicle_type":row.get("type"),"order":old.get("order",10000+i) if old else 10000+i}
+        result[slug]={**(old or {}),"slug":slug,"path":path,"title":name,"category":"veiculos-armas","kind":"vehicles","subtitle":group,"sub_group":group,"manufacturer":maker,"summary":summary,"image":card_url if licensed else ("boat" if row.get("type")=="boat" or group=="Watercraft" else "car"),"image_credit":card_source if licensed else None,"verified":"community","published":True,"retired":False,"checked_at":"2026-12-03","sources":sources,"stats":ratings,"facts":facts,"items":[],"vehicle_source":url,"vehicle_source_slug":src,"vehicle_photo":picture,"vehicle_detail_level":source_level,"vehicle_locations":places,"vehicle_notes":notes,"vehicle_type":row.get("type"),"vehicle_source_updated":row.get("source_updated"),"order":old.get("order",10000+i) if old else 10000+i}
         paths.add(path)
     return list(result.values())

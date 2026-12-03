@@ -29,7 +29,7 @@ def records(doc):
     if isinstance(doc,list):
         return doc if doc and isinstance(doc[0],dict) else []
     if not isinstance(doc,dict):return []
-    for key in ("vehicles","records","data","rows","items"):
+    for key in ("entries","vehicles","records","data","rows","items"):
         value=doc.get(key)
         if isinstance(value,list) and value and isinstance(value[0],list):
             cols=doc.get("columns") or doc.get("fields")
@@ -65,9 +65,11 @@ def normalize(raw,known):
     if not isinstance(name,str) or not name.strip():return
     if url and url not in (ORIGIN+slug,"/garage/vehicles/"+slug):return
     row={"slug":slug,"name":name,"url":ORIGIN+slug}
+    summary=pick(raw,"summary","description")
+    if isinstance(summary,str) and summary.strip():row["summary"]=summary.strip()
     for key,names in {"manufacturer":("manufacturer","maker","brand"),"vehicleClass":("vehicleClass","class","category"),"type":("type","vehicleType")}.items():
         val=pick(raw,*names)
-        if isinstance(val,str):row[key]=val
+        if isinstance(val,str) and val.strip():row[key]=val
     ratings=pick(raw,"stats","statistics","ratings","performance")
     ratings=ratings if isinstance(ratings,dict) else {}
     row["stats"]={}
@@ -93,6 +95,9 @@ def normalize(raw,known):
     }.items():
         val=pick(raw,*keys)
         if val is not None and as_text(val):specs[label]=as_text(val)
+    # Retain the source's explicit measurement unit.
+    if pick(raw,"topSpeedMph") is not None:specs["Top speed"]=str(pick(raw,"topSpeedMph"))+" mph"
+    elif pick(raw,"topSpeedKph") is not None:specs["Top speed"]=str(pick(raw,"topSpeedKph"))+" km/h"
     if specs:row["specifications"]=specs
     places=[]
     for field in ("locations","howToGet","acquisition","spawns","whereToFind","location","spawnLocations","obtain"):
