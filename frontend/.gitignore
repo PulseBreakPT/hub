@@ -21,3 +21,7 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Generated static catalogue
+/public/catalogue.json
+/public/entries.json

@@ -1,0 +1,127 @@
+name: CI & GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hub-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: Catalogue validation & frontend build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Export and validate public catalogue
+        run: python scripts/export_catalogue.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        working-directory: frontend
+        run: |
+          corepack enable
+          yarn install --non-interactive
+      - name: Production build for Pages
+        working-directory: frontend
+        env:
+          PUBLIC_URL: /${{ github.event.repository.name }}
+          REACT_APP_STATIC_CATALOGUE: 'true'
+          CI: 'false'
+        run: yarn build
+      - name: Prepare SPA fallback and verify output
+        run: |
+          cp frontend/build/index.html frontend/build/404.html
+          touch frontend/build/.nojekyll
+          test -s frontend/build/catalogue.json
+          test -s frontend/build/entries.json
+          test -s frontend/build/index.html
+          test -s frontend/build/404.html
+          grep -q '/${{ github.event.repository.name }}/static/' frontend/build/index.html
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/build
+
+  backend:
+    name: FastAPI integration tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      mongo:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand({ping:1}).ok' --port 27017"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      MONGO_URL: mongodb://127.0.0.1:27017
+      DB_NAME: hub_ci
+      REACT_APP_BACKEND_URL: http://127.0.0.1:8000
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install API and test dependencies
+        run: |
+          python -m pip install fastapi==0.110.1 uvicorn==0.25.0 python-dotenv 'pymongo==4.18.2' motor==3.7.1 'pydantic>=2.6.4' pytest requests
+      - name: Start API and wait for seeded catalogue
+        run: |
+          python -m uvicorn server:app --host 127.0.0.1 --port 8000 > /tmp/hub-api.log 2>&1 &
+          python - <<'PY'
+          import time, requests
+          for _ in range(90):
+              try:
+                  r = requests.get("http://127.0.0.1:8000/api/entries", timeout=2)
+                  if r.ok and len(r.json()) >= 150:
+                      break
+              except (requests.RequestException, ValueError):
+                  pass
+              time.sleep(1)
+          else:
+              raise SystemExit("API did not seed the catalogue")
+          PY
+      - name: Run integration tests
+        run: python -m pytest tests/test_companion_api.py -q
+      - name: Show API log on failure
+        if: failure()
+        run: cat /tmp/hub-api.log
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [frontend, backend]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Publish site
+        id: deployment
+        uses: actions/deploy-pages@v4

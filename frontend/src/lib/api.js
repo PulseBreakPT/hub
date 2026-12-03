@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { staticApi } from "./staticApi";
 
-export const api = axios.create({ baseURL: `${process.env.REACT_APP_BACKEND_URL}/api` });
+const staticMode = process.env.REACT_APP_STATIC_CATALOGUE === "true";
+export const catalogueUrl = staticMode ? `${process.env.PUBLIC_URL}/entries.json` : `${process.env.REACT_APP_BACKEND_URL || ""}/api/entries`;
+export const api = staticMode ? staticApi : axios.create({ baseURL: `${process.env.REACT_APP_BACKEND_URL || ""}/api` });
 const cache = new Map();
 
 export function useApi(path) {

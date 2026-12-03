@@ -51,7 +51,7 @@ function Shell() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={process.env.REACT_APP_STATIC_CATALOGUE === "true" ? process.env.PUBLIC_URL || "/" : "/"}>
       <StoreProvider><Shell /></StoreProvider>
     </BrowserRouter>
   );

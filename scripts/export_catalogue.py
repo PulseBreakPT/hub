@@ -1,0 +1,29 @@
+"""Export the canonical Python catalogue for a read-only GitHub Pages build."""
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "backend"))
+from content import CATEGORIES, REGIONS, build_entries
+
+def main():
+    entries = sorted(build_entries(), key=lambda e: e.get("order", 0))
+    public = [e for e in entries if e.get("published") is True]
+    assert len(public) >= 150, "Unexpectedly small public catalogue"
+    assert len({e["slug"] for e in entries}) == len(entries), "Duplicate slug"
+    assert len({e["path"] for e in public}) == len(public), "Duplicate public path"
+    assert all(not e.get("retired") and e.get("checked_at") and e["path"].startswith("/") for e in public)
+    assert all(e.get("verified") == "editorial" or e.get("sources") for e in public)
+    counts = Counter(e["category"] for e in public)
+    aliases = {"vestuario": ["vestuario", "style"], "fauna": ["fauna", "wildlife"], "colecionaveis": ["colecionaveis", "collectibles"]}
+    categories = [{**c, "count": sum(counts[k] for k in aliases.get(c["slug"], [c["slug"]]))} for c in CATEGORIES]
+    regions = [{**r, "counts": dict(Counter(e["category"] for e in public if e.get("region") == r["slug"]))} for r in REGIONS]
+    destination = ROOT / "frontend" / "public"
+    for filename, payload in (("catalogue.json", {"entries": entries, "categories": categories, "regions": regions}), ("entries.json", public)):
+        (destination / filename).write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+    print(f"Exported {len(public)} public records across {len(categories)} categories")
+
+if __name__ == "__main__":
+    main()
