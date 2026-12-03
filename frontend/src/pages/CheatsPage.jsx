@@ -1,3 +1,5 @@
+import { RadioGroup, RadioGroupItem } from '../components/ui/radio-group';
+import { SiteSelectField } from '../components/SiteSelect';
 import { useState } from 'react';
 import { Info } from 'lucide-react';
 import groups from '../data/cheats.json';
@@ -34,13 +36,15 @@ export default function CheatsPage() {
    </div>
    <fieldset className="cheat-platform">
     <legend>Choose console</legend>
-    {Object.entries(platforms).map(([id, value]) => <label key={id}><input type="radio" name="cheat-console" value={id} checked={id === platform} onChange={() => setPlatform(id)}/><span>{value.title}</span></label>)}
+    <RadioGroup className="cheat-platform-options" aria-label="Choose console" value={platform} onValueChange={setPlatform}>
+     {Object.entries(platforms).map(([id, value]) => <label key={id} htmlFor={`cheat-console-${id}`}><RadioGroupItem id={`cheat-console-${id}`} value={id}/><span>{value.title}</span></label>)}
+    </RadioGroup>
    </fieldset>
   </div>
   <aside className="content-notice"><Info size={18} aria-hidden="true"/><p><strong>Save first.</strong> Activating a cheat prevents saving and earning {selected.award} in that session. Quit and reload your clean save to resume normal progress.</p></aside>
   <div className="catalogue-toolbar cheat-toolbar">
    <label className="field search-field">Find a cheat<input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Money, weather, tank…"/></label>
-   <label className="field">Category<select value={category} onChange={event => setCategory(event.target.value)}><option value="">All categories</option>{groups.map(group => <option value={group.id} key={group.id}>{group.title}</option>)}</select></label>
+   <SiteSelectField label="Category" testId="cheat-category" value={category} onValueChange={setCategory} options={[{value:'',label:'All categories'},...groups.map(group=>({value:group.id,label:group.title}))]}/>
    <p role="status" className="result-total">{count} of {total} cheats</p>
   </div>
   {!count && <p className="card-glass cheat-empty">No cheats match. Try another search or category.</p>}

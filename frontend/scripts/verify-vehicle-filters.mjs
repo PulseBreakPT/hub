@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import { filterVehicleRows, readVehicleFilters, vehicleFacets } from '../src/lib/vehicleFilters.mjs';
+const a={slug:'cereza',title:'Cereza Mañana',manufacturer:'Albany',sub_group:'Lowriders',vehicle_type:'Car',verified:'community',order:2,vehicle_photo:{path:'/asset.jpg'},vehicle_locations:[{description:'Ocean Beach',map:'https://gtatown.com/map?m=albany-cereza-manana'}],facts:[['Seats','4'],['Drivetrain','RWD'],['Registration cost','$6,000']],stats:{'Speed rating / 10':3.7}};
+const b={slug:'thrax',title:'Truffade Thrax',manufacturer:'Truffade',sub_group:'Supercars',vehicle_type:'Car',verified:'community',order:1,vehicle_locations:[{description:'Story reward',map:'https://gtatown.com/map?m=placeholder',spoiler:true}],facts:[['Registration cost','$100,000']],stats:{'Speed rating / 10':8.7}};
+const c={slug:'bike',title:'Research bike',sub_group:'Bikes',order:0,vehicle_locations:[{description:'Temporary spawn',guide:'/cheats'}],facts:[],stats:{}};
+const rows=[a,b,c], facets=vehicleFacets(rows);
+const select=(query='',sort='Featured',text='',favorites=[])=>filterVehicleRows(rows,readVehicleFilters(new URLSearchParams(query),facets),text,sort,favorites).map(e=>e.slug);
+assert.deepEqual(select('maker=Albany&drive=RWD&photo=with&acquisition=map'),['cereza']);
+assert.deepEqual(select('seats=4&variant=standout','','manana'),['cereza']);
+assert.deepEqual(select('speedMin=8'),['thrax']);
+assert.deepEqual(select('acquisition=missing'),['bike','thrax']);
+assert.deepEqual(select('registration=fee10000'),['cereza']);
+assert.deepEqual(select('','Lowest registration'),['cereza','thrax','bike']);
+assert.deepEqual(select('','Speed'),['thrax','cereza','bike']);
+assert.deepEqual(select('status=Saved','Featured','',['thrax']),['thrax']);
+assert.deepEqual(select('maker=unknown'),['bike','thrax','cereza']);
+console.log('Vehicle filters: combined facets, accented search, unknown handling, spoilers and numeric sorting validated.');

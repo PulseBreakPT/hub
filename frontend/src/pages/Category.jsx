@@ -1,3 +1,4 @@
+import { SiteSelectField } from '../components/SiteSelect';
 import { useSearchParams, Link } from 'react-router-dom';
 import { LayoutGrid, List, SlidersHorizontal, ArrowUpRight } from 'lucide-react';
 import { PageHeading, SectionNav, ContentNotice, EntryCard } from '../components/Directory';
@@ -21,13 +22,13 @@ export default function Category({ page, entries }) {
   <div className="directory-body">
    <div className="catalogue-toolbar">
     <label className="field search-field">Search this collection<input data-testid="catalogue-search" value={q} onChange={e=>update('q',e.target.value)} placeholder="Find a name, category or detail…"/></label>
-    <label className="field">Sort by<select data-testid="catalogue-sort" value={sort} onChange={e=>update('sort',e.target.value)}>{['Featured','A–Z','Z–A','Newest',...(page.kind==='vehicles'?['Speed','Acceleration']:[])].map(s=><option key={s}>{s}</option>)}</select></label>
+    <SiteSelectField label="Sort by" testId="catalogue-sort" value={sort} onValueChange={v=>update('sort',v)} options={['Featured','A–Z','Z–A','Newest']}/>
     <div className="view-switch" aria-label="Display mode"><button data-testid="catalogue-grid" aria-label="Grid view" aria-pressed={view==='grid'} onClick={()=>update('view','grid')}><LayoutGrid size={18}/></button><button data-testid="catalogue-list" aria-label="List view" aria-pressed={view==='list'} onClick={()=>update('view','list')}><List size={18}/></button></div>
    </div>
    <div className="catalogue-layout"><aside className="catalogue-filters" data-testid="catalogue-filters"><h2><SlidersHorizontal size={15}/> Narrow it down</h2>
-    <label className="field">Category<select data-testid="catalogue-group" value={group} onChange={e=>update('group',e.target.value)}>{groups.map(g=><option key={g}>{g}</option>)}</select></label>
-    <label className="field">Source<select data-testid="catalogue-status" value={status} onChange={e=>update('status',e.target.value)}><option>All</option><option value="official">Official sources</option><option value="community">Community sources</option><option value="editorial">Companion guides</option><option>Saved</option></select></label>
-    {regions.length>1&&<label className="field">Region<select data-testid="catalogue-region" value={region} onChange={e=>update('region',e.target.value)}>{regions.map(r=><option key={r} value={r}>{r.replace(/-/g,' ')}</option>)}</select></label>}
+    <SiteSelectField label="Category" testId="catalogue-group" value={group} onValueChange={v=>update('group',v)} options={groups}/>
+    <SiteSelectField label="Source" testId="catalogue-status" value={status} onValueChange={v=>update('status',v)} options={['All',{value:'official',label:'Official sources'},{value:'community',label:'Community sources'},{value:'editorial',label:'Companion guides'},'Saved']}/>
+    {regions.length>1&&<SiteSelectField label="Region" testId="catalogue-region" value={region} onValueChange={v=>update('region',v)} options={regions.map(r=>({value:r,label:r.replace(/-/g,' ')}))}/>}
     <button className="reset-filters" data-testid="catalogue-reset" onClick={()=>setParams({})}>Reset filters</button>
     {(page.kind==='vehicles'||page.kind==='weapons')&&<Link to={`/garage/compare?kind=${page.kind}`} className="btn btn-peach" data-testid="catalogue-compare">Compare <ArrowUpRight size={15}/></Link>}
     <p>Last source review<br/><strong>December 3, 2026</strong><br/>Not a live game database.</p>

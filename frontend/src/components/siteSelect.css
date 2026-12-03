@@ -1,0 +1,14 @@
+.hub-select-field{min-width:0}
+.hub-select-trigger{display:flex;align-items:center;justify-content:space-between;gap:.55rem;width:100%;min-width:0;min-height:44px;height:auto;padding:.6rem .75rem;border:1px solid #e8c9fb4a;border-radius:.68rem;background:#231b36;color:#fff4fb;font-size:.87rem;font-weight:600;line-height:1.28;text-align:left;letter-spacing:normal;text-transform:none;box-shadow:none;cursor:pointer}
+.hub-select-trigger:hover{border-color:#f5aed6ad;background:#30213f}.hub-select-trigger:focus-visible{outline:2px solid #ffd0e8;outline-offset:2px}.hub-select-trigger:disabled{opacity:.55;cursor:not-allowed}
+.hub-select-trigger>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hub-select-trigger>svg{flex:none;color:#ffd2e7}
+.hub-select-menu{z-index:115;min-width:min(10rem,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:min(var(--radix-select-content-available-height,65dvh),65dvh);border:1px solid #cfaad369;border-radius:.72rem;background:#221a32;color:#fff4fb;box-shadow:0 12px 36px #0e091bc7;overscroll-behavior:contain}
+.hub-select-menu [role=option]{white-space:normal;overflow-wrap:anywhere;min-height:40px;padding:.55rem 1.65rem .55rem .65rem}
+.hub-select-menu [role=option][data-highlighted],.hub-select-menu [cmdk-item][data-selected=true]{background:#4b3155;color:#fff}
+.hub-select-menu [role=option][data-state=checked]{color:#ffbfe4}
+.hub-select-search{width:min(max(15rem,var(--radix-popover-trigger-width)),calc(100vw - 24px));padding:0;overflow:hidden}
+.hub-select-search [cmdk-root]{background:transparent;color:inherit}.hub-select-search [cmdk-input-wrapper]{border-color:#e8c9fb3d}.hub-select-search [cmdk-input]{font-size:16px;color:#fff}.hub-select-search [cmdk-input]::placeholder{color:#d7c6de}.hub-select-search [cmdk-list]{max-height:min(20rem,48dvh)}.hub-select-search [cmdk-item]{justify-content:space-between}
+.hub-select-hint{margin:.5rem .65rem;color:#d7c6de;font-size:.76rem}
+@media (prefers-reduced-motion:reduce){.hub-select-menu,.vehicle-filter-sheet{animation:none!important;transition:none!important}}
+
+.hub-map-slider{min-height:44px}.hub-map-slider [data-orientation=horizontal]{background:#e8c9fb4a}.hub-map-slider [role=slider]{min-width:20px;min-height:20px;border-color:#ffc1e1;background:#ffd1e9}.hub-map-slider [role=slider]:focus-visible{outline:2px solid #ffd0e8;outline-offset:3px}
