@@ -129,6 +129,7 @@
 
   --chrome-height:58px;
   --chrome-dock-space:96px;
+  --chrome-bubble-size:48px;
 
   --motion-press: 100ms;
   --motion-control: 180ms;

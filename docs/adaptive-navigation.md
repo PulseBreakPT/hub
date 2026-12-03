@@ -1,0 +1,3 @@
+# Adaptive scroll navigation
+
+Top (0–2px tolerance): full header, logo and dock. Away from the top: one compact floating menu button, with original fullscreen navigation and search shortcut. Downward reading hides dock; upward motion of at least 12px restores it. Passive events, requestAnimationFrame, stable layout offsets and reduced-motion support. The logo never reappears mid-page. Focus returns to the visible menu trigger. Material exit-until-collapsed pattern: https://developer.android.com/develop/ui/compose/components/app-bars ; W3C reflow guidance: https://www.w3.org/WAI/WCAG21/Techniques/css/C34 . All four regional images, links and credits retained. Tests added; actual browser/visual validation pending.

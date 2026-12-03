@@ -70,7 +70,7 @@ function Hero() {
     }
   }, [selected, visited]);
   return (
-    <section className="hub-film-hero rb-ambient" data-testid="home-hero" aria-label="Explore Leonida">
+    <section className="hub-film-hero" data-testid="home-hero" aria-label="Explore Leonida">
       <div className="hub-film-backdrop" aria-hidden="true">
         {visited.map(index => {
           const item = SCENES[index];
@@ -83,7 +83,7 @@ function Hero() {
       </div>
       <div className="hub-film-shade" aria-hidden="true" />
       <div className="hub-film-content">
-        <p className="hub-film-kicker" data-testid="hero-eyebrow">Grand Theft Auto VI <span/> Regional atlas</p>
+        <p className="hub-film-kicker" data-testid="hero-eyebrow">Leonida <span/> Regional atlas</p>
         <div className="hub-film-story" aria-live="polite">
           <h1 data-testid="hero-title"><BlurText key={scene.name} text={scene.name}/></h1>
           <p data-testid="hero-description">{scene.line}</p>
@@ -96,7 +96,7 @@ function Hero() {
         </div>
         <div className="hub-film-caption">
           <a className="hub-film-credit" href="https://www.rockstargames.com/VI/media/screenshots" target="_blank" rel="noreferrer">Screenshots © Rockstar Games</a>
-          <a href="#home-progress" className="hub-film-scroll" aria-label="Scroll to your progress" data-testid="hero-explore-btn"><ChevronDown size={16}/></a>
+          <a href="#field-index-title" className="hub-film-scroll" aria-label="Explore the companion" data-testid="hero-explore-btn"><ChevronDown size={16}/></a>
         </div>
       </div>
     </section>

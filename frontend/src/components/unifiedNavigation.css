@@ -60,3 +60,21 @@ html {scroll-padding-top:calc(var(--chrome-height) + env(safe-area-inset-top,0px
 }
 
 .mobile-dock.unified-dock a:is(:hover,:active,:focus-visible,.active) {color:var(--white-reading)}
+
+/* Scroll chrome: stable layout offsets; fixed visual layers only. */
+.hub-menu-bubble {position:fixed;top:calc(var(--space-3) + env(safe-area-inset-top,0px));right:var(--page-gutter);z-index:var(--z-header);width:var(--chrome-bubble-size);height:var(--chrome-bubble-size);border:1px solid var(--ui-control-border);border-radius:50%;background:var(--indigo);color:var(--white-reading);display:grid;place-items:center;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px) scale(.92)}
+.hub-bubble-lines {display:grid;gap:5px}
+.hub-bubble-lines i {display:block;width:22px;height:2px;background:currentColor;border-radius:1px}
+.hub-menu-bubble:is(:hover,:active) {background:var(--ui-hover)}
+.hub-menu-bubble:focus-visible {outline:var(--ui-focus);outline-offset:3px}
+.page-bg[data-scroll-chrome=compact] .site-header.unified-header {transform:translateY(-110%);opacity:0;visibility:hidden;pointer-events:none}
+.page-bg[data-scroll-chrome=compact] .hub-menu-bubble {transform:none;opacity:1;visibility:visible;pointer-events:auto}
+.page-bg[data-scroll-dock=hidden] .mobile-dock.unified-dock:not(:focus-within) {transform:translateY(calc(100% + env(safe-area-inset-bottom,0px) + 16px));opacity:0;visibility:hidden}
+.page-bg[data-scroll-dock=hidden] .mobile-dock.unified-dock:not(:focus-within)>div {pointer-events:none}
+.menu-top-actions {display:flex;align-items:center;gap:var(--space-2);flex-shrink:0}
+@media(prefers-reduced-motion:no-preference){
+ .page-bg[data-site-motion=on] :is(.site-header.unified-header,.hub-menu-bubble,.mobile-dock.unified-dock) {transition:transform var(--motion-panel) var(--motion-ease),opacity var(--motion-control) var(--motion-ease),visibility var(--motion-panel)}
+}
+@media(prefers-reduced-motion:reduce){
+ .page-bg :is(.site-header.unified-header,.hub-menu-bubble,.mobile-dock.unified-dock){transition:none!important}
+}

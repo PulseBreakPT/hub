@@ -35,13 +35,19 @@ export const PromoBanner = () => (
 );
 
 // One shared header for every route, including individual dossiers.
-export function Header({ onSearch }) {
+export function Header({ onSearch, compact=false }) {
   const [open, setOpen] = useState(false);
   const trigger = useRef(null);
+  const bubble = useRef(null);
   const { spoilers, update } = useStore();
   const loc = useLocation();
   const context = navigationContext(canonicalPath(loc.pathname.replace(/\/$/,'')||'/'), PAGES);
   useEffect(() => setOpen(false), [loc.pathname]);
+  const restoreFocus=()=>{(compact?bubble.current:trigger.current)?.focus({preventScroll:true});};
+  useEffect(()=>{
+   if(!open&&compact&&trigger.current?.closest("header")?.contains(document.activeElement))bubble.current?.focus({preventScroll:true});
+   if(!open&&!compact&&document.activeElement===bubble.current)trigger.current?.focus({preventScroll:true});
+  },[compact,open]);
   return (
     <>
       <header className="site-header unified-header" data-testid="site-header">
@@ -61,7 +67,8 @@ export function Header({ onSearch }) {
           </div>
         </div>
       </header>
-      <FullMenu open={open} onClose={() => setOpen(false)} trigger={trigger} />
+      <button ref={bubble} type="button" className="hub-menu-bubble" aria-label="Open navigation menu" aria-expanded={open} aria-controls="site-menu" data-testid="menu-bubble" onClick={()=>setOpen(true)}><span className="hub-bubble-lines" aria-hidden="true"><i/><i/></span></button>
+      <FullMenu open={open} onClose={() => setOpen(false)} restoreFocus={restoreFocus} onSearch={()=>{setOpen(false);onSearch();}} />
     </>
   );
 }
@@ -70,7 +77,7 @@ const formatCount = new Intl.NumberFormat("en-US");
 const hubPaths={Explore:'/explore',Story:'/story',Garage:'/garage',Style:'/style',Progress:'/progress',Guides:'/guides',News:'/news',Media:'/media',You:'/workspace'};
 const menuLabel = n => n.to==='/map'?'Open the map':n.to==='/map/3d'?'3D map':n.label;
 
-function FullMenu({ open, onClose, trigger }) {
+function FullMenu({ open, onClose, restoreFocus, onSearch }) {
   const { pathname } = useLocation();
   const st = useStore();
   const { motion: mo, setMotion, spoilers, update, platform } = st;
@@ -97,14 +104,14 @@ function FullMenu({ open, onClose, trigger }) {
     <Dialog open={open} onOpenChange={value=>{if(!value)onClose();}}>
       <DialogPortal>
         <DialogPrimitive.Overlay className="menu-backdrop" data-testid="menu-backdrop" />
-        <DialogPrimitive.Content id="site-menu" className="full-menu hub-fullscreen-menu" data-rb-motion={mo} aria-describedby={undefined} onCloseAutoFocus={e=>{e.preventDefault();trigger.current?.focus();}} data-testid="full-menu">
+        <DialogPrimitive.Content id="site-menu" className="full-menu hub-fullscreen-menu" data-rb-motion={mo} aria-describedby={undefined} onCloseAutoFocus={e=>{e.preventDefault();restoreFocus();}} data-testid="full-menu">
           <DialogTitle className="sr-only">Leonida Companion navigation</DialogTitle>
           <div className="menu-shell">
             <div className="menu-top">
               <div className="menu-identity">
                 {sub?<><button ref={heading} onClick={()=>setSub(null)} className="menu-back" data-testid="menu-back-btn"><ArrowLeft size={20}/>Back</button><span className="menu-divider"/><span className="menu-context">{sub.label}</span></>:<><Link to="/" onClick={onClose} className="menu-brand" aria-label="Leonida home"><span className="brand-monogram" aria-hidden="true">VI</span></Link><span className="menu-divider"/><span className="menu-context">Leonida Companion</span></>}
               </div>
-              <button onClick={onClose} className="menu-close" aria-label="Close menu" data-testid="menu-close-btn"><X size={25} strokeWidth={2}/></button>
+              <div className="menu-top-actions"><button type="button" className="menu-close menu-search-shortcut" aria-label="Search" data-testid="menu-search-shortcut" onClick={onSearch}><Search size={22}/></button><button onClick={onClose} className="menu-close" aria-label="Close menu" data-testid="menu-close-btn"><X size={25} strokeWidth={2}/></button></div>
             </div>
             <div className="menu-directory"><div className="menu-scroll" ref={scroll}>
               <nav aria-label={sub?sub.label+' sections':'All sections'}>
