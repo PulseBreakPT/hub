@@ -10,7 +10,8 @@ import { StoreProvider, useStore } from "./lib/store";
 import { Header, Footer, MobileTabBar } from "./components/Chrome";
 import { SearchOverlay } from "./components/SearchOverlay";
 import Home from "./pages/Home";
-import { canonicalPath } from "./lib/site";
+import { canonicalPath, PAGE_BY_PATH, PAGES } from "./lib/site";
+import { hudTone } from "./lib/hudPalette.mjs";
 import { recordVisit } from "./lib/recentVisits";
 import RoutePage from './pages/RoutePage';
 import { Toaster } from './components/ui/sonner';
@@ -23,8 +24,10 @@ function AnimatedRoutes() {
     recordVisit(canonicalPath(loc.pathname.replace(/\/$/,'')||'/'));
     if (!window.location.hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [loc.pathname]);
+  const path = canonicalPath(loc.pathname.replace(/\/$/,'')||'/');
+  const page = PAGE_BY_PATH[path] || PAGES.filter(p=>path.startsWith(p.path+'/')).sort((a,b)=>b.path.length-a.path.length)[0];
   return (
-    <main key={loc.pathname} className={`hub-page-frame ${loc.pathname==="/" ? "hub-page-home" : ""}`} data-testid="hub-page-frame">
+    <main data-hud-tone={hudTone(path,page?.group)} key={loc.pathname} className={`hub-page-frame ${loc.pathname==="/" ? "hub-page-home" : ""}`} data-testid="hub-page-frame">
       <Routes location={loc}>
         <Route path="/" element={<Home />} />
         <Route path="*" element={<RoutePage />} />

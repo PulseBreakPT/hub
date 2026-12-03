@@ -45,7 +45,7 @@ function CardAttributes({e, gear, spoilers}) {
    const max=scale?Number(scale[1]):0;
    const meter=max>0&&typeof value==='number'&&value>=0&&value<=max;
    const name=meter?label.replace(/\s*(?:rating\s*)?\/\s*(10|100)\s*$/i,'').trim():label;
-   return <div className={`card-attribute ${meter?'card-attribute-rating':''}`} key={label}>
+   return <div className={`card-attribute ${meter?'card-attribute-rating':''}`} data-hud-metric={name.toLowerCase().replace(/\s+/g,"-")} key={label}>
     <dt>{name}</dt><dd>{display}{meter?` / ${max}`:''}</dd>
     {meter&&<span className="card-attribute-track" aria-hidden="true"><i style={{width:`${value/max*100}%`}}/></span>}
    </div>;

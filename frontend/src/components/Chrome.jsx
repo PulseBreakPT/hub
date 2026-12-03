@@ -9,6 +9,7 @@ import { useApi } from "../lib/api";
 import { buildMenuCounts } from "../lib/menuCounts.mjs";
 import cheats from "../data/cheats.json";
 import "./fullscreenMenu.css";
+import { hudTone } from '../lib/hudPalette.mjs';
 import { PAGES, SIDEBAR_NAV, pathId, PAGE_BY_PATH, canonicalPath } from '../lib/site';
 
 export const Logo = () => (
@@ -123,7 +124,7 @@ function FullMenu({ open, onClose, trigger }) {
                     const active=isActive(n);
                     const count=n.children?groupCounts.get(n.label):pageCounts.get(n.to);
                     return <motion.li key={n.to||n.label} initial={mo==='off'?false:{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:mo==='off'?0:0.18,delay:mo==='off'?0:Math.min(i,8)*0.018}}>
-                      {n.children?<button onClick={()=>setSub(n)} className={'menu-link '+(active?'active':'')} data-testid={'menu-group-'+n.label.toLowerCase()}>{labelCount(n,count)}<ChevronRight className="menu-chevron" size={23}/></button>:<Link to={n.to} onClick={onClose} className={'menu-link '+(active?'active':'')} aria-current={current===n.to?'page':undefined} data-testid={'menu-link-'+(n.to==='/'?'home':n.to.slice(1))}>{labelCount(n,count)}</Link>}
+                      {n.children?<button data-hud-tone={hudTone(n.to||"/"+n.label.toLowerCase(),n.label)} onClick={()=>setSub(n)} className={'menu-link '+(active?'active':'')} data-testid={'menu-group-'+n.label.toLowerCase()}>{labelCount(n,count)}<ChevronRight className="menu-chevron" size={23}/></button>:<Link data-hud-tone={hudTone(n.to,PAGE_BY_PATH[n.to]?.group)} to={n.to} onClick={onClose} className={'menu-link '+(active?'active':'')} aria-current={current===n.to?'page':undefined} data-testid={'menu-link-'+(n.to==='/'?'home':n.to.slice(1))}>{labelCount(n,count)}</Link>}
                     </motion.li>;
                   })}
                 </ul>
