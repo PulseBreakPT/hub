@@ -3,6 +3,10 @@ name: CI & GitHub Pages
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
+      - 'LICENSE'
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -17,7 +21,7 @@ permissions:
 
 concurrency:
   group: hub-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   changes:
@@ -64,36 +68,69 @@ jobs:
           python-version: '3.12'
       - name: Restore generated vehicle catalogue and artwork
         id: vehicle-cache
-        uses: actions/cache@v4
+        if: inputs.refresh_sources != true
+        uses: actions/cache/restore@v4
         with:
           path: |
             backend/data/gtatown_vehicles_generated.json
             frontend/public/vehicle-cards
-          key: vehicle-source-v1-${{ hashFiles('scripts/sync_vehicle_data.py', 'backend/data/gtatown_vehicles.json') }}-${{ inputs.refresh_sources && github.run_id || 'stable' }}
+          key: vehicle-source-v2-${{ hashFiles('scripts/sync_vehicle_data.py', 'backend/data/gtatown_vehicles.json') }}-${{ github.run_id }}
+          restore-keys: |
+            vehicle-source-v2-${{ hashFiles('scripts/sync_vehicle_data.py', 'backend/data/gtatown_vehicles.json') }}-
       - name: Import licensed vehicle data and artwork
-        if: steps.vehicle-cache.outputs.cache-hit != 'true'
+        if: inputs.refresh_sources == true || steps.vehicle-cache.outputs.cache-matched-key == ''
         run: python scripts/sync_vehicle_data.py
+      - name: Save refreshed vehicle source
+        if: (inputs.refresh_sources == true || steps.vehicle-cache.outputs.cache-matched-key == '')
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            backend/data/gtatown_vehicles_generated.json
+            frontend/public/vehicle-cards
+          key: vehicle-source-v2-${{ hashFiles('scripts/sync_vehicle_data.py', 'backend/data/gtatown_vehicles.json') }}-${{ github.run_id }}
       - name: Restore vehicle photo index
         id: photo-cache
-        uses: actions/cache@v4
+        if: inputs.refresh_sources != true
+        uses: actions/cache/restore@v4
         with:
-          path: backend/data/vehicle_photos_generated.json
-          key: vehicle-photos-v1-${{ hashFiles('scripts/sync_vehicle_photos.py', 'backend/data/gtatown_vehicles.json', 'backend/data/gtatown_vehicles_generated.json') }}-${{ inputs.refresh_sources && github.run_id || 'stable' }}
+          path: |
+            backend/data/vehicle_photos_generated.json
+          key: vehicle-photos-v2-${{ hashFiles('scripts/sync_vehicle_photos.py', 'backend/data/gtatown_vehicles.json', 'backend/data/gtatown_vehicles_generated.json') }}-${{ github.run_id }}
+          restore-keys: |
+            vehicle-photos-v2-${{ hashFiles('scripts/sync_vehicle_photos.py', 'backend/data/gtatown_vehicles.json', 'backend/data/gtatown_vehicles_generated.json') }}-
       - name: Match public vehicle photo references
-        if: steps.photo-cache.outputs.cache-hit != 'true'
+        if: inputs.refresh_sources == true || steps.photo-cache.outputs.cache-matched-key == ''
         run: python scripts/sync_vehicle_photos.py
+      - name: Save refreshed photo source
+        if: (inputs.refresh_sources == true || steps.photo-cache.outputs.cache-matched-key == '')
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            backend/data/vehicle_photos_generated.json
+          key: vehicle-photos-v2-${{ hashFiles('scripts/sync_vehicle_photos.py', 'backend/data/gtatown_vehicles.json', 'backend/data/gtatown_vehicles_generated.json') }}-${{ github.run_id }}
       - name: Restore character source index
         id: character-cache
-        uses: actions/cache@v4
+        if: inputs.refresh_sources != true
+        uses: actions/cache/restore@v4
         with:
-          path: backend/data/gtatown_characters_generated.json
-          key: character-source-v1-${{ hashFiles('scripts/sync_characters.py', 'backend/data/gtatown_characters.json') }}-${{ inputs.refresh_sources && github.run_id || 'stable' }}
+          path: |
+            backend/data/gtatown_characters_generated.json
+          key: character-source-v2-${{ hashFiles('scripts/sync_characters.py', 'backend/data/gtatown_characters.json') }}-${{ github.run_id }}
+          restore-keys: |
+            character-source-v2-${{ hashFiles('scripts/sync_characters.py', 'backend/data/gtatown_characters.json') }}-
       - name: Discover character dossiers and portraits
-        if: steps.character-cache.outputs.cache-hit != 'true'
+        if: inputs.refresh_sources == true || steps.character-cache.outputs.cache-matched-key == ''
         run: |
           python -m pip install beautifulsoup4
           python scripts/test_character_import.py
           python scripts/sync_characters.py
+      - name: Save refreshed character source
+        if: (inputs.refresh_sources == true || steps.character-cache.outputs.cache-matched-key == '')
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            backend/data/gtatown_characters_generated.json
+          key: character-source-v2-${{ hashFiles('scripts/sync_characters.py', 'backend/data/gtatown_characters.json') }}-${{ github.run_id }}
       - name: Restore validated static catalogue
         id: catalogue-cache
         uses: actions/cache@v4
@@ -108,27 +145,30 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Restore frontend dependencies
-        id: modules
+      - name: Restore Yarn download cache
         uses: actions/cache@v4
         with:
-          path: |
-            frontend/node_modules
-            ~/.cache/yarn
-          key: node-modules-v1-${{ runner.os }}-${{ runner.arch }}-22-${{ hashFiles('frontend/yarn.lock', 'frontend/package.json') }}
+          path: ~/.cache/yarn
+          key: yarn-v2-${{ runner.os }}-${{ runner.arch }}-22-${{ hashFiles('frontend/yarn.lock', 'frontend/package.json') }}
+          restore-keys: |
+            yarn-v2-${{ runner.os }}-${{ runner.arch }}-22-
       - name: Install dependencies
-        if: steps.modules.outputs.cache-hit != 'true'
         working-directory: frontend
         run: |
+          export YARN_CACHE_FOLDER="$HOME/.cache/yarn"
           corepack enable
-          yarn install --frozen-lockfile --non-interactive
+          if [ -f yarn.lock ]; then
+            yarn install --frozen-lockfile --non-interactive --prefer-offline
+          else
+            yarn install --non-interactive --prefer-offline
+          fi
       - name: Restore compiler cache
         uses: actions/cache@v4
         with:
           path: frontend/node_modules/.cache
-          key: webpack-v1-${{ runner.os }}-${{ hashFiles('frontend/yarn.lock', 'frontend/craco.config.js') }}-${{ github.sha }}
+          key: webpack-v1-${{ runner.os }}-${{ hashFiles('frontend/yarn.lock', 'frontend/package.json', 'frontend/craco.config.js') }}-${{ github.sha }}
           restore-keys: |
-            webpack-v1-${{ runner.os }}-${{ hashFiles('frontend/yarn.lock', 'frontend/craco.config.js') }}-
+            webpack-v1-${{ runner.os }}-${{ hashFiles('frontend/yarn.lock', 'frontend/package.json', 'frontend/craco.config.js') }}-
       - name: Run only affected frontend contracts
         working-directory: frontend
         run: |
@@ -148,7 +188,7 @@ jobs:
           GENERATE_SOURCEMAP: 'false'
         run: |
           corepack enable
-          yarn exec craco build
+          yarn run craco build
           node scripts/prepare-guide.cjs
       - name: Prepare SPA fallback and verify output
         run: |
@@ -159,6 +199,12 @@ jobs:
           test -s frontend/build/index.html
           test -s frontend/build/404.html
           grep -q '/${{ github.event.repository.name }}/static/' frontend/build/index.html
+      - name: Restore Chromium binaries
+        if: needs.changes.outputs.vehicle_browser == 'true' || needs.changes.outputs.weapon_browser == 'true' || needs.changes.outputs.palette_browser == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-v1-${{ runner.os }}-${{ runner.arch }}-1.51.0
       - name: Smoke-test affected routes in Chromium
         if: needs.changes.outputs.vehicle_browser == 'true' || needs.changes.outputs.weapon_browser == 'true' || needs.changes.outputs.palette_browser == 'true'
         env:
@@ -167,7 +213,8 @@ jobs:
           TEST_PALETTE: ${{ needs.changes.outputs.palette_browser }}
         run: |
           python -m pip install playwright==1.51.0
-          python -m playwright install --with-deps chromium
+          python -m playwright install chromium
+          python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); b=p.chromium.launch(); b.close(); p.stop()' || python -m playwright install-deps chromium
           python scripts/test_dossier_browser.py
       - name: Upload dossier test screenshots
         if: failure() || github.event_name == 'workflow_dispatch'
