@@ -112,7 +112,7 @@ function FullMenu({ open, onClose, trigger }) {
             <div className="menu-scroll" ref={scroll}>
               <nav aria-label={sub?sub.label+' sections':'All sections'}>
                 <ul className="menu-links" key={sub?.label||'root'}>
-                  {hub&&<li><Link to={hub} onClick={onClose} className="menu-link menu-overview" data-testid={'menu-link-'+hub.slice(1)}>{sub.label==='Explore'?'Explore all':sub.label+' overview'}</Link></li>}
+                  {hub&&<li><Link to={hub} onClick={onClose} className="menu-link menu-overview" data-testid={'menu-link-'+hub.slice(1)}>{labelCount({to:hub,label:sub.label==='Explore'?'Explore all':sub.label+' overview'},pageCounts.get(hub))}</Link></li>}
                   {items.map((n,i)=>{
                     const active=isActive(n);
                     const count=n.children?groupCounts.get(n.label):pageCounts.get(n.to);
@@ -127,7 +127,7 @@ function FullMenu({ open, onClose, trigger }) {
             <div className="menu-bottom">
               <Link to="/progress" onClick={onClose} className="menu-profile" data-testid="menu-profile">
                 <span className="menu-avatar"><UserRound size={23}/></span>
-                <span className="menu-profile-copy"><strong>You</strong><small>Your save on this device · {platform==='xbox'?'Xbox':platform==='pc'?'PC':'PS5'}</small></span>
+                <span className="menu-profile-copy"><strong>You</strong><small>Local save · {platform==='xbox'?'Xbox':platform==='pc'?'PC':'PS5'}</small></span>
                 <strong className="menu-percent" aria-label="Personal companion progress">{progress===null?'—':progress+'%'}</strong>
               </Link>
               <div className="menu-settings">
