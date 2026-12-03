@@ -49,3 +49,18 @@ assert.ok(rbMotion.includes('prefers-reduced-motion:reduce'));
 assert.ok(read('../src/pages/Home.jsx').includes('<DecryptedText'));
 assert.ok(read('../src/components/Chrome.jsx').includes('rb-staggered-menu'));
 assert.ok(read('../src/components/premium/surfaceMotion.js').includes('cancelAnimationFrame'));
+
+import { homeFeeds } from '../src/lib/homeFeed.mjs';
+const home=read('../src/pages/Home.jsx');
+for(const section of ['home-main-menu','home-jump','home-updates','home-recent','featured-progress-card'])assert.ok(home.includes(section),section+' missing');
+for(const removed of ['home-regions','home-vehicles','home-characters','home-trophies','home-synopsis','Explore the catalogue'])assert.ok(!home.includes(removed),'Duplicate homepage section '+removed);
+const mainLinks=home.slice(home.indexOf('const MAIN_LINKS'),home.indexOf('const QUICK_LINKS'));
+const quickLinks=home.slice(home.indexOf('const QUICK_LINKS'),home.indexOf('function FieldIndex'));
+assert.equal([...mainLinks.matchAll(/to:'\//g)].length,7);
+assert.equal([...quickLinks.matchAll(/to:'\//g)].length,4);
+const feedFixture=homeFeeds([{slug:'real',title:'New record',category:'personagens',added_at:'2026-12-01'},{slug:'checked',title:'Old reviewed',category:'personagens',checked_at:'2026-12-03'},{slug:'spoiler',title:'Hidden',category:'personagens',spoiler:true,added_at:'2026-12-03'},{slug:'n',title:'News',category:'noticias',date:'2026-12-02'}]);
+assert.deepEqual(feedFixture.recent.map(x=>x.entry.slug),['real']);
+assert.equal(feedFixture.recentTitle,'Recently added');
+assert.deepEqual(feedFixture.news.map(x=>x.entry.slug),['n']);
+assert.equal(homeFeeds([{slug:'r',title:'Reviewed',checked_at:'2026-12-03'}]).recentTitle,'Recently reviewed');
+console.log('Compact homepage: seven menu entries, four cards and truthful dated feeds verified.');
