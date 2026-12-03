@@ -62,6 +62,7 @@ ESTIMATES = {
     "Carter Mining Boathouse": (18000, 37000, "High"),
 }
 SECURITY = {
+    "Manatee Motel": "High", "Stash House": "Medium", "M7 Compound": "High", "Weed Grow": "High",
     "Watson Bay Safehouse": "High", "Hog Stars Garage": "High",
     "Farm Fix Meth Lab": "High", "Biker Hideout": "High",
     "La Perle Trap House": "High", "Parlor Apartments": "High",
@@ -104,6 +105,124 @@ DESCRIPTIONS = {
     "Ocean Beach Lab": "A drug laboratory in Ocean Beach.",
     "Slator Towing Inc": "A towing business in Salton.",
     "Walker Farm": "An isolated agricultural property near Frogswater.",
+}
+CARD_SOURCE = "https://allthings.how/gta-6-gangs-list/"
+GANG_CARDS = {
+    "kingfishers": [
+        "01-gangs-card-kingfishers.webp",
+        "Gold crocodilian head"
+    ],
+    "kolts-associates": [
+        "02-gangs-card-kolt-and-associates.webp",
+        "Gold circular monogram"
+    ],
+    "m7": [
+        "03-gangs-card-m7.webp",
+        "Gold M7 lettering"
+    ],
+    "la-polilla-negra": [
+        "04-gangs-card-la-polilla-negra.webp",
+        "Gold moth"
+    ],
+    "final-chapter": [
+        "05-gangs-card-final-chapter.webp",
+        "Gold hooded skull"
+    ],
+    "san4san": [
+        "06-gangs-card-san4san.webp",
+        "Gold serpentine S"
+    ],
+    "ptt-youngins": [
+        "07-gangs-card-ptt-youngins.webp",
+        "Gold hand sign above PTT"
+    ],
+    "guardia-brothers": [
+        "08-gangs-card-guardia-brothers.webp",
+        "Gold rooster"
+    ],
+    "outros-criminosos": [
+        "09-gangs-card-criminals.webp",
+        "Gold masked face"
+    ]
+}
+CONTACTS = {
+    "June Warehouse": [
+        "Vicki",
+        "A Kolt drug-selling site is mentioned; specific warehouse identity is not fully established."
+    ],
+    "Palmer Fishing Warehouse": [
+        "Andrea",
+        "A cartel warehouse is mentioned; likely this site."
+    ],
+    "Kamar Devon Community Center": [
+        "Boobie Ike",
+        "The community center is identified in the tip."
+    ],
+    "Saber Shipping Yard": [
+        "Karim",
+        "A Guardia boatyard is identified in the tip."
+    ],
+    "Casa Guardia": [
+        "Raul Bautista",
+        "A Guardia building storing robbery proceeds is mentioned; likely this site."
+    ]
+}
+EXTRA_DESCRIPTIONS = {
+    "Palmer Fishing Warehouse": "A storage point for cartel cocaine.",
+    "Southside Trap House": "A lockup for stolen property.",
+    "Illegal Sneaker Trade": "A retail back room used for stolen footwear.",
+    "Illegal Goods Store": "An Ultimate Edition site linked to PTT Youngin$.",
+    "Vespucci Mansion": "An early Leonida outpost of an unnamed Dominican cartel.",
+    "Backroom Weed Front": "A Port Gellhorn salon concealing a drug business.",
+    "Chatfield Storage & Logistics": "A dock linked to the export of stolen luxury vehicles.",
+    "Mill Station Radar Base": "A disused structure concealing a Bull Gator testosterone lab.",
+    "Carter Mining Boathouse": "An old boathouse associated with cocaine smuggling."
+}
+CARD_ESTIMATES = {
+    "Fishing Shacks": [
+        2400,
+        7200
+    ],
+    "Sunrise RV Park": [
+        10700,
+        17900
+    ],
+    "Kingpin Bowling": [
+        8100,
+        15500
+    ],
+    "La Cascara Motel": [
+        18600,
+        36100
+    ],
+    "Brooks Boatworks": [
+        15300,
+        21500
+    ],
+    "Biker Hideout": [
+        6100,
+        9300
+    ],
+    "JanJak's Garage": [
+        7300,
+        12800
+    ],
+    "Saber Shipping Facility": [
+        14100,
+        23900
+    ],
+    "Exotic Animals Front": [
+        2500,
+        3500
+    ],
+    "Slator Towing Inc": [
+        3000,
+        4000
+    ],
+    "Chatfield Storage & Logistics": [
+        9000,
+        10000
+    ]
 }
 MAP_PINS = {
     "Casa Guardia": "https://www.gtasixmap.com/?marker=ign-1091978",
@@ -199,14 +318,14 @@ def enrich_gangs(entries, record):
         if e["category"] != "gangues":
             continue
         if "gang_standard_operations" in e:
-            e["sources"] = list(dict.fromkeys(e["sources"] + [OP_SOURCE, MAP_SOURCE, VALUE_SOURCE]))
+            e["sources"] = list(dict.fromkeys(e["sources"] + [OP_SOURCE, MAP_SOURCE, VALUE_SOURCE, CARD_SOURCE, "https://gta6gps.com/map/game/gang-operations"]))
             intel = {}
             for row in e.get("gang_loot", []):
                 site = row[0]
                 bonus = len(row) > 4 and row[4] is True
                 item = {"type": "Front" if site in FRONTS else "Compound",
                         "edition": "Ultimate Edition" if bonus else "Standard",
-                        "description": DESCRIPTIONS.get(site),
+                        "description": DESCRIPTIONS.get(site) or EXTRA_DESCRIPTIONS.get(site),
                         "map_url": MAP_PINS.get(site),
                         "map_directory": MAP_SOURCE,
                         "map_accuracy": "External community marker; approximate, not official coordinates",
@@ -215,9 +334,23 @@ def enrich_gangs(entries, record):
                 if site in ESTIMATES:
                     low, high, security = ESTIMATES[site]
                     item.update(take_min=low, take_max=high, security=security)
+                if site in CARD_ESTIMATES:
+                    low, high = CARD_ESTIMATES[site]
+                    if "take_min" not in item:
+                        item.update(take_min=low, take_max=high, take_source=CARD_SOURCE)
+                    else:
+                        item["alternate_take"] = [low, high]
+                if site in CONTACTS:
+                    item["contact"] = CONTACTS[site]
+                if site == "Sunrise RV Park":
+                    item["source_coordinates"] = [-3477, -4494]
                 intel[site] = item
             e["gang_operation_intel"] = intel
-            e["gang_emblem_status"] = "No independently matched emblem image in this catalogue."
+            if e["slug"] in GANG_CARDS:
+                filename, symbol = GANG_CARDS[e["slug"]]
+                e["gang_card_reference"] = {"url": "https://static.allthings.how/wp-content/uploads/2026/11/" + filename,
+                                            "source": CARD_SOURCE, "credit": "Rockstar Games screenshot via All Things How", "emblem": symbol}
+                e["facts"].append(["In-game emblem", symbol])
             if e["slug"] == "kingfishers":
                 e["gang_unavailable_operations"] = [{
                     "name": "Kingfishers Stilt House", "type": "Compound",
@@ -239,11 +372,11 @@ def enrich_gangs(entries, record):
         ["Contact reference", "Dunk may provide a separate pill-related robbery tip; not every operation has a documented contact."],
         ["Safe codes", "Reported combinations may differ; verify local clues in game."],
         ["Economic simulation", "On 3 December 2026 TechRadar published Steven Messinger's description of Rockstar's mapped narcotics distribution system. This does not establish a player-controlled empire."],
-        ["Statistics", "Discovery and completion are tracked in the game. The companion tracks personal clears and partner clears locally; it does not read console statistics."],
+        ["Statistics", "The in-game menu shows operations discovered, operations cleared, value of goods stolen, encounters and members killed. The companion records personal progress locally, not console statistics."],
         ["Map evidence", "External community map links are not precise coordinates on the companion's illustrative atlas."],
     ]
     guide["sources"] = list(dict.fromkeys(guide["sources"] + [
-        OP_SOURCE, MECHANICS_SOURCE, NETWORK_SOURCE, "https://gta6.house/library/activities/gang-operations",
+        OP_SOURCE, MECHANICS_SOURCE, NETWORK_SOURCE, CARD_SOURCE, "https://gta6.house/library/activities/gang-operations",
         "https://gta.guide/gta-6/guides/all-gang-hideouts",
         "https://steamcommunity.com/sharedfiles/filedetails/?id=3846551457"]))
     standard = [item for e in entries for item in e.get("gang_operation_intel", {}).values() if item["edition"] == "Standard"]
