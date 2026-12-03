@@ -40,17 +40,58 @@ export function SpoilerGate({ children, label='Story details are hidden.' }) {
 }
 export const SafeTitle = ({ e }) => { const {spoilers}=useStore(); return e.spoiler&&!spoilers ? (e.chapter ? `Chapter ${e.chapter} · Hidden story entry` : 'Hidden story entry') : e.title; };
 
-export function EntryCard({ e, list = false, checkable = false, compact = false, textOnly = false }) {
+// Show documented attributes without requiring a dossier visit.
+const attributeText = value => {
+ if(typeof value==='string')return value.trim();
+ if(typeof value==='number'&&Number.isFinite(value))return String(value);
+ if(typeof value==='boolean')return value?'Yes':'No';
+ if(Array.isArray(value))return value.map(attributeText).filter(Boolean).join(' · ');
+ return '';
+};
+function CardAttributes({e, gear, spoilers}) {
+ const rows=new Map();
+ const add=(label,value)=>{
+  const name=String(label??'').trim(), display=attributeText(value);
+  if(!name||!display||/^(unknown|not documented|not available|n\/a|—|-)$/i.test(display))return;
+  if(!spoilers&&/spoiler|first mission|last mission|relationships|story outcome/i.test(name))return;
+  const key=name.toLowerCase().replace(/[^a-z0-9]/g,'');
+  if(!rows.has(key))rows.set(key,{label:name,display,value});
+ };
+ for(const [label,value] of Object.entries(e.stats||{}))add(label,value);
+ if(gear){
+  add(e.kind==='vehicles'?'Manufacturer':'Brand',e.manufacturer);
+  add(e.kind==='vehicles'?'Class':'Type',e.sub_group);
+  for(const pair of e.facts||[])if(Array.isArray(pair)&&pair.length>=2)add(pair[0],pair[1]);
+ }
+ if(!rows.size)return null;
+ return <dl className="card-attributes" aria-label="Documented attributes" data-testid={`card-attributes-${e.slug}`}>
+  {[...rows.values()].map(({label,display,value})=>{
+   const scale=label.match(/(?:rating\s*)?\/\s*(10|100)\s*$/i);
+   const max=scale?Number(scale[1]):0;
+   const meter=max>0&&typeof value==='number'&&value>=0&&value<=max;
+   const name=meter?label.replace(/\s*(?:rating\s*)?\/\s*(10|100)\s*$/i,'').trim():label;
+   return <div className={`card-attribute ${meter?'card-attribute-rating':''}`} key={label}>
+    <dt>{name}</dt><dd>{display}{meter?` / ${max}`:''}</dd>
+    {meter&&<span className="card-attribute-track" aria-hidden="true"><i style={{width:`${value/max*100}%`}}/></span>}
+   </div>;
+  })}
+ </dl>;
+}
+
+export function EntryCard({ e, list = false, checkable = false, compact = false, textOnly = false, showAttributes = false }) {
  const st=useStore();
  const hidden=e.spoiler&&!st.spoilers;
  const vehicle=e.kind==='vehicles';
  const character=e.category==='personagens';
+ const gear=vehicle||e.kind==='weapons';
+ const attributes=showAttributes&&!hidden;
  return <article className={`directory-card ${compact?'sss-card':''} ${textOnly?'sss-text-row':''} ${list?'is-list':''} ${vehicle?'vehicle-directory-card':character?'character-directory-card':''}`} data-testid={`entry-card-${e.slug}`}>
   {!textOnly&&<Link to={entryPath(e)} className="directory-card-image" data-testid={`entry-image-${e.slug}`}>{vehicle?<VehiclePhoto e={e} hidden={hidden}/>:character?<CharacterPhoto e={e} hidden={hidden}/>:hidden?<div className="sss-hidden-art" aria-label="Spoiler-protected image"><Eye size={26}/></div>:<img {...stillProps(recordStill(e),"(max-width: 700px) 52vw, 34vw")} alt="" loading="lazy"/>}<span className="round-arrow"><ArrowUpRight size={19}/></span></Link>}
   <div className="directory-card-copy">
    <div className="entry-topline"><span>{hidden?'Spoiler-protected':e.subtitle || LABELS[e.category]}{!hidden&&vehicle&&e.manufacturer?` · ${e.manufacturer}`:""}</span><FavButton slug={e.slug} size={15}/></div>
    <Link to={entryPath(e)} className="entry-title" data-testid={`entry-link-${e.slug}`}><SafeTitle e={e}/></Link>
-   {compact&&!hidden&&vehicle?<p className="sss-card-meta">{[e.sub_group, factValue(e,'Purchase price')||factValue(e,'Price')].filter(Boolean).join(' · ')}</p>:vehicle&&!hidden?<><VehicleStats e={e} compact/>{e.vehicle_source&&<a className="vehicle-data-link" href={e.vehicle_source} target="_blank" rel="noreferrer">Data: GTA Town</a>}</>:(!compact||list)&&<p data-testid={`entry-summary-${e.slug}`} >{hidden?'Spoiler-protected research entry. Open to choose whether to reveal the details.':e.summary}</p>}
+   {attributes&&gear?<><CardAttributes e={e} gear spoilers={st.spoilers}/>{e.vehicle_source&&<a className="vehicle-data-link" href={e.vehicle_source} target="_blank" rel="noreferrer">Data: GTA Town</a>}</>:compact&&!hidden&&vehicle?<p className="sss-card-meta">{[e.sub_group, factValue(e,'Purchase price')||factValue(e,'Price')].filter(Boolean).join(' · ')}</p>:vehicle&&!hidden?<><VehicleStats e={e} compact/>{e.vehicle_source&&<a className="vehicle-data-link" href={e.vehicle_source} target="_blank" rel="noreferrer">Data: GTA Town</a>}</>:(!compact||list)&&<p data-testid={`entry-summary-${e.slug}`} >{hidden?'Spoiler-protected research entry. Open to choose whether to reveal the details.':e.summary}</p>}
+   {attributes&&!gear&&<CardAttributes e={e} gear={false} spoilers={st.spoilers}/>}
    <div className="entry-bottom"><VerifiedTag v={e.verified} testid={`entry-status-${e.slug}`}/>{checkable&&<button className={`check-pill ${st.checks[e.slug]?'checked':''}`} aria-pressed={!!st.checks[e.slug]} onClick={()=>st.toggleCheck(e.slug)} data-testid={`entry-check-${e.slug}`}><Check size={14}/>{st.checks[e.slug]?'Done':'Mark done'}</button>}</div>
    {e.total>0&&<div className="entry-counter"><Counter slug={e.slug} total={e.total} required={e.required}/></div>}
   </div>
