@@ -183,7 +183,7 @@ DATA = json.loads(r'''{
         ],
         [
           "Biker Hideout",
-          "",
+          "Ride Free H&L .38",
           "Monarch Avarus"
         ],
         [
@@ -275,7 +275,7 @@ DATA = json.loads(r'''{
         ],
         [
           "Illegal Goods Store",
-          "",
+          "Eris Fresh DSG",
           "Tropical Manchez",
           "",
           true
@@ -308,7 +308,7 @@ DATA = json.loads(r'''{
       "loot": [
         [
           "Saber Shipping Yard",
-          "",
+          "The Guardian ES18",
           "Cherry Bomb Chino"
         ],
         [
@@ -341,7 +341,7 @@ DATA = json.loads(r'''{
       "loot": [
         [
           "Industrial Weed Grow",
-          "",
+          "Chronic Vatra",
           "Cultivator Sandking"
         ],
         [
@@ -351,19 +351,29 @@ DATA = json.loads(r'''{
         ],
         [
           "Leonida Carrier Warehouse",
-          "",
+          "GRX 556",
           "Gunrunner Kamacho",
           "Crowex Octane Midas (reported)"
         ],
         [
           "Chatfield Storage & Logistics",
-          "",
+          "Quarter Mile ES9",
           "Purple Drank Emerus"
         ],
         [
           "Vespucci Mansion",
-          "",
+          "Kingpin Heathen",
           "Royal Ruby Emerus"
+        ],
+        [
+          "Mill Station Radar Base",
+          "Hostile Super400",
+          ""
+        ],
+        [
+          "Ocean Beach Lab",
+          "Zodiac Nipper .38",
+          ""
         ]
       ]
     }
@@ -905,6 +915,169 @@ DATA = json.loads(r'''{
 }''')
 REVIEWED = "2026-12-03"
 BASE_SOURCES = ["https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations","https://www.gtabase.com/gta-6/gangs/","https://mapheist.com/en/analysis/gta-6-gangs/","https://gta6.university/db/gangs/","https://thegameswiki.com/gta6/wiki/gangs-and-factions","https://www.gtavl.com/news/gta-6-illegal-operations/","https://wiki-gta6.com/guides/where-are-the-unique-weapons-cars-and-watches-in-gta-6-gang-hideouts-22"]
+OPERATION_DETAILS = {
+  "Fishing Shacks": [
+    "Wetman Bay",
+    "No code listed"
+  ],
+  "Sunrise RV Park": [
+    "Gullet Marsh",
+    "6769 (warehouse safe)"
+  ],
+  "Manatee Motel": [
+    "Grassrivers",
+    "On-site clue"
+  ],
+  "Kingpin Bowling": [
+    "Port Gellhorn",
+    "0300"
+  ],
+  "June Warehouse": [
+    "Port Gellhorn",
+    "On-site clue"
+  ],
+  "La Cascara Motel": [
+    "Port Gellhorn",
+    "6969"
+  ],
+  "Brooks Boatworks": [
+    "Port Gellhorn",
+    "6823 (main warehouse upstairs)"
+  ],
+  "Stash House": [
+    "Port Gellhorn",
+    "On-site clue"
+  ],
+  "M7 Compound": [
+    "Hamlet / Nova Auto",
+    "7777"
+  ],
+  "Weed Grow": [
+    "Lake Tallaloko, East Lummox County",
+    "Two safes; on-site clues"
+  ],
+  "Palmer Fishing Warehouse": [
+    "Bobcat Key",
+    "1887"
+  ],
+  "Watson Bay Safehouse": [
+    "Watson Bay",
+    "1819"
+  ],
+  "Farm Fix Meth Lab": [
+    "Belville",
+    "2121"
+  ],
+  "Biker Hideout": [
+    "Belville / The Thirsty Wolf",
+    "1982"
+  ],
+  "Hog Stars Garage": [
+    "Ambrosia",
+    "On-site clue"
+  ],
+  "Irons Building Supply": [
+    "Ambrosia",
+    "On-site clue"
+  ],
+  "Sound4Sond Studio": [
+    "Stockyard",
+    "On-site clue"
+  ],
+  "La Perle Trap House": [
+    "La Perle",
+    "No code listed"
+  ],
+  "Illegal Sneaker Trade": [
+    "La Perle",
+    "4124"
+  ],
+  "JanJak's Garage": [
+    "La Perle",
+    "4444"
+  ],
+  "Parlor Apartments": [
+    "Rockridge",
+    "On-site clue"
+  ],
+  "Southside Trap House": [
+    "Southside",
+    "No code listed"
+  ],
+  "Kamar Devon Community Center": [
+    "Southside",
+    "No code listed"
+  ],
+  "Illegal Goods Store": [
+    "Southside",
+    "On-site clue"
+  ],
+  "Saber Shipping Yard": [
+    "Little Cuba",
+    "8046"
+  ],
+  "Casa Guardia": [
+    "Little Cuba",
+    "1965"
+  ],
+  "Saber Shipping Facility": [
+    "Balsero",
+    "1965 or 1122 (conflicting reports)"
+  ],
+  "Exotic Animals Front": [
+    "Key Lento",
+    "On-site clue"
+  ],
+  "Mill Station Radar Base": [
+    "North of Watson Bay",
+    "On-site clue"
+  ],
+  "Industrial Weed Grow": [
+    "North Mariana County",
+    "On-site clue"
+  ],
+  "Slator Towing Inc": [
+    "Salton",
+    "On-site clue"
+  ],
+  "Leonida Carrier Warehouse": [
+    "Balsero",
+    "9256"
+  ],
+  "Cigar Import Front": [
+    "La Perle",
+    "1426 (front door)"
+  ],
+  "Chatfield Storage & Logistics": [
+    "Waxman Island",
+    "5800"
+  ],
+  "Ocean Beach Lab": [
+    "Ocean Beach",
+    "On-site clue"
+  ],
+  "Vespucci Mansion": [
+    "Vespucci Island",
+    "Two safes; on-site clues"
+  ],
+  "Gas Station Meth Front": [
+    "Emerald Springs",
+    "On-site clue"
+  ],
+  "Walker Farm": [
+    "Frogswater",
+    "On-site clue"
+  ],
+  "Backroom Weed Front": [
+    "Port Gellhorn",
+    "No keypad reported"
+  ],
+  "Carter Mining Boathouse": [
+    "Bonanza",
+    "On-site clue"
+  ]
+}
+OPERATION_SOURCE = "https://leonidaplayers.com/guides/gta-6-illegal-operations-all-gang-hideout-locations-loot-safe-codes"
 AGENCY_SOURCES = ["https://gtatracker.gg/vi/db/gangs","https://www.gtabase.com/gta-6/gangs/"]
 
 
@@ -932,7 +1105,9 @@ def extend_gangs(entries, record):
         if region:
             entry["region"] = region
         if operations is not None:
+            entry["sources"].append(OPERATION_SOURCE)
             entry.update(gang_standard_operations=len(operations), gang_loot=loot or [],
+                         gang_operation_details={item[0]: OPERATION_DETAILS[item[0]] for item in loot or []},
                          subtitle=f"{group} · {len(operations)} operations")
         additions.append(entry)
         return entry
@@ -980,6 +1155,7 @@ def extend_gangs(entries, record):
     assert sum("gang_standard_operations" in entry for entry in additions) == 9
     assert sum(bool(row[4]) for entry in additions for row in entry.get("gang_loot", []) if len(row) > 4) == 1
     assert sum(len(entry.get("gang_loot", [])) for entry in additions) == 40
+    assert len(OPERATION_DETAILS) == 40
     assert all(entry["sources"] for entry in additions)
     assert all(len(entry["items"]) == entry["gang_standard_operations"] for entry in additions if "gang_standard_operations" in entry)
     assert all(not entry["items"] for entry in additions if "gang_standard_operations" not in entry)
