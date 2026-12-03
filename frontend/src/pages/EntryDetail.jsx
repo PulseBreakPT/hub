@@ -55,6 +55,31 @@ function CharacterConnections({ entry, characterLink, internalLink }) {
  </section>;
 }
 
+function GangDetails({ entry, entries }) {
+ const loot=entry.gang_loot||[], story=entry.gang_story||[];
+ const resolve=name=>{
+  const normalized=name.replace(/ \(reported\)$/,'').trim().toLowerCase();
+  const match=entries.find(x=>x.published&&!x.spoiler&&['vehicles','weapons'].includes(x.kind)&&x.title.trim().toLowerCase()===normalized);
+  return match?<Link to={entryPath(match)}>{name}</Link>:name;
+ };
+ return <>
+  {loot.length>0&&<section className="dossier-section" data-testid="gang-loot">
+   <h2>Reported operation valuables</h2>
+   <p className="muted">Source-attributed rewards; empty fields mean the reviewed sources do not establish an item. The bonus site is not part of standard progress.</p>
+   <div className="vehicle-location-list">{loot.map(([site,weapon,vehicle,watch,bonus])=><div key={site}>
+    <MapPin size={16} aria-hidden="true"/><div><h3>{site}{bonus?' · Ultimate Edition only':''}</h3>
+     {weapon&&<p>Weapon: {resolve(weapon)}</p>}{vehicle&&<p>Standout vehicle: {resolve(vehicle)}</p>}{watch&&<p>Watch: {watch}</p>}
+     {!weapon&&!vehicle&&!watch&&<p className="muted">Specific valuables not documented here.</p>}
+    </div></div>)}</div>
+  </section>}
+  {story.length>0&&<section className="dossier-section" data-testid="gang-story"><h2>Story, members & connections</h2>
+   <SpoilerGate label="Faction relationships and mission details may contain story spoilers.">
+    <div className="vehicle-location-list">{story.map(([label,value])=><div key={label}><div><h3>{label}</h3><p>{value}</p></div></div>)}</div>
+   </SpoilerGate>
+  </section>}
+ </>;
+}
+
 function Dossier({ e, entries }) {
  const st=useStore();
  const peers=entries.filter(x=>x.category===e.category&&x.kind===e.kind&&(!x.spoiler||st.spoilers));
@@ -75,13 +100,14 @@ function Dossier({ e, entries }) {
  const editorial=['noticias','guias','patches','fixes','reviews','sales','answers'].includes(e.category);
  const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);toast.success('Link copied');}catch{toast.error('Copy the link from your address bar.');}};
  return <article className={`dossier sss-dossier ${editorial?'editorial-dossier':''}`} data-testid={`entry-page-${e.slug}`}>
-  <div className={`dossier-art ${e.kind==='vehicles'?'vehicle-dossier-photo':e.category==='personagens'?'character-dossier-photo':''}`}>{e.kind==='vehicles'?<VehiclePhoto e={e}/>:e.category==='personagens'?<CharacterPhoto e={e}/>:<img {...stillProps(recordStill(e),"100vw")} alt={still(recordStill(e)).alt}/>}{e.kind!=='vehicles'&&e.category!=='personagens'&&<span>GTA VI SCREENSHOT · ROCKSTAR GAMES</span>}</div>
+  <div className={`dossier-art ${e.kind==='vehicles'?'vehicle-dossier-photo':e.category==='personagens'?'character-dossier-photo':''}`}>{e.kind==='vehicles'?<VehiclePhoto e={e}/>:e.category==='personagens'?<CharacterPhoto e={e}/>:<img {...stillProps(recordStill(e),"100vw")} alt={still(recordStill(e)).alt}/>}{e.kind!=='vehicles'&&e.category!=='personagens'&&<span>{e.category==='gangues'?'CONTEXTUAL GTA VI SCREENSHOT':'GTA VI SCREENSHOT'} · ROCKSTAR GAMES</span>}</div>
   <div className="dossier-content"><Breadcrumb items={[{label:'Home',to:'/'},{label:CAT_LABEL[e.category]||e.category,to:character?'/characters':e.kind==='vehicles'?'/vehicles':e.kind==='weapons'?'/weapons':CAT_ROUTES[e.category]||'/sitemap'},{label:e.title}]}/>
    <div className="dossier-title"><VerifiedTag v={e.verified}/><h1 data-testid="page-title">{e.title}</h1><p>{e.subtitle}</p></div>
    <nav className="sss-dossier-nav" aria-label="Dossier sections"><a href="#dossier-overview">Overview</a><a href="#dossier-facts">Details</a>{(e.kind==='vehicles'&&e.vehicle_source)&&<a href="#dossier-performance">Performance & acquisition</a>}{related.length>0&&<a href="#dossier-related">Related</a>}<a href="#dossier-sources">Sources</a></nav><div className="dossier-columns" id="dossier-overview"><div className="dossier-main">
     {e.retired&&<ContentNotice text="This earlier record has been withdrawn from public listings because its claims were not verified. Your bookmark is preserved; it is not a published game fact."/>}
     <p className="dossier-summary" data-testid="entry-summary">{e.summary}</p>
     {e.radio_source&&<RadioTracklist entry={e}/>}
+    {e.category==='gangues'&&<GangDetails entry={e} entries={entries}/>}
     {e.checked_at&&<p className="source-date" data-testid="source-checked-date">Sources reviewed December 3, 2026 · {e.verified==='official'?'Primary-source reference':e.verified==='editorial'?'Original companion guidance':'Attributed community report'}</p>}
     {e.code&&<section className="dossier-section"><h2>Source-reported input</h2><div className="cheat-sequence" data-testid="cheat-sequence">{e.code.map((key,i)=><kbd key={i}>{({U:'↑',D:'↓',L:'←',R:'→'})[key]}</kbd>)}</div><p className="muted">Read the source and platform instructions. These codes have not been independently tested by this companion.</p></section>}
     {e.items?.length>0&&<section className="dossier-section"><h2>{e.category==='guias'?'Step by step':'Notes & objectives'}</h2><ol className="objective-list">{e.items.map((item,i)=><li key={i}><span>{String(i+1).padStart(2,'0')}</span><p>{item}</p><button data-testid={`objective-check-${i}`} aria-pressed={!!st.checks[`${e.slug}:${i}`]} aria-label={`Mark objective ${i+1} complete`} onClick={()=>st.toggleCheck(`${e.slug}:${i}`)} className={`check-pill ${st.checks[`${e.slug}:${i}`]?'checked':''}`}><Check size={17}/></button></li>)}</ol></section>}
