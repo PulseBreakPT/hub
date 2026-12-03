@@ -14,3 +14,16 @@ console.log('Shared horizontal menus removed; routes remain accessible; original
 const gangs=CANONICAL_PAGES.find(page=>page.path==='/gangs');
 assert.ok(gangs,'Gangs catalogue route missing');
 assert.deepEqual(gangs.presentation,{format:'list',view:'list',locked:true,compact:true,columns:1},'Gangs must stay in compact list mode on all devices');
+
+const searchCss=readFileSync(new URL('../src/components/fullscreenSearch.css',import.meta.url),'utf8');
+const searchOverlay=readFileSync(new URL('../src/components/SearchOverlay.jsx',import.meta.url),'utf8');
+assert.match(searchCss,/\.hub-fullscreen-search\{position:fixed;inset:0/);
+assert.match(searchCss,/height:100dvh/);
+assert.match(searchCss,/\.fs-search-scroll\{[^}]*overflow-y:auto/);
+assert.match(searchOverlay,/aria-label="Jump to"/);
+assert.match(searchOverlay,/aria-label="Recent visits"/);
+assert.match(searchOverlay,/aria-label="Popular shortcuts"/);
+assert.match(searchOverlay,/clearVisits\(\)/);
+assert.match(searchOverlay,/data-testid="search-input"/);
+assert.match(searchOverlay,/data-testid="search-overlay-close"/);
+console.log('Fullscreen search navigation, history and viewport contracts verified.');
