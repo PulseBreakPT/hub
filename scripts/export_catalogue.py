@@ -17,6 +17,15 @@ def main():
     assert len({e["path"] for e in public}) == len(public), "Duplicate public path"
     assert all(not e.get("retired") and e.get("checked_at") and e["path"].startswith("/") for e in public)
     assert all(e.get("verified") == "editorial" or e.get("sources") for e in public)
+    factions = [e for e in public if e["category"] == "gangues"]
+    operations = [i for e in factions for i in e.get("gang_operation_intel", {}).values()]
+    standard = [i for i in operations if i["edition"] == "Standard"]
+    assert len(operations) == 40 and len(standard) == 39
+    assert len({i["map_url"] for i in operations}) == 40
+    assert sum(i["type"] == "Front" for i in standard) == 6
+    assert any(e["slug"] == "drumboyz" for e in factions)
+    assert all(c["path"] in {e["path"] for e in public} for f in factions for c in f.get("gang_connections", []))
+    print("Faction dossiers:", len(factions), "operation markers:", len(operations))
     radio = [e for e in public if e["category"] == "radio"]
     assert len(radio) == 34, "Incomplete radio directory"
     assert sum(e["radio_group"] == "Stations" for e in radio) == 20
