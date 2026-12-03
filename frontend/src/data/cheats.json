@@ -1,0 +1,73 @@
+[
+  {"id": "player", "title": "Player", "records": [
+    {"id": "money-250000", "name": "$250,000 Money", "effect": "Credits $250,000 to your cash balance for the session; reloading discards it.", "requirement": "Finish Story Mode. If the code stays locked, check Progress → Cheats.", "code": "↑→↓←↑←↓→", "note": "GTA Base lists story completion; GTA Town also reports earnings from fenced goods."},
+    {"id": "drunk", "name": "Drunk", "effect": "Immediately applies the drunk state to both you and your partner.", "requirement": "Spend $2,500 on alcohol.", "code": "↑←→↑↑←→↑←→"},
+    {"id": "raise-heat-level", "name": "Raise Heat Level", "effect": "Increases police heat across Leonida, not just your personal wanted level.", "requirement": "Lose a 3-star wanted level 25 times.", "code": "←↓→↓↑↓↑"},
+    {"id": "raise-wanted-level", "name": "Raise Wanted Level", "effect": "Increases your current wanted level.", "requirement": "Lose a 3-star wanted level 50 times.", "code": "←↓→↓↑→↑"},
+    {"id": "unlimited-focus", "name": "Unlimited Focus", "effect": "Stops the Focus meter from draining.", "requirement": "After finishing the story.", "code": "↓↑↑↓↑↓↑↓↑→", "note": "Some community reports also list 100 enemy headshots; check the in-game requirement."},
+    {"id": "no-fall-damage", "name": "No Fall Damage", "effect": "Prevents your character from taking damage from falls.", "requirement": "Survive a fall of 40 ft (about 12 m) on 20 occasions.", "code": "↓↑↑↑↑↑↑↑↓"},
+    {"id": "parachute", "name": "Parachute", "effect": "Adds a parachute to your equipment.", "requirement": "Make 50 skydives or BASE jumps starting at 300 ft (about 91 m) or higher.", "code": "→↑←↑→↑←↑→"},
+    {"id": "body-armor", "name": "Body Armor", "effect": "Adds body armour to your equipment.", "requirement": "Complete 100 workouts.", "code": "↓↑←↑↑↑↑↑↓↓"},
+    {"id": "repair-vehicle", "name": "Repair Vehicle", "effect": "Restores the vehicle you are currently occupying to full condition.", "requirement": "Get 1st place in 10 races at Gellhorn Raceway, Thrillbilly Mud Club, and Boone Speedway.", "code": "→↓↓→↓→→↓"},
+    {"id": "unlimited-nitrous", "name": "Unlimited Nitrous", "effect": "Prevents both nitrous and fuel from running out.", "requirement": "Complete 50 stunt jumps.", "code": "→↓↓→↓→→←"}
+  ]},
+  {"id": "combat", "title": "Combat", "records": [
+    {"id": "max-ammo", "name": "Max Ammo", "effect": "Refills ammunition for the weapons you currently carry.", "requirement": "Earn bronze or better at shooting ranges. GTA Base and GTA Town list 25 medals; PC Gamer lists 20.", "code": "↓↑→↓←←↑↑↓←", "note": "Confirm the target and code in Progress → Cheats; some guides also swap the Max Ammo and Infinite Ammo sequences."},
+    {"id": "infinite-ammo", "name": "Infinite Ammo", "effect": "Lets you keep firing without exhausting your ammunition supply.", "requirement": "Win 25 silver medals or higher at shooting ranges.", "code": "↓↑→↓←←↑↓↓↓", "note": "Some guides swap the Max Ammo and Infinite Ammo sequences. Check the code in Progress → Cheats."},
+    {"id": "no-reload", "name": "No Reload", "effect": "Removes reloads and gives you unlimited ammunition.", "requirement": "Win 25 gold medals at shooting ranges.", "code": "↓↑→↓←←↑↓↓↑"},
+    {"id": "all-explosive-weapons", "name": "All Explosive Weapons", "effect": "Adds the explosive weapons to your loadout and fills their ammunition.", "requirement": "Throw 100 grenades.", "code": "→↑←↑→↑←↑←", "note": "Published input reports differ."},
+    {"id": "incendiary-ammo", "name": "Incendiary Ammo", "effect": "Makes fired rounds ignite the targets they hit.", "requirement": "Burn 100 enemies with fire damage.", "code": "↓↑→↓←↓↑→↓↓"},
+    {"id": "exploding-bottles", "name": "Exploding Bottles", "effect": "Makes bottles in the environment detonate when damaged.", "requirement": "Throw 100 molotovs.", "code": "↓↑←←→↓↓↑←"},
+    {"id": "explosive-shotgun", "name": "Explosive Shotgun", "effect": "Adds a Mason & Keen Shortstraw that fires explosive shells.", "requirement": "Hit 100 enemies with explosive damage.", "code": "↓↑→↓←↓↑→↓←"},
+    {"id": "hauners-h-at", "name": "Hauners H-AT", "effect": "Adds the Hauners H-AT launcher to your equipment.", "requirement": "Blow up 100 vehicles.", "code": "→↑←↑→↑←↑↑"},
+    {"id": "attack-force", "name": "Attack Force", "effect": "Makes gunfire and melee hits knock targets into the air.", "requirement": "After finishing the story.", "code": "↓↑←←→↓↓↑↓", "note": "Some community reports also list 100 melee takedowns; check the in-game requirement."},
+    {"id": "exploding-balls", "name": "Exploding Balls", "effect": "Makes sports balls detonate when they strike a surface.", "requirement": "Hit 20 enemies with explosive damage.", "code": "↓↑←←→↓↓↑→"},
+    {"id": "vehicle-force", "name": "Vehicle Force", "effect": "Throws people into the air when you hit them with a vehicle.", "requirement": "Kill 25 enemies with a vehicle.", "code": "↓↑←←→↓←↑↓"}
+  ]},
+  {"id": "spawn-vehicle", "title": "Spawn vehicles", "records": [
+    {"id": "spawn-interstate-ambulance", "name": "Interstate Ambulance", "effect": "Spawns the Interstate Ambulance near you.", "requirement": "Discover the Interstate Ambulance in the Progress menu.", "code": "←↑→↓←→→→"},
+    {"id": "spawn-airboat-09", "name": "Airboat 09", "effect": "Spawns the Airboat 09 near you.", "requirement": "Complete 5 survival challenges.", "code": "←↑→↓←↓↑→"},
+    {"id": "spawn-bravado-banshee", "name": "Bravado Banshee", "effect": "Spawns the Bravado Banshee near you.", "requirement": "Complete all combat challenges.", "code": "←↑→↓←→↑←"},
+    {"id": "spawn-tuff-bmx", "name": "Tuff BMX", "effect": "Spawns the Tuff BMX near you.", "requirement": "Complete 5 fitness challenges.", "code": "←↑→↓←←↑→"},
+    {"id": "spawn-maibatsu-boomazoom", "name": "Maibatsu Boomazoom", "effect": "Spawns the Maibatsu Boomazoom near you.", "requirement": "Complete 5 shopping challenges.", "code": "←↑→↓←←↑←"},
+    {"id": "spawn-nagasaki-carbon-rs", "name": "Nagasaki Carbon RS", "effect": "Spawns the Nagasaki Carbon RS near you.", "requirement": "Complete all exploration challenges.", "code": "←↑→↓←←↑↑"},
+    {"id": "spawn-65-vapid-dominator", "name": "'65 Vapid Dominator", "effect": "Spawns the '65 Vapid Dominator near you.", "requirement": "Complete all fitness challenges.", "code": "←↑→↓←→←→"},
+    {"id": "spawn-progen-emerus", "name": "Progen Emerus", "effect": "Spawns the Progen Emerus near you.", "requirement": "Complete all vehicle challenges.", "code": "←↑→↓←→↑→"},
+    {"id": "spawn-inflatable-flamingo", "name": "Inflatable Flamingo", "effect": "Spawns the Inflatable Flamingo near you.", "requirement": "Destroy 50 cocaine flamingos.", "code": "←↑→↓←↓↑↓"},
+    {"id": "spawn-mtl-pumper", "name": "MTL Pumper", "effect": "Spawns the MTL Pumper near you.", "requirement": "Discover the MTL Pumper in the Progress menu.", "code": "←↑→↓←→→↑"},
+    {"id": "spawn-vapid-stanier-g2-taxi", "name": "Vapid Stanier G2 Taxi", "effect": "Spawns the Vapid Stanier G2 Taxi near you.", "requirement": "Complete 5 sports challenges.", "code": "←↑→↓←→→←"},
+    {"id": "spawn-hauners-p-996-lazer", "name": "Hauners P-996 Lazer", "effect": "Spawns the Hauners P-996 Lazer near you.", "requirement": "Complete all challenges.", "code": "←↑→↓←↑↑↓"},
+    {"id": "spawn-hvy-bulldozer", "name": "HVY Bulldozer", "effect": "Spawns the HVY Bulldozer near you.", "requirement": "Discover the HVY Bulldozer in the Progress menu.", "code": "←↑→↓←→→↓"},
+    {"id": "spawn-lapwing-mallard", "name": "Lapwing Mallard", "effect": "Spawns the Lapwing Mallard near you.", "requirement": "Complete 5 vehicle challenges.", "code": "←↑→↓←↑↑↑"},
+    {"id": "spawn-brimstone-golfer", "name": "Brimstone Golfer", "effect": "Spawns the Brimstone Golfer near you.", "requirement": "Complete all sports challenges.", "code": "←↑→↓←→↑↓"},
+    {"id": "spawn-hauners-rhino-tank", "name": "Hauners Rhino Tank", "effect": "Spawns the Hauners Rhino Tank near you.", "requirement": "Complete all survival challenges.", "code": "←↑→↓←→←↑"},
+    {"id": "spawn-maibatsu-sanchez", "name": "Maibatsu Sanchez", "effect": "Spawns the Maibatsu Sanchez near you.", "requirement": "Complete 5 criminal challenges.", "code": "←↑→↓←←→↑"},
+    {"id": "spawn-nagasaki-sea-sparrow", "name": "Nagasaki Sea Sparrow", "effect": "Spawns the Nagasaki Sea Sparrow near you.", "requirement": "Complete 5 exploration challenges.", "code": "←↑→↓←↑↑→"},
+    {"id": "spawn-speeder-700-gt", "name": "Speeder 700 GT", "effect": "Spawns the Speeder 700 GT near you.", "requirement": "Complete 5 combat challenges.", "code": "←↑→↓←↓↑↑"},
+    {"id": "spawn-truffade-thrax", "name": "Truffade Thrax", "effect": "Spawns the Truffade Thrax near you.", "requirement": "Complete all shopping challenges.", "code": "←↑→↓←→↑↑"},
+    {"id": "spawn-western-zombie-bobber", "name": "Western Zombie Bobber", "effect": "Spawns the Western Zombie Bobber near you.", "requirement": "Complete all criminal challenges.", "code": "←↑→↓←←↑↓"}
+  ]},
+  {"id": "environment", "title": "Environment", "records": [
+    {"id": "move-time-forward", "name": "Move Time Forward", "effect": "Advances the in-game clock.", "requirement": "Find 10 collectible watches.", "code": "↓→↑↓→↑↑"},
+    {"id": "pause-time-of-day", "name": "Pause Time of Day", "effect": "Stops the in-game clock from progressing, holding the current time of day.", "requirement": "Find 20 collectible watches.", "code": "↓→↑↓→↑←"},
+    {"id": "cycle-weather", "name": "Cycle Weather", "effect": "Advances the weather to the next preset.", "requirement": "Finish Story Mode and check Progress → Cheats.", "code": "↓→↑↓→↑→", "note": "GTA Base lists story completion; GTA Town also reports uncovering the whole map."}
+  ]},
+  {"id": "screen-filters", "title": "Screen filters", "records": [
+    {"id": "filter-golden-hour", "name": "Golden Hour", "effect": "Adds a warm golden colour grade and widescreen framing.", "requirement": "Spend 4 hours holding hands.", "code": "↓↓↑→→↑←←↑↑"},
+    {"id": "filter-powdered-sugar", "name": "Powdered Sugar", "effect": "Washes the scene in white with glittering highlights.", "requirement": "Scan all space debris with WAiNK.", "code": "↓↓↑→→↑←←↑→"},
+    {"id": "filter-pinhole", "name": "Pinhole", "effect": "Gives the image the look of a pinhole-camera shot.", "requirement": "Clear 25 gang operations with your partner.", "code": "↓↓↑→→↑←←↑↓"},
+    {"id": "filter-neon-jungle", "name": "Neon Jungle", "effect": "Makes bright neon accents stand out across the scene.", "requirement": "Discover all 16 Girlypop Vehicles.", "code": "↓↓↑→→↑←←↑←"},
+    {"id": "filter-yesteryear", "name": "Yesteryear", "effect": "Makes the game look like an old black-and-white tube television.", "requirement": "Discover the Ridgway; some guides spell it Ridgeway.", "code": "↓↓↑→→↑←←→↑"},
+    {"id": "filter-cataclysm", "name": "Cataclysm", "effect": "Covers the scene in dense, dark smoke.", "requirement": "Discover Martha's Vamos in the Progress menu.", "code": "↓↓↑→→↑←←→→"},
+    {"id": "filter-videotape", "name": "Videotape", "effect": "Makes the image look like footage playing from a VHS cassette.", "requirement": "Complete 50 activities with your partner.", "code": "↓↓↑→→↑←←→↓", "note": "Other reported input variants exist."},
+    {"id": "filter-dark-mirror", "name": "Dark Mirror", "effect": "Turns the image upside down and reduces its brightness.", "requirement": "Make $500,000 selling vehicles.", "code": "↓↓↑→→↑←←→←"},
+    {"id": "filter-migraine", "name": "Migraine", "effect": "Blurs and distorts the image.", "requirement": "Survive 6 minutes with a 6-star wanted level.", "code": "↓↓↑→→↑←←↓↑"},
+    {"id": "filter-dollhouse", "name": "Dollhouse", "effect": "Uses more vivid colours and narrows the visible frame.", "requirement": "Spend 8 hours with your partner.", "code": "↓↓↑→→↑←←↓→", "note": "Published guides disagree about the exact unlock. Check Progress → Cheats."},
+    {"id": "filter-bubblegum", "name": "Bubblegum", "effect": "Tints the scene purple and yellow and adds a sparkling effect.", "requirement": "Find all 24 collectible cards for the Vice City Flamingos.", "code": "↓↓↑→→↑←←↓↓"},
+    {"id": "filter-fast-forward", "name": "Fast Forward", "effect": "Adds motion blur and speeds up the movement of clouds.", "requirement": "Complete 50 meditations.", "code": "↓↓↑→→↑←←↓←"},
+    {"id": "filter-fisheye", "name": "Fisheye", "effect": "Curves the image like a fisheye lens.", "requirement": "Catch 100 fish.", "code": "↓↓↑→→↑←←←↑"},
+    {"id": "filter-faded-glory", "name": "Faded Glory", "effect": "Gives the image the appearance of an old colour tube television.", "requirement": "Rob 50 stores with your partner.", "code": "↓↓↑→→↑←←←→"},
+    {"id": "filter-pixel-art", "name": "Pixel Art", "effect": "Renders the game view with a retro, pixelated look.", "requirement": "Make $250,000 selling collectibles.", "code": "↓↓↑→→↑←←←↓"},
+    {"id": "filter-hellscape", "name": "Hellscape", "effect": "Adds a red-orange colour grade and heat distortion.", "requirement": "Steal 100 cop vehicles.", "code": "↓↓↑→→↑←←←←"}
+  ]}
+]

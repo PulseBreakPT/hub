@@ -109,8 +109,7 @@ def build_entries():
             trophy_index += 1
         elif c == "guias":
             if s.startswith("cheat-"):
-                titles = ["Money modifier", "Focus modifier", "Wanted-level modifier", "Ammo refill", "Unlimited ammo", "Visual filter", "Weather modifier"]
-                x.update(title=titles[int(s.split("-")[1]) - 1], subtitle="Unverified code", sub_group="Cheats", path=f"/cheats/{s}", summary="The inherited code has not been verified. It is intentionally not presented as a working cheat. Save this entry as a research reminder.")
+                x.update(sub_group="Cheats", path=f"/cheats/{s}", summary="This cheat now appears in the shared Cheats list.")
             else:
                 x.update(items=GUIDE_COPY[s], summary=GUIDE_COPY[s][0], subtitle="Companion guide", verified="editorial", sources=[])
         elif c == "mapa":

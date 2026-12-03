@@ -5,7 +5,7 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Dialog, DialogPortal, DialogTitle } from "./ui/dialog";
 import { X, Search, Heart, ChevronRight, ChevronDown, Globe } from "lucide-react";
 import { useStore } from "../lib/store";
-import { PAGES, GROUPS, pathId } from '../lib/site';
+import { PAGES, GROUPS, byLabel, groupLinks, pathId } from '../lib/site';
 
 export const Logo = ({ small }) => (
   <span className="brand-lockup" aria-label="Leonida Companion, unofficial fan project">
@@ -33,9 +33,9 @@ export const PromoBanner = () => (
 
 const NAV = [
   { to: '/', label: 'Home' },
-  ...GROUPS.map(label => ({ label, children: PAGES.filter(p => p.group === label && p.path.split('/').length < 4).map(p => ({ to: p.path, label: p.path === '/explore' ? 'Explore hub' : p.path === '/garage' ? 'Garage hub' : p.path === '/story' ? 'Story hub' : p.path === '/style' ? 'Style hub' : p.path.split('/').pop().replace(/-/g, ' ') })) })),
+  ...GROUPS.map(label => ({ label, children: groupLinks(label) })),
   { to: '/sitemap', label: 'All pages' },
-];
+].sort(byLabel);
 const QUICK_NAV = [{to:'/explore',label:'Explore'},{to:'/garage',label:'Garage'},{to:'/story',label:'Story'},{to:'/style',label:'Style'}];
 
 export function Header({ onSearch }) {
@@ -99,9 +99,9 @@ function FullMenu({ open, onClose, trigger }) {
           <nav aria-label="All sections">
             <ul className="menu-links" key={sub?.label || "root"}>
               {items.map((n, i) => {
-                const active = n.to && (n.to === "/" ? pathname === "/" : pathname.startsWith(n.to));
+                const active = n.to === (pathname.replace(/\/$/, '') || '/');
                 return (
-                  <motion.li key={n.label} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: mo === "off" ? 0 : i * 0.025 }}>
+                  <motion.li key={n.to || n.label} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: mo === "off" ? 0 : Math.min(i, 8) * 0.025 }}>
                     {n.children ? <button onClick={() => setSub(n)} className="menu-link" data-testid={`menu-group-${n.label.toLowerCase()}`}>{n.label}<ChevronRight size={26} /></button>
                       : <Link to={n.to} onClick={onClose} className={`menu-link ${active ? "active" : ""}`} aria-current={active ? "page" : undefined} data-testid={`menu-link-${n.to === "/" ? "home" : n.to.slice(1)}`}>{n.label}</Link>}
                   </motion.li>

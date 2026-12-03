@@ -1,7 +1,7 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, ChevronUp, ArrowUpRight, ArrowUp, ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
+import { ChevronDown, ChevronUpRight } from "lucide-react";
 import { entryPath } from "../lib/api";
 import { img } from "../lib/images";
 import { useStore } from "../lib/store";
@@ -246,30 +246,10 @@ export function TracklistLayout({ list }) {
   );
 }
 
-const DIR = { U: ArrowUp, D: ArrowDown, L: ArrowLeft, R: ArrowRight };
-export const CheatCode = ({ code }) => (
-  <div className="flex flex-wrap gap-1.5" aria-label={code.join(" ")}>
-    {code.map((c, i) => { const I = DIR[c]; return <span key={i} className="w-9 h-9 rounded-lg bg-[#14132a] border border-white/10 flex items-center justify-center text-[var(--cream)]"><I size={16} strokeWidth={2.6} /></span>; })}
-  </div>
-);
-
 export function GuidesLayout({ list }) {
-  const cheats = useMemo(() => list.filter((e) => e.sub_group === "Cheats"), [list]);
   const guides = list.filter((e) => e.sub_group === "Guias");
   return (
     <div className="space-y-16">
-      <section>
-        <div className="flex items-center gap-3"><h2 className="text-2xl md:text-3xl font-semibold">Cheats verificados</h2><span className="badge-count">{cheats.length}</span></div>
-        <p className="mt-2 text-sm text-white/65 max-w-2xl">Abre o telemóvel (Cima), mantém L1 + R1 / LB + RB e introduz a sequência no D-pad. Gravar e troféus ficam bloqueados enquanto um cheat estiver ativo.</p>
-        <div className="mt-6 grid md:grid-cols-2 gap-4">
-          {cheats.map((e) => (
-            <div key={e.slug} className="card-glass p-5" data-testid={`cheat-${e.slug}`}>
-              <div className="flex items-center justify-between gap-3 mb-4"><p className="text-lg font-semibold">{e.title}</p><FavButton slug={e.slug} /></div>
-              <CheatCode code={e.code} />
-            </div>
-          ))}
-        </div>
-      </section>
       <section>
         <div className="flex items-center gap-3"><h2 className="text-2xl md:text-3xl font-semibold">Guias essenciais</h2><span className="badge-count">{guides.length}</span></div>
         <div className="mt-6 grid lg:grid-cols-2 gap-5">

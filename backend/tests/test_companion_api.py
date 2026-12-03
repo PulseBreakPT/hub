@@ -109,3 +109,11 @@ def test_search_rules(s):
 def test_search_excludes_archived(s):
     res = s.get(f"{API}/search", params={"q": "Ganado"}).json()
     assert all(not e.get("retired") for e in res)
+
+
+def test_cheats_are_not_public_dossiers(s, entries):
+    assert not any(e["path"].startswith("/cheats/") for e in entries)
+    for slug in ("cheat-1", "cheat-3", "cheat-drunk"):
+        retired = s.get(f"{API}/entries/{slug}").json()
+        assert retired["retired"] and not retired["published"]
+        assert not retired.get("code")

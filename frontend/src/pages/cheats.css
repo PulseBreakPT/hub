@@ -1,0 +1,28 @@
+.cheat-guide { display: grid; gap: 1.25rem; }
+.cheat-start { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; padding: clamp(1rem, 3vw, 2rem); }
+.cheat-start > div { flex: 1 1 30rem; }
+.cheat-start h2, .cheat-row h3 { font-weight: 750; line-height: 1.2; margin: .35rem 0 .45rem; }
+.cheat-start h2 { font-size: clamp(1.35rem, 3vw, 1.85rem); }
+.cheat-start p:not(.cheat-kicker), .cheat-unlock, .cheat-sources { color: #e3ddeb; line-height: 1.55; }
+.cheat-kicker { color: var(--cream); font-size: .73rem; }
+.cheat-platform { display: flex; flex-wrap: wrap; gap: .45rem; padding: 0; border: 0; margin: 0; }
+.cheat-platform legend { font-weight: 650; font-size: .82rem; padding-bottom: .45rem; }
+.cheat-platform label { display: inline-flex; gap: .45rem; align-items: center; min-height: 44px; cursor: pointer; border: 1px solid #fff4; border-radius: .55rem; padding: .45rem .7rem; }
+.cheat-platform label:has(input:checked) { color: #20192f; background: var(--cream); }
+.cheat-platform input { accent-color: #772749; }
+.cheat-guide .content-notice { margin: 0; }
+.cheat-toolbar { margin: .35rem 0 0; }
+.cheat-group { min-width: 0; }
+.cheat-rows { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+.cheat-row { display: grid; gap: .85rem 1.4rem; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; padding: clamp(.85rem, 2vw, 1.3rem); overflow-wrap: anywhere; scroll-margin-top: 6rem; }
+.cheat-row h3 { font-size: clamp(1.12rem, 2vw, 1.35rem); }
+.cheat-effect { color: #fff; line-height: 1.5; }
+.cheat-unlock { margin-top: .5rem; font-size: .94rem; }
+.cheat-unlock strong { color: var(--cream); }
+.cheat-note { margin-top: .35rem; font-size: .85rem; color: #efcacc; }
+.cheat-keys { display: flex; flex-wrap: wrap; gap: .3rem; padding-top: .5rem; }
+.cheat-keys kbd { display: grid; place-items: center; color: #fff; min-width: 1.6rem; height: 1.75rem; background: #1b142c; border: 1px solid #fff4; border-radius: .35rem; font: 700 1rem system-ui; }
+.cheat-empty { padding: 1rem; }
+.cheat-sources { font-size: .83rem; }
+.cheat-sources a { color: var(--cream); text-decoration: underline; text-underline-offset: .15em; }
+@media (max-width: 720px) { .cheat-row { grid-template-columns: minmax(0, 1fr); } }

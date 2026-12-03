@@ -4,7 +4,7 @@ import { ArrowUpRight, Eye, Info, Check } from 'lucide-react';
 import { img } from '../lib/images';
 import { VehiclePhoto, VehicleStats } from './VehicleMedia';
 import { CharacterPhoto } from './CharacterMedia';
-import { PAGES, pathId, LABELS } from '../lib/site';
+import { PAGES, pathId, LABELS, pageLabel, byLabel } from '../lib/site';
 import { entryPath } from '../lib/api';
 import { useStore } from '../lib/store';
 import { Breadcrumb, Counter, FavButton, VerifiedTag } from './kit';
@@ -22,8 +22,8 @@ export const PageHeading = ({ page, children, compact = false }) => (
  </header>
 );
 export const SectionNav = ({ page }) => {
- const links = PAGES.filter(p=>p.group===page.group && p.path!==page.path && !['chapter','tiers'].includes(p.type) && p.path.split('/').length<4);
- return <nav className="section-ribbon no-scrollbar" aria-label={`${page.group} sections`} data-testid="section-navigation">{links.map(p=><Link key={p.path} to={p.path} data-testid={`section-link-${pathId(p.path)}`}>{p.path.split('/').pop().replace(/-/g,' ')}<ArrowUpRight size={12}/></Link>)}</nav>;
+ const links = PAGES.filter(p=>p.group===page.group && p.path!==page.path && !['chapter','tiers'].includes(p.type) && p.path.split('/').length<4).sort((a,b)=>byLabel({label:pageLabel(a), to:a.path},{label:pageLabel(b), to:b.path}));
+ return <nav className="section-ribbon no-scrollbar" aria-label={`${page.group} sections`} data-testid="section-navigation">{links.map(p=><Link key={p.path} to={p.path} data-testid={`section-link-${pathId(p.path)}`}>{pageLabel(p)}<ArrowUpRight size={12}/></Link>)}</nav>;
 };
 export const ContentNotice = ({ text = 'Sources are labelled as official, community-reported or companion editorial. Missing measurements and unavailable evidence are never filled with invented values.' }) => <aside className="content-notice" data-testid="content-notice"><Info size={16}/><p>{text} <Link to="/methodology" data-testid="notice-methodology-link">Our methodology <ArrowUpRight size={12}/></Link></p></aside>;
 export const DataError = () => <div className="data-error" role="alert" data-testid="data-error"><h2>We could not load the catalogue.</h2><p>Your local data is still on this device. Reload to try the connection again.</p><button className="btn btn-peach" data-testid="retry-catalogue" onClick={()=>window.location.reload()}>Try again</button></div>;
