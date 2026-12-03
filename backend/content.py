@@ -204,4 +204,5 @@ def build_entries():
     from vehicle_catalogue import extend_catalogue
     from character_catalogue import extend_characters
     from gang_catalogue import extend_gangs
-    return extend_gangs(extend_characters(extend_catalogue(publish_records(out, record, slugify))), record)
+    from faction_intelligence import enrich_gangs
+    return enrich_gangs(extend_gangs(extend_characters(extend_catalogue(publish_records(out, record, slugify))), record), record)
