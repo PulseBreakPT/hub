@@ -20,6 +20,25 @@ function VehicleDetails({e}) {
  </section>;
 }
 
+function RelationRows({ rows, resolve, icon: Icon }) {
+ return rows.map(row => {
+  const match=resolve(row);
+  return match
+   ? <Link className="text-link-row" to={entryPath(match)} key={row.url}>{match.title}<Icon size={16}/></Link>
+   : <div className="text-link-row local-record-label" key={row.url}>{row.name}</div>;
+ });
+}
+
+function CharacterConnections({ entry, characterLink, internalLink }) {
+ const { character_relationships: relationships = [], character_locations: locations = [], character_missions: missions = [] } = entry;
+ const missionRows=<RelationRows rows={missions} resolve={row=>internalLink(row,['missoes','story-missions','side-missions'])} icon={ArrowUpRight}/>;
+ return <section className="dossier-section">
+  {relationships.length>0&&<><h2>Character connections</h2><RelationRows rows={relationships} resolve={characterLink} icon={ArrowUpRight}/></>}
+  {locations.length>0&&<><h2>Where to find</h2><RelationRows rows={locations} resolve={row=>internalLink(row,['mapa','locations'])} icon={MapPin}/></>}
+  {missions.length>0&&<><h2>Mission appearances</h2>{entry.spoiler?missionRows:<SpoilerGate label="Mission titles may contain spoilers.">{missionRows}</SpoilerGate>}</>}
+ </section>;
+}
+
 function Dossier({ e, entries }) {
  const st=useStore();
  const related=entries.filter(x=>x.category===e.category&&x.slug!==e.slug&&(!x.spoiler||st.spoilers)).slice(0,3);
@@ -48,7 +67,7 @@ function Dossier({ e, entries }) {
     {e.category==='missoes'&&<section className="dossier-section"><h2>Mission dossiers</h2>{entries.filter(x=>x.category==='story-missions'&&x.chapter===e.chapter).map(x=><Link className="text-link-row" key={x.slug} to={entryPath(x)} data-testid={`chapter-mission-${x.slug}`}>{x.title}<ArrowUpRight size={18}/></Link>)}<p className="muted">Only missions supported by the checked sources receive individual dossiers. The linked walkthrough contains the wider chapter guide.</p></section>}
     {e.category==='mapa'&&<section className="dossier-section"><h2>Explore this region</h2><Link className="btn btn-lime" to={`/map?region=${e.slug}`} data-testid="region-map-link">Open the illustrated map <MapPin size={16}/></Link><div className="linked-records">{entries.filter(x=>x.region===e.slug&&x.slug!==e.slug&&x.category!=='missoes').slice(0,8).map(x=><Link to={entryPath(x)} key={x.slug} data-testid={`location-record-${x.slug}`}>{x.title}<ArrowUpRight size={15}/></Link>)}</div></section>}
     {e.kind==='vehicles'&&e.vehicle_source&&<VehicleDetails e={e}/>}
-    {character&&(e.character_source||e.character_missions?.length>0)&&<section className="dossier-section"><h2>Character connections</h2>{e.character_relationships?.length?e.character_relationships.map(r=>{const target=characterLink(r);return target?<Link className="text-link-row" to={entryPath(target)} key={r.url}>{target.title}<ArrowUpRight size={16}/></Link>:<div className="text-link-row local-record-label" key={r.url}>{r.name}</div>}):<p className="muted">No additional relationships documented in this record.</p>}{e.character_locations?.length>0&&<><h2>Where to find</h2>{e.character_locations.map(r=>{const target=internalLink(r,['mapa','locations']);return target?<Link className="text-link-row" to={entryPath(target)} key={r.url}>{target.title}<MapPin size={16}/></Link>:<div className="text-link-row local-record-label" key={r.url}>{r.name}<MapPin size={16}/></div>})}</>}<h2>Mission appearances</h2>{e.character_missions?.length>0&&!e.spoiler?<SpoilerGate label="Mission titles may contain spoilers.">{e.character_missions?.length?e.character_missions.map(r=>{const target=internalLink(r,['missoes','story-missions','side-missions']);return target?<Link className="text-link-row" to={entryPath(target)} key={r.url}>{target.title}<ArrowUpRight size={16}/></Link>:<div className="text-link-row local-record-label" key={r.url}>{r.name}</div>}):<p className="muted">No individual mission references documented yet.</p>}</SpoilerGate>:{e.character_missions?.length?e.character_missions.map(r=>{const target=internalLink(r,['missoes','story-missions','side-missions']);return target?<Link className="text-link-row" to={entryPath(target)} key={r.url}>{target.title}<ArrowUpRight size={16}/></Link>:<div className="text-link-row local-record-label" key={r.url}>{r.name}</div>}):<p className="muted">No individual mission references documented yet.</p>}}</section>}
+    {character&&(e.character_relationships?.length>0||e.character_locations?.length>0||e.character_missions?.length>0)&&<CharacterConnections entry={e} characterLink={characterLink} internalLink={internalLink}/>}
     {dataSource&&<p className="catalogue-attribution" data-testid="record-attribution">Data: {character ? <span>GTA Town</span> : <a href={dataSource} target="_blank" rel="noreferrer">GTA Town</a>}{e.vehicle_photo||e.character_photo?' · Game images © respective owners':''}{e.character_photo_candidates?.length>0&&<span> · Image references: {[...new Map(e.character_photo_candidates.map(p=>[p.source,p])).values()].map((p,i)=><span key={p.source}>{i>0?' / ':''}{p.source.startsWith('https://gtatown.com/')?'Rockstar Games':<a href={p.source} target="_blank" rel="noreferrer">{p.credit}</a>}</span>)}</span>}{e.vehicle_photo?.reference_type==='licensed'&&e.vehicle_photo.license?` · ${e.vehicle_photo.credit} (${e.vehicle_photo.license})`:''}</p>}
     {otherSources.length>0?<Sources list={otherSources}/>:!dataSource&&<p className="source-date" data-testid="editorial-attribution">Original Leonida Companion guidance about the tools on this website. Not an official game guide.</p>}
     <div className="chapter-pagination">{previous&&<Link data-testid="previous-chapter" to={entryPath(previous)}>← Chapter {previous.chapter}</Link>}{next&&<Link data-testid="next-chapter" to={entryPath(next)}>Chapter {next.chapter} →</Link>}</div>
