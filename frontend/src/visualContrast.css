@@ -1,6 +1,6 @@
 /* Shared contrast contract. Loaded after the route styles; applies to portal overlays too.
    Keep the original palette; distinguish structural dividers from functional control boundaries. */
-:root {--ui-contrast-primary:7;--ui-contrast-secondary:4.5;--ui-contrast-control:3;--ui-contrast-large:3}
+
 body {color:var(--ui-text)}
 :where(input,textarea,select)::placeholder {color:var(--ui-placeholder);opacity:var(--ui-opacity-readable)}
 :where(.hub-page-frame,.hub-fullscreen-search,.hub-fullscreen-menu) :where(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]),textarea,select) {border-color:var(--ui-control-border)}

@@ -68,7 +68,8 @@ with tempfile.TemporaryDirectory() as directory:
             context.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
             page = context.new_page()
             errors = []
-            page.on("pageerror", lambda error: errors.append(str(error)))
+            page.on("pageerror", lambda error: (errors.append(str(error)), print("PAGE ERROR", error, flush=True)))
+            page.on("console", lambda message: print("BROWSER ERROR", message.text, flush=True) if message.type == "error" else None)
             example = next((e for e in weapons if e["slug"] == "kolt-and-associates-556"), weapons[0])
             sample = []
             if TEST_VEHICLES:
@@ -77,7 +78,12 @@ with tempfile.TemporaryDirectory() as directory:
                 sample += [example, next((e for e in weapons if not e.get("weapon_photo")), weapons[-1])]
             for entry in {e["slug"]:e for e in sample}.values():
                 page.goto(base + entry["path"], wait_until="domcontentloaded")
-                page.get_by_test_id("entry-page-" + entry["slug"]).wait_for(state="visible", timeout=20000)
+                try:
+                    page.get_by_test_id("entry-page-" + entry["slug"]).wait_for(state="visible", timeout=20000)
+                except Exception:
+                    page.screenshot(path=str(root / f"dossier-failure-{width}-{entry['slug']}.png"))
+                    print("FAILED ROUTE", page.url, page.locator("body").inner_text()[:1000], errors, flush=True)
+                    raise
                 assert page.get_by_test_id("page-title").is_visible()
                 assert page.get_by_test_id("header-context").inner_text() == "Garage"
                 assert page.get_by_test_id("tab-" + entry["kind"]).get_attribute("class") == "active"

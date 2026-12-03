@@ -1,0 +1,370 @@
+{
+  "version": 1,
+  "viewports": [
+    320,
+    360,
+    390,
+    430,
+    768,
+    1024,
+    1280,
+    1440,
+    1920
+  ],
+  "thresholds": {
+    "primary": 7,
+    "secondary": 4.5,
+    "large": 3,
+    "control": 3,
+    "touchPreferred": 44,
+    "touchMinimum": 24,
+    "overflowTolerance": 2,
+    "lcp": 2500,
+    "inp": 200,
+    "cls": 0.1
+  },
+  "tiers": [
+    [
+      0,
+      "F"
+    ],
+    [
+      40,
+      "D"
+    ],
+    [
+      50,
+      "C"
+    ],
+    [
+      60,
+      "B"
+    ],
+    [
+      70,
+      "A"
+    ],
+    [
+      80,
+      "S"
+    ],
+    [
+      90,
+      "SS"
+    ],
+    [
+      97,
+      "SSS"
+    ]
+  ],
+  "categories": [
+    {
+      "name": "Legibility and contrast",
+      "weight": 15
+    },
+    {
+      "name": "Usability and navigation",
+      "weight": 15
+    },
+    {
+      "name": "Visual consistency",
+      "weight": 15
+    },
+    {
+      "name": "Responsiveness",
+      "weight": 10
+    },
+    {
+      "name": "Visual hierarchy",
+      "weight": 10
+    },
+    {
+      "name": "Organization and density",
+      "weight": 10
+    },
+    {
+      "name": "Performance",
+      "weight": 10
+    },
+    {
+      "name": "Accessibility",
+      "weight": 10
+    },
+    {
+      "name": "Motion and interaction",
+      "weight": 5
+    }
+  ],
+  "rules": [
+    {
+      "id": "01",
+      "name": "Contrast",
+      "severity": "Critical",
+      "values": "Primary 7:1; normal 4.5:1; large and functional non-text 3:1. AAA large 4.5:1.",
+      "example": "Use ui-text on ui-bg; never lower opacity of readable text.",
+      "exceptions": "Logos, decorative marks, inactive controls; unknown imagery needs manual sampling.",
+      "validation": "Token ratios; computed rendered contrast; manual gradient/image review."
+    },
+    {
+      "id": "02",
+      "name": "Typography",
+      "severity": "Error",
+      "values": "Body 14–17px, line-height 1.5; metadata 12px minimum preferred; display 700–800.",
+      "example": "Use type-section and font-display; avoid arbitrary font sizes.",
+      "exceptions": "Approved monogram, credits, data tables.",
+      "validation": "Token contract; rendered text sizing; human hierarchy review."
+    },
+    {
+      "id": "03",
+      "name": "Spacing",
+      "severity": "Warning",
+      "values": "4px base; 4/8/12/16/20/24/32px; compact 6px optical exception.",
+      "example": "Use space-4; avoid random 19px gaps.",
+      "exceptions": "Optical corrections, safe areas, existing approved chrome.",
+      "validation": "CSS literal inventory; layout review."
+    },
+    {
+      "id": "04",
+      "name": "Visual hierarchy",
+      "severity": "Error",
+      "values": "One primary heading per route; primary/secondary/metadata tiers.",
+      "example": "Lead with title and useful facts; avoid equally prominent badges.",
+      "exceptions": "Editorial campaign artwork.",
+      "validation": "Heading hierarchy and human review."
+    },
+    {
+      "id": "05",
+      "name": "Color distribution",
+      "severity": "Error",
+      "values": "Existing palette only for UI; neutral reading; accent reserved for actions.",
+      "example": "Use ui-accent; avoid rainbow panels.",
+      "exceptions": "Verified artwork, functional data/map colors.",
+      "validation": "Palette token guard; changed color inventory."
+    },
+    {
+      "id": "06",
+      "name": "Information density",
+      "severity": "Warning",
+      "values": "Compact rows; 5 vehicle / 4 weapon card attributes; no duplicate summaries.",
+      "example": "Show top facts; avoid repeated hero cards.",
+      "exceptions": "Detailed dossiers and user-expanded sections.",
+      "validation": "Card attribute tests; density review."
+    },
+    {
+      "id": "07",
+      "name": "Alignment",
+      "severity": "Warning",
+      "values": "Shared gutters and baseline; 0–2px optical adjustment preferred.",
+      "example": "Use aligned grid columns; avoid arbitrary negative offsets.",
+      "exceptions": "Cinematic artwork and anchored map marks.",
+      "validation": "Overflow and screenshot review."
+    },
+    {
+      "id": "08",
+      "name": "Grid",
+      "severity": "Error",
+      "values": "320–1920px responsive; minmax(0,1fr); guide width 1360px.",
+      "example": "Responsive grid, no fixed minimum wider than viewport.",
+      "exceptions": "Scrollable maps/tables with local containment.",
+      "validation": "Nine viewport checks."
+    },
+    {
+      "id": "09",
+      "name": "Iconography",
+      "severity": "Warning",
+      "values": "Lucide; 16–24px usual, stroke 1.75–2.25; 3:1 functional.",
+      "example": "Accessible icon button; no mixed decorative styles.",
+      "exceptions": "Brand logos and verified map symbols.",
+      "validation": "Icon name audit; human review."
+    },
+    {
+      "id": "10",
+      "name": "Border & radius",
+      "severity": "Warning",
+      "values": "1px dividers; 5px controls, 8px panels, 16px sheets; circular icon controls.",
+      "example": "Use radius-panel; avoid gratuitous pill cards.",
+      "exceptions": "Approved legacy chrome and circular avatars.",
+      "validation": "Token and changed CSS inventory."
+    },
+    {
+      "id": "11",
+      "name": "Elevation",
+      "severity": "Error",
+      "values": "Dock 40; header 50; menu 60/61; search 79/80; no redundant shadows.",
+      "example": "Use layer tokens; avoid arbitrary z-index wars.",
+      "exceptions": "External overlays, Radix portals with documented ordering.",
+      "validation": "Layer order; overlay interaction tests."
+    },
+    {
+      "id": "12",
+      "name": "Motion",
+      "severity": "Error",
+      "values": "100/180/260/360ms; finite effects; reduced motion respected.",
+      "example": "Transform/opacity; no forced smooth scroll under reduced motion.",
+      "exceptions": "User-controlled media and essential feedback.",
+      "validation": "Motion token and preference tests."
+    },
+    {
+      "id": "13",
+      "name": "Interaction",
+      "severity": "Error",
+      "values": "Immediate feedback; visible 2px focus; persistent selected marker.",
+      "example": "Use native button, aria-pressed and text/icon; no color-only status.",
+      "exceptions": "Native browser controls.",
+      "validation": "Keyboard, focus, selected and disabled checks."
+    },
+    {
+      "id": "14",
+      "name": "Navigation",
+      "severity": "Critical",
+      "values": "Five player shortcuts; single shared header/dock; no redundant horizontal ribbon.",
+      "example": "Use canonical links and existing menu/search.",
+      "exceptions": "Contextual dossier jumps.",
+      "validation": "Route inventory, browser menu/search smoke."
+    },
+    {
+      "id": "15",
+      "name": "Responsive",
+      "severity": "Critical",
+      "values": "320,360,390,430,768,1024,1280,1440,1920 CSS px; no page overflow >2px.",
+      "example": "Reflow content; don't hide overflow to mask defects.",
+      "exceptions": "Contained map/table scroll.",
+      "validation": "Viewport geometry and screenshots."
+    },
+    {
+      "id": "16",
+      "name": "Touch target",
+      "severity": "Error",
+      "values": "44x44 preferred; WCAG AA 24x24 or documented exception/spacing.",
+      "example": "Full target hit area; not just icon.",
+      "exceptions": "Inline links, equivalent control, essential map markers.",
+      "validation": "Rendered target-size findings; human spacing exceptions."
+    },
+    {
+      "id": "17",
+      "name": "Component consistency",
+      "severity": "Error",
+      "values": "Shared primitive/semantic/component tokens; approved chrome preserved.",
+      "example": "Use Button or existing component; avoid duplicate design system.",
+      "exceptions": "Route-specific specialized catalogue layouts.",
+      "validation": "Token references and shared component checks."
+    },
+    {
+      "id": "18",
+      "name": "Image composition",
+      "severity": "Warning",
+      "values": "Preserve verified images; object-fit cover/contain per intent; reserve aspect ratio.",
+      "example": "Set aspect ratio or dimensions; no stretching.",
+      "exceptions": "Map tiles and original artwork ratios.",
+      "validation": "Image dimension review; CLS and screenshots."
+    },
+    {
+      "id": "19",
+      "name": "Cognitive load",
+      "severity": "Warning",
+      "values": "Prioritize essential choices; label groups; don't add redundant navigation.",
+      "example": "Group by task and disclose more on demand.",
+      "exceptions": "Advanced tools requiring additional options.",
+      "validation": "Human task review; search/menu smoke."
+    },
+    {
+      "id": "20",
+      "name": "Visual noise",
+      "severity": "Warning",
+      "values": "One purposeful accent per interaction; restrained backgrounds and effects.",
+      "example": "Prefer flat rows; avoid nested decorative cards.",
+      "exceptions": "Cinematic media hero.",
+      "validation": "Human screenshot review."
+    },
+    {
+      "id": "21",
+      "name": "Content priority",
+      "severity": "Warning",
+      "values": "Lead with purpose, important values and acquisition facts when sourced.",
+      "example": "Keep top attributes first; no unverified numbers.",
+      "exceptions": "Spoiler gates and source-dependent missing data.",
+      "validation": "Card contracts; human content review."
+    },
+    {
+      "id": "22",
+      "name": "Progressive disclosure",
+      "severity": "Error",
+      "values": "5 vehicle and 4 weapon attributes; details accessible on demand.",
+      "example": "Use disclosure with aria-expanded; no wall of repeated values.",
+      "exceptions": "Full individual dossier.",
+      "validation": "Card tests; keyboard disclosure."
+    },
+    {
+      "id": "23",
+      "name": "Feedback",
+      "severity": "Error",
+      "values": "Accessible loading, empty, error, success; no layout collapse.",
+      "example": "Use role=status/alert as appropriate; clear text.",
+      "exceptions": "Decorative skeletons hidden from AT.",
+      "validation": "Rendered status/error checks; human review."
+    },
+    {
+      "id": "24",
+      "name": "Performance",
+      "severity": "Critical",
+      "values": "Field p75 LCP ≤2500ms, INP ≤200ms, CLS ≤0.1; target 60fps where possible.",
+      "example": "Lazy images and route chunks; no new runtime library for rules.",
+      "exceptions": "Media playback initiated by user.",
+      "validation": "Lab CLS/LCP samples; field data required for final score."
+    },
+    {
+      "id": "25",
+      "name": "Accessibility",
+      "severity": "Critical",
+      "values": "WCAG 2.2 AA; keyboard, names, focus, semantics; no color-only information.",
+      "example": "Semantic button/link; alt text appropriate to purpose.",
+      "exceptions": "Decorative images alt empty.",
+      "validation": "Rendered names/contrast/focus plus manual AT audit."
+    },
+    {
+      "id": "26",
+      "name": "Design regression",
+      "severity": "Critical",
+      "values": "Compare same route/viewport/build; fail confirmed critical defects.",
+      "example": "Store screenshots and explicit review baseline; no invented scores.",
+      "exceptions": "Intentional reviewed visual updates.",
+      "validation": "CI gate, screenshots, evidence JSON."
+    },
+    {
+      "id": "27",
+      "name": "Optical balance",
+      "severity": "Warning",
+      "values": "Use visual alignment, not blind mathematical symmetry.",
+      "example": "Align text baselines; preserve image focal point.",
+      "exceptions": "Intentional editorial asymmetry.",
+      "validation": "Human visual review."
+    },
+    {
+      "id": "28",
+      "name": "Reading flow",
+      "severity": "Warning",
+      "values": "Readable prose ~45–75 characters; 1.5 line-height; logical headings.",
+      "example": "Separate metadata from reading copy.",
+      "exceptions": "Tables, short labels and wide media.",
+      "validation": "CSS reading roles and manual scan."
+    },
+    {
+      "id": "29",
+      "name": "Brand consistency",
+      "severity": "Error",
+      "values": "Original palette, Barlow Condensed, Outfit, real GTA VI art.",
+      "example": "Preserve approved menu/search/dock; avoid app-like generic pills.",
+      "exceptions": "Functional map/status colors.",
+      "validation": "Palette and chrome contracts; visual review."
+    },
+    {
+      "id": "30",
+      "name": "Layout stability",
+      "severity": "Critical",
+      "values": "CLS ≤0.1 field p75; reserve media space; stable shell.",
+      "example": "Keep fixed header/dock clearance; avoid async layout jumps.",
+      "exceptions": "User-initiated expanding sections.",
+      "validation": "Lab layout shifts; field telemetry required."
+    }
+  ]
+}

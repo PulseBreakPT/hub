@@ -23,6 +23,7 @@ const RoutePage = lazy(() => import('./pages/RoutePage'));
 class RouteBoundary extends Component {
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch(error, info) { console.error('Hub route render failed', error, info.componentStack); }
   render() { return this.state.failed ? <DataError /> : this.props.children; }
 }
 

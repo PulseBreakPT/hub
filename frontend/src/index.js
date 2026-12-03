@@ -7,6 +7,7 @@ import App from "@/App";
 import "@/guideSystem.css";
 import "@/components/unifiedNavigation.css";
 import "@/visualContrast.css";
+import "@/designRules.css";
 
 const queryClient = new QueryClient({
   defaultOptions: {

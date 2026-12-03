@@ -1,0 +1,12 @@
+/* Global Design Rule Engine: inherited rules, no runtime dependency. */
+.hub-page-frame :is(.guide-description,.directory-description,.dossier-summary,.vd-summary,.wd-description) {max-width:var(--reading-measure);font-size:var(--type-body);line-height:var(--ui-leading-body)}
+.hub-page-frame :is(.guide-heading-meta,.card-attribute dd,.vd-facts dd,.wd-facts dd,.home-menu-count) {font-variant-numeric:tabular-nums}
+.hub-page-frame :is(.directory-card-copy,.guide-heading-copy,.vd-section,.wd-section,.dossier-section) {min-inline-size:0;overflow-wrap:anywhere}
+:where(.hub-fullscreen-menu,.hub-fullscreen-search) :is(.menu-close,.fs-search-close) {min-inline-size:var(--control-touch);min-block-size:var(--control-touch)}
+:where(.page-bg,[role=dialog]) :is(button,[role=button],a,input,select,textarea):focus-visible {scroll-margin-block:var(--space-4)}
+:where(.page-bg) :is(.directory-card-image,.guide-heading-media) img {max-inline-size:100%}
+:where(.page-bg) :is(.directory-card-image,.guide-heading-media) {min-inline-size:0}
+@media(prefers-reduced-motion:reduce) {
+ html {scroll-behavior:auto}
+ :where(.page-bg,[role=dialog]) :is(.hub-dock-indicator,.menu-link,.fs-search-row,.header-icon) {transition:none;animation:none}
+}

@@ -17,6 +17,9 @@ def plan(paths, full=False):
     if full:
         everything()
     for path in paths:
+        if path in ("DESIGN_CONSTITUTION.md", "AGENTS.md", "design/rules.json", "scripts/design_browser.py", "frontend/scripts/design-rule-validator.mjs", "frontend/scripts/design-route-inventory.mjs"):
+            enable("frontend", "palette_browser", "hud")
+            continue
         if path.endswith(".md") or path.startswith("docs/") or path in ("LICENSE", ".gitignore", ".gitattributes"):
             continue
         if path.startswith("backend/"):
