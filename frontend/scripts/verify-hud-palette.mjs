@@ -1,7 +1,7 @@
 // Retain the existing CI entry point, now verifying the restored palette and shared navigation.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {navigationContext} from '../src/lib/navigationContext.mjs';
+import {navigationContext,playerDockTab} from '../src/lib/navigationContext.mjs';
 import {PAGES,canonicalPath} from '../src/lib/site.js';
 const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
 const colors=read('../src/index.css');
@@ -64,3 +64,13 @@ assert.equal(feedFixture.recentTitle,'Recently added');
 assert.deepEqual(feedFixture.news.map(x=>x.entry.slug),['n']);
 assert.equal(homeFeeds([{slug:'r',title:'Reviewed',checked_at:'2026-12-03'}]).recentTitle,'Recently reviewed');
 console.log('Compact homepage: seven menu entries, four cards and truthful dated feeds verified.');
+
+const dock=chrome.slice(chrome.indexOf('const TABS = ['),chrome.indexOf('export const MobileTabBar'));
+assert.deepEqual([...dock.matchAll(/to:'([^']+)'/g)].map(x=>x[1]),['/map','/vehicles','/weapons','/missions','/progress']);
+for(const [path,tab] of [['/map/3d','/map'],['/locations/vice-city','/map'],['/vehicles/car','/vehicles'],['/garage/free-cars','/vehicles'],['/weapons/example','/weapons'],['/missions/chapter-1','/missions'],['/side-missions','/missions'],['/progress','/progress'],['/style/clothes',null],['/characters/a',null],['/',null]])assert.equal(playerDockTab(path,PAGES),tab,path);
+const dockCss=read('../src/components/unifiedNavigation.css');
+assert.match(dockCss,/grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
+assert.match(dockCss,/--chrome-dock-space:96px/);
+assert.match(dockCss,/font:800 clamp/);
+assert.match(dockCss,/min-height:68px/);
+console.log('Five player destinations, nested route selection, editorial type and dock clearance verified.');

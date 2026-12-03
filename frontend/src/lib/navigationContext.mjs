@@ -11,3 +11,15 @@ export function navigationContext(path,pages){
  const destination=destinations[group];
  return destination?{label:group,to:destination[0],tab:destination[1]}:{label:'Leonida',to:'/',tab:null};
 }
+
+// The header retains its group context; the player dock selects specific useful routes.
+export function playerDockTab(path,pages){
+ const under=root=>path===root||path.startsWith(root+'/');
+ if(under('/vehicles')||under('/garage/free-cars')||under('/tier-lists/vehicles'))return '/vehicles';
+ if(under('/weapons')||under('/tier-lists/weapons'))return '/weapons';
+ if(under('/missions')||under('/side-missions')||under('/strangers-and-freaks')||under('/encounters'))return '/missions';
+ const context=navigationContext(path,pages);
+ if(context.label==='Progress')return '/progress';
+ if(context.label==='Explore')return '/map';
+ return null;
+}

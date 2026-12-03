@@ -4,13 +4,13 @@ import { motion, useReducedMotion } from "framer-motion";
 import { still, stillProps } from "../lib/images";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Dialog, DialogPortal, DialogTitle } from "./ui/dialog";
-import { X, Search, ChevronRight, ArrowLeft, Globe, UserRound, Eye, EyeOff, Map as MapIcon, CheckCircle2, Shirt, CarFront, BookOpen } from "lucide-react";
+import { X, Search, ChevronRight, ArrowLeft, Globe, UserRound, Eye, EyeOff, Map as MapIcon, CheckCircle2, Crosshair, CarFront, Flag } from "lucide-react";
 import { useStore, computeProgress } from "../lib/store";
 import { useApi } from "../lib/api";
 import { buildMenuCounts } from "../lib/menuCounts.mjs";
 import cheats from "../data/cheats.json";
 import "./fullscreenMenu.css";
-import { navigationContext } from "../lib/navigationContext.mjs";
+import { navigationContext, playerDockTab } from "../lib/navigationContext.mjs";
 import { PAGES, SIDEBAR_NAV, pathId, PAGE_BY_PATH, canonicalPath } from '../lib/site';
 
 export const Logo = () => (
@@ -149,9 +149,11 @@ function FullMenu({ open, onClose, trigger }) {
 }
 
 const TABS = [
- {to:'/map',label:'Map',icon:MapIcon}, {to:'/progress',label:'Progress',icon:CheckCircle2},
- {to:'/style',label:'Style',icon:Shirt}, {to:'/garage',label:'Garage',icon:CarFront},
- {to:'/guides',label:'Guides',icon:BookOpen}
+ {to:'/map',label:'Map',icon:MapIcon},
+ {to:'/vehicles',label:'Vehicles',icon:CarFront},
+ {to:'/weapons',label:'Weapons',icon:Crosshair},
+ {to:'/missions',label:'Missions',icon:Flag},
+ {to:'/progress',label:'Progress',icon:CheckCircle2}
 ];
 export const MobileTabBar = () => {
  const {motion: preference}=useStore();
@@ -159,11 +161,11 @@ export const MobileTabBar = () => {
  const animated=preference!=='off'&&!reduced;
  const {pathname}=useLocation();
  const path=canonicalPath(pathname.replace(/\/$/,'')||'/');
- const context=navigationContext(path,PAGES);
- return <nav className="mobile-dock unified-dock" aria-label="Shortcuts" data-testid="mobile-tab-bar">
+ const selected=playerDockTab(path,PAGES);
+ return <nav className="mobile-dock unified-dock" aria-label="Player shortcuts" data-testid="mobile-tab-bar">
   <div>{TABS.map(({to,label,icon:Icon})=>{
-   const active=context.tab===to;
-   return <Link key={to} to={to} className={active?'active':''} aria-current={path===to?'page':active?'location':undefined} data-testid={'tab-'+label.toLowerCase()}>{active&&animated&&<motion.span aria-hidden="true" className="hub-dock-indicator" layoutId="hub-dock-indicator" initial={false} transition={{type:'spring',stiffness:460,damping:39,mass:.7}}/>}<Icon size={20} aria-hidden="true"/><span>{label}</span></Link>;
+   const active=selected===to;
+   return <Link key={to} to={to} className={active?'active':''} aria-current={path===to?'page':active?'location':undefined} data-testid={'tab-'+label.toLowerCase()}>{active&&animated&&<motion.span aria-hidden="true" className="hub-dock-indicator" layoutId="hub-dock-indicator" initial={false} transition={{type:'spring',stiffness:460,damping:39,mass:.7}}/>}<Icon size={24} strokeWidth={2.25} aria-hidden="true"/><span className="dock-label">{label}</span></Link>;
   })}</div>
  </nav>;
 };
