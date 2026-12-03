@@ -124,3 +124,8 @@
  .home-final-story{min-height:440px;margin-top:var(--section-space);}
  .home-final-story>div{padding:24px}
 }
+
+/* Dark Veil / Soft Aurora-inspired static tint, limited to the opening artwork. */
+.rb-ambient .hub-film-shade{background:linear-gradient(0deg,#080911f2 4%,#0b0d1a96 35%,transparent 72%),radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--violet) 16%,transparent),transparent 58%)}
+/* Numeric readout must inherit the large display typography, not the label style. */
+.home-progress-meter strong .premium-number,.home-progress-meter strong .premium-number span{font:inherit;color:inherit;letter-spacing:inherit}

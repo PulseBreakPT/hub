@@ -96,7 +96,7 @@ function FullMenu({ open, onClose, trigger }) {
     <Dialog open={open} onOpenChange={value=>{if(!value)onClose();}}>
       <DialogPortal>
         <DialogPrimitive.Overlay className="menu-backdrop" data-testid="menu-backdrop" />
-        <DialogPrimitive.Content id="site-menu" className="full-menu hub-fullscreen-menu" aria-describedby={undefined} onCloseAutoFocus={e=>{e.preventDefault();trigger.current?.focus();}} data-testid="full-menu">
+        <DialogPrimitive.Content id="site-menu" className="full-menu hub-fullscreen-menu" data-rb-motion={mo} aria-describedby={undefined} onCloseAutoFocus={e=>{e.preventDefault();trigger.current?.focus();}} data-testid="full-menu">
           <DialogTitle className="sr-only">Leonida Companion navigation</DialogTitle>
           <div className="menu-shell">
             <div className="menu-top">
@@ -107,12 +107,12 @@ function FullMenu({ open, onClose, trigger }) {
             </div>
             <div className="menu-directory"><div className="menu-scroll" ref={scroll}>
               <nav aria-label={sub?sub.label+' sections':'All sections'}>
-                <ul className="menu-links" key={sub?.label||'root'}>
+                <ul className="menu-links rb-staggered-menu" key={sub?.label||'root'}>
                   {hub&&<li><Link to={hub} onClick={onClose} className="menu-link menu-overview" data-testid={'menu-link-'+hub.slice(1)}>{labelCount({to:hub,label:sub.label==='Explore'?'Explore all':sub.label+' overview'},pageCounts.get(hub))}</Link></li>}
-                  {items.map(n=>{
+                  {items.map((n,index)=>{
                     const active=isActive(n);
                     const count=n.children?groupCounts.get(n.label):pageCounts.get(n.to);
-                    return <li key={n.to||n.label}>
+                    return <li key={n.to||n.label} style={{"--rb-order":Math.min(index+1,7)}}>
                       {n.children?<button onClick={()=>setSub(n)} className={'menu-link '+(active?'active':'')} data-testid={'menu-group-'+n.label.toLowerCase()}>{labelCount(n,count)}<ChevronRight className="menu-chevron" size={23}/></button>:<Link to={n.to} onClick={onClose} className={'menu-link '+(active?'active':'')} aria-current={current===n.to?'page':undefined} data-testid={'menu-link-'+(n.to==='/'?'home':n.to.slice(1))}>{labelCount(n,count)}</Link>}
                     </li>;
                   })}

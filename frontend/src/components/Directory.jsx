@@ -70,7 +70,7 @@ export function EntryCard({ e, list = false, checkable = false, compact = false,
  const gear=vehicle||e.kind==='weapons';
  const attributes=showAttributes&&!hidden;
  return <article className={`directory-card ${compact?'sss-card':''} ${textOnly?'sss-text-row':''} ${list?'is-list':''} ${vehicle?'vehicle-directory-card':character?'character-directory-card':''}`} data-testid={`entry-card-${e.slug}`}>
-  {!textOnly&&<Link to={entryPath(e)} aria-label={hidden ? "Open hidden story entry" : e.title} className="directory-card-image" data-testid={`entry-image-${e.slug}`}>{vehicle?<VehiclePhoto e={e} hidden={hidden}/>:!hidden&&e.kind==='weapons'?<WeaponPhoto e={e} compact/>:character?<CharacterPhoto e={e} hidden={hidden}/>:hidden?<div className="sss-hidden-art" aria-label="Spoiler-protected image"><Eye size={26}/></div>:<img {...stillProps(recordStill(e),"(max-width: 700px) 52vw, 34vw")} alt="" loading="lazy"/>}<span className="round-arrow"><ArrowUpRight size={19}/></span></Link>}
+  {!textOnly&&<Link to={entryPath(e)} aria-label={hidden ? "Open hidden story entry" : e.title} className="directory-card-image rb-card-art" data-testid={`entry-image-${e.slug}`}>{vehicle?<VehiclePhoto e={e} hidden={hidden}/>:!hidden&&e.kind==='weapons'?<WeaponPhoto e={e} compact/>:character?<CharacterPhoto e={e} hidden={hidden}/>:hidden?<div className="sss-hidden-art" aria-label="Spoiler-protected image"><Eye size={26}/></div>:<img {...stillProps(recordStill(e),"(max-width: 700px) 52vw, 34vw")} alt="" loading="lazy"/>}<span className="round-arrow"><ArrowUpRight size={19}/></span></Link>}
   <div className="directory-card-copy">
    <div className="entry-topline"><span>{hidden?'Spoiler-protected':e.subtitle || LABELS[e.category]}{!hidden&&vehicle&&e.manufacturer?` · ${e.manufacturer}`:""}</span><FavButton slug={e.slug} size={15}/></div>
    <Link to={entryPath(e)} className="entry-title" data-testid={`entry-link-${e.slug}`}><SafeTitle e={e}/></Link>
@@ -82,7 +82,7 @@ export function EntryCard({ e, list = false, checkable = false, compact = false,
  </article>;
 }
 export function HubLinks({ pages, id='hub' }) {
- return <div className="hub-destinations">{pages.map((p,i)=><Link to={p.path} key={p.path} className={`hub-destination ${i===0?'lead':''}`} data-testid={`${id}-link-${pathId(p.path)}`}><img {...stillProps(p.image)} alt="" loading="lazy"/><div><h2>{p.path.split('/').pop().replace(/-/g,' ')}</h2><p>{p.description}</p><span className="round-arrow"><ArrowUpRight size={22}/></span></div></Link>)}</div>;
+ return <div className="hub-destinations">{pages.map((p,i)=><Link to={p.path} key={p.path} className={`hub-destination ${i===0?'lead rb-glare':''}`} data-testid={`${id}-link-${pathId(p.path)}`}><img {...stillProps(p.image)} alt="" loading="lazy"/><div><h2>{p.path.split('/').pop().replace(/-/g,' ')}</h2><p>{p.description}</p><span className="round-arrow"><ArrowUpRight size={22}/></span></div></Link>)}</div>;
 }
 export function HubPage({ page }) {
  const paths=HUB_DESTINATIONS[page.path]||groupLinks(page.group).map(n=>n.to).filter(p=>p!==page.path);

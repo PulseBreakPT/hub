@@ -39,13 +39,14 @@ export const Breadcrumb = ({ items }) => (
 );
 
 export const FavButton = ({ slug, className = "", size = 18 }) => {
-  const { favorites, toggleFav } = useStore();
+  const { favorites, toggleFav, motion: preference } = useStore();
+  const reduced = useReducedMotion();
   const on = favorites.includes(slug);
   return (
     <button type="button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleFav(slug); }}
       aria-pressed={on} aria-label={on ? "Remove from favorites" : "Add to favorites"}
       className={`btn-circle ${on ? "!bg-[var(--pink)] text-[#1c1b33]" : "text-white"} ${className}`} data-testid={`fav-btn-${slug}`}>
-      <motion.span key={String(on)} initial={{ scale: 0.6 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 500, damping: 18 }}>
+      <motion.span key={String(on)} initial={preference==="off"||reduced?false:{scale:.88}} animate={{scale:1}} transition={preference==="off"||reduced?{duration:0}:{type:"spring",stiffness:420,damping:26}}>
         <Heart size={size} fill={on ? "currentColor" : "none"} />
       </motion.span>
     </button>

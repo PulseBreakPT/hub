@@ -1,3 +1,5 @@
+import DecryptedText from '../components/premium/DecryptedText';
+import { useSurfaceMotion } from '../components/premium/surfaceMotion';
 import { Item,ItemContent,ItemTitle,ItemDescription,ItemMedia,ItemActions } from '../components/ui/item';
 import BlurText from '../components/premium/BlurText';
 import { NumberTicker } from '../components/premium/NumberTicker';
@@ -37,8 +39,8 @@ function FieldIndex({ entries, spoilers }) {
     return { ...item, count: visible?.length };
   }), [entries, spoilers]);
   return <nav className="field-index" aria-labelledby="field-index-title">
-    <div className="field-index-heading"><h2 id="field-index-title">Field index</h2><Link to="/sitemap">All pages <ArrowUpRight size={14}/></Link></div>
-    <div className="field-index-links">{links.map(({to,label,image,count}) =>
+    <div className="field-index-heading"><h2 id="field-index-title"><DecryptedText text="Field index"/></h2><Link to="/sitemap">All pages <ArrowUpRight size={14}/></Link></div>
+    <div className="field-index-links rb-animated-list">{links.map(({to,label,image,count}) =>
       <Item asChild key={to}><Link to={to}><ItemMedia><img {...stillProps(image,'64px')} width="60" height="44" alt="" loading="lazy"/></ItemMedia>
         <ItemContent><ItemTitle><strong>{label}</strong></ItemTitle><ItemDescription>{count == null ? 'Browse collection' : count.toLocaleString('en-US')+' records'}</ItemDescription></ItemContent>
         <ItemActions><ArrowUpRight size={16} aria-hidden="true"/></ItemActions>
@@ -62,7 +64,7 @@ function Hero() {
     }
   }, [selected, visited]);
   return (
-    <section className="hub-film-hero" data-testid="home-hero" aria-label="Explore Leonida">
+    <section className="hub-film-hero rb-ambient" data-testid="home-hero" aria-label="Explore Leonida">
       <div className="hub-film-backdrop" aria-hidden="true">
         {visited.map(index => {
           const item = SCENES[index];
@@ -80,7 +82,7 @@ function Hero() {
           <h1 data-testid="hero-title"><BlurText key={scene.name} text={scene.name}/></h1>
           <p data-testid="hero-description">{scene.line}</p>
         </div>
-        <Link to={`/map?region=${scene.region}`} className="hub-film-cta" data-testid="hero-map-btn">Open the map <ArrowUpRight size={18}/></Link>
+        <Link to={`/map?region=${scene.region}`} className="hub-film-cta rb-cta" data-testid="hero-map-btn">Open the map <ArrowUpRight size={18}/></Link>
       </div>
       <div className="hub-film-footer">
         <div className="hub-film-chapters" role="group" aria-label="Choose a region">
@@ -124,13 +126,13 @@ function HomeSection({ id, title, to, cta, children }) {
   return <section className="home-editorial-section" data-testid={id}><SectionHead title={title} to={to} cta={cta} testid={id}/>{children}</section>;
 }
 function Tile({ to, title, image, children, note, testid }) {
-  return <Link to={to} className="home-editorial-tile" data-testid={testid}>
+  return <Link to={to} className="home-editorial-tile rb-glare" data-rb-surface="spotlight" data-testid={testid}>
     <div className="home-tile-media">{children || <img {...stillProps(image,"(max-width: 700px) 48vw, 33vw")} alt="" loading="lazy"/>}</div>
     <div className="home-tile-label">{note && <small>{note}</small>}<span>{title}</span><ArrowUpRight size={17} aria-hidden="true"/></div>
   </Link>;
 }
 function ProgressPanel({ progress, ready }) {
-  return <section id="home-progress" className="home-progress-panel" data-testid="featured-progress-card">
+  return <section id="home-progress" className="home-progress-panel" data-rb-surface="spotlight" data-testid="featured-progress-card">
     <div className="home-progress-info">
       <p className="home-mini-label">Your Leonida</p><h2>100% Completion</h2>
       <p>Keep track of missions, discoveries and challenges.</p>
@@ -183,6 +185,7 @@ function Synopsis() {
 const Empty = () => <p className="home-empty">No entries available yet.</p>;
 export default function Home() {
   useEffect(() => { document.title = 'Leonida Companion · Unofficial GTA VI Guide'; }, []);
+  const surfaceRef = useSurfaceMotion();
   const cats = useApi("/categories");
   const regions = useApi("/regions");
 
@@ -199,7 +202,7 @@ export default function Home() {
       trophyRows: unique(rows.filter(e=>e.category==="trofeus" && !e.spoiler)).slice(0,6)
     };
   }, [all.data]);
-  return <div className="home-page home-editorial" data-testid="home-page">
+  return <div ref={surfaceRef} className="home-page home-editorial" data-testid="home-page">
     <div className="home-opening"><Hero/><FieldIndex entries={all.data} spoilers={st.spoilers}/></div>
     <div className="vi-wrap home-editorial-body">
       {all.error && <DataError/>}
