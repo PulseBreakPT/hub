@@ -1,6 +1,7 @@
 import { RadioGroup, RadioGroupItem } from '../components/ui/radio-group';
 import { SiteSelectField } from '../components/SiteSelect';
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useStore } from '../lib/store';
 import { Info } from 'lucide-react';
 import groups from '../data/cheats.json';
@@ -18,7 +19,9 @@ export default function CheatsPage() {
  const platform=preferredPlatform==='xbox'?'xbox':'ps5';
  const setPlatform=value=>update('platform',value);
  const [category, setCategory] = useState('');
- const [query, setQuery] = useState('');
+ const [params,setParams]=useSearchParams();
+ const query=params.get('q')||'';
+ const setQuery=value=>setParams(previous=>{const next=new URLSearchParams(previous);if(value)next.set('q',value);else next.delete('q');return next;},{replace:true});
  const selected = platforms[platform];
  const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
  const visible = groups.filter(group => !category || group.id === category).map(group => ({
