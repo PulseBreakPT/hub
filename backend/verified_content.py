@@ -102,8 +102,8 @@ def publish_records(records, record, slugify):
     for title in ["Vapid","Grotti","Pfister","Pegassi","Progen","Nagasaki"]:
         put("brands",slugify(title),title,f"{title} is represented in the community vehicle directory. Related vehicle records in this companion cite GTA Town and GTABase.",[GT+"/garage/vehicles",GB],"car","Automotive")
 
-    for title,host,genre in [("AfroBank FM","Burna and Palmsy","Afrobeats, highlife"),("Back Country Radio","MW","Outlaw country"),("CircoLoco Records Radio","DJ Seth and DJ Antonio","House, techno"),("Cocoteo FM","El Martillo and La Gata","Reggaeton, dembow"),("Dirty South Classics","Trick Daddy and Trina","Southern rap"),("Emotion 98.3","Doug Van Dyke","Soft rock, ballads"),("Flash FM","Robyn and Alex","Pop"),("Honey FM","Chilli and T-Boz","R&B"),("Radio On-U","Adrian Sherwood","Reggae, dub"),("V-Rock","The Buck and Skipper McD","Classic rock"),("Vice City FM","DJ Al and Madame Brigitte","80s pop"),("Worldwide FM","Gilles Peterson","Jazz, soul, house")]:
-        put("radio",slugify(title),title,f"GTA Town's radio directory lists {title}, presented by {host}, covering {genre}. No music is streamed by this companion.",GT+"/radio","hero",genre,facts=[["Reported host",host],["Genre",genre]])
+    from radio_catalogue import publish_radio
+    publish_radio(result, record, slugify)
 
     # Retire the extra legacy slug too, so persisted API catalogues lose the old dossier on seed.
     result["cheat-drunk"] = {**result["cheat-1"], "slug": "cheat-drunk", "path": "/cheats/cheat-drunk", "title": "Drunk"}
@@ -155,7 +155,7 @@ def publish_records(records, record, slugify):
         'are-cheats-tested': 'The companion lists source-reported sequences on one Cheats page. They have not been independently tested here. Use the in-game Cheats menu to resolve discrepancies.',
         'what-do-labels-mean': 'Official source means publisher or platform material. Community source means attributed third-party reporting. Companion guide means original instructions for this website. Withdrawn records are not part of the public catalogue.',
         'requisitos-100': 'Your dashboard averages five personal tracker groups. It is not the official game percentage or a connection to your console save.',
-        'radio-and-music': 'The radio directory lists stations, hosts and genres reported by GTA Town. No audio is hosted or streamed here.',
+        'radio-and-music': 'Browse stations, podcasts and music collections, with credited song titles and performers from Rockstar and links to GTA Town. No audio is hosted here.',
     }
     for slug,summary in editorial_updates.items():
         result[slug]['summary']=summary
@@ -164,7 +164,7 @@ def publish_records(records, record, slugify):
             result[slug]['items']=['Check the platform instructions in GTA Town’s cheat guide.','Complete the source-reported unlock condition, if applicable.','The guide reports that saving is disabled while cheats are active. These codes are not independently tested here.']
             result[slug]['sources']=[GT+'/cheats']
             result[slug]['verified']='community'
-        if slug=='radio-and-music':result[slug]['items']=['Open a station dossier for its reported host and genre.','Follow its source link for more detail.','This companion does not stream music or imply a license to reuse recordings.']
+        if slug=='radio-and-music':result[slug]['items']=['Browse the radio directory by genre or search for a song.','Open a station to see its credited tracklist and source links.','This companion does not stream music or imply a license to reuse recordings.']
     for idx,entry in enumerate(result.values()):
         entry["order"]=idx
     return list(result.values())

@@ -17,6 +17,13 @@ def main():
     assert len({e["path"] for e in public}) == len(public), "Duplicate public path"
     assert all(not e.get("retired") and e.get("checked_at") and e["path"].startswith("/") for e in public)
     assert all(e.get("verified") == "editorial" or e.get("sources") for e in public)
+    radio = [e for e in public if e["category"] == "radio"]
+    assert len(radio) == 34, "Incomplete radio directory"
+    assert sum(e["radio_group"] == "Stations" for e in radio) == 20
+    assert sum(len(e["radio_tracks"]) for e in radio) >= 750, "Missing official music credits"
+    assert all(e["radio_source"] in e["sources"] for e in radio)
+    assert all(len({(t["title"].casefold(), (t["artist"] or "").casefold()) for t in e["radio_tracks"]}) == len(e["radio_tracks"]) for e in radio)
+    print("Radio entries:", len(radio), "credited track rows:", sum(len(e["radio_tracks"]) for e in radio))
     characters = [e for e in public if e["category"] == "personagens"]
     print("Character dossiers exported:", len(characters), "portraits:", sum(bool(e.get("character_photo")) for e in characters), "facts:", sum(len(e.get("facts", [])) for e in characters))
     reviewed = reviewed_characters()
