@@ -8,11 +8,14 @@ const src=path.join(root,'frontend/src');
 const findings=[],add=(severity,rule,file,detail)=>findings.push({severity,rule,file,detail});
 const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)]);
 const css=walk(src).filter(p=>p.endsWith('.css'));
+const postcss=(await import('postcss')).default;
 const tokens=new Map(),refs=new Map();
 for(const file of css){
  const s=fs.readFileSync(file,'utf8'),rel=path.relative(root,file);
  for(const m of s.matchAll(/--([\w-]+)\s*:\s*([^;{}]+)[; }]/g)){if(!tokens.has(m[1]))tokens.set(m[1],new Set());tokens.get(m[1]).add(m[2].trim());}
  for(const m of s.matchAll(/var\(--([\w-]+)(\s*,)?/g)){if(!m[2]){if(!refs.has(m[1]))refs.set(m[1],new Set());refs.get(m[1]).add(rel);}}
+ const ast=postcss.parse(s,{from:file});
+ ast.walkRules(rule=>{const seen=new Map();rule.walkDecls(decl=>{const key=decl.prop+'='+decl.value;if(seen.has(key))add('Suggestion','17',rel,'Repeated declaration '+key+' in '+rule.selector);seen.set(key,true);});});
  const literals=[...s.matchAll(/(?:^|[;{])\s*(color|background-color|border-color)\s*:\s*(#[0-9a-f]{3,8})\b/gi)];
  for(const m of literals)add('Warning','05',rel,'Literal '+m[1]+': '+m[2]+'; review approved palette/exception');
  for(const m of s.matchAll(/(?:^|[;{])\s*(gap|padding|margin)\s*:\s*(\d+)px\s*(?=[;}])/g))if(Number(m[2])%4!==0&&Number(m[2])!==6)add('Suggestion','03',rel,'Non-rhythm '+m[1]+': '+m[2]+'px');

@@ -24,7 +24,7 @@ prefix = "/" + os.environ.get("GITHUB_REPOSITORY", "PulseBreakPT/hub").split("/"
 class Handler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         path = self.path.split("?", 1)[0]
-        if path.startswith(prefix + "/") and not pathlib.Path(self.translate_path(path)).exists():
+        if path.startswith(prefix + "/") and (not pathlib.Path(self.translate_path(path)).exists() or pathlib.Path(self.translate_path(path)).is_dir()):
             if "." not in path.rsplit("/", 1)[-1]:
                 self.path = prefix + "/index.html"
         return super().do_GET()

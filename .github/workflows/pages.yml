@@ -180,8 +180,11 @@ jobs:
           if [ "${{ needs.changes.outputs.hud }}" = true ]; then node scripts/verify-hud-palette.mjs; fi
       - name: Validate global design rules
         working-directory: frontend
-        run: node scripts/design-rule-validator.mjs
+        run: |
+          node scripts/design-rule-validator.mjs
+          python ../scripts/design_score.py
       - name: Production build for Pages
+        id: production_build
         working-directory: frontend
         env:
           PUBLIC_URL: /${{ github.event.repository.name }}
@@ -223,7 +226,7 @@ jobs:
           python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); b=p.chromium.launch(); b.close(); p.stop()' || python -m playwright install-deps chromium
           python scripts/test_dossier_browser.py
       - name: Run global design browser matrix
-        if: needs.changes.outputs.palette_browser == 'true'
+        if: always() && steps.production_build.outcome == 'success' && needs.changes.outputs.palette_browser == 'true'
         run: python scripts/design_browser.py
       - name: Upload design evidence
         if: always()

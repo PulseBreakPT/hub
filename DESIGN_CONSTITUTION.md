@@ -435,3 +435,7 @@ Mandatory for all design and frontend changes. Existing approved identity takes 
 - Motion and interaction: 5 points.
 
 F 0–39; D 40–49; C 50–59; B 60–69; A 70–79; S 80–89; SS 90–96; SSS 97–100. Unknown evidence is not a pass and is not scored as a measured failure. Report earned points, evaluated weight, unknown weight and possible interval. Do not assign a tier until all weighted criteria are evaluated and critical defects resolved. A confirmed critical defect blocks the release regardless of score. Automated evidence is scoped to the tested routes/states; human visual, field performance and assistive technology review remain mandatory for conformance claims. An intentional visual diff needs review; never auto-accept screenshot baselines.
+
+## Evidence implementation
+
+`python scripts/design_score.py` verifies the score contract. The browser matrix records per-route partial points and uncertainty bounds. A screenshot comparison can be enabled by providing `DESIGN_BASELINE_DIR` with approved PNGs of the same routes and viewport sizes. Hash differences require visual review and retain before/after images; they do not prove a defect. No automatic baseline acceptance.

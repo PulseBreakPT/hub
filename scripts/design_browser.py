@@ -1,6 +1,7 @@
 """Rendered design evidence; all canonical routes at nine widths, sampled dossiers.
 No field-vitals or human review is inferred from this run."""
-import os, json, pathlib, tempfile, functools, http.server, threading, subprocess
+import os, json, pathlib, tempfile, functools, http.server, threading, subprocess, hashlib
+from design_score import route_score
 from playwright.sync_api import sync_playwright
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 OUT=ROOT/"design-evidence"
@@ -58,7 +59,7 @@ with tempfile.TemporaryDirectory() as tmp:
                       const unnamed=controls.filter(e=>!(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.textContent.trim()||e.getAttribute('title'))).length;
                       const small=controls.filter(e=>{const r=e.getBoundingClientRect();return r.width<44||r.height<44}).length;
                       const overflow=Math.max(0,root.scrollWidth-innerWidth,...[...document.querySelectorAll('.unified-header,.unified-dock')].map(e=>{const r=e.getBoundingClientRect();return Math.max(0,r.right-innerWidth,-r.left)}));
-                      return {overflow,unnamed,small,headings:shell?.querySelectorAll('h1').length||0,lab:window.__hubLab};
+                      return {overflow,unnamed,small,chrome:document.querySelectorAll('.unified-header').length===1&&document.querySelectorAll('.unified-dock a').length===5,headings:shell?.querySelectorAll('h1').length||0,lab:window.__hubLab};
                     }""")
                     measurement["width"]=width
                     evidence["viewports"].append(measurement)
@@ -71,13 +72,27 @@ with tempfile.TemporaryDirectory() as tmp:
             except Exception as exc:
                 evidence["issues"].append({"severity":"Critical","detail":str(exc),"body":page.locator("body").inner_text()[:500] if page.locator("body").count() else ""})
                 page.screenshot(path=str(OUT/("failure-"+path.strip("/").replace("/","-")+".png")),animations="disabled")
+            evidence["quality"]=route_score(evidence)
             rows.append(evidence)
             critical.extend([{"path":path,**x} for x in evidence["issues"] if x["severity"]=="Critical"])
             (OUT/"routes.json").write_text(json.dumps(rows,indent=2))
         browser.close()
     server.shutdown()
 # Scores are evidence coverage, not invented aesthetic grades.
-report={"routes":len(rows),"widths":POLICY["viewports"],"critical":critical,"qualityScore":None,"tier":None,"reason":"Field p75 performance, complete contrast, manual accessibility and visual review are not yet measured."}
+baseline=os.environ.get("DESIGN_BASELINE_DIR")
+diffs=[]
+if baseline:
+    for shot in sorted(OUT.glob("*.png")):
+        old=pathlib.Path(baseline)/shot.name
+        if not old.is_file():
+            diffs.append({"file":shot.name,"status":"missing_baseline"});continue
+        same=hashlib.sha256(shot.read_bytes()).digest()==hashlib.sha256(old.read_bytes()).digest()
+        diffs.append({"file":shot.name,"status":"identical" if same else "changed_review_required"})
+        if not same:
+            import shutil
+            shutil.copyfile(old,OUT/("before-"+shot.name))
+(OUT/"visual-diffs.json").write_text(json.dumps({"baselineAvailable":bool(baseline),"comparisons":diffs},indent=2))
+report={"routes":len(rows),"widths":POLICY["viewports"],"critical":critical,"qualityScore":None,"tier":None,"reason":"Field p75 performance, complete contrast, manual accessibility and visual review are not yet measured.","evaluatedViewports":sum(len(r["viewports"]) for r in rows),"routeQuality":[{"path":r["path"],**r["quality"]} for r in rows]}
 (OUT/"browser-summary.json").write_text(json.dumps(report,indent=2))
 print(json.dumps(report,indent=2))
 if critical:raise SystemExit("Confirmed browser rule failures; merge blocked")
