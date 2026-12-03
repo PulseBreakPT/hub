@@ -20,6 +20,7 @@ def main():
     print("Character dossiers exported:", len(characters), "portraits:", sum(bool(e.get("character_photo")) for e in characters), "facts:", sum(len(e.get("facts", [])) for e in characters))
     assert len(characters) >= 26, "Character snapshot unexpectedly incomplete"
     assert len({e["character_source"] for e in characters}) == len(characters), "Duplicate character identity"
+    assert not any(e["path"].startswith("/cheats/") for e in public), "Cheats must not export as dossiers"
     counts = Counter(e["category"] for e in public)
     aliases = {"vestuario": ["vestuario", "style"], "fauna": ["fauna", "wildlife"], "colecionaveis": ["colecionaveis", "collectibles"]}
     categories = [{**c, "count": sum(counts[k] for k in aliases.get(c["slug"], [c["slug"]]))} for c in CATEGORIES]

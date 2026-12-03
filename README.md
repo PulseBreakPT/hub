@@ -32,7 +32,7 @@ Leonida Companion brings GTA VI research, exploration and personal planning toge
 | Vehicles and weapons | Loadouts and outfits | Favourites and checklists |
 | Properties and gangs | Tier lists and notes | Discovery counters |
 | Wildlife and collectibles | Interactive illustrated map and pins | Local JSON backup and restore |
-| Story, news and guides | Search and spoiler controls | Browser-local preferences |
+| Story, news and [cheat codes](https://pulsebreakpt.github.io/hub/cheats/) | Search and spoiler controls | Browser-local preferences |
 
 Explore the world through detailed dossiers and editorial collections. The map is an original illustration with approximate markers, not official game terrain. Personal progress is stored in your browser and does not connect to your console or synchronize automatically.
 

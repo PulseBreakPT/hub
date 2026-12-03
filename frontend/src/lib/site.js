@@ -47,7 +47,6 @@ const moreCatalogue = [
  ['/radio','Radio & music','Editorial mood boards and source links. No unofficial audio streams.','Story','hero',['radio']],
  ['/brands','Brands','Manufacturers, music businesses and the names around Leonida.','Story','property',['brands']],
  ['/cast','Cast & characters','Character profiles. Voice-actor credits are omitted where not independently verified.','Story','duo',['personagens']],
- ['/cheats','Cheats','Unverified research entries, not working code claims. Check platform-specific official guidance.','Guides','guide',['guias'],{groups:['Cheats']}],
  ['/challenges','Challenges','Personal companion objectives, not claimed in-game achievement requirements.','Progress','car',['challenges']],
  ['/trophies','Trophies & achievements','Your personal tracker. The inherited trophy list is a labelled research example.','Progress','hero',['trofeus'],{layout:'checklist'}],
  ['/guides','Field guides.','Clear instructions for using your companion and organizing your next session.','Guides','guide',['guias'],{excludeGroups:['Cheats'],layout:'editorial'}],
@@ -65,6 +64,7 @@ const moreCatalogue = [
 ];
 [...catalogue,...moreCatalogue].forEach(([path,title,description,group,image,categories,extra]) => add(path,title,description,group,'catalogue',image,{categories,...extra}));
 
+add('/cheats','GTA VI Cheats','Story Mode codes, unlock requirements and effects for PS5 and Xbox Series X|S.','Guides','cheats','guide');
 add('/missions','The story so far.','Chapter outlines, mission records and your own progress. Research entries contain unverified story information.','Story','chapters','crew',{categories:['missoes']});
 add('/walkthrough','One chapter at a time.','A spoiler-aware chapter notebook. Detailed game objectives are not invented where evidence is missing.','Story','chapters','duo',{categories:['missoes']});
 for(let n=1;n<=5;n++) {
@@ -131,7 +131,6 @@ const sourceCopy = {
  '/style/brands':'Fashion brands listed by the source directory, without invented inventories.',
  '/style/challenges':'Try an original styling prompt and save your interpretation locally.',
  '/radio':'Source-listed stations, hosts and genres. This companion does not stream licensed audio.',
- '/cheats':'Source-reported codes and unlock conditions. Clearly attributed, not independently tested here.',
  '/editions':'Standard and Ultimate editions on the US PlayStation page, with dated prices and purchase checks.',
  '/methodology':'Official sources, attributed community reports and original companion guidance.',
  '/activities':'Activities in the source directory, separated from invented objectives or rewards.',
@@ -147,12 +146,28 @@ add('/locations/mariana','Mariana locations','Community-source locations around 
 add('/weapons/best/sniper','Sniper rifles: your picks','Rank source-listed sniper records. Your personal order is not an official performance ranking.','Garage','tiers','crew',{topic:'weapons',classFilter:'sniper'});
 export const PAGE_BY_PATH = Object.fromEntries(PAGES.map(p=>[p.path,p]));
 export const GROUPS = ['Explore','Garage','Story','Style','Progress','Guides','News','You','About'];
+const alphabetical = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
+export const byLabel = (a,b) => alphabetical.compare(a.label,b.label) || alphabetical.compare(a.to || '',b.to || '');
+export const pageLabel = ({ path }) => {
+ const label = path.split('/').pop().replace(/-/g, ' ');
+ if (['/explore','/garage','/story','/style'].includes(path)) return label + ' hub';
+ if (path.startsWith('/missions/chapter-')) return 'missions ' + label;
+ if (path.startsWith('/walkthrough/chapter-')) return 'walkthrough ' + label;
+ if (path.startsWith('/vehicles/best/')) return 'best ' + label + ' vehicles';
+ if (path.startsWith('/weapons/best/')) return 'best ' + label + ' weapons';
+ if (path.startsWith('/tier-lists/')) return label + ' tier list';
+ if (path === '/map/3d') return '3D map';
+ return label;
+};
+export const groupLinks = group => PAGES.filter(p => p.group === group && p.path !== '/sitemap')
+ .map(p => ({ to: p.path, label: pageLabel(p) })).sort(byLabel);
 export const ALIASES = {
  '/mapa':'/map','/3d':'/map/3d','/personagens':'/characters','/veiculos-armas':'/garage','/missoes':'/missions','/propriedades':'/properties','/vestuario':'/style','/gangues':'/gangs','/fauna':'/wildlife','/colecionaveis':'/collectibles','/trofeus':'/trophies','/guias':'/guides','/noticias':'/news','/progresso':'/progress','/favoritos':'/favorites','/pesquisa':'/search',
  '/track':'/checklist','/track/missions':'/missions','/track/side-missions':'/side-missions','/track/random-encounters':'/encounters','/track/trophies':'/trophies','/track/challenges':'/challenges','/garage/vehicles':'/vehicles','/garage/weapons':'/weapons','/garage/weapons/loadout':'/weapons/loadout','/garage/tier-lists':'/tier-lists/vehicles','/garage/best-cars':'/tier-lists/vehicles','/garage/fastest-cars':'/tier-lists/vehicles','/garage/best-weapons':'/tier-lists/weapons','/style/looks':'/style/outfits','/workspace/favorites':'/favorites','/workspace/pins':'/pins','/workspace/notes':'/notes',
  '/world/characters':'/characters','/world/wildlife':'/wildlife','/world/radio':'/radio','/world/brands':'/brands','/world/properties':'/properties',
 };
 export function canonicalPath(path) {
+ if (/^\/(?:cheats\/|(?:archive|guias|guides)\/cheats(?:\/|$)|(?:archive|guias|guides)\/cheat-)/.test(path)) return '/cheats';
  if(ALIASES[path]) return ALIASES[path];
  const prefix=Object.keys(ALIASES).sort((a,b)=>b.length-a.length).find(k=>path.startsWith(k+'/'));
  return prefix ? ALIASES[prefix]+path.slice(prefix.length) : path;

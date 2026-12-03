@@ -13,6 +13,7 @@ import { FavoritesPage, SearchPage } from './Misc';
 import { CompareTool, TierTool, CollectionTool, MoneyTool, CarFinder, RecordsWorkspace } from './Workspace';
 import { InfoPage, ContactPage, StatusPage, EditionsPage, MediaPage, ChaptersPage, AnswersPage } from './Editorial';
 import NotFound from './NotFound';
+import CheatsPage from './CheatsPage';
 
 function EarlierRecord({ path, entries }) {
  const parts=path.split('/');const slug=path.startsWith('/locations/')&&parts.length>3?parts.slice(2).join('-'):parts.pop();const {data,error,loading}=useApi('/entries/'+encodeURIComponent(slug));
@@ -50,10 +51,11 @@ function PageBody({ page, entries }) {
 }
 export default function RoutePage() {
  const loc=useLocation();const path=canonicalPath(loc.pathname.replace(/\/$/,'')||'/');
- const {data:entries,error,loading}=useApi('/entries');const st=useStore();const page=PAGE_BY_PATH[path];
+ const {data:entries,error,loading}=useApi(path==='/cheats' ? null : '/entries');const st=useStore();const page=PAGE_BY_PATH[path];
  const entry=entries?.find(e=>e.path===path);
  useEffect(()=>{document.title=`${page?.title||((entry?.spoiler&&!st.spoilers)?'Story dossier':entry?.title)||'Explore'} · Leonida Companion`;},[page,entry,st.spoilers]);
- if(path!==loc.pathname)return <Navigate to={path+loc.search} replace/>;
+ if(path!==loc.pathname)return <Navigate to={path+loc.search+loc.hash} replace/>;
+ if(page?.type==='cheats')return <div data-testid="route-page-cheats"><PageHeading page={page} compact/><SectionNav page={page}/><div className="directory-body"><CheatsPage/></div></div>;
  if(error)return <DataError/>;
  if(loading||!entries)return <div className="directory-body" data-testid="page-loading"><Skeleton className="h-72"/></div>;
  if(!page){if(entry)return <EntryDetail entry={entry} entries={entries}/>;const prefix=PAGES.some(p=>path.startsWith(p.path+'/'))||path.startsWith('/archive/');return prefix?<EarlierRecord path={path} entries={entries}/>:<NotFound/>;}
