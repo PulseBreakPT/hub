@@ -9,6 +9,8 @@ on:
       - 'LICENSE'
   pull_request:
     branches: [main]
+  schedule:
+    - cron: "23 4 * * 1"
   workflow_dispatch:
     inputs:
       refresh_sources:
@@ -20,8 +22,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: hub-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: hub-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name == 'schedule' && 'audit' || 'change' }}
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}
 
 jobs:
   changes:
@@ -35,6 +37,8 @@ jobs:
       weapon_browser: ${{ steps.plan.outputs.weapon_browser }}
       palette_browser: ${{ steps.plan.outputs.palette_browser }}
       full: ${{ steps.plan.outputs.full }}
+      full_matrix: ${{ steps.plan.outputs.full_matrix }}
+      level: ${{ steps.plan.outputs.level }}
       stills: ${{ steps.plan.outputs.stills }}
       sidebar: ${{ steps.plan.outputs.sidebar }}
       pages: ${{ steps.plan.outputs.pages }}
@@ -52,7 +56,7 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           EVENT_NAME: ${{ github.event_name }}
-          FULL_CI: ${{ github.event_name == 'workflow_dispatch' }}
+          FULL_CI: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' }}
         run: python3 scripts/ci_plan.py
 
   frontend:
@@ -209,24 +213,25 @@ jobs:
           test -s frontend/build/404.html
           grep -q '/${{ github.event.repository.name }}/static/' frontend/build/index.html
       - name: Restore Chromium binaries
-        if: needs.changes.outputs.vehicle_browser == 'true' || needs.changes.outputs.weapon_browser == 'true' || needs.changes.outputs.palette_browser == 'true'
+        if: needs.changes.outputs.vehicle_browser == 'true' || needs.changes.outputs.weapon_browser == 'true' || needs.changes.outputs.palette_browser == 'true' || needs.changes.outputs.full_matrix == 'true'
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
           key: playwright-v1-${{ runner.os }}-${{ runner.arch }}-1.51.0
       - name: Smoke-test affected routes in Chromium
-        if: needs.changes.outputs.vehicle_browser == 'true' || needs.changes.outputs.weapon_browser == 'true' || needs.changes.outputs.palette_browser == 'true'
+        if: needs.changes.outputs.vehicle_browser == 'true' || needs.changes.outputs.weapon_browser == 'true' || needs.changes.outputs.palette_browser == 'true' || needs.changes.outputs.full_matrix == 'true'
         env:
           TEST_VEHICLES: ${{ needs.changes.outputs.vehicle_browser }}
           TEST_WEAPONS: ${{ needs.changes.outputs.weapon_browser }}
           TEST_PALETTE: ${{ needs.changes.outputs.palette_browser }}
+          CI_LEVEL: ${{ needs.changes.outputs.level }}
         run: |
           python -m pip install playwright==1.51.0
           python -m playwright install chromium
           python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); b=p.chromium.launch(); b.close(); p.stop()' || python -m playwright install-deps chromium
           python scripts/test_dossier_browser.py
       - name: Run global design browser matrix
-        if: always() && steps.production_build.outcome == 'success' && needs.changes.outputs.palette_browser == 'true'
+        if: always() && steps.production_build.outcome == 'success' && needs.changes.outputs.full_matrix == 'true'
         run: python scripts/design_browser.py
       - name: Upload design evidence
         if: always()
@@ -243,7 +248,7 @@ jobs:
           path: dossier-*.png
           if-no-files-found: ignore
       - name: Upload Pages artifact
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         uses: actions/upload-pages-artifact@v3
         with:
           path: frontend/build
@@ -303,7 +308,7 @@ jobs:
 
   deploy:
     name: Deploy to GitHub Pages
-    if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.changes.result == 'success' && needs.frontend.result == 'success' && (needs.backend.result == 'success' || needs.backend.result == 'skipped')
+    if: always() && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.changes.result == 'success' && needs.frontend.result == 'success' && (needs.backend.result == 'success' || needs.backend.result == 'skipped')
     needs: [changes, frontend, backend]
     runs-on: ubuntu-latest
     timeout-minutes: 10

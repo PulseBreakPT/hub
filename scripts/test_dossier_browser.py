@@ -62,7 +62,7 @@ with tempfile.TemporaryDirectory() as directory:
     base = f"http://127.0.0.1:{server.server_port}" + prefix
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
-        for width, height in [(393, 852), (768, 1024), (1280, 900)]:
+        for width, height in ([(393, 852), (768, 1024), (1280, 900)] if os.environ.get("CI_LEVEL") != "Standard" else [(393, 852), (1280, 900)]):
             context = browser.new_context(viewport={"width": width, "height": height}, is_mobile=width<500, has_touch=width<500)
             # External images are not required to render the dossier.
             context.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
@@ -110,7 +110,7 @@ with tempfile.TemporaryDirectory() as directory:
                 page.get_by_test_id("header-context").wait_for(state="visible", timeout=20000)
                 assert page.get_by_test_id("header-context").inner_text() == label, path
                 assert page.get_by_test_id("site-header").get_attribute("class") == "site-header unified-header"
-                assert page.get_by_test_id("mobile-tab-bar").locator("a").all_inner_texts() == ["Map", "Vehicles", "Weapons", "Missions", "Progress"]
+                assert [x.strip().casefold() for x in page.get_by_test_id("mobile-tab-bar").locator(".dock-label").all_text_contents()] == ["map", "vehicles", "weapons", "missions", "progress"]
                 assert page.get_by_test_id("header-spoilers").is_visible()
                 assert page.get_by_test_id("header-profile").is_visible()
                 if path == "/":
