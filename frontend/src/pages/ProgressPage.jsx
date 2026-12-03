@@ -2,9 +2,11 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { RotateCcw } from "lucide-react";
-import { useApi, CAT_ROUTES } from "../lib/api";
+import { CAT_ROUTES, CAT_LABEL } from "../lib/api";
+import { EntryCard, PageHeading, ContentNotice } from '../components/Directory';
+import { ConfirmDialog, BackupTools } from './Workspace';
 import { computeProgress, useStore } from "../lib/store";
-import { Bar, Breadcrumb, Reveal, Skeleton } from "../components/kit";
+import { Bar } from "../components/kit";
 
 function Ring({ pct }) {
   const r = 88, c = 2 * Math.PI * r;
@@ -17,48 +19,20 @@ function Ring({ pct }) {
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className="font-display text-7xl font-black leading-none" data-testid="overall-progress">{pct}%</span>
-        <span className="eyebrow text-[10px] text-white/55 mt-1">Pessoal</span>
+        <span className="eyebrow text-[10px] text-white/55 mt-1">Personal progress</span>
       </div>
     </div>
   );
 }
 
-export default function ProgressPage() {
-  const all = useApi("/entries");
-  const st = useStore();
-  const [confirm, setConfirm] = useState(false);
-  const p = all.data ? computeProgress(all.data, st) : null;
-  return (
-    <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10 pt-10 md:pt-14" data-testid="progress-page">
-      <Breadcrumb items={[{ label: "Início", to: "/" }, { label: "Progressão" }]} />
-      <div className="mt-8 grid lg:grid-cols-[auto_1fr] gap-12 lg:gap-20 items-center">
-        <Reveal className="flex justify-center">{p ? <Ring pct={p.overall} /> : <Skeleton className="w-64 h-64 !rounded-full" />}</Reveal>
-        <div>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[var(--pink)]">Rumo aos 100%</h1>
-          <p className="mt-3 text-base md:text-lg font-semibold text-[var(--cream)]">O troféu A Long Road pede 100% de conclusão.</p>
-          <p className="mt-4 text-white/70 max-w-xl">Esta percentagem é a média das tuas listas neste dispositivo — não é a percentagem oficial do jogo. Para os 100% bastam 100/125 flamingos, 15/18 coleções de cartas e 300/397 acrobacias.</p>
-        </div>
-      </div>
-      <div className="mt-16 grid sm:grid-cols-2 xl:grid-cols-5 gap-4">
-        {p?.tracks.map((t, i) => (
-          <Reveal key={t.key} delay={i * 0.05}>
-            <Link to={CAT_ROUTES[t.key]} className="card-glass p-6 block h-full" data-testid={`track-${t.key}`}>
-              <p className="eyebrow text-[10px] text-white/55">{t.label}</p>
-              <p className="mt-3 font-display text-5xl font-black leading-none">{t.done}<span className="text-white/35 text-2xl">/{t.total}</span></p>
-              <div className="mt-5"><Bar pct={(t.done / t.total) * 100} tone={i % 2 ? "var(--cream)" : "var(--pink)"} /></div>
-            </Link>
-          </Reveal>
-        ))}
-      </div>
-      <div className="mt-12 flex flex-wrap items-center gap-3">
-        {!confirm ? <button onClick={() => setConfirm(true)} className="btn btn-ghost" data-testid="reset-progress-btn"><RotateCcw size={16} />Repor progresso</button> : (
-          <>
-            <span className="text-sm text-white/75">Apagar todo o progresso e favoritos deste dispositivo?</span>
-            <button onClick={() => { st.reset(); setConfirm(false); }} className="btn btn-pink" data-testid="reset-confirm-btn">Sim, repor</button>
-            <button onClick={() => setConfirm(false)} className="btn btn-ghost !py-2" data-testid="reset-cancel-btn">Cancelar</button>
-          </>
-        )}
-      </div>
-    </div>
-  );
+export function Checklist({ entries }) {
+ const st=useStore();const [q,setQ]=useState(''),[category,setCategory]=useState('All'),[state,setState]=useState('All');
+ const pool=entries.filter(e=>['missoes','trofeus','mapa','wildlife','side-missions','story-missions','collectibles','secrets','challenges'].includes(e.category));
+ const done=e=>e.total>0?(st.counts[e.slug]||0)>=e.total:!!st.checks[e.slug];
+ const shown=pool.filter(e=>(category==='All'||e.category===category)&&(state==='All'||done(e)===(state==='Complete'))&&(!q||`${e.spoiler&&!st.spoilers?'':e.title} ${e.subtitle}`.toLowerCase().includes(q.toLowerCase())));
+ return <section data-testid="checklist"><div className="catalogue-toolbar"><label className="field search-field">Search your checklist<input data-testid="checklist-search" value={q} onChange={e=>setQ(e.target.value)}/></label><label className="field">Category<select data-testid="checklist-category" value={category} onChange={e=>setCategory(e.target.value)}><option>All</option>{[...new Set(pool.map(e=>e.category))].map(c=><option key={c} value={c}>{CAT_LABEL[c]||c}</option>)}</select></label><label className="field">Progress<select data-testid="checklist-state" value={state} onChange={e=>setState(e.target.value)}><option>All</option><option>Incomplete</option><option>Complete</option></select></label></div><p className="muted mb-5" data-testid="checklist-count">{shown.length} records · {pool.filter(done).length} complete</p><div className="entry-collection list-view">{shown.map(e=><EntryCard key={e.slug} e={e} list checkable={!e.total}/>)}</div>{!shown.length&&<div className="empty-directory" data-testid="checklist-empty">No records match this view.</div>}</section>;
+}
+export default function ProgressPage({ page, entries }) {
+ const st=useStore();const [confirm,setConfirm]=useState(false);const progress=computeProgress(entries,st);
+ return <div data-testid="progress-page"><PageHeading page={page} compact/><div className="directory-body"><div className="progress-overview"><Ring pct={progress.overall}/><div><span className="eyebrow">YOUR OWN PACE</span><h2>Small discoveries. A bigger story.</h2><p>The average of your five tracker groups, saved in this browser. It is not the official game percentage and does not sync with your console.</p><Link to="/checklist" className="btn btn-peach" data-testid="progress-open-checklist">Open your checklist</Link></div></div><div className="progress-tracks">{progress.tracks.map((t,i)=><Link key={t.key} to={CAT_ROUTES[t.key]||'/'+t.key} className="progress-track" data-testid={`track-${t.key}`}><span>{t.label}</span><strong data-testid={`track-count-${t.key}`}>{t.done}<small> / {t.total}</small></strong><Bar testid={`track-bar-${t.key}`} pct={t.done/t.total*100} tone={i%2?'var(--cream)':'var(--pink)'}/></Link>)}</div><BackupTools/><div className="reset-section"><button className="btn btn-ghost" data-testid="reset-progress-btn" onClick={()=>setConfirm(true)}><RotateCcw size={15}/>Reset checklist progress</button><p>Notes, favorites, waypoints and personal plans will be kept.</p></div><ConfirmDialog open={confirm} onClose={()=>setConfirm(false)} title="Reset checklist progress?" description="This removes your completion ticks and counters on this device, but keeps your notes, favorites, pins and plans." onConfirm={()=>{st.reset();setConfirm(false);}}/><ContentNotice text="Completion is calculated from the source-backed records currently in this companion. Adding or correcting records can change the denominator; existing saved keys are preserved."/></div></div>;
 }

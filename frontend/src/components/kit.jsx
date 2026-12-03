@@ -15,7 +15,7 @@ export const SectionTitle = ({ title, count, to, testid, className = "" }) => (
       <h2 data-testid={`${testid}-title`}>{title}</h2>
       {count != null && <span className="badge-count" data-testid={`${testid}-count`}>{count}</span>}
     </div>
-    {to && <Link to={to} className="btn-circle" aria-label={`Ver ${title}`} data-testid={`${testid}-link`}><ArrowRight size={18} /></Link>}
+    {to && <Link to={to} className="btn-circle" aria-label={`View ${title}`} data-testid={`${testid}-link`}><ArrowRight size={18} /></Link>}
   </div>
 );
 
@@ -35,7 +35,7 @@ export const FavButton = ({ slug, className = "", size = 18 }) => {
   const on = favorites.includes(slug);
   return (
     <button type="button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleFav(slug); }}
-      aria-pressed={on} aria-label={on ? "Remover dos favoritos" : "Adicionar aos favoritos"}
+      aria-pressed={on} aria-label={on ? "Remove from favorites" : "Add to favorites"}
       className={`btn-circle ${on ? "!bg-[var(--pink)] text-[#1c1b33]" : "text-white"} ${className}`} data-testid={`fav-btn-${slug}`}>
       <motion.span key={String(on)} initial={{ scale: 0.6 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 500, damping: 18 }}>
         <Heart size={size} fill={on ? "currentColor" : "none"} />
@@ -53,7 +53,7 @@ export const CheckBox = ({ checked, onChange, label, testid }) => (
 
 export const Counter = ({ slug, total, required }) => {
   const { counts, setCount } = useStore();
-  const n = counts[slug] || 0;
+  const n = Math.min(total || 9999, counts[slug] || 0);
   const cap = total || 9999;
   const target = required || total;
   const pct = target ? Math.min(100, (n / target) * 100) : 0;
@@ -64,32 +64,32 @@ export const Counter = ({ slug, total, required }) => {
           <span data-testid={`counter-value-${slug}`}>{n}</span><span className="text-white/40 text-2xl"> / {total}</span>
         </div>
         <div className="flex items-center gap-2">
-          <button type="button" className="btn-circle" aria-label="Diminuir" onClick={(e) => { e.preventDefault(); setCount(slug, n - 1); }} data-testid={`counter-minus-${slug}`}><Minus size={16} /></button>
-          <button type="button" className="btn-circle !bg-[var(--pink)] text-[#1c1b33]" aria-label="Aumentar" onClick={(e) => { e.preventDefault(); setCount(slug, Math.min(cap, n + 1)); }} data-testid={`counter-plus-${slug}`}><Plus size={16} /></button>
+          <button type="button" className="btn-circle" aria-label="Decrease" onClick={(e) => { e.preventDefault(); setCount(slug, n - 1); }} data-testid={`counter-minus-${slug}`}><Minus size={16} /></button>
+          <button type="button" className="btn-circle !bg-[var(--pink)] text-[#1c1b33]" aria-label="Increase" onClick={(e) => { e.preventDefault(); setCount(slug, Math.min(cap, n + 1)); }} data-testid={`counter-plus-${slug}`}><Plus size={16} /></button>
         </div>
       </div>
-      <Bar pct={pct} />
-      {required ? <p className="text-xs text-white/60">Necessário para 100%: <b className="text-[var(--cream)]">{required}</b></p> : required === 0 ? <p className="text-xs text-white/60">Não conta para os 100%</p> : null}
+      <Bar pct={pct} testid={`counter-bar-${slug}`} />
+      {required ? <p className="text-xs text-white/60">Source-reported target: <b className="text-[var(--cream)]">{required}</b></p> : required === 0 ? <p className="text-xs text-white/60">Not included in your completion average</p> : null}
     </div>
   );
 };
 
-export const Bar = ({ pct, tone = "var(--pink)" }) => (
-  <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+export const Bar = ({ pct, tone = "var(--pink)", testid='progress-bar' }) => (
+  <div data-testid={testid} role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100} className="h-1.5 rounded-full bg-white/10 overflow-hidden">
     <motion.div className="h-full rounded-full" style={{ background: tone }} initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }} />
   </div>
 );
 
-export const VerifiedTag = ({ v, testid = "verified-tag" }) => (
-  <span className={`inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] px-2.5 py-1 rounded-full ${v === "oficial" ? "bg-[var(--lime)]/15 text-[var(--lime)]" : "bg-white/10 text-white/70"}`} data-testid={testid}>
-    {v === "oficial" ? <ShieldCheck size={13} /> : <Users size={13} />}
-    {v === "oficial" ? "Fonte oficial" : "Fontes da comunidade"}
+export const VerifiedTag = ({ v, testid = 'verified-tag' }) => (
+  <span className={`content-label ${v === 'example' ? 'is-example' : ''}`} data-testid={testid}>
+    {v === 'official' ? <ShieldCheck size={12}/> : <Users size={12}/>}
+    {v === 'official' ? 'Official source' : v === 'editorial' ? 'Companion guide' : v === 'archived' ? 'Archived record' : 'Community source'}
   </span>
 );
 
 export const Sources = ({ list }) => (
   <div className="mt-10 pt-6 border-t border-white/10" data-testid="sources">
-    <p className="eyebrow text-[11px] text-white/50 mb-3">Fontes</p>
+    <p className="eyebrow text-[11px] text-white/50 mb-3">Sources</p>
     <ul className="space-y-2">
       {list.map((s, i) => (
         <li key={s}><a href={s} target="_blank" rel="noopener noreferrer" data-testid={`source-link-${i}`} className="inline-flex items-center gap-2 text-sm text-[var(--lav)] hover:text-[var(--pink)] break-all transition-colors">{new URL(s).hostname.replace("www.", "")}<ExternalLink size={13} /></a></li>

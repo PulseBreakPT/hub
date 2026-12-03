@@ -1,87 +1,19 @@
-import { useEffect, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
-import { Search } from "lucide-react";
-import { api, CAT_LABEL, formatDate, entryPath } from "../lib/api";
-import { img } from "../lib/images";
-import { useStore } from "../lib/store";
-import { Breadcrumb, Empty, Reveal, Skeleton, SectionTitle } from "../components/kit";
-import { MediaCard } from "../components/Cards";
-import { ResultRow, useSearch } from "../components/SearchOverlay";
-import { useApi } from "../lib/api";
+import { useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Search } from 'lucide-react';
+import { CAT_LABEL } from '../lib/api';
+import { useStore } from '../lib/store';
+import { EntryCard } from '../components/Directory';
+import { ResultRow, PageResult, useSearch } from '../components/SearchOverlay';
 
-export function FavoritesPage() {
-  const { favorites } = useStore();
-  const [list, setList] = useState(null);
-  useEffect(() => {
-    if (!favorites.length) { setList([]); return; }
-    api.post("/entries/batch", { slugs: favorites }).then((r) => setList(r.data));
-  }, [favorites]);
-  const groups = (list || []).reduce((a, e) => ({ ...a, [e.category]: [...(a[e.category] || []), e] }), {});
-  return (
-    <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10 pt-10 md:pt-14" data-testid="favorites-page">
-      <Breadcrumb items={[{ label: "Início", to: "/" }, { label: "Favoritos" }]} />
-      <h1 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[var(--pink)]">Favoritos</h1>
-      <p className="mt-2 text-base md:text-lg font-semibold text-[var(--cream)]">Guardados neste dispositivo. <Link to="/progresso" className="link-under">Checklists e progresso</Link></p>
-      <div className="mt-12 space-y-16">
-        {list === null ? <Skeleton className="h-72" /> : !list.length ? (
-          <Empty title="Ainda sem favoritos" text="Toca no coração em qualquer ficha para a guardar aqui." cta={<Link to="/personagens" className="btn btn-peach" data-testid="favorites-empty-cta">Explorar personagens</Link>} />
-        ) : Object.entries(groups).map(([c, items]) => (
-          <section key={c}>
-            <SectionTitle title={CAT_LABEL[c]} count={items.length} testid={`fav-group-${c}`} className="mb-6" />
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">{items.map((e) => <MediaCard key={e.slug} e={e} />)}</div>
-          </section>
-        ))}
-      </div>
-    </div>
-  );
+export function FavoritesPage({ entries }) {
+ const {favorites}=useStore();const [q,setQ]=useState('');const saved=entries.filter(e=>favorites.includes(e.slug));
+ const shown=saved.filter(e=>e.title.toLowerCase().includes(q.toLowerCase()));
+ const groups=[...new Set(shown.map(e=>e.category))];
+ const archived=favorites.filter(s=>!entries.some(e=>e.slug===s));
+ return <section data-testid="favorites-page"><div className="catalogue-toolbar"><label className="field search-field">Search your favorites<input data-testid="favorites-search" value={q} onChange={e=>setQ(e.target.value)} placeholder="Find a saved record…"/></label><span data-testid="favorites-count">{saved.length} saved records</span></div>{groups.map(c=><section key={c} className="favorite-section"><h2>{CAT_LABEL[c]||c}</h2><div className="entry-collection">{shown.filter(e=>e.category===c).map(e=><EntryCard key={e.slug} e={e}/>)}</div></section>)}{!shown.length&&<div className="empty-directory" data-testid="favorites-empty"><h2>{q?'No favorites match.':'Keep the good stuff.'}</h2><p>Tap the heart on a dossier to save it here. Favorites stay on this device.</p><Link to="/characters" className="btn btn-peach" data-testid="favorites-empty-cta">Meet the characters</Link></div>}{archived.length>0&&<section className="archived-saves"><h2>Earlier saved references</h2><p>These records were withdrawn from public listings while their claims are reviewed. Your bookmarks have not been deleted.</p>{archived.map(s=><Link key={s} data-testid={`archived-favorite-${s}`} to={`/archive/${s}`}>{s.replace(/-/g,' ')} →</Link>)}</section>}</section>;
 }
-
-export function NewsPage() {
-  const { data } = useApi("/entries?category=noticias");
-  return (
-    <div className="max-w-[1100px] mx-auto px-5 sm:px-6 lg:px-10 pt-10 md:pt-14" data-testid="news-page">
-      <Breadcrumb items={[{ label: "Início", to: "/" }, { label: "Notícias" }]} />
-      <h1 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[var(--pink)]">Notícias e atualizações</h1>
-      <p className="mt-2 text-base md:text-lg font-semibold text-[var(--cream)]">Cronologia verificada, da revelação ao lançamento.</p>
-      <ol className="mt-14 relative border-l border-white/10 ml-2 space-y-10">
-        {data ? data.map((n, i) => (
-          <Reveal key={n.slug} delay={i * 0.04}>
-            <li className="pl-8 md:pl-12 relative">
-              <span className="absolute -left-[7px] top-2 w-3.5 h-3.5 rounded-full bg-[var(--pink)] ring-4 ring-[#1c1b33]" />
-              <Link to={entryPath(n)} className="group grid md:grid-cols-[1fr_260px] gap-6 card-glass p-5 md:p-6" data-testid={`news-item-${n.slug}`}>
-                <div>
-                  <p className="text-sm text-white/60">{formatDate(n.date)}</p>
-                  <p className="mt-2 text-2xl font-semibold leading-snug group-hover:text-[var(--pink)] transition-colors">{n.title}</p>
-                  <p className="mt-1 font-semibold text-[var(--cream)]">{n.subtitle}</p>
-                  <p className="mt-3 text-white/70 text-sm leading-relaxed">{n.summary}</p>
-                </div>
-                <div className="overflow-hidden rounded-xl aspect-[16/10]"><img src={img(n.image)} alt="" loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" /></div>
-              </Link>
-            </li>
-          </Reveal>
-        )) : <Skeleton className="h-96" />}
-      </ol>
-    </div>
-  );
-}
-
 export function SearchPage() {
-  const [params, setParams] = useSearchParams();
-  const q = params.get("q") || "";
-  const { res, loading } = useSearch(q);
-  return (
-    <div className="max-w-[900px] mx-auto px-5 sm:px-6 lg:px-10 pt-10 md:pt-14" data-testid="search-page">
-      <Breadcrumb items={[{ label: "Início", to: "/" }, { label: "Pesquisa" }]} />
-      <h1 className="mt-5 text-4xl sm:text-5xl font-bold tracking-tight text-[var(--pink)]">Pesquisa global</h1>
-      <label className="mt-8 flex items-center gap-3 card-glass px-5 h-16">
-        <Search size={20} className="text-[var(--pink)]" />
-        <input value={q} onChange={(e) => setParams(e.target.value ? { q: e.target.value } : {})} placeholder="Pesquisar em todo o companion…" className="flex-1 bg-transparent outline-none text-lg placeholder:text-white/35" data-testid="search-page-input" autoFocus />
-      </label>
-      <div className="mt-6">
-        {q.length < 2 ? <p className="text-white/55">Escreve pelo menos 2 letras.</p> : loading && !res.length ? <p className="text-white/55">A pesquisar…</p>
-          : res.length ? <><p className="text-sm text-white/55 mb-3" data-testid="search-count">{res.length} resultado(s)</p>{res.map((e) => <ResultRow key={e.slug} e={e} />)}</>
-          : <p className="text-white/60">Sem resultados.</p>}
-      </div>
-    </div>
-  );
+ const [params,setParams]=useSearchParams();const q=params.get('q')||'';const {res,pages,loading,error}=useSearch(q);const [tab,setTab]=useState('All');
+ return <section className="search-page-body" data-testid="search-page"><label className="global-search-form"><Search size={22}/><input aria-label="Search pages and records" data-testid="search-page-input" value={q} maxLength={80} onChange={e=>setParams({q:e.target.value},{replace:true})} placeholder="Characters, places, vehicles, answers…"/></label><div className="tool-toolbar"><div className="seg">{['All','Pages','Records'].map(t=><button data-testid={`search-tab-${t.toLowerCase()}`} key={t} data-active={tab===t} onClick={()=>setTab(t)}>{t}</button>)}</div><span data-testid="search-count">{pages.length} pages · {res.length} records</span></div>{q.trim().length<2?<p className="search-message">Enter at least two characters to search.</p>:<>{tab!=='Records'&&pages.map(p=><PageResult key={p.path} p={p}/>)}{tab!=='Pages'&&(loading?<p className="search-message">Searching records…</p>:res.map(e=><ResultRow key={e.slug} e={e}/>))}{error&&<p role="alert" data-testid="search-page-error">The records could not be loaded. Please try another search.</p>}{!loading&&!error&&!res.length&&!pages.length&&<div className="empty-directory" data-testid="search-empty">No results. Try another name or browse the <Link to="/sitemap" data-testid="search-sitemap-link">complete directory</Link>.</div>}</>}</section>;
 }

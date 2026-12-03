@@ -1,76 +1,37 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Info } from "lucide-react";
-import { useApi, entryPath, CAT_LABEL } from "../lib/api";
-import { img } from "../lib/images";
-import { Breadcrumb, Seg, Skeleton } from "../components/kit";
+import { useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Plus, Minus, LocateFixed, MapPin, Check, Trash2, Pencil } from 'lucide-react';
+import { img } from '../lib/images';
+import { useStore } from '../lib/store';
+import { PageHeading, ContentNotice } from '../components/Directory';
+import { ConfirmDialog } from './Workspace';
 
-const FILTERS = { Todas: null, Personagens: "personagens", Missões: "missoes", Fauna: "fauna" };
-
-function Marker({ r, active, dim, onClick }) {
-  return (
-    <button type="button" onClick={onClick} style={{ left: `${r.x}%`, top: `${r.y}%` }} aria-label={r.title} aria-pressed={active}
-      className={`absolute -translate-x-1/2 -translate-y-1/2 group transition-opacity duration-300 ${dim ? "opacity-30" : "opacity-100"}`} data-testid={`map-marker-${r.slug}`}>
-      <span className="absolute inset-0 rounded-full bg-[var(--pink)] marker-pulse" />
-      <span className={`relative flex items-center justify-center w-9 h-9 md:w-11 md:h-11 rounded-full border-[3px] transition-[background-color,transform] duration-300 ${active ? "bg-[var(--cream)] border-[#1c1b33] scale-110" : "bg-[var(--pink)] border-white group-hover:scale-110"}`}>
-        <span className="w-2 h-2 rounded-full bg-[#1c1b33]" />
-      </span>
-      <span className={`absolute left-1/2 -translate-x-1/2 top-full mt-1.5 whitespace-nowrap font-display uppercase font-bold text-sm md:text-base tracking-wide px-2 py-0.5 rounded-md ${active ? "bg-[var(--cream)] text-[#1c1b33]" : "bg-[#1c1b33]/80 text-white"}`}>{r.title.replace(" National Park", "")}</span>
-    </button>
-  );
+function PinEditor({ draft, setDraft, onSave, onCancel }) {
+ return <form className="workspace-form pin-form" onSubmit={e=>{e.preventDefault();onSave();}} data-testid="pin-editor"><h2>{draft.id?'Edit waypoint':'Save a waypoint'}</h2><label className="field">Name<input data-testid="pin-title" value={draft.title} required maxLength={100} onChange={e=>setDraft({...draft,title:e.target.value})}/></label><label className="field">Note<textarea data-testid="pin-note" value={draft.body||''} maxLength={2000} rows={3} onChange={e=>setDraft({...draft,body:e.target.value})}/></label><div className="coordinate-fields">{['x','y'].map(k=><label className="field" key={k}>{k.toUpperCase()} (% of artwork)<input data-testid={`pin-${k}`} type="number" min="0" max="100" step="0.1" required value={draft[k]} onChange={e=>setDraft({...draft,[k]:Math.min(100,Math.max(0,Number(e.target.value)))})}/></label>)}</div><div className="form-actions"><button className="btn btn-peach" data-testid="pin-save" type="submit">Save waypoint</button><button type="button" className="btn btn-ghost" data-testid="pin-cancel" onClick={onCancel}>Cancel</button></div></form>;
+}
+export function PinsPage() {
+ const st=useStore();const [draft,setDraft]=useState(null),[remove,setRemove]=useState(null);
+ return <section data-testid="pins-workspace"><div className="section-heading"><h2>Your waypoints</h2><button className="btn btn-peach" data-testid="pin-create" onClick={()=>setDraft({title:'',body:'',x:50,y:50})}><Plus size={16}/>New waypoint</button></div>{draft&&<PinEditor draft={draft} setDraft={setDraft} onCancel={()=>setDraft(null)} onSave={()=>{st.saveItem('pins',{...draft,title:draft.title.trim()});setDraft(null);}}/>}<div className="saved-records">{st.pins.map(p=><article className="saved-record" key={p.id} data-testid={`pin-record-${p.id}`}><div className="entry-topline"><span>{p.x}% X / {p.y}% Y</span><div className="record-actions"><button data-testid={`pin-edit-${p.id}`} aria-label={`Edit ${p.title}`} onClick={()=>setDraft(p)}><Pencil size={16}/></button><button data-testid={`pin-delete-${p.id}`} aria-label={`Delete ${p.title}`} onClick={()=>setRemove(p.id)}><Trash2 size={16}/></button></div></div><h3>{p.title}</h3><p>{p.body}</p><Link to={`/map?pin=${p.id}`} data-testid={`pin-open-map-${p.id}`}>See on map <MapPin size={14}/></Link></article>)}</div>{!st.pins.length&&!draft&&<div className="empty-directory" data-testid="pins-empty"><h2>A place worth remembering?</h2><p>Add a named waypoint here or drop one on the illustrated atlas.</p><Link to="/map" className="btn btn-lime" data-testid="pins-empty-map">Open the map</Link></div>}<ConfirmDialog open={!!remove} onClose={()=>setRemove(null)} onConfirm={()=>{st.removeItem('pins',remove);if(draft?.id===remove)setDraft(null);setRemove(null);}} title="Delete this waypoint?" description="Only this private waypoint will be removed."/></section>;
 }
 
-function RegionPanel({ r }) {
-  const list = useApi(`/entries?region=${r.slug}`);
-  return (
-    <motion.div key={r.slug} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }} data-testid="region-panel">
-      <p className="eyebrow text-[10px] text-[var(--lime)]">Região</p>
-      <h2 className="mt-2 font-display uppercase font-extrabold text-5xl leading-[0.92] text-[var(--cream)]" data-testid="region-title">{r.title}</h2>
-      <p className="mt-3 text-white/75">{r.summary}</p>
-      <Link to={`/mapa/${r.slug}`} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[var(--pink)] link-under" data-testid="region-detail-link">Ficha da região <ArrowUpRight size={14} /></Link>
-      <p className="mt-8 eyebrow text-[10px] text-white/50">Ligado a esta região</p>
-      <div className="mt-3 space-y-2">
-        {list.loading ? <Skeleton className="h-24" /> : list.data?.length ? list.data.map((e) => (
-          <Link key={e.slug} to={entryPath(e)} className="flex items-center gap-3 p-2.5 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors" data-testid={`region-entry-${e.slug}`}>
-            <img src={img(e.image)} alt="" loading="lazy" className="w-12 h-12 rounded-xl object-cover" />
-            <div className="min-w-0"><p className="text-[10px] eyebrow !tracking-[0.18em] text-[var(--pink)]">{CAT_LABEL[e.category]}</p><p className="font-semibold truncate">{e.title}</p></div>
-          </Link>
-        )) : <p className="text-sm text-white/55">Ainda sem fichas associadas confirmadas.</p>}
-      </div>
-    </motion.div>
-  );
-}
-
-export default function MapPage() {
-  const { data } = useApi("/regions");
-  const [sel, setSel] = useState("vice-city");
-  const [f, setF] = useState("Todas");
-  const region = data?.find((r) => r.slug === sel);
-  const cat = FILTERS[f];
-  return (
-    <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10 pt-10 md:pt-14" data-testid="map-page">
-      <Breadcrumb items={[{ label: "Início", to: "/" }, { label: "Mapa interativo" }]} />
-      <div className="mt-5 flex flex-wrap items-end justify-between gap-6">
-        <div>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[var(--pink)]">Mapa de Leonida</h1>
-          <p className="mt-2 text-base md:text-lg font-semibold text-[var(--cream)]">Seis regiões, um estado.</p>
-        </div>
-        <Seg options={Object.keys(FILTERS)} value={f} onChange={setF} testid="map-filter" />
-      </div>
-      <div className="mt-8 grid lg:grid-cols-[1fr_400px] gap-6 lg:gap-8 items-start">
-        <div className="relative rounded-[24px] overflow-hidden bg-[#1a2a3a] border border-white/5" data-testid="map-canvas">
-          <div className="relative w-full max-w-[640px] aspect-[848/1264] mx-auto">
-            <img src={img("map")} alt="Mapa ilustrado de Leonida" className="absolute inset-0 w-full h-full object-cover object-top" />
-            <div className="absolute inset-0 bg-[#1c1b33]/15" />
-            {data?.map((r) => <Marker key={r.slug} r={r} active={sel === r.slug} dim={cat && !r.counts?.[cat]} onClick={() => setSel(r.slug)} />)}
-          </div>
-          <p className="absolute left-3 top-3 flex items-center gap-1.5 text-[11px] text-white/80 bg-[#1c1b33]/70 backdrop-blur-md px-3 py-1.5 rounded-full"><Info size={12} />Ilustração original; posições aproximadas</p>
-        </div>
-        <aside className="card-solid p-6 md:p-8 lg:sticky lg:top-28">
-          <AnimatePresence mode="wait">{region ? <RegionPanel r={region} /> : <Skeleton className="h-80" />}</AnimatePresence>
-        </aside>
-      </div>
-    </div>
-  );
+export default function MapPage({ page, entries }) {
+ const regions=entries.filter(e=>e.category==='mapa');const st=useStore(); const [params,setParams]=useSearchParams();
+ const [zoom,setZoom]=useState(1),[pan,setPan]=useState({x:0,y:0}),[angle,setAngle]=useState(-12),[tilt,setTilt]=useState(40),[q,setQ]=useState(''),[layer,setLayer]=useState('All'),[adding,setAdding]=useState(false),[draft,setDraft]=useState(null);
+ const drag=useRef(null),moved=useRef(false),plane=useRef(null);
+ const selected=st.pins.find(p=>p.id===params.get('pin'))||regions.find(r=>r.slug===params.get('region'))||regions[0];
+ const matches=item=>item.title.toLowerCase().includes(q.toLowerCase());
+ const select=item=>setParams(item.id?{pin:item.id}:{region:item.slug},{replace:true});
+ const begin=e=>{if(e.target.closest('button')||adding)return;drag.current={x:e.clientX,y:e.clientY,pan};moved.current=false;e.currentTarget.setPointerCapture(e.pointerId);};
+ const move=e=>{if(!drag.current)return;const dx=e.clientX-drag.current.x,dy=e.clientY-drag.current.y;if(Math.abs(dx)+Math.abs(dy)>4)moved.current=true;setPan({x:drag.current.pan.x+dx,y:drag.current.pan.y+dy});};
+ const drop=e=>{if(!adding||page.perspective)return;const rect=plane.current.getBoundingClientRect();const x=Math.round((e.clientX-rect.left)/rect.width*1000)/10,y=Math.round((e.clientY-rect.top)/rect.height*1000)/10;if(x>=0&&x<=100&&y>=0&&y<=100){setDraft({title:'',body:'',x,y});setAdding(false);}};
+ return <div data-testid="map-page"><PageHeading page={page} compact/><div className="directory-body map-body"><div className="map-toolbar"><div className="seg"><Link data-testid="map-2d-link" to="/map" className={!page.perspective?'active':''}>2D atlas</Link><Link data-testid="map-3d-link" to="/map/3d" className={page.perspective?'active':''}>Perspective</Link></div><Link to="/pins" className="btn btn-ghost" data-testid="map-saved-pins">Saved waypoints ({st.pins.length})</Link><button disabled={page.perspective} className={`btn ${adding?'btn-lime':'btn-peach'}`} data-testid="map-add-pin" onClick={()=>setAdding(!adding)}>{adding?'Click the artwork to place a pin':'Add waypoint'}</button></div>
+ <div className="atlas-layout"><aside className="atlas-sidebar"><label className="field">Find a region or waypoint<input data-testid="map-search" value={q} onChange={e=>setQ(e.target.value)} placeholder="Vice City, Keys…"/></label><label className="field">Layers<select data-testid="map-layer" value={layer} onChange={e=>setLayer(e.target.value)}><option>All</option><option>Regions</option><option>My waypoints</option><option>Unvisited regions</option></select></label><div className="atlas-region-list">{layer!=='My waypoints'&&regions.filter(matches).filter(r=>layer!=='Unvisited regions'||!st.checks[r.slug]).map(r=><button key={r.slug} className={selected?.slug===r.slug?'active':''} data-testid={`map-region-${r.slug}`} onClick={()=>select(r)}><MapPin size={14}/>{r.title}{st.checks[r.slug]&&<Check size={14}/>}</button>)}{['All','My waypoints'].includes(layer)&&st.pins.filter(matches).map(p=><button key={p.id} data-testid={`map-pin-list-${p.id}`} onClick={()=>select(p)}><MapPin size={14}/>{p.title}</button>)}</div>
+ {draft?<PinEditor draft={draft} setDraft={setDraft} onCancel={()=>setDraft(null)} onSave={()=>{const id=crypto.randomUUID();st.saveItem('pins',{...draft,id,title:draft.title.trim()});setDraft(null);setParams({pin:id});}}/>:selected&&<div className="atlas-selected" data-testid="region-panel"><span>{selected.id?'YOUR WAYPOINT':'REGION DOSSIER'}</span><h2 data-testid="region-title">{selected.title}</h2><p>{selected.summary||selected.body}</p>{!selected.id&&<><button className={`btn ${st.checks[selected.slug]?'btn-lime':'btn-ghost'}`} data-testid="map-mark-visited" aria-pressed={!!st.checks[selected.slug]} onClick={()=>st.toggleCheck(selected.slug)}><Check size={15}/>{st.checks[selected.slug]?'Visited':'Mark visited'}</button><Link to={`/locations/${selected.slug}`} className="small-link" data-testid="region-detail-link">Read the region dossier →</Link></>}</div>}
+ </aside><div><div className={`atlas-viewport ${page.perspective?'perspective-view':''} ${adding?'adding-pin':''}`} data-testid="map-canvas" onPointerDown={begin} onPointerMove={move} onPointerUp={()=>drag.current=null} onPointerCancel={()=>drag.current=null} onWheel={e=>setZoom(z=>Math.max(.6,Math.min(3,z-e.deltaY*.001)))}>
+ <div className="atlas-stage" style={{transform:`translate(${pan.x}px,${pan.y}px) scale(${zoom})`}}><div ref={plane} className="atlas-plane" data-testid="map-plane" onClick={drop} style={{transform:page.perspective?`rotateX(${tilt}deg) rotateZ(${angle}deg)`:'none'}}><img src={img('map')} alt="Original illustrated Leonida atlas; approximate locations" draggable="false"/>
+ {layer!=='My waypoints'&&regions.filter(matches).filter(r=>layer!=='Unvisited regions'||!st.checks[r.slug]).map(r=><button key={r.slug} style={{left:`${r.x}%`,top:`${r.y}%`}} className={`atlas-marker ${selected?.slug===r.slug?'selected':''}`} data-testid={`map-marker-${r.slug}`} aria-label={r.title} onClick={e=>{e.stopPropagation();if(!moved.current)select(r);}}><span/><b>{r.title.replace(' National Park','')}</b></button>)}
+ {['All','My waypoints'].includes(layer)&&st.pins.filter(matches).map(p=><button key={p.id} style={{left:`${p.x}%`,top:`${p.y}%`}} className="atlas-marker custom-marker" data-testid={`map-custom-pin-${p.id}`} aria-label={p.title} onClick={e=>{e.stopPropagation();select(p);}}><MapPin size={25}/><b>{p.title}</b></button>)}
+ </div></div><div className="atlas-controls"><button data-testid="map-zoom-in" aria-label="Zoom in" onClick={()=>setZoom(z=>Math.min(3,z+.2))}><Plus size={20}/></button><span data-testid="map-zoom-value">{Math.round(zoom*100)}%</span><button data-testid="map-zoom-out" aria-label="Zoom out" onClick={()=>setZoom(z=>Math.max(.6,z-.2))}><Minus size={20}/></button><button data-testid="map-recenter" aria-label="Recenter map" onClick={()=>{setPan({x:0,y:0});setZoom(1);}}><LocateFixed size={20}/></button></div><div className="atlas-caption" data-testid="map-disclaimer">Original illustration · Approximate positions · Drag to pan</div></div>
+ {page.perspective&&<div className="perspective-controls"><label className="field">Rotation<input data-testid="map-rotation" type="range" min="-90" max="90" value={angle} onChange={e=>setAngle(Number(e.target.value))}/></label><label className="field">Tilt<input data-testid="map-tilt" type="range" min="0" max="60" value={tilt} onChange={e=>setTilt(Number(e.target.value))}/></label></div>}
+ </div></div><ContentNotice text="This atlas uses original artwork, not official map tiles. Region markers are approximate. The perspective view tilts the illustration; it is not 3D game terrain. Add waypoints in 2D."/></div></div>;
 }

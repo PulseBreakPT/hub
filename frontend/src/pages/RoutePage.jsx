@@ -1,0 +1,67 @@
+import { useEffect } from 'react';
+import { Navigate, useLocation, Link } from 'react-router-dom';
+import { useApi } from '../lib/api';
+import { canonicalPath, PAGE_BY_PATH, PAGES } from '../lib/site';
+import { Skeleton } from '../components/kit';
+import { PageHeading, SectionNav, HubPage, DataError, DirectoryPage } from '../components/Directory';
+import { useStore } from '../lib/store';
+import Category from './Category';
+import EntryDetail from './EntryDetail';
+import MapPage, { PinsPage } from './MapPage';
+import ProgressPage, { Checklist } from './ProgressPage';
+import { FavoritesPage, SearchPage } from './Misc';
+import { CompareTool, TierTool, CollectionTool, MoneyTool, CarFinder, RecordsWorkspace } from './Workspace';
+import { InfoPage, ContactPage, StatusPage, EditionsPage, MediaPage, ChaptersPage, AnswersPage } from './Editorial';
+import NotFound from './NotFound';
+
+function EarlierRecord({ path, entries }) {
+ const slug=path.split('/').pop();const {data,error,loading}=useApi('/entries/'+encodeURIComponent(slug));
+ if(loading)return <div className="directory-body"><Skeleton className="h-72"/></div>;
+ if(error)return error.response?.status===404?<NotFound/>:<DataError/>;
+ if(!data)return <NotFound/>;
+ const oldRouteAllowed=/^\/(archive|garage|missions|style|locations|characters|vehicles|weapons|properties|wildlife|trophies|guides|news|collectibles|gangs)\//.test(path);
+ if(!oldRouteAllowed)return <NotFound/>;
+ if(!data.retired&&data.path!==path)return <Navigate to={data.path} replace/>;
+ return <EntryDetail entry={data} entries={entries}/>;
+}
+function PageBody({ page, entries }) {
+ switch(page.type) {
+  case 'sitemap': return <DirectoryPage entries={entries}/>;
+  case 'chapters': return <ChaptersPage entries={entries}/>;
+  case 'checklist': return <Checklist entries={entries}/>;
+  case 'favorites': return <FavoritesPage entries={entries}/>;
+  case 'search': return <SearchPage/>;
+  case 'notes': case 'builds': case 'outfits': return <RecordsWorkspace type={page.type} entries={entries}/>;
+  case 'pins': return <PinsPage/>;
+  case 'compare': return <CompareTool entries={entries}/>;
+  case 'tiers': return <TierTool page={page} entries={entries}/>;
+  case 'loadout': case 'wardrobe': return <CollectionTool type={page.type} entries={entries}/>;
+  case 'money': return <MoneyTool/>;
+  case 'car-finder': return <CarFinder entries={entries}/>;
+  case 'answers': return <AnswersPage entries={entries}/>;
+  case 'editions': return <EditionsPage/>;
+  case 'status': return <StatusPage page={page}/>;
+  case 'media': return <MediaPage page={page}/>;
+  case 'info': return <InfoPage page={page}/>;
+  case 'contact': return <ContactPage page={page}/>;
+  case 'style-challenge': return <section className="style-prompt" data-testid="style-challenge"><span className="eyebrow">A PERSONAL CREATIVE PROMPT</span><h2>After the sunset.</h2><p>Build a look for an evening drive through Vice City. Pick pieces from the source-linked clothing directory, then save your own interpretation. This is an original companion prompt, not an official game challenge or a public voting contest.</p><Link to="/style/create" className="btn btn-peach" data-testid="challenge-create-look">Create your look</Link><Link to="/style/clothes" className="btn btn-ghost" data-testid="challenge-browse-clothes">Browse clothing</Link></section>;
+  default: return <NotFound/>;
+ }
+}
+export default function RoutePage() {
+ const loc=useLocation();const path=canonicalPath(loc.pathname.replace(/\/$/,'')||'/');
+ const {data:entries,error,loading}=useApi('/entries');const st=useStore();const page=PAGE_BY_PATH[path];
+ const entry=entries?.find(e=>e.path===path);
+ useEffect(()=>{document.title=`${page?.title||((entry?.spoiler&&!st.spoilers)?'Story dossier':entry?.title)||'Explore'} · Leonida Companion`;},[page,entry,st.spoilers]);
+ if(path!==loc.pathname)return <Navigate to={path+loc.search} replace/>;
+ if(error)return <DataError/>;
+ if(loading||!entries)return <div className="directory-body" data-testid="page-loading"><Skeleton className="h-72"/></div>;
+ if(!page){if(entry)return <EntryDetail entry={entry} entries={entries}/>;const prefix=PAGES.some(p=>path.startsWith(p.path+'/'))||path.startsWith('/archive/');return prefix?<EarlierRecord path={path} entries={entries}/>:<NotFound/>;}
+ if(page.type==='chapter'){const chapter=entries.find(e=>e.category==='missoes'&&e.chapter===page.chapter);return chapter?<EntryDetail entry={chapter} entries={entries}/>:<NotFound/>;}
+ if(page.type==='hub')return <HubPage page={page}/>;
+ if(page.type==='catalogue')return <Category page={page} entries={entries}/>;
+ if(page.type==='map')return <MapPage page={page} entries={entries}/>;
+ if(page.type==='progress')return <ProgressPage page={page} entries={entries}/>;
+ const compact=['notes','pins','search','compare','checklist','tiers','loadout','wardrobe','sitemap','money','builds','outfits'].includes(page.type);
+ return <div data-testid={`route-page-${page.type}`}><PageHeading page={page} compact={compact}/>{!['You','About'].includes(page.group)&&<SectionNav page={page}/>}<div className="directory-body"><PageBody page={page} entries={entries}/></div></div>;
+}

@@ -1,8 +1,10 @@
 {
-  "project_title": "Grand Theft Auto VI - Leonida Companion (Rockstar Games Visual Fidelity Overhaul)",
-  "design_mission": "Exact visual recreation of the official Rockstar Games Grand Theft Auto VI digital design system as seen across the five reference screenshots. Transform the existing companion frontend from generic purple/violet cards into the authentic, cinematic Rockstar Vice City aesthetic: deep midnight obsidian base, glowing Vice sunset top banner, authentic condensed display typography, pill pill-shaped action buttons, floating bottom music player bar, modular video/media list cards with play triggers, dark aubergine accordion editions list, and official Newswire editorial typography.",
+  "project_title": "Grand Theft Auto VI - Leonida Companion & GTA Town International Architecture",
+  "version": "2.0.0-international",
+  "language_standard": "en-US",
+  "design_mission": "Unify GTA Town's comprehensive data hierarchy (7,598 locations, 560 vehicles, 203 weapons, 92 missions, 61 cheats, route planner, second-screen utility, local progress engine) with the authentic Rockstar Games GTA VI visual design language derived from the private reference screenshots (ref1-ref5). Full international English presentation with zero-login browser persistence, dual-source verification methodology, and cinematic Vice City aesthetic.",
   "source_of_truth_references": {
-    "ref1": "Mobile Fullscreen Overlay Menu: Deep navy-indigo background, top sunset header banner with palm silhouettes, language & motion toggles with chevron, clean R* star logo divider with 'Grand Theft Auto VI', massive condensed uppercase navigation items (HOME in pale yellow #F5E7A0, WATCH with right arrow, ULTIMATE EDITION, ONLY IN LEONIDA >, MEDIA >, MUSIC) with right carets, circular violet close button (X) in top right.",
+    "ref1": "Mobile Fullscreen Overlay Menu: Deep navy-indigo background (#121124), top sunset header ribbon with silhouetted palm fronds, language and motion selectors, R* star logo divider with 'Grand Theft Auto VI', massive condensed uppercase navigation items (HOME in pale yellow #F5E7A0, WATCH with right arrow, ULTIMATE EDITION, ONLY IN LEONIDA >, MEDIA >, MUSIC) with right carets, circular violet close button (X) in top right.",
     "ref2": "Music / Soundtrack / Media Page: Top banner with 'Listen Now ↗' pill and 'Shop Standard Edition ↗' pill, tracklist container with dark plum cards (track number, bold title, artist, external link icon ↗), expandable 'See All 61 Tracks ∨' pill, horizontal product showcase carousel ('Exclusive Vinyl'), and persistent floating bottom Circoloco Records audio/radio bar with red logo and play/close controls.",
     "ref3": "Media / Watch / Videos Hub: Header with 'VI' logo, pill-shaped 'Buy Now' button (#FFC0CB / #FFAEA5 peach-pink) and hamburger menu; 'Leonida Map & Cover Art Poster' card with neon yellow/lime pill CTA; section headers with count badges (e.g., 'Videos 5 ->', 'Clips 9 ->'); rounded 16:9 video cards with white circular play icon overlay, title, and resolution/size subtitle; bottom floating pill segment bar (Featured, Videos, Screenshots, Artwork).",
     "ref4": "Editions / Buy Page: Top header with 'VI | Buy' and circular close button; segmented toggle ('Editions' vs 'Add-Ons'); edition selection cards (Ultimate Edition active white card with dark text vs Standard Edition dark card); expandable feature accordions ('This Edition Includes') with Grand Theft Auto VI synopsis + collage key art, followed by stacked rounded dark purple/aubergine rows with chevron down; fixed floating bottom 'Buy Now' warm peach pill CTA.",
@@ -34,24 +36,87 @@
     "body_font": "Plus Jakarta Sans, sans-serif",
     "body_font_rules": "Clear, modern, high legibility. 15px - 16px for comfortable reading.",
     "script_font": "Yellowtail, cursive",
-    "script_font_rules": "Used exclusively for secondary companion badges or Miami-style script accents."
+    "script_font_rules": "Used exclusively for secondary companion badges or Miami-style script accents.",
+    "mono_font": "JetBrains Mono, monospace",
+    "mono_font_rules": "Used for coordinates, weapon stats, counts, and cheat sequence keys."
+  },
+  "sitemap_and_routes": {
+    "home": "/",
+    "map_hub": "/map",
+    "map_3d": "/3d",
+    "locations_index": "/locations",
+    "location_detail": "/locations/:slug",
+    "garage_hub": "/garage",
+    "garage_vehicles": "/garage/vehicles",
+    "vehicle_detail": "/garage/vehicles/:slug",
+    "garage_weapons": "/garage/weapons",
+    "weapon_detail": "/garage/weapons/:slug",
+    "garage_compare": "/garage/compare",
+    "free_cars": "/garage/free-cars",
+    "best_cars": "/garage/best-cars",
+    "best_weapons": "/garage/best-weapons",
+    "track_hub": "/track",
+    "missions": "/track/missions",
+    "mission_detail": "/track/missions/:slug",
+    "side_missions": "/track/side-missions",
+    "random_encounters": "/track/random-encounters",
+    "challenges": "/track/challenges",
+    "trophies": "/track/trophies",
+    "world_hub": "/world",
+    "characters": "/world/characters",
+    "wildlife": "/world/wildlife",
+    "radio": "/world/radio",
+    "brands": "/world/brands",
+    "properties": "/world/properties",
+    "collectibles": "/collectibles",
+    "collectible_detail": "/collectibles/:slug",
+    "cheats": "/cheats",
+    "guides": "/guides",
+    "guide_detail": "/guides/:slug",
+    "news": "/news",
+    "news_detail": "/news/:slug",
+    "workspace": "/workspace",
+    "workspace_pins": "/workspace/pins",
+    "workspace_routes": "/workspace/routes",
+    "workspace_favorites": "/workspace/favorites",
+    "creators": "/creators",
+    "editions": "/editions",
+    "methodology": "/methodology",
+    "about": "/about",
+    "legacy_portuguese_aliases": {
+      "/mapa": "/map",
+      "/personagens": "/world/characters",
+      "/veiculos-armas": "/garage",
+      "/missoes": "/track/missions",
+      "/propriedades": "/world/properties",
+      "/vestuario": "/world/brands",
+      "/gangues": "/track/side-missions",
+      "/fauna": "/world/wildlife",
+      "/colecionaveis": "/collectibles",
+      "/trofeus": "/track/trophies",
+      "/guias": "/guides",
+      "/noticias": "/news",
+      "/progresso": "/track",
+      "/favoritos": "/workspace/favorites",
+      "/pesquisa": "/search"
+    }
   },
   "component_blueprints": {
     "top_promo_banner": {
       "selector": "[data-testid='promo-banner']",
-      "visual": "A vibrant sunset gradient bar (lilac to peach to flamingo pink) with silhouetted palm fronds and gull motifs. Centered bold condensed text 'GRAND THEFT AUTO VI · JÁ DISPONÍVEL' in deep dark aubergine (#5b3767)."
+      "visual": "A vibrant sunset gradient bar (lilac to peach to flamingo pink) with silhouetted palm fronds and gull motifs. Centered bold condensed text 'GRAND THEFT AUTO VI · EXPLORE LEONIDA' in deep dark aubergine (#5b3767)."
     },
     "header_and_navbar": {
       "selector": "[data-testid='site-header']",
-      "visual": "Ultra-sleek dark header with background #0d0c1a/95 backdrop-blur-xl. Left features the iconic Roman numeral 'VI' logo with palm sunset gradient. Center desktop navigation with subtle pill hover states. Right side features search trigger, favorites counter, and the signature peach/pink pill CTA button ('Comprar' / 'Progresso') matching Rockstar's 'Buy Now' button."
+      "visual": "Ultra-sleek dark header with background #0d0c1a/95 backdrop-blur-xl. Left features the iconic Roman numeral 'VI' logo with palm sunset gradient. Center desktop navigation (Map, Garage, Track, World, Guides). Right side features search trigger (Cmd+K), favorites counter, language toggle (EN/PT), and the signature peach/pink pill CTA button ('100% Tracker') matching Rockstar's 'Buy Now' button."
     },
     "mobile_fullscreen_menu": {
       "selector": "[data-testid='full-menu']",
-      "visual": "Direct match to Screenshot 1. Top status shows language 'PT / English v' and 'Movimento v' toggles. Top-right features a floating circular dark plum close button (X). Header line 'R* | Grand Theft Auto VI'. Navigation items are massive, condensed, uppercase: 'INÍCIO' in soft yellow (#F5E7A0), followed by 'VER', 'EDIÇÕES', 'LEONIDA >', 'MEDIA >', 'MÚSICA', 'GUIAS & CHEATS', 'NOTÍCIAS', with clean chevron right arrows. Bottom features unobtrusive community disclaimer."
+      "visual": "Direct match to Screenshot 1. Top status shows language 'EN / PT v' and 'Motion v' toggles. Top-right features a floating circular dark plum close button (X). Header line 'R* | Grand Theft Auto VI'. Navigation items are massive, condensed, uppercase: 'HOME' in soft yellow (#F5E7A0), followed by 'MAP & 3D', 'GARAGE', 'MISSIONS & TRACK', 'LEONIDA WORLD >', 'GUIDES & CHEATS', 'NEWSWIRE', with clean chevron right arrows. Bottom features community disclaimer."
     },
     "media_and_video_cards": {
       "selector": "[data-testid^='card-'], [data-testid^='video-']",
-      "visual": "Direct match to Screenshot 3. Rounded rectangular cards (rounded-2xl) with deep solid indigo/navy background (#1e1b33). Aspect ratio 16:9 thumbnail with dark subtle overlay. Centered white circle play icon with black play triangle. Bottom meta includes bold title in white and '1 formato / 4K' or subtitle in muted gray. Section titles feature count badges with right circle arrow (e.g. 'Vídeos [5] ->')."
+      "visual": "Direct match to Screenshot 3. Rounded rectangular cards (rounded-2xl) with deep solid indigo/navy background (#1e1b33). Aspect ratio 16:9 thumbnail with dark subtle overlay. Centered white circle play icon with black play triangle. Bottom meta includes bold title in white and '1 format / 4K' or subtitle in muted gray. Section titles feature count badges with right circle arrow."
     },
     "audio_player_circoloco_bar": {
       "selector": "[data-testid='audio-circoloco-bar']",
@@ -59,30 +124,36 @@
     },
     "tracklist_and_catalog_accordion": {
       "selector": "[data-testid^='track-'], [data-testid^='acc-']",
-      "visual": "Direct match to Screenshots 2 and 4. Stacked rounded plum-violet cards (rounded-xl bg-[#281c38]). Each row has track or item number, bold title, artist or sub-label, and external link arrow (↗) or chevron down. Hover elevates to slightly brighter aubergine (#35254a). 'Ver Todas as Faixas v' pill button."
+      "visual": "Direct match to Screenshots 2 and 4. Stacked rounded plum-violet cards (rounded-xl bg-[#281c38]). Each row has track or item number, bold title, artist or sub-label, and external link arrow (↗) or chevron down. Hover elevates to slightly brighter aubergine (#35254a). 'See All 61 Tracks v' pill button."
     },
     "editions_and_buy_layout": {
       "selector": "[data-testid^='edition-']",
-      "visual": "Direct match to Screenshot 4. Segmented toggle ('Edições' vs 'Extras'). Cards for 'Edição Ultimate' (white rounded box, dark text) and 'Edição Standard' (plum card). Accordion items with smooth expand/collapse revealing synopsis and Vice City artwork collage. Floating bottom 'Comprar Agora' warm peach CTA."
+      "visual": "Direct match to Screenshot 4. Segmented toggle ('Editions' vs 'Add-Ons'). Cards for 'Ultimate Edition' (white rounded box, dark text) and 'Standard Edition' (plum card). Accordion items with smooth expand/collapse revealing synopsis and Vice City artwork collage. Floating bottom 'Buy Now' warm peach CTA."
     },
     "news_and_article_typography": {
       "selector": "[data-testid^='entry-page-']",
-      "visual": "Direct match to Screenshot 5. Editorial hero with category kicker tags ('Newswire | Grand Theft Auto VI | Anúncios'), giant soft-pink title, publication date in muted violet, clean typography with high-contrast text, pink underlined hyperlinks, and official ESRB/Rating-styled metadata box."
+      "visual": "Direct match to Screenshot 5. Editorial hero with category kicker tags ('Newswire | Grand Theft Auto VI | Announcements'), giant soft-pink title, publication date in muted violet, clean typography with high-contrast text, pink underlined hyperlinks, and official ESRB/Rating-styled metadata box."
     },
     "bottom_mobile_dock": {
       "selector": "[data-testid='mobile-tab-bar']",
       "visual": "Direct match to modern mobile companion experiences. Floating pill dock centered at bottom with rounded-full background, frosted blur, and pill active state indicator for current route."
+    },
+    "comparison_tray": {
+      "selector": "[data-testid='compare-tray']",
+      "visual": "Floating bottom dock when 2+ vehicles or weapons are pinned for comparison. Features mini thumbnail chips, 'Compare Now' peach pill CTA, and clear trigger."
     }
   },
   "instructions_to_main_agent": [
-    "Verify that /app/frontend/src/index.css has the exact color variables and typography classes matching Rockstar's dark aubergine palette (--navy: #121124, --indigo: #1c1b33, --plum: #2b1b3a, --violet: #4a2a55, --pink: #f4a3c4, --peach: #ffd8b8, --cream: #f5e7a0, --lime: #e2f974).",
-    "In Chrome.jsx, ensure the PromoBanner matches Screenshot 1 with the sunset gradient and silhouetted palms, and that FullMenu follows Screenshot 1 with the big condensed font, pale yellow active item, chevron right arrows, and top language/motion dropdowns.",
-    "In Cards.jsx and Layouts.jsx, ensure media cards match Screenshot 3 with rounded-2xl solid backgrounds, white play icons, and subtitle formatting ('1 tamanho' / '4K').",
-    "In Layouts.jsx, ensure TracklistLayout and AccordionLayout match Screenshots 2 and 4 with rounded dark plum cards, track numbers, and external link icons.",
-    "In Home.jsx, ensure sections feature count badges with right arrows and that the interactive map card has the neon lime CTA button 'Ver Opções ->' as shown in Screenshot 3.",
-    "In EntryDetail.jsx, ensure the news/article view displays the Newswire tag hierarchy, huge pink title, and ESRB rating block matching Screenshot 5.",
-    "Add a persistent floating audio player preview bar (Circoloco Records style from Screenshot 2) for authentic immersion.",
-    "Always maintain all existing Portuguese routes, features, checklists, favorites, search dialog, and unofficial disclaimer."
+    "Ensure all copy, navigation headings, filters, empty states, and metadata are presented in high-quality international English.",
+    "Preserve all existing Portuguese aliases in App.js / routes so that legacy links and tests continue to resolve seamlessly.",
+    "Reference the comprehensive blueprint written to /app/design_expansion.md for complete route structure, GTA Town data organization, and section layouts.",
+    "Verify that /app/frontend/src/index.css uses Rockstar's dark aubergine palette (--navy: #121124, --indigo: #1c1b33, --plum: #2b1b3a, --violet: #4a2a55, --pink: #f4a3c4, --peach: #ffd8b8, --cream: #f5e7a0, --lime: #e2f974).",
+    "Ensure PromoBanner and FullMenu match Screenshot 1 with the sunset gradient, silhouetted palms, large condensed typography, pale yellow active item, and chevron right arrows.",
+    "Ensure media cards match Screenshot 3 with rounded-2xl solid backgrounds, white play icons, and subtitle formatting ('1 format' / '4K').",
+    "Ensure TracklistLayout and AccordionLayout match Screenshots 2 and 4 with rounded dark plum cards, track numbers, and external link icons.",
+    "Ensure the Newswire editorial layout displays the Newswire tag hierarchy, giant pink title, and official ESRB rating block matching Screenshot 5.",
+    "Keep the persistent floating audio player preview bar (Circoloco Records style from Screenshot 2) for authentic immersion.",
+    "Retain the unofficial community disclaimer: 'Leonida Companion is an unofficial fan project. Not affiliated with, endorsed, or sponsored by Rockstar Games or Take-Two Interactive.'"
   ],
   "UNIVERSAL GUIDELINES FOR MAIN AGENT": {
     "anti_ai_slop": "Never use generic SaaS centered layouts or default purple card templates. Use authentic Rockstar Games editorial and media streaming structures.",

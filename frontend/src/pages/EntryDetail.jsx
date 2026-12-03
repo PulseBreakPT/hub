@@ -1,116 +1,43 @@
-import { Link, useParams } from "react-router-dom";
-import { motion } from "framer-motion";
-import { MapPin } from "lucide-react";
-import { useApi, CAT_LABEL, CAT_ROUTES, entryPath, formatDate } from "../lib/api";
-import { img } from "../lib/images";
-import { useStore } from "../lib/store";
-import { PageHero, MediaCard } from "../components/Cards";
-import { CheatCode } from "../components/Layouts";
-import { Breadcrumb, CheckBox, Counter, FavButton, Reveal, Skeleton, Sources, VerifiedTag } from "../components/kit";
-import NotFound from "./NotFound";
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, MapPin, FilePenLine, Check, Copy } from 'lucide-react';
+import { toast } from 'sonner';
+import { useStore } from '../lib/store';
+import { entryPath, CAT_LABEL } from '../lib/api';
+import { img } from '../lib/images';
+import { Breadcrumb, Counter, FavButton, Sources, VerifiedTag } from '../components/kit';
+import { ContentNotice, EntryCard, SpoilerGate } from '../components/Directory';
 
-const REGION_NAME = { "mount-kalaga": "Mount Kalaga", "port-gellhorn": "Port Gellhorn", ambrosia: "Ambrosia", grassrivers: "Grassrivers", "vice-city": "Vice City", "leonida-keys": "Leonida Keys" };
-
-function Items({ e }) {
-  const { checks, toggleCheck } = useStore();
-  const checkable = e.category === "gangues";
-  const title = { gangues: "Operações", missoes: "Missões conhecidas", guias: "Passos" }[e.category] || "Detalhes";
-  return (
-    <div className="mt-10">
-      <h2 className="text-xl font-semibold mb-4">{title}</h2>
-      <ol className="space-y-2">
-        {e.items.map((it, i) => (
-          <li key={it} className="card-glass flex items-center gap-4 px-5 py-4">
-            <span className="font-mono text-sm text-white/45 w-5">{i + 1}</span>
-            <span className={`flex-1 ${checkable && checks[`${e.slug}:${i}`] ? "line-through text-white/45" : ""}`}>{it}</span>
-            {checkable && <CheckBox checked={!!checks[`${e.slug}:${i}`]} onChange={() => toggleCheck(`${e.slug}:${i}`)} label={it} testid={`detail-op-check-${i}`} />}
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
+function Dossier({ e, entries }) {
+ const st=useStore();
+ const related=entries.filter(x=>x.category===e.category&&x.slug!==e.slug).slice(0,3);
+ const region=entries.find(x=>x.category==='mapa'&&x.slug===e.region);
+ const chapters=entries.filter(x=>x.category==='missoes');
+ const previous=chapters.find(x=>x.chapter===e.chapter-1), next=chapters.find(x=>x.chapter===e.chapter+1);
+ const editorial=['noticias','guias','patches','fixes','reviews','sales','answers'].includes(e.category);
+ const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);toast.success('Link copied');}catch{toast.error('Copy the link from your address bar.');}};
+ return <article className={`dossier ${editorial?'editorial-dossier':''}`} data-testid={`entry-page-${e.slug}`}>
+  <div className="dossier-art"><img src={img(e.image)} alt="Original companion illustration — not an in-game screenshot"/><span>ORIGINAL COMPANION ARTWORK</span></div>
+  <div className="dossier-content"><Breadcrumb items={[{label:'Home',to:'/'},{label:CAT_LABEL[e.category]||e.category,to:'/sitemap'},{label:e.title}]}/>
+   <div className="dossier-title"><VerifiedTag v={e.verified}/><h1 data-testid="page-title">{e.title}</h1><p>{e.subtitle}</p></div>
+   <div className="dossier-columns"><div className="dossier-main">
+    {e.retired&&<ContentNotice text="This earlier record has been withdrawn from public listings because its claims were not verified. Your bookmark is preserved; it is not a published game fact."/>}
+    <p className="dossier-summary" data-testid="entry-summary">{e.summary}</p>
+    {e.checked_at&&<p className="source-date" data-testid="source-checked-date">Sources reviewed December 3, 2026 · {e.verified==='official'?'Primary-source reference':e.verified==='editorial'?'Original companion guidance':'Attributed community report'}</p>}
+    {e.code&&<section className="dossier-section"><h2>Source-reported input</h2><div className="cheat-sequence" data-testid="cheat-sequence">{e.code.map((key,i)=><kbd key={i}>{({U:'↑',D:'↓',L:'←',R:'→'})[key]}</kbd>)}</div><p className="muted">Read the source and platform instructions. These codes have not been independently tested by this companion.</p></section>}
+    {e.items?.length>0&&<section className="dossier-section"><h2>{e.category==='guias'?'Step by step':'Notes & objectives'}</h2><ol className="objective-list">{e.items.map((item,i)=><li key={i}><span>{String(i+1).padStart(2,'0')}</span><p>{item}</p><button data-testid={`objective-check-${i}`} aria-pressed={!!st.checks[`${e.slug}:${i}`]} aria-label={`Mark objective ${i+1} complete`} onClick={()=>st.toggleCheck(`${e.slug}:${i}`)} className={`check-pill ${st.checks[`${e.slug}:${i}`]?'checked':''}`}><Check size={17}/></button></li>)}</ol></section>}
+    {e.category==='missoes'&&<section className="dossier-section"><h2>Mission dossiers</h2>{entries.filter(x=>x.category==='story-missions'&&x.chapter===e.chapter).map(x=><Link className="text-link-row" key={x.slug} to={entryPath(x)} data-testid={`chapter-mission-${x.slug}`}>{x.title}<ArrowUpRight size={18}/></Link>)}<p className="muted">Only missions supported by the checked sources receive individual dossiers. The linked walkthrough contains the wider chapter guide.</p></section>}
+    {e.category==='mapa'&&<section className="dossier-section"><h2>Explore this region</h2><Link className="btn btn-lime" to={`/map?region=${e.slug}`} data-testid="region-map-link">Open the illustrated map <MapPin size={16}/></Link><div className="linked-records">{entries.filter(x=>x.region===e.slug&&x.slug!==e.slug&&x.category!=='missoes').slice(0,8).map(x=><Link to={entryPath(x)} key={x.slug} data-testid={`location-record-${x.slug}`}>{x.title}<ArrowUpRight size={15}/></Link>)}</div></section>}
+    {e.sources?.length>0?<Sources list={e.sources}/>:<p className="source-date" data-testid="editorial-attribution">Original Leonida Companion guidance about the tools on this website. Not an official game guide.</p>}
+    <div className="chapter-pagination">{previous&&<Link data-testid="previous-chapter" to={entryPath(previous)}>← Chapter {previous.chapter}</Link>}{next&&<Link data-testid="next-chapter" to={entryPath(next)}>Chapter {next.chapter} →</Link>}</div>
+   </div><aside className="dossier-aside"><div className="dossier-factcard"><div className="entry-topline"><span>THE DOSSIER</span><FavButton slug={e.slug}/></div><dl>{[['Category',CAT_LABEL[e.category]||e.category],...(e.facts||[])].map(([k,v],i)=><div key={i}><dt>{k}</dt><dd data-testid={`detail-fact-${i}`}>{v}</dd></div>)}</dl>{e.total>0&&<Counter slug={e.slug} total={e.total} required={e.required}/>}{!e.total&&<button className={`btn ${st.checks[e.slug]?'btn-lime':'btn-ghost'} w-full mt-5`} data-testid="detail-complete" aria-pressed={!!st.checks[e.slug]} onClick={()=>st.toggleCheck(e.slug)}><Check size={16}/>{st.checks[e.slug]?'Marked complete':'Mark complete'}</button>}</div>
+    {region&&<Link className="aside-action" to={`/locations/${region.slug}`} data-testid="detail-region"><MapPin size={16}/>{region.title}</Link>}
+    {e.kind&&<Link className="aside-action" to={`/garage/compare?kind=${e.kind}&ids=${encodeURIComponent(e.slug)}`} data-testid="detail-compare">Compare this {e.kind==='vehicles'?'vehicle':'weapon'}<ArrowUpRight size={16}/></Link>}
+    <Link className="aside-action" to={`/notes?entry=${encodeURIComponent(e.slug)}`} data-testid="detail-note"><FilePenLine size={16}/>Write a linked note</Link><button onClick={copy} className="aside-action" data-testid="detail-copy-link"><Copy size={16}/>Copy page link</button><Link to={`/corrections?page=${encodeURIComponent(entryPath(e))}`} className="small-link" data-testid="detail-correction">Suggest a correction</Link>
+   </aside></div>
+   {related.length>0&&<section className="related-dossiers"><div className="section-heading"><h2>Keep exploring.</h2><span>{related.length} related records</span></div><div className="entry-collection">{related.map(x=><EntryCard key={x.slug} e={x}/>)}</div></section>}
+  </div>
+ </article>;
 }
-
-function Related({ e }) {
-  const list = useApi(`/entries?category=${e.category}`);
-  const rel = (list.data || []).filter((x) => x.slug !== e.slug).slice(0, 3);
-  if (!rel.length) return null;
-  return (
-    <section className="mt-24" data-testid="related-section">
-      <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-center mb-10">Relacionados</h2>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">{rel.map((r, i) => <Reveal key={r.slug} delay={i * 0.06}><MediaCard e={r} /></Reveal>)}</div>
-    </section>
-  );
+export default function EntryDetail({ entry, entries }) {
+ return entry.spoiler?<div className="directory-body"><SpoilerGate><Dossier e={entry} entries={entries}/></SpoilerGate></div>:<Dossier e={entry} entries={entries}/>;
 }
-
-export default function EntryDetail({ category }) {
-  const { slug } = useParams();
-  const { data: e, loading, error } = useApi(`/entries/${slug}`);
-  const { checks, toggleCheck } = useStore();
-  if (error || (e && e.category !== category)) return <NotFound />;
-  if (loading || !e) return <div className="max-w-5xl mx-auto px-5 pt-16 space-y-6"><Skeleton className="h-72" /><Skeleton className="h-10 w-2/3" /><Skeleton className="h-40" /></div>;
-  const isNews = e.category === "noticias";
-  const crumbs = [{ label: isNews ? "Notícias" : "Início", to: isNews ? "/noticias" : "/" }, { label: CAT_LABEL[e.category], to: CAT_ROUTES[e.category] }, { label: e.title }].filter((c, i) => !(isNews && i === 1));
-  if (isNews) return (
-    <article className="news-article" data-testid={`entry-page-${e.slug}`}>
-      <img src={img(e.image)} alt="Ilustração original de Leonida" className="editorial-art" data-testid="entry-artwork" />
-      <header className="editorial-heading" data-testid="entry-hero">
-        <Breadcrumb items={[{ label: "Notícias", to: "/noticias" }, { label: "Grand Theft Auto VI", to: "/" }, { label: "Atualizações" }]} />
-        <h1 className="page-hero-title" data-testid="page-title">{e.title}</h1>
-        <p className="page-hero-subtitle" data-testid="page-subtitle">{e.subtitle}</p>
-      </header>
-      <div className="article-content">
-        <div className="article-body">
-          <p className="text-sm text-white/70" data-testid="entry-date">{formatDate(e.date)}</p>
-          <p className="article-summary" data-testid="entry-summary">{e.summary}</p>
-          {e.items?.length > 0 && <Items e={e} />}
-          <Sources list={e.sources} />
-          <div className="article-tools" data-testid="article-tools"><FavButton slug={e.slug} /><span>Guarda esta notícia nos teus favoritos.</span></div>
-          <p className="mt-8 text-xs text-white/60 leading-relaxed" data-testid="article-disclaimer">Notícia apresentada pelo Leonida Companion, um projeto de fãs não afiliado à Rockstar Games. Consulta as fontes para informação oficial.</p>
-        </div>
-        <Related e={e} />
-      </div>
-    </article>
-  );
-  return (
-    <article data-testid={`entry-page-${e.slug}`}>
-      <PageHero image={e.image} crumbs={crumbs} title={e.title} subtitle={e.subtitle} testid="entry-hero" />
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10">
-        <div className="grid lg:grid-cols-[1fr_340px] gap-12 mt-8">
-          <div className="max-w-3xl">
-            <div className="flex flex-wrap items-center gap-3">
-              {e.date && <p className="text-sm text-white/70" data-testid="entry-date">{formatDate(e.date)}</p>}
-              <VerifiedTag v={e.verified} />
-              {e.region && <Link to="/mapa" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--lav)] hover:text-white"><MapPin size={13} />{REGION_NAME[e.region]}</Link>}
-            </div>
-            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="mt-8 text-lg md:text-xl leading-relaxed text-white/90" data-testid="entry-summary">{e.summary}</motion.p>
-            {e.code && <div className="mt-8"><p className="eyebrow text-[11px] text-white/50 mb-3">Sequência D-pad</p><CheatCode code={e.code} /></div>}
-            {e.items?.length > 0 && <Items e={e} />}
-            {e.category === "trofeus" && (
-              <div className="mt-10 card-glass p-5 flex items-center gap-4">
-                <CheckBox checked={!!checks[e.slug]} onChange={() => toggleCheck(e.slug)} label="Marcar como obtido" testid="detail-trophy-check" />
-                <span className="font-semibold">{checks[e.slug] ? "Obtido" : "Marcar como obtido"}</span>
-              </div>
-            )}
-            <Sources list={e.sources} />
-          </div>
-          <aside className="lg:sticky lg:top-28 self-start space-y-5">
-            <div className="card-solid p-6" data-testid="entry-aside">
-              <div className="flex items-center justify-between"><p className="eyebrow text-[10px] text-white/50">Ficha</p><FavButton slug={e.slug} /></div>
-              <dl className="mt-4 divide-y divide-white/10">
-                <div className="flex justify-between gap-4 py-3 text-sm"><dt className="text-white/55">Categoria</dt><dd className="font-semibold text-right">{CAT_LABEL[e.category]}</dd></div>
-                {e.tier && <div className="flex justify-between gap-4 py-3 text-sm"><dt className="text-white/55">Tipo</dt><dd className="font-semibold">{e.tier}</dd></div>}
-                {(e.facts || []).map(([k, v]) => <div key={k} className="flex justify-between gap-4 py-3 text-sm"><dt className="text-white/55">{k}</dt><dd className="font-semibold text-right">{v}</dd></div>)}
-              </dl>
-              {e.total > 0 && <div className="mt-5"><Counter slug={e.slug} total={e.total} required={e.required} /></div>}
-            </div>
-            {e.category === "mapa" && <Link to="/mapa" className="btn btn-lime w-full">Ver no mapa</Link>}
-          </aside>
-        </div>
-        <Related e={e} />
-      </div>
-    </article>
-  );
-}
-
-export { REGION_NAME, img, entryPath };

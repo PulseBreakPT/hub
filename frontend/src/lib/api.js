@@ -10,7 +10,7 @@ export function useApi(path) {
     if (!path) return;
     let alive = true;
     if (cache.has(path)) { setState({ data: cache.get(path), loading: false, error: null }); return; }
-    setState((s) => ({ ...s, loading: true }));
+    setState({ data: null, loading: true, error: null });
     api.get(path)
       .then((r) => { cache.set(path, r.data); if (alive) setState({ data: r.data, loading: false, error: null }); })
       .catch((e) => alive && setState({ data: null, loading: false, error: e }));
@@ -20,15 +20,10 @@ export function useApi(path) {
 }
 
 export const CAT_ROUTES = {
-  personagens: "/personagens", "veiculos-armas": "/veiculos-armas", missoes: "/missoes", propriedades: "/propriedades",
-  vestuario: "/vestuario", gangues: "/gangues", fauna: "/fauna", colecionaveis: "/colecionaveis", trofeus: "/trofeus",
-  guias: "/guias", noticias: "/noticias", mapa: "/mapa",
+  personagens: '/characters', 'veiculos-armas': '/garage', missoes: '/missions', propriedades: '/properties',
+  vestuario: '/style', gangues: '/gangs', fauna: '/wildlife', colecionaveis: '/collectibles', trofeus: '/trophies',
+  guias: '/guides', noticias: '/news', mapa: '/locations',
 };
-export const CAT_LABEL = {
-  personagens: "Personagens", "veiculos-armas": "Veículos e Armas", missoes: "Missões", propriedades: "Propriedades",
-  vestuario: "Vestuário", gangues: "Gangues", fauna: "Fauna", colecionaveis: "Colecionáveis", trofeus: "Troféus",
-  guias: "Guias e Cheats", noticias: "Notícias", mapa: "Mapa",
-};
-export const entryPath = (e) => `${CAT_ROUTES[e.category] || "/"}/${e.slug}`;
-
-export const formatDate = (d) => new Date(d + "T12:00:00").toLocaleDateString("pt-PT", { day: "numeric", month: "long", year: "numeric" });
+export { LABELS as CAT_LABEL } from './site';
+export const entryPath = e => e.path || `${CAT_ROUTES[e.category] || '/' + e.category}/${e.slug}`;
+export const formatDate = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Undated';

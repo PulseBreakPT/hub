@@ -5,11 +5,12 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Dialog, DialogPortal, DialogTitle } from "./ui/dialog";
 import { X, Search, Heart, ChevronRight, ChevronDown, Globe } from "lucide-react";
 import { useStore } from "../lib/store";
+import { PAGES, GROUPS, pathId } from '../lib/site';
 
 export const Logo = ({ small }) => (
-  <span className="brand-lockup" aria-label="Leonida Companion, projeto não oficial">
+  <span className="brand-lockup" aria-label="Leonida Companion, unofficial fan project">
     <span className="brand-monogram" aria-hidden="true">VI</span>
-    {!small && <span className="brand-name">Leonida<span>Companion não oficial</span></span>}
+    {!small && <span className="brand-name">Leonida<span>Unofficial companion</span></span>}
   </span>
 );
 
@@ -20,30 +21,22 @@ const Palm = ({ className }) => (
 );
 
 export const PromoBanner = () => (
-  <Link to="/noticias" className="sunset relative block overflow-hidden h-14 sm:h-12" data-testid="promo-banner">
+  <Link to="/news" className="sunset relative block overflow-hidden h-14 sm:h-12" data-testid="promo-banner">
     <Palm className="absolute -left-6 -bottom-6 w-40 text-[#7d4a8f]/60" />
     <Palm className="absolute -right-8 -top-4 w-44 text-[#7d4a8f]/55 scale-x-[-1]" />
     <svg className="absolute right-[24%] top-2 w-8 text-[#5b3767]/70" viewBox="0 0 40 16" fill="currentColor" aria-hidden="true"><path d="M0 10 C10 4 16 6 20 9 C25 4 32 2 40 3 C33 6 27 9 22 12 C17 10 9 9 0 10Z" /></svg>
     <span className="relative h-full flex flex-col sm:flex-row items-center justify-center sm:gap-3 text-[#5b3767] text-[11px] sm:text-xs eyebrow font-extrabold">
-      <span>Grand Theft Auto VI</span><span className="hidden sm:inline">·</span><span>Explora Leonida</span>
+      <span>Grand Theft Auto VI</span><span className="hidden sm:inline">·</span><span>Explore Leonida</span>
     </span>
   </Link>
 );
 
 const NAV = [
-  { to: "/", label: "Início" },
-  { to: "/personagens", label: "Personagens" },
-  { to: "/veiculos-armas", label: "Veículos e Armas" },
-  { to: "/mapa", label: "Mapa" },
-  { to: "/missoes", label: "Missões" },
-  { label: "Leonida", children: [
-    { to: "/propriedades", label: "Propriedades" }, { to: "/vestuario", label: "Vestuário" }, { to: "/gangues", label: "Gangues" },
-    { to: "/fauna", label: "Fauna" }, { to: "/colecionaveis", label: "Colecionáveis" },
-  ] },
-  { label: "Conclusão", children: [{ to: "/trofeus", label: "Troféus" }, { to: "/progresso", label: "Progressão 100%" }, { to: "/favoritos", label: "Favoritos e checklists" }] },
-  { to: "/guias", label: "Guias e Cheats" },
-  { to: "/noticias", label: "Notícias" },
+  { to: '/', label: 'Home' },
+  ...GROUPS.map(label => ({ label, children: PAGES.filter(p => p.group === label && p.path.split('/').length < 4).map(p => ({ to: p.path, label: p.path === '/explore' ? 'Explore hub' : p.path === '/garage' ? 'Garage hub' : p.path === '/story' ? 'Story hub' : p.path === '/style' ? 'Style hub' : p.path.split('/').pop().replace(/-/g, ' ') })) })),
+  { to: '/sitemap', label: 'All pages' },
 ];
+const QUICK_NAV = [{to:'/explore',label:'Explore'},{to:'/garage',label:'Garage'},{to:'/story',label:'Story'},{to:'/style',label:'Style'}];
 
 export function Header({ onSearch }) {
   const [open, setOpen] = useState(false);
@@ -56,16 +49,16 @@ export function Header({ onSearch }) {
       <header className="site-header" data-testid="site-header">
         <div className="header-inner">
           <Link to="/" data-testid="logo-link"><Logo /></Link>
-          <nav className="desktop-nav" aria-label="Principal">
-            {NAV.slice(1, 5).map((n) => <NavLink key={n.to} to={n.to} className={({ isActive }) => isActive ? "active" : ""} data-testid={`nav-${n.to.slice(1)}`}>{n.label}</NavLink>)}
+          <nav className="desktop-nav" aria-label="Main navigation">
+            {QUICK_NAV.map((n) => <NavLink key={n.to} to={n.to} className={({ isActive }) => isActive ? "active" : ""} data-testid={`nav-${n.to.slice(1)}`}>{n.label}</NavLink>)}
           </nav>
           <div className="header-actions">
-            <button onClick={onSearch} className="header-icon" aria-label="Pesquisar" data-testid="search-open-btn"><Search size={20} /></button>
-            <Link to="/favoritos" className="header-icon header-favorites" aria-label={`Favoritos: ${favorites.length}`} data-testid="header-favorites-link">
+            <button onClick={onSearch} className="header-icon" aria-label="Search" data-testid="search-open-btn"><Search size={20} /></button>
+            <Link to="/favorites" className="header-icon header-favorites" aria-label={`Favorites: ${favorites.length}`} data-testid="header-favorites-link">
               <Heart size={20} />{favorites.length > 0 && <span className="favorite-count" data-testid="header-favorites-count">{favorites.length}</span>}
             </Link>
-            <Link to="/progresso" className="btn btn-pink header-progress" data-testid="header-progress-btn">Progresso</Link>
-            <button ref={trigger} className="header-icon menu-trigger" onClick={() => setOpen(true)} aria-label="Abrir menu" aria-expanded={open} aria-controls="site-menu" data-testid="menu-open-btn"><span /><span /></button>
+            <Link to="/progress" className="btn btn-pink header-progress" data-testid="header-progress-btn">Progress</Link>
+            <button ref={trigger} className="header-icon menu-trigger" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} aria-controls="site-menu" data-testid="menu-open-btn"><span /><span /></button>
           </div>
         </div>
       </header>
@@ -76,7 +69,7 @@ export function Header({ onSearch }) {
 
 function FullMenu({ open, onClose, trigger }) {
   const { pathname } = useLocation();
-  const { motion: mo, setMotion } = useStore();
+  const { motion: mo, setMotion, spoilers, update } = useStore();
   const [sub, setSub] = useState(null);
   useEffect(() => { if (!open) setSub(null); }, [open]);
   const items = sub ? sub.children : NAV;
@@ -85,17 +78,18 @@ function FullMenu({ open, onClose, trigger }) {
       <DialogPortal>
         <DialogPrimitive.Overlay className="menu-backdrop" data-testid="menu-backdrop" />
         <DialogPrimitive.Content id="site-menu" className="full-menu" aria-describedby={undefined} onCloseAutoFocus={(e) => { e.preventDefault(); trigger.current?.focus(); }} data-testid="full-menu">
-          <DialogTitle className="sr-only">Menu de Leonida Companion</DialogTitle>
+          <DialogTitle className="sr-only">Leonida Companion navigation</DialogTitle>
           <div className="menu-settings">
-            <span className="menu-language" data-testid="menu-language"><Globe size={17} />Português</span>
-            <button onClick={() => setMotion(mo === "on" ? "off" : "on")} aria-pressed={mo === "off"} className="menu-motion" data-testid="motion-toggle">{mo === "on" ? "Movimento" : "Reduzido"}<ChevronDown size={17} /></button>
-            <button onClick={onClose} className="menu-close" aria-label="Fechar menu" data-testid="menu-close-btn"><X size={27} strokeWidth={2.5} /></button>
+            <span className="menu-language" data-testid="menu-language"><Globe size={17} />English</span>
+            <button onClick={() => setMotion(mo === "on" ? "off" : "on")} aria-pressed={mo === "off"} className="menu-motion" data-testid="motion-toggle">{mo === "on" ? "Motion on" : "Motion off"}<ChevronDown size={17} /></button>
+            <button onClick={onClose} className="menu-close" aria-label="Close menu" data-testid="menu-close-btn"><X size={27} strokeWidth={2.5} /></button>
           </div>
+          <button onClick={() => update('spoilers', !spoilers)} aria-pressed={spoilers} className="menu-spoilers" data-testid="spoiler-toggle">Spoilers {spoilers ? 'on' : 'off'}</button>
           <div className="menu-identity">
-            {sub ? <button onClick={() => setSub(null)} className="menu-back" data-testid="menu-back-btn"><ChevronRight className="rotate-180" size={18} />Voltar</button>
-              : <><Logo small /><span className="menu-divider" /><span>Grand Theft Auto VI<small>Companion não oficial</small></span></>}
+            {sub ? <button onClick={() => setSub(null)} className="menu-back" data-testid="menu-back-btn"><ChevronRight className="rotate-180" size={18} />Back</button>
+              : <><Logo small /><span className="menu-divider" /><span>Grand Theft Auto VI<small>Unofficial companion</small></span></>}
           </div>
-          <nav aria-label="Todas as secções">
+          <nav aria-label="All sections">
             <ul className="menu-links" key={sub?.label || "root"}>
               {items.map((n, i) => {
                 const active = n.to && (n.to === "/" ? pathname === "/" : pathname.startsWith(n.to));
@@ -108,7 +102,7 @@ function FullMenu({ open, onClose, trigger }) {
               })}
             </ul>
           </nav>
-          <p className="menu-disclaimer" data-testid="menu-disclaimer">Companion não oficial criado por fãs. Sem afiliação à Rockstar Games ou à Take-Two Interactive.</p>
+          <p className="menu-disclaimer" data-testid="menu-disclaimer">Independent fan project. Not affiliated with Rockstar Games or Take-Two Interactive.</p>
         </DialogPrimitive.Content>
       </DialogPortal>
     </Dialog>
@@ -116,12 +110,12 @@ function FullMenu({ open, onClose, trigger }) {
 }
 
 const TABS = [
-  { to: "/", label: "Início" }, { to: "/mapa", label: "Mapa" }, { to: "/missoes", label: "Missões" },
-  { to: "/trofeus", label: "Troféus" }, { to: "/favoritos", label: "Favoritos" },
+  { to: '/', label: 'Home' }, { to: '/map', label: 'Map' }, { to: '/checklist', label: 'Checklist' },
+  { to: '/notes', label: 'Notes' }, { to: '/favorites', label: 'Saved' },
 ];
 
 export const MobileTabBar = () => (
-  <nav className="mobile-dock" aria-label="Atalhos" data-testid="mobile-tab-bar">
+  <nav className="mobile-dock" aria-label="Shortcuts" data-testid="mobile-tab-bar">
     <div>
       {TABS.map(({ to, label }) => (
         <NavLink key={to} to={to} end={to === "/"} className={({ isActive }) => isActive ? "active" : ""} data-testid={`tab-${label.toLowerCase()}`}>{label}</NavLink>
@@ -135,16 +129,16 @@ export const Footer = () => (
     <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10 pt-14 grid gap-10 md:grid-cols-[1.2fr_2fr]">
       <div>
         <Logo />
-        <p className="mt-5 text-sm text-white/60 max-w-sm leading-relaxed">Guia de referência para Grand Theft Auto VI. Cada ficha indica a sua fonte: oficial ou da comunidade.</p>
+        <p className="mt-5 text-sm text-white/60 max-w-sm leading-relaxed">Your independent field guide to Grand Theft Auto VI. Original artwork, clear sources and a place for your own discoveries.</p>
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-6 text-sm">
-        {NAV.flatMap((n) => n.children || [n]).filter((n) => n.to !== "/").map((n) => (
-          <Link key={n.to} to={n.to} className="text-white/70 hover:text-[var(--pink)] transition-colors" data-testid={`footer-link-${n.to.slice(1)}`}>{n.label}</Link>
+        {PAGES.filter(p => ['/explore','/garage','/story','/style','/progress','/guides','/news','/sitemap','/about','/contact','/editorial-policy','/methodology','/corrections','/credits','/press','/privacy','/terms','/developers/api'].includes(p.path)).map((p) => (
+          <Link key={p.path} to={p.path} className="text-white/70 hover:text-[var(--pink)] transition-colors capitalize" data-testid={`footer-link-${pathId(p.path)}`}>{p.path.slice(1).replace(/-/g,' ')}</Link>
         ))}
       </div>
     </div>
     <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10 mt-12 pt-6 border-t border-white/5 text-xs text-white/40 leading-relaxed" data-testid="disclaimer">
-      Leonida Companion é um projeto não oficial de fãs. Não é afiliado, patrocinado nem aprovado pela Rockstar Games ou pela Take-Two Interactive. Grand Theft Auto e marcas relacionadas pertencem aos respetivos proprietários. Ilustrações originais.
+      Leonida Companion is an independent fan project. Not affiliated with, sponsored by or approved by Rockstar Games or Take-Two Interactive. Grand Theft Auto and related marks belong to their respective owners. Original companion illustrations. Community reports are attributed and are not official confirmation.
     </div>
   </footer>
 );

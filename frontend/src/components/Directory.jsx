@@ -1,0 +1,66 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, Eye, Info, Check } from 'lucide-react';
+import { img } from '../lib/images';
+import { PAGES, pathId, LABELS } from '../lib/site';
+import { entryPath } from '../lib/api';
+import { useStore } from '../lib/store';
+import { Breadcrumb, Counter, FavButton, VerifiedTag } from './kit';
+
+export const PageHeading = ({ page, children, compact = false }) => (
+ <header className={`directory-heading ${compact ? 'compact' : ''}`} data-testid="directory-heading">
+  <div className="directory-heading-copy">
+   <Breadcrumb items={[{label:'Home',to:'/'},{label:page.group || 'Companion',to:'/sitemap'},{label:page.path?.split('/').pop()?.replace(/-/g,' ') || page.title}]} />
+   <p className="eyebrow directory-kicker" data-testid="page-kicker">LEONIDA COMPANION / {page.group || 'FIELD GUIDE'}</p>
+   <h1 data-testid="page-title">{page.title}</h1>
+   <p className="directory-description" data-testid="page-description">{page.description}</p>
+   {children}
+  </div>
+  {!compact && <div className="directory-heading-art"><img src={img(page.image)} alt="Original Leonida Companion illustration"/><span>ONLY IN LEONIDA</span></div>}
+ </header>
+);
+export const SectionNav = ({ page }) => {
+ const links = PAGES.filter(p=>p.group===page.group && p.path!==page.path && !['chapter','tiers'].includes(p.type) && p.path.split('/').length<4);
+ return <nav className="section-ribbon no-scrollbar" aria-label={`${page.group} sections`} data-testid="section-navigation">{links.map(p=><Link key={p.path} to={p.path} data-testid={`section-link-${pathId(p.path)}`}>{p.path.split('/').pop().replace(/-/g,' ')}<ArrowUpRight size={12}/></Link>)}</nav>;
+};
+export const ContentNotice = ({ text = 'Sources are labelled as official, community-reported or companion editorial. Missing measurements and unavailable evidence are never filled with invented values.' }) => <aside className="content-notice" data-testid="content-notice"><Info size={16}/><p>{text} <Link to="/methodology" data-testid="notice-methodology-link">Our methodology <ArrowUpRight size={12}/></Link></p></aside>;
+export const DataError = () => <div className="data-error" role="alert" data-testid="data-error"><h2>We could not load the catalogue.</h2><p>Your local data is still on this device. Reload to try the connection again.</p><button className="btn btn-peach" data-testid="retry-catalogue" onClick={()=>window.location.reload()}>Try again</button></div>;
+
+export function SpoilerGate({ children, label='Story details are hidden.' }) {
+ const { spoilers }=useStore();
+ const [revealed,setRevealed]=useState(false);
+ if(spoilers||revealed) return children;
+ return <section className="spoiler-gate" data-testid="spoiler-gate"><Eye size={24}/><h2>{label}</h2><p>Keep the surprise. Reveal this section when you are ready.</p><button data-testid="reveal-spoiler" className="btn btn-peach" onClick={()=>setRevealed(true)}>Reveal this section</button></section>;
+}
+export const SafeTitle = ({ e }) => { const {spoilers}=useStore(); return e.spoiler&&!spoilers ? (e.chapter ? `Chapter ${e.chapter} · Hidden story entry` : 'Hidden story entry') : e.title; };
+
+export function EntryCard({ e, list = false, checkable = false }) {
+ const st=useStore();
+ const hidden=e.spoiler&&!st.spoilers;
+ return <article className={`directory-card ${list?'is-list':''}`} data-testid={`entry-card-${e.slug}`}>
+  <Link to={entryPath(e)} className="directory-card-image" data-testid={`entry-image-${e.slug}`}><img src={img(e.image)} alt="" loading="lazy"/><span className="round-arrow"><ArrowUpRight size={19}/></span></Link>
+  <div className="directory-card-copy">
+   <div className="entry-topline"><span>{e.subtitle || LABELS[e.category]}</span><FavButton slug={e.slug} size={15}/></div>
+   <Link to={entryPath(e)} className="entry-title" data-testid={`entry-link-${e.slug}`}><SafeTitle e={e}/></Link>
+   <p data-testid={`entry-summary-${e.slug}`}>{hidden?'Spoiler-protected research entry. Open to choose whether to reveal the details.':e.summary}</p>
+   <div className="entry-bottom"><VerifiedTag v={e.verified} testid={`entry-status-${e.slug}`}/>{checkable&&<button className={`check-pill ${st.checks[e.slug]?'checked':''}`} aria-pressed={!!st.checks[e.slug]} onClick={()=>st.toggleCheck(e.slug)} data-testid={`entry-check-${e.slug}`}><Check size={14}/>{st.checks[e.slug]?'Done':'Mark done'}</button>}</div>
+   {e.total>0&&<div className="entry-counter"><Counter slug={e.slug} total={e.total} required={e.required}/></div>}
+  </div>
+ </article>;
+}
+export function HubLinks({ pages, id='hub' }) {
+ return <div className="hub-destinations">{pages.map((p,i)=><Link to={p.path} key={p.path} className={`hub-destination ${i===0?'lead':''}`} data-testid={`${id}-link-${pathId(p.path)}`}><img src={img(p.image)} alt="" loading="lazy"/><div><span className="eyebrow">{p.group} / {String(i+1).padStart(2,'0')}</span><h2>{p.path.split('/').pop().replace(/-/g,' ')}</h2><p>{p.description}</p><span className="round-arrow"><ArrowUpRight size={22}/></span></div></Link>)}</div>;
+}
+export function HubPage({ page }) {
+ let pages=PAGES.filter(p=>p.group===page.group&&p.path!==page.path&&!['hub','chapter','tiers'].includes(p.type));
+ if(page.path==='/tools') pages=PAGES.filter(p=>['/garage/compare','/weapons/loadout','/money','/tier-lists','/notes','/pins'].includes(p.path));
+ if(page.path==='/world') pages=PAGES.filter(p=>['/locations','/characters','/wildlife','/radio','/brands','/properties'].includes(p.path));
+ return <div data-testid="hub-page"><PageHeading page={page}/><SectionNav page={page}/><div className="directory-body"><div className="section-heading"><h2>Find your next obsession.</h2><span data-testid="hub-section-count">{pages.length} destinations</span></div><HubLinks pages={pages}/><ContentNotice/></div></div>;
+}
+
+export function DirectoryPage({ entries }) {
+ const [q,setQ]=useState(''); const [group,setGroup]=useState('All');
+ const groups=['Explore','Garage','Story','Style','Progress','Guides','News','You','About'];
+ const pages=PAGES.filter(p=>(group==='All'||p.group===group)&&`${p.title} ${p.path} ${p.description}`.toLowerCase().includes(q.toLowerCase()));
+ return <div className="directory-body"><div className="catalogue-toolbar"><label className="field search-field">Find a page<input data-testid="sitemap-search" value={q} onChange={e=>setQ(e.target.value)} placeholder="Map, clothes, missions…"/></label><label className="field">Section<select data-testid="sitemap-group" value={group} onChange={e=>setGroup(e.target.value)}>{['All',...groups].map(g=><option key={g}>{g}</option>)}</select></label><span className="result-total" data-testid="sitemap-count">{pages.length} pages</span></div>{groups.map(g=>{const list=pages.filter(p=>p.group===g);return !list.length?null:<section className="sitemap-group" key={g}><h2>{g}</h2><div>{list.map(p=><Link key={p.path} to={p.path} data-testid={`sitemap-${pathId(p.path)}`}><span>{p.path}</span><small>{p.title}</small><ArrowUpRight size={16}/></Link>)}</div></section>})}<section className="sitemap-group"><h2>Individual dossiers</h2><p className="muted">{entries.length} records, each with its own detail page. Story titles respect your spoiler setting.</p><div>{entries.map(e=><Link key={e.slug} to={entryPath(e)} data-testid={`sitemap-entry-${e.slug}`}><span><SafeTitle e={e}/></span><small>{LABELS[e.category]}</small><ArrowUpRight size={16}/></Link>)}</div></section></div>;
+}

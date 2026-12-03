@@ -4,16 +4,16 @@ import os
 import re
 from contextlib import suppress
 from pathlib import Path
-from typing import List, Optional
+from typing import Annotated, List, Optional
 
 from dotenv import load_dotenv
 from fastapi import APIRouter, FastAPI, HTTPException, Query
 from motor.motor_asyncio import AsyncIOMotorClient
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, BeforeValidator, ConfigDict, Field
 from pymongo import ASCENDING, IndexModel, ReplaceOne
 from starlette.middleware.cors import CORSMiddleware
 
-from seed_data import CATEGORIES, REGIONS, build_entries
+from content import CATEGORIES, REGIONS, build_entries
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -32,8 +32,22 @@ INDEXES = {
 }
 
 
-class Entry(BaseModel):
-    model_config = ConfigDict(extra="allow")
+PyObjectId = Annotated[str, BeforeValidator(str)]
+
+
+class BaseDocument(BaseModel):
+    model_config = ConfigDict(extra="allow", populate_by_name=True)
+    id: Optional[PyObjectId] = Field(default=None, alias="_id", exclude=True)
+
+    @classmethod
+    def from_mongo(cls, doc):
+        return cls.model_validate(doc)
+
+    def to_mongo(self):
+        return self.model_dump(by_alias=True)
+
+
+class Entry(BaseDocument):
     slug: str
     category: str
     title: str
@@ -41,15 +55,8 @@ class Entry(BaseModel):
     summary: str = ""
     image: str = ""
     sources: List[str] = []
-    verified: str = "oficial"
+    verified: str = "editorial"
     order: int = 0
-
-    @classmethod
-    def from_mongo(cls, doc: dict) -> "Entry":
-        doc = dict(doc)
-        doc.pop("_id", None)
-        return cls(**doc)
-
 
 class SlugList(BaseModel):
     slugs: List[str]
@@ -68,11 +75,13 @@ async def seed():
             except Exception as exc:
                 logger.error("index %s: %s", m.document["name"], exc)
     entries = build_entries()
-    await db.entries.bulk_write([ReplaceOne({"slug": x["slug"]}, x, upsert=True) for x in entries])
+    await db.entries.bulk_write([ReplaceOne({"slug": x["slug"]}, Entry(**x).to_mongo(), upsert=True) for x in entries])
     logger.info("seeded %d entries", len(entries))
 
 
-async def find(query: dict, limit: int = 500) -> List[Entry]:
+async def find(query: dict, limit: int = 1000, include_archived: bool = False) -> List[Entry]:
+    if not include_archived:
+        query = {"$and": [query, {"published": True}]}
     docs = await db.entries.find(query, PUBLIC).sort("order", 1).to_list(limit)
     return [Entry.from_mongo(d) for d in docs]
 
@@ -84,14 +93,15 @@ async def root():
 
 @api.get("/categories")
 async def categories():
-    pipeline = [{"$group": {"_id": "$category", "n": {"$sum": 1}}}]
+    pipeline = [{"$match": {"published": True}}, {"$group": {"_id": "$category", "n": {"$sum": 1}}}]
     counts = {c["_id"]: c["n"] async for c in db.entries.aggregate(pipeline)}
-    return [{**c, "count": counts.get(c["slug"], 0)} for c in CATEGORIES]
+    aliases = {'vestuario': ['vestuario', 'style'], 'fauna': ['fauna', 'wildlife'], 'colecionaveis': ['colecionaveis', 'collectibles']}
+    return [{**c, "count": sum(counts.get(k, 0) for k in aliases.get(c['slug'], [c['slug']]))} for c in CATEGORIES]
 
 
 @api.get("/regions")
 async def regions():
-    pipeline = [{"$match": {"region": {"$ne": None}}}, {"$group": {"_id": {"r": "$region", "c": "$category"}, "n": {"$sum": 1}}}]
+    pipeline = [{"$match": {"published": True, "region": {"$ne": None}}}, {"$group": {"_id": {"r": "$region", "c": "$category"}, "n": {"$sum": 1}}}]
     stats: dict = {}
     async for s in db.entries.aggregate(pipeline):
         stats.setdefault(s["_id"]["r"], {})[s["_id"]["c"]] = s["n"]
@@ -99,25 +109,27 @@ async def regions():
 
 
 @api.get("/entries", response_model=List[Entry])
-async def entries(category: Optional[str] = None, region: Optional[str] = None):
+async def entries(category: Optional[str] = None, region: Optional[str] = None, kind: Optional[str] = None):
     q = {}
     if category:
         q["category"] = category
     if region:
         q["region"] = region
+    if kind:
+        q["kind"] = kind
     return await find(q)
 
 
 @api.post("/entries/batch", response_model=List[Entry])
 async def entries_batch(body: SlugList):
-    return await find({"slug": {"$in": body.slugs[:300]}})
+    return await find({"slug": {"$in": body.slugs[:300]}}, include_archived=True)
 
 
 @api.get("/entries/{slug}", response_model=Entry)
 async def entry(slug: str):
     doc = await db.entries.find_one({"slug": slug}, PUBLIC)
     if not doc:
-        raise HTTPException(404, "Entrada não encontrada")
+        raise HTTPException(404, "Entry not found")
     return Entry.from_mongo(doc)
 
 
