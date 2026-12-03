@@ -11,7 +11,12 @@ assert(rows.every(row => row.name && row.effect && row.requirement && /^[↑↓�
 
 if (process.env.REACT_APP_STATIC_CATALOGUE === 'true') {
  const build = path.resolve(__dirname, '../build');
- const guide = path.join(build, 'cheats');
- fs.mkdirSync(guide, { recursive: true });
- fs.copyFileSync(path.join(build, 'index.html'), path.join(guide, 'index.html'));
+ const entries = JSON.parse(fs.readFileSync(path.join(build, 'entries.json'), 'utf8'));
+ const characterPaths = entries.filter(row => row.category === 'personagens').map(row => row.path);
+ for (const route of ['/cheats', ...characterPaths]) {
+  assert(/^\/(cheats|characters\/[a-z0-9-]+)$/.test(route), `Unexpected public guide route: ${route}`);
+  const folder = path.join(build, route.slice(1));
+  fs.mkdirSync(folder, { recursive: true });
+  fs.copyFileSync(path.join(build, 'index.html'), path.join(folder, 'index.html'));
+ }
 }

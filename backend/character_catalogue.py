@@ -19,6 +19,14 @@ def valid_photo(url):
 def match_photos(refs,slug,title):
     names={norm(title),norm(slug)}
     return [r for r in refs if (r.get("slug")==slug or names.intersection(norm(v) for v in [r.get("name",""),*r.get("aliases",[])])) and valid_photo(r.get("url")) and r.get("credit") and r.get("source")]
+def reviewed_characters():
+    manifest = json.loads((DATA / "reconciled_characters.json").read_text(encoding="utf-8"))
+    rows = []
+    for part in manifest["parts"]:
+        rows.extend(json.loads((DATA / part).read_text(encoding="utf-8")))
+    return {**manifest, "characters": rows}
+
+
 def extend_characters(entries):
     rows={}
     image_refs=photo_references()
@@ -66,4 +74,17 @@ def extend_characters(entries):
             summary=" ".join(parts)
         result[slug]={**(old or {}),"slug":slug,"path":route,"title":title,"category":"personagens","subtitle":group,"sub_group":group,"summary":summary,"image":"duo","character_photo":photo,"character_photo_candidates":candidates,"character_photo_credit":candidates[0]["credit"] if candidates else None,"character_source":r["url"],"character_locations":r.get("locations",[]),"character_missions":r.get("missions",[]),"character_relationships":r.get("relationships",[]),"facts":[[k,str(v)] for k,v in facts.items() if v],"items":[],"sources":sources,"verified":old.get("verified","community") if old and old.get("published") else "community","published":True,"retired":False,"spoiler":bool(r.get("spoiler") or (old or {}).get("spoiler")),"checked_at":"2026-12-03","order":(old or {}).get("order",20000+i)}
         paths.add(route)
+    # Freeze reviewed identities and source facts so a temporary upstream outage
+    # cannot remove published dossiers from either the API or static catalogue.
+    reviewed = reviewed_characters()
+    slug_by_path = {e["path"]: slug for slug, e in result.items() if e.get("published")}
+    for row in reviewed["characters"]:
+        current = result.get(row["slug"])
+        if current and current["category"] != "personagens":
+            raise ValueError(f"Character slug collides with another category: {row['slug']}")
+        owner = slug_by_path.get(row["path"])
+        if owner and owner != row["slug"]:
+            raise ValueError(f"Character route collision: {row['path']}")
+        result[row["slug"]] = {**(current or {}), **row}
+        slug_by_path[row["path"]] = row["slug"]
     return list(result.values())

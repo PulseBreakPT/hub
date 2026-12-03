@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 from content import CATEGORIES, REGIONS, build_entries
+from character_catalogue import reviewed_characters
 
 def main():
     entries = sorted(build_entries(), key=lambda e: e.get("order", 0))
@@ -16,10 +17,21 @@ def main():
     assert len({e["path"] for e in public}) == len(public), "Duplicate public path"
     assert all(not e.get("retired") and e.get("checked_at") and e["path"].startswith("/") for e in public)
     assert all(e.get("verified") == "editorial" or e.get("sources") for e in public)
-    characters = [e for e in public if e["category"] == "personagens" and e.get("character_source")]
+    characters = [e for e in public if e["category"] == "personagens"]
     print("Character dossiers exported:", len(characters), "portraits:", sum(bool(e.get("character_photo")) for e in characters), "facts:", sum(len(e.get("facts", [])) for e in characters))
-    assert len(characters) >= 26, "Character snapshot unexpectedly incomplete"
-    assert len({e["character_source"] for e in characters}) == len(characters), "Duplicate character identity"
+    reviewed = reviewed_characters()
+    by_slug = {e["slug"]: e for e in characters}
+    assert len(reviewed["rockstarRoles"]) >= 202, "Official cast snapshot unexpectedly incomplete"
+    assert len(set(reviewed["rockstarRoles"].values())) == len(reviewed["rockstarRoles"]), "Merged official roles unexpectedly"
+    for role, slug in reviewed["rockstarRoles"].items():
+        facts = dict(by_slug[slug]["facts"])
+        assert facts.get("Rockstar credit") == role and facts.get("Voice actor"), f"Missing official cast credit: {role}"
+    assert len(reviewed["characters"]) == len({row["slug"] for row in reviewed["characters"]}), "Duplicate reviewed character"
+    assert len({row["character_photo"] for row in reviewed["characters"] if row.get("character_photo")}) == sum(bool(row.get("character_photo")) for row in reviewed["characters"]), "Reused portrait across characters"
+    for record in reviewed["characters"]:
+        assert by_slug[record["slug"]]["path"] == record["path"], "Reviewed dossier route changed"
+    character_sources = [e["character_source"] for e in characters if e.get("character_source")]
+    assert len(set(character_sources)) == len(character_sources), "Duplicate character identity"
     assert not any(e["path"].startswith("/cheats/") for e in public), "Cheats must not export as dossiers"
     counts = Counter(e["category"] for e in public)
     aliases = {"vestuario": ["vestuario", "style"], "fauna": ["fauna", "wildlife"], "colecionaveis": ["colecionaveis", "collectibles"]}
