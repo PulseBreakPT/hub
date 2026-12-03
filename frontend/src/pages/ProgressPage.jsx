@@ -16,7 +16,7 @@ function Ring({ pct }) {
       <svg viewBox="0 0 200 200" className="w-full h-full -rotate-90">
         <defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stopColor="#f5e7a0" /><stop offset="1" stopColor="#f4a3c4" /></linearGradient></defs>
         <circle cx="100" cy="100" r={r} stroke="rgba(255,255,255,.08)" strokeWidth="14" fill="none" />
-        <motion.circle cx="100" cy="100" r={r} stroke="url(#rg)" strokeWidth="14" fill="none" strokeLinecap="round" strokeDasharray={c} initial={{ strokeDashoffset: c }} animate={{ strokeDashoffset: c - (c * pct) / 100 }} transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }} />
+        <motion.circle cx="100" cy="100" r={r} stroke="var(--hud-lime)" strokeWidth="14" fill="none" strokeLinecap="round" strokeDasharray={c} initial={{ strokeDashoffset: c }} animate={{ strokeDashoffset: c - (c * pct) / 100 }} transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }} />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className="font-display text-7xl font-black leading-none" data-testid="overall-progress">{pct}%</span>

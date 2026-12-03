@@ -1,0 +1,121 @@
+/* Leonida HUD palette — editorial hierarchy, not a rainbow theme.
+   Brand accents remain pink. Route accents are restricted to small UI details.
+   All surfaces and large headings are neutral. Photos are never recolored. */
+:root {
+ --hud-ink:#0d0b14; --hud-bg:#14131d; --hud-panel:#1d1b28; --hud-raised:#272333;
+ --hud-edge:#ffffff1a; --hud-white:#f5f5f5; --hud-muted:#b1adbd;
+ --hud-pink:#ff6baa; --hud-purple:#a478f0; --hud-blue:#579bff;
+ --hud-turquoise:#55d6d2; --hud-green:#65d98b; --hud-yellow:#f5d76e;
+ --hud-orange:#ffa54d; --hud-red:#ff6269; --hud-lime:#b8e65c;
+ --hud-lilac:#c2a3ff; --hud-neutral:#b1adbd;
+ --hud-accent:var(--hud-pink);
+ --navy:var(--hud-ink); --indigo:var(--hud-bg); --plum:var(--hud-raised);
+ --violet:#332b42; --pink:#ffb6d2; --coral:var(--hud-pink);
+ --cream:#fff6e8; --peach:#ffb6d2; --lime:var(--hud-lime);
+ --lav:#d2c9e4; --muted:var(--hud-muted); --line:var(--hud-edge);
+ --background:252 21% 9%; --foreground:0 0% 96%;
+ --card:249 19% 13%; --card-foreground:0 0% 96%;
+ --popover:249 19% 13%; --popover-foreground:0 0% 96%;
+ --primary:335 100% 86%; --primary-foreground:253 29% 6%;
+ --secondary:255 18% 17%; --secondary-foreground:0 0% 96%;
+ --muted-foreground:255 11% 71%; --accent:255 18% 17%; --accent-foreground:0 0% 96%;
+ --destructive:357 100% 69%; --destructive-foreground:253 29% 6%;
+ --border:255 13% 25%; --input:255 13% 25%; --ring:177 61% 59%;
+ color-scheme:dark;
+}
+[data-hud-tone=pink]{--hud-accent:var(--hud-pink)}
+[data-hud-tone=purple]{--hud-accent:var(--hud-purple)}
+[data-hud-tone=blue]{--hud-accent:var(--hud-blue)}
+[data-hud-tone=turquoise]{--hud-accent:var(--hud-turquoise)}
+[data-hud-tone=green]{--hud-accent:var(--hud-green)}
+[data-hud-tone=yellow]{--hud-accent:var(--hud-yellow)}
+[data-hud-tone=orange]{--hud-accent:var(--hud-orange)}
+[data-hud-tone=red]{--hud-accent:var(--hud-red)}
+[data-hud-tone=lime]{--hud-accent:var(--hud-lime)}
+[data-hud-tone=lilac]{--hud-accent:var(--hud-lilac)}
+[data-hud-tone=neutral]{--hud-accent:var(--hud-neutral)}
+body,.page-bg {background:var(--hud-bg);color:var(--hud-white)}
+.site-header.is-scrolled {background:rgba(13,11,20,.94)}
+.directory-heading h1,.directory-heading h2,.vehicle-dossier h1,.weapon-dossier h1 {color:var(--cream)}
+.directory-heading .directory-kicker {color:var(--hud-accent)}
+.directory-heading:not(.compact) {background:var(--hud-bg)}
+.directory-heading-art:after {background:linear-gradient(90deg,var(--hud-bg),transparent 40%)}
+.directory-card,.saved-record,.progress-track,.card-solid,.radio-card,.data-error {
+ background:var(--hud-panel);border-color:var(--hud-edge)
+}
+.directory-card:hover,.card-glass:hover {background:var(--hud-raised)}
+.card-glass {background:var(--hud-panel);border-color:var(--hud-edge)}
+.entry-topline>span,.result-heading>span,.directory-description,.catalogue-attribution {color:var(--hud-muted)}
+.entry-title:hover,.reset-filters,.saved-record>a,.empty-directory a:not(.btn) {color:var(--hud-accent)}
+.directory-card-image .round-arrow {background:var(--cream);color:var(--hud-ink)}
+.editorial-catalogue .catalogue-filters {border-left-color:var(--hud-accent)}
+.hub-destination .eyebrow {color:var(--hud-accent)}
+.hub-destination {background:var(--hud-panel)}
+.hub-destination:after {background:linear-gradient(0deg,#0d0b14ee,transparent 90%)}
+.field input:not([type=range]),.field select,.field textarea,.rank-option select,.hub-select-trigger {
+ background:var(--hud-panel);border-color:var(--hud-edge);color:var(--hud-white)
+}
+.field input:focus,.field select:focus,.field textarea:focus,.rank-option select:focus,.hub-select-trigger:hover {border-color:var(--hud-accent)}
+.field input[type=range] {accent-color:var(--hud-accent)}
+.field input::placeholder,.field textarea::placeholder {color:var(--hud-muted)}
+.hub-select-menu,.catalogue-filter-sheet {background:var(--hud-panel);border-color:var(--hud-edge);color:var(--hud-white)}
+.hub-select-menu [role=option][data-highlighted],.hub-select-menu [cmdk-item][data-selected=true] {background:var(--hud-raised);color:var(--hud-white)}
+.hub-select-menu [role=option][data-state=checked] {color:var(--hud-turquoise)}
+.hub-select-trigger>svg {color:var(--hud-muted)}
+.view-switch button[aria-pressed=true],.seg button[data-active=true],.radio-tabs button[aria-pressed=true],.radio-filters button[aria-pressed=true] {
+ background:var(--hud-raised);color:var(--hud-accent);box-shadow:inset 0 0 0 1px var(--hud-accent);border-color:var(--hud-accent)
+}
+.btn-pink,.btn-peach,.header-progress {background:var(--pink);color:var(--hud-ink)}
+.btn-pink:hover,.btn-peach:hover,.header-progress:hover {background:#ffd2e4;box-shadow:none}
+.btn-ghost,.btn-circle {background:var(--hud-raised);color:var(--hud-white)}
+.btn-ghost:hover,.btn-circle:hover {background:var(--violet)}
+.btn-lime,.check-pill.checked {background:var(--hud-lime);color:var(--hud-ink);border-color:var(--hud-lime)}
+:focus-visible {outline-color:var(--hud-turquoise)}
+.badge-count,.content-label {background:#ffffff08;color:var(--hud-muted);border-color:var(--hud-edge)}
+.content-label.is-example {color:var(--hud-yellow)}
+.storage-warning {background:var(--hud-yellow);color:var(--hud-ink)}
+.data-error h2 {color:var(--hud-red)}
+.home-progress-panel,.radio-banner {background:linear-gradient(115deg,var(--hud-panel),var(--hud-raised));border-color:var(--hud-edge)}
+.home-progress-meter strong,[data-testid=overall-progress],.menu-percent {color:var(--hud-lime)}
+.home-progress-link,.progress-overview .eyebrow {color:var(--hud-lime)}
+.mobile-dock>div {background:rgba(29,27,40,.96);border-color:var(--hud-edge)}
+.mobile-dock a.active,.wd-dock a.active {background:var(--cream);color:var(--hud-ink)}
+.hub-fullscreen-menu .menu-links .menu-link {color:var(--hud-white)}
+.hub-fullscreen-menu .menu-links .menu-link.active,.hub-fullscreen-menu .menu-links .menu-overview {color:var(--cream)}
+.hub-fullscreen-menu .menu-link .menu-record-count {color:var(--hud-muted)}
+.hub-fullscreen-menu .menu-link .menu-chevron {color:var(--hud-muted)}
+.hub-fullscreen-menu .menu-link:is(.active,:hover,:focus-visible) .menu-chevron,
+.hub-fullscreen-menu .menu-link:is(.active,:hover,:focus-visible) .menu-record-count {color:var(--hud-accent)}
+.hub-fullscreen-menu .menu-profile {background:var(--hud-panel);border-color:var(--hud-edge)}
+.hub-fullscreen-menu .menu-percent {color:var(--hud-lime)}
+.hub-fullscreen-search .fs-search-form:focus-within {border-color:var(--hud-turquoise)}
+.hub-fullscreen-search .fs-search-all {color:var(--hud-turquoise)}
+.hub-fullscreen-search .fs-search-icon.tone-lime {background:var(--hud-panel);color:var(--hud-lime)}
+.hub-fullscreen-search .fs-search-icon.tone-pink {background:var(--hud-panel);color:var(--hud-pink)}
+.hub-fullscreen-search .search-result-row>svg {color:var(--hud-turquoise)}
+.atlas-marker>span {background:var(--hud-turquoise);border-color:var(--hud-white)}
+.atlas-marker.selected>span {background:var(--hud-lime);border-color:var(--hud-ink)}
+.atlas-marker.custom-marker {color:var(--hud-yellow)}
+.atlas-marker.selected b {background:var(--cream);color:var(--hud-ink)}
+.atlas-region-list button.active {color:var(--hud-turquoise)}
+.radio-spin svg,.radio-spin a,.radio-card-title svg,.radio-count,.radio-credit,.radio-tracks a,.radio-footnote a {color:var(--hud-purple)}
+.radio-mark {background:var(--hud-raised);color:var(--hud-purple)}
+.vd-text-link,.vd-place-icon,.vd-facts dd a {color:var(--hud-blue)}
+.wd-place>svg,.wd-place a {color:var(--hud-red)}
+.wd-pill[aria-pressed=true] {background:var(--pink);color:var(--hud-ink)}
+.wd-track,.vehicle-rating-track,.vd-section .vehicle-rating-track,.card-attribute-track {background:#ffffff19}
+[data-hud-metric] {--hud-metric:var(--hud-accent)}
+[data-hud-metric=speed]{--hud-metric:var(--hud-pink)}
+[data-hud-metric=acceleration],[data-hud-metric=accuracy],[data-hud-metric=precision]{--hud-metric:var(--hud-turquoise)}
+[data-hud-metric=handling],[data-hud-metric=range]{--hud-metric:var(--hud-purple)}
+[data-hud-metric=off-road],[data-hud-metric=braking],[data-hud-metric=fire-rate]{--hud-metric:var(--hud-orange)}
+[data-hud-metric=strength],[data-hud-metric=capacity]{--hud-metric:var(--hud-blue)}
+[data-hud-metric=damage]{--hud-metric:var(--hud-red)}
+[data-hud-metric=price]{--hud-metric:var(--hud-green)}
+[data-hud-metric=rarity]{--hud-metric:var(--hud-yellow)}
+[data-hud-metric] .vehicle-rating-track i,[data-hud-metric] .wd-track i,[data-hud-metric] .card-attribute-track i,.vd-section [data-hud-metric] .vehicle-rating-track i {background:var(--hud-metric)}
+[data-sonner-toast][data-type=success] [data-icon]{color:var(--hud-green)}
+[data-sonner-toast][data-type=error] [data-icon]{color:var(--hud-red)}
+[data-sonner-toast][data-type=warning] [data-icon]{color:var(--hud-orange)}
+[data-sonner-toast][data-type=info] [data-icon]{color:var(--hud-blue)}
+@media(max-width:700px){.directory-heading-art:after{background:linear-gradient(180deg,var(--hud-bg),transparent 75%)}}
