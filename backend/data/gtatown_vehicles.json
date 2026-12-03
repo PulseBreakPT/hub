@@ -203,7 +203,18 @@
    "stats": {
     "speed": 9.2,
     "acceleration": 8.9
-   }
+   },
+   "detail": [
+    "# Andrew Node's Thrax (GTA VI car)",
+    "One-off Truffade Thrax from the Ultra-Luxe standout set, custom finish and parts.",
+    "- Class: Standout: Ultra-Luxe · Maker: Truffade · Based on: Bugatti Divo",
+    "- Stats: speed 9.2, acceleration 8.9, handling 7.5, off-road 3.8, strength 3 (in-game bars, 0-10)",
+    "- AWD",
+    "- Mode: story",
+    "## How to get it",
+    "- spawn: One-off spawn. Left unlocked.",
+    "Note: Real-life inspiration follows its base model, the Truffade Thrax. GameSpot reports its aftermarket parts make it faster than the stock Thrax. A player report says it has no advanced tracker."
+   ]
   },
   {
    "slug": "annis-elegy-90",
@@ -528,7 +539,17 @@
    "stats": {
     "speed": 5,
     "acceleration": 6
-   }
+   },
+   "detail": [
+    "# '73 BF Injection (GTA VI car)",
+    "1970s BF off-roader, modded at Wasteland Off-Road.",
+    "- Class: Off-Road Vehicles · Maker: BF · Based on: Volkswagen Baja Bug",
+    "- Stats: speed 5, acceleration 6, handling 3.9, off-road 7.3, strength 3 (in-game bars, 0-10)",
+    "- RWD",
+    "- Mode: story",
+    "## How to get it",
+    "- steal: Steal from traffic or parking, then register it. 24 fixed parking spots."
+   ]
   },
   {
    "slug": "big-cat-furia",
@@ -599,7 +620,20 @@
    "stats": {
     "speed": 8.9,
     "acceleration": 8.6
-   }
+   },
+   "detail": [
+    "# Black Widow Emerus (GTA VI car)",
+    "One-off Progen Emerus from the Street Racer standout set, custom finish and parts.",
+    "- Class: Standout: Street Racer · Maker: Progen · Based on: McLaren Senna",
+    "- Stats: speed 8.9, acceleration 8.6, handling 8.4, off-road 3.4, strength 3.6 (in-game bars, 0-10)",
+    "- 2 seats · RWD",
+    "- Mode: story",
+    "## How to get it",
+    "- spawn: One-off spawn with performance mods.",
+    "- steal: Parks in this area.",
+    "Note: Real-life inspiration follows its base model, the Progen Emerus.",
+    "Status: not yet confirmed by two sources."
+   ]
   },
   {
    "slug": "blade-500",
@@ -944,7 +978,19 @@
    "stats": {
     "speed": 7.8,
     "acceleration": 7.8
-   }
+   },
+   "detail": [
+    "# Bravado Gauntlet Hellfire (GTA VI car)",
+    "2010s Bravado sports muscle car, modded at Capri Classic.",
+    "- Class: Muscle Cars · Maker: Bravado · Based on: Dodge Challenger SRT Demon",
+    "- Stats: speed 7.8, acceleration 7.8, handling 5.7, off-road 3.6, strength 3 (in-game bars, 0-10)",
+    "- 2 seats · RWD",
+    "- Mode: story",
+    "## How to get it",
+    "- steal: Steal from traffic or parking, then register it. 6 fixed parking spots, 4 on the map.",
+    "- steal: Back of an M7 gang junkyard. Open the gates, sneak along the right side. Map: https://gtatown.com/map?m=boone-speedway",
+    "Note: Fastest muscle car (stock Speed 7.8/10, #7 overall at 27.9), at Nova Auto Junkyard, Hamlet. Car for Randy's list: Key Cloner steal, deliver to Leonida Auto World, double pay if perfect."
+   ]
   },
   {
    "slug": "bravado-gresley-xt",
@@ -2816,7 +2862,20 @@
    "stats": {
     "speed": 6.6,
     "acceleration": 5.9
-   }
+   },
+   "detail": [
+    "# '95 Grotti Cheetah (GTA VI car)",
+    "1990s Grotti luxury supercar, modded at Euroform Automotive.",
+    "- Class: Supercars · Maker: Grotti · Based on: Ferrari Testarossa, Ferrari F512 M",
+    "- Stats: speed 6.6, acceleration 5.9, handling 6.5, off-road 4.4, strength 3 (in-game bars, 0-10)",
+    "- 2 seats · RWD",
+    "- Edition: standard, ultimate",
+    "- Mode: story",
+    "## How to get it",
+    "- steal: Steal from traffic or parking, then register it.",
+    "- preorder-bonus: Ultimate Edition: Pegassi Residences underground parking (left of lobby), after a Chapter 5 story mission.",
+    "Note: White with red retro livery. Also called 'Grotti Cheetah '95'."
+   ]
   },
   {
    "slug": "grotti-itali-rsx",
@@ -2949,7 +3008,20 @@
    "stats": {
     "speed": 8.9,
     "acceleration": 8.6
-   }
+   },
+   "detail": [
+    "# Honeycomb Emerus (GTA VI car)",
+    "One-off Progen Emerus from the Ultra-Luxe standout set, custom finish and parts.",
+    "- Class: Standout: Ultra-Luxe · Maker: Progen · Based on: McLaren Senna",
+    "- Stats: speed 8.9, acceleration 8.6, handling 8.4, off-road 3.4, strength 3 (in-game bars, 0-10)",
+    "- 2 seats · RWD",
+    "- Mode: story",
+    "## How to get it",
+    "- spawn: One-off spawn.",
+    "- steal: Parks in this area.",
+    "Note: Real-life inspiration follows its base model, the Progen Emerus.",
+    "Status: not yet confirmed by two sources."
+   ]
   },
   {
    "slug": "hornet-growler",
@@ -3944,7 +4016,19 @@
    "stats": {
     "speed": 6.7,
     "acceleration": 7.7
-   }
+   },
+   "detail": [
+    "# Nagasaki Carbon RS (GTA VI motorbike)",
+    "2010s Nagasaki superbike, modded at Two Wheel Fury Motorsports.",
+    "- Class: Bikes · Maker: Nagasaki",
+    "- Stats: speed 6.7, acceleration 7.7, handling 7.6, off-road 2.3, strength 4 (in-game bars, 0-10)",
+    "- 2 seats · RWD",
+    "- Mode: story",
+    "## How to get it",
+    "- steal: Steal from traffic or parking, then register it. 8 fixed parking spots.",
+    "- cheat: Post-story phone cheat menu (hold L1/LB+R1/RB). Unlock: all exploration challenges.",
+    "Note: #2 best bike (28.3/50)."
+   ]
   },
   {
    "slug": "nagasaki-nimbe",
@@ -4233,7 +4317,19 @@
    "stats": {
     "speed": 7.6,
     "acceleration": 7.8
-   }
+   },
+   "detail": [
+    "# Pegassi Tempesta (GTA VI car)",
+    "2010s Pegassi supercar, modded at Euroform Automotive.",
+    "- Class: Supercars · Maker: Pegassi · Based on: Lamborghini Huracán, Lamborghini Centenario, proposed 2015 Lotus Esprit",
+    "- Stats: speed 7.6, acceleration 7.8, handling 6.9, off-road 3.8, strength 3 (in-game bars, 0-10)",
+    "- 2 seats · AWD",
+    "- Mode: story",
+    "## How to get it",
+    "- steal: Steal from traffic or parking, then register it. 9 fixed parking spots, 5 on the map.",
+    "- steal: Random event around 1PM: owner fights a repo man. Threaten the owner, free the car from the tow truck.",
+    "Note: #5 fastest (Speed 7.6); Randy also gives a mission for it. Car for Randy's list: Key Cloner steal, deliver to Leonida Auto World, double pay if perfect."
+   ]
   },
   {
    "slug": "pegassi-toros",
@@ -4255,7 +4351,20 @@
    "stats": {
     "speed": 8.2,
     "acceleration": 8.4
-   }
+   },
+   "detail": [
+    "# Pegassi Vitello (GTA VI car)",
+    "2010s Pegassi hypercar, modded at Euroform Automotive.",
+    "- Class: Supercars · Maker: Pegassi · Based on: Lamborghini Aventador",
+    "- Stats: speed 8.2, acceleration 8.4, handling 8.2, off-road 3.8, strength 3 (in-game bars, 0-10)",
+    "- 2 seats · AWD",
+    "- Mode: story",
+    "## How to get it",
+    "- steal: Steal from traffic or parking, then register it. 13 fixed parking spots, 5 on the map.",
+    "- steal: Randy's list mission: garage nearest the house, right side of a posh villa. Hop the fence, use Key Cloner.",
+    "- steal: Also parks at random at rich Capri houses.",
+    "Note: Fastest and best car overall (31.6/50): Speed 8.2, acceleration 8.4, handling 8.2. Car for Randy's list (Key Cloner steal, Leonida Auto World, double pay if perfect); a dog barks in the left garage. GosuNoob reports that delivering it without damage earns a 10,000 bonus."
+   ]
   },
   {
    "slug": "peppermint-stanier",
@@ -4300,7 +4409,21 @@
    "stats": {
     "speed": 7.7,
     "acceleration": 8
-   }
+   },
+   "detail": [
+    "# Pfister Comet S2 (GTA VI car)",
+    "2020s Pfister convertible.",
+    "- Class: Sports Cars · Maker: Pfister · Based on: Porsche 911 Turbo S Cabriolet",
+    "- Stats: speed 7.7, acceleration 8, handling 7.6, off-road 3.6, strength 3 (in-game bars, 0-10)",
+    "- 2 seats · RWD",
+    "- Mode: story",
+    "## How to get it",
+    "- steal: Steal from traffic or parking, then register it. 16 fixed parking spots, 1 on the map.",
+    "- other: Appears in the mission Company Cars.",
+    "- mission-reward (Status Auto Imports): Chapter 4: any Status Auto Imports display car, free for Lucia and Jason. Both kept outside the Y.",
+    "- steal: Lined up in front of Fontana Motorsports. Tracked. Map: https://gtatown.com/map?m=fontana-motorsports",
+    "Note: #4 fastest (Speed 7.7) and #2 best car (29.9/50), not a supercar, obtainable later in the story. One of the showroom picks; any display car works."
+   ]
   },
   {
    "slug": "pfister-growler",
@@ -4457,7 +4580,18 @@
    "stats": {
     "speed": 6.9,
     "acceleration": 7.9
-   }
+   },
+   "detail": [
+    "# Principe Alvino V1 (GTA VI motorbike)",
+    "2020s Principe superbike, modded at Two Wheel Fury Motorsports.",
+    "- Class: Bikes · Maker: Principe · Based on: Ducati Panigale V2, Aprilia RS660 (headlights)",
+    "- Stats: speed 6.9, acceleration 7.9, handling 7.9, off-road 2.3, strength 4 (in-game bars, 0-10)",
+    "- 2 seats · RWD",
+    "- Mode: story",
+    "## How to get it",
+    "- steal: Steal from traffic or parking, then register it. 13 fixed parking spots.",
+    "Note: Best and fastest bike (29/50): Speed 6.9, acceleration 7.9, handling 7.9."
+   ]
   },
   {
    "slug": "principe-esskey",
@@ -4492,7 +4626,19 @@
    "stats": {
     "speed": 8.3,
     "acceleration": 8.3
-   }
+   },
+   "detail": [
+    "# Progen Emerus (GTA VI car)",
+    "2010s Progen hypercar, modded at Euroform Automotive.",
+    "- Class: Supercars · Maker: Progen · Based on: McLaren Senna",
+    "- Stats: speed 8.3, acceleration 8.3, handling 8.4, off-road 3.4, strength 3 (in-game bars, 0-10)",
+    "- 2 seats · RWD",
+    "- Mode: story",
+    "## How to get it",
+    "- steal: Steal from traffic or parking, then register it.",
+    "- cheat: Post-story phone cheat menu (hold L1/LB+R1/RB). Unlock: all vehicle challenges.",
+    "Note: #2 fastest by stock Speed (8.3/10), 9.0+ fully upgraded. An upgraded one hit 282.81 km/h (about 176 mph). GameSpot reports car registration becomes available after meeting Moses near the start of Chapter 2."
+   ]
   },
   {
    "slug": "punk-putter-caddy",
@@ -4850,7 +4996,18 @@
    "stats": {
     "speed": 8.9,
     "acceleration": 8.6
-   }
+   },
+   "detail": [
+    "# Seaspray Emerus (GTA VI car)",
+    "One-off Progen Emerus from the Stock Car standout set, custom finish and parts.",
+    "- Class: Standout: Stock Car · Maker: Progen · Based on: McLaren Senna",
+    "- Stats: speed 8.9, acceleration 8.6, handling 8.4, off-road 3.4, strength 3.6 (in-game bars, 0-10)",
+    "- 2 seats · RWD",
+    "- Mode: story",
+    "## How to get it",
+    "- spawn: One-off spawn. Needs the Key Cloner.",
+    "Note: Real-life inspiration follows its base model, the Progen Emerus."
+   ]
   },
   {
    "slug": "shes-all-that-blista",
@@ -4891,7 +5048,18 @@
    "type": "boat",
    "vehicleClass": "Watercraft",
    "manufacturer": "Shitzu",
-   "stats": {}
+   "stats": {},
+   "detail": [
+    "# Shitzu Squalo (GTA VI boat)",
+    "2000s Shitzu powerboat.",
+    "- Class: Watercraft · Maker: Shitzu · Based on: Riviera M290 Sports Cruiser, Bayliner 2855 Ciera Sunbridge",
+    "- 2 seats",
+    "- Mode: story",
+    "## How to get it",
+    "- steal: Take one from a dock or marina. Can't be registered. 131 fixed parking spots.",
+    "- preorder-bonus: Ultimate Edition: pink/blue, with explosives crate. Chapter 4, docked near the Y Hotel.",
+    "Note: Can't be registered; stays docked for most of the story."
+   ]
   },
   {
    "slug": "shrimp-and-save-shifter",
@@ -5292,7 +5460,21 @@
    "stats": {
     "speed": 8.7,
     "acceleration": 8.6
-   }
+   },
+   "detail": [
+    "# Truffade Thrax (GTA VI car)",
+    "2010s Truffade hypercar, modded at Euroform Automotive.",
+    "- Class: Supercars · Maker: Truffade · Based on: Bugatti Divo",
+    "- Stats: speed 8.7, acceleration 8.6, handling 7.5, off-road 3.8, strength 3 (in-game bars, 0-10)",
+    "- AWD",
+    "- Mode: story",
+    "## How to get it",
+    "- steal: Steal from traffic or parking, then register it.",
+    "- steal: u/cmplex_masterpiece73 reports a blue Thrax parked outside the building used for the final Audacity mission. After completing the Audacity stunt jumps, they report taking it on the way out; the car has an advanced tracker. GameSpot says the late-story Thrax cannot be registered as yours.",
+    "- cheat: Post-story phone cheat menu (hold L1/LB+R1/RB). Unlock: all shopping challenges.",
+    "- mission-reward: Deliver every car on Randy's list to open a mission to steal it.",
+    "Note: Fastest by stock Speed (8.7/10). Spawns via a Dalton Island Randy mission after every wish-list car, or randomly near Boone Speedway. GameSpot reports two guaranteed map locations and a late-story Thrax that cannot be registered as yours."
+   ]
   },
   {
    "slug": "truth-justice-caracara",
