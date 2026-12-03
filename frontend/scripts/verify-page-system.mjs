@@ -43,3 +43,9 @@ assert.deepEqual(ranked([{title:'Other',summary:'Banshee'},{title:'Banshee'}],'b
 assert.equal(recordGroup({kind:'vehicles',category:'veiculos-armas'}),'Vehicles');
 assert.equal(recordGroup({kind:'weapons',category:'veiculos-armas'}),'Weapons');
 console.log('Ranked search exact/prefix/typo, category split and count styling verified.');
+
+// The mounted search overlay must not shadow native collection constructors with Lucide icons.
+assert.match(searchOverlay,/Map as MapIcon/);
+assert.doesNotMatch(searchOverlay,/import\s*\{[^}]*\bMap\s*[,}][^\n]*from ['"]lucide-react/);
+assert.match(searchOverlay,/const groups=new Map\(\)/);
+console.log('Native Map constructor remains available to the global search overlay.');

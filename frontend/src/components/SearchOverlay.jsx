@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Search, ArrowUpRight, ChevronRight, X, Trophy, Car, Gamepad2, CircleDollarSign, LockKeyhole, Diamond, Map, Flag, Users, Crosshair, Music2, Shirt, BookOpen, MapPin, FileText } from 'lucide-react';
+import { Search, ArrowUpRight, ChevronRight, X, Trophy, Car, Gamepad2, CircleDollarSign, LockKeyhole, Diamond, Map as MapIcon, Flag, Users, Crosshair, Music2, Shirt, BookOpen, MapPin, FileText } from 'lucide-react';
 import { entryPath, CAT_LABEL, useApi } from '../lib/api';
 import { img } from '../lib/images';
 import { WeaponPhoto } from './WeaponMedia';
@@ -40,7 +40,7 @@ const JUMP=[
  {to:'/vehicles',title:'Vehicles',category:'Garage',icon:Car},
  {to:'/weapons',title:'Weapons',category:'Garage',icon:Crosshair},
  {to:'/characters',title:'Characters',category:'Story',icon:Users},
- {to:'/map',title:'Map',category:'Explore',icon:Map},
+ {to:'/map',title:'Map',category:'Explore',icon:MapIcon},
  {to:'/gangs',title:'Gangs & factions',category:'Story',icon:Users},
  {to:'/missions',title:'Missions',category:'Story',icon:Flag},
 ];
@@ -55,7 +55,7 @@ function iconFor(path,entry) {
  if(entry?.kind==='vehicles'||/vehicle|garage/.test(path))return Car;
  if(entry?.kind==='weapons'||path.includes('weapons'))return Crosshair;
  if(/gangs|characters|cast/.test(path))return Users;
- if(/map|locations/.test(path))return Map;
+ if(/map|locations/.test(path))return MapIcon;
  if(/trophies/.test(path))return Trophy;
  if(/cheats/.test(path))return Gamepad2;
  if(/radio/.test(path))return Music2;
