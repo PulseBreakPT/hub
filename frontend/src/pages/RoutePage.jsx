@@ -15,12 +15,12 @@ import { InfoPage, ContactPage, StatusPage, EditionsPage, MediaPage, ChaptersPag
 import NotFound from './NotFound';
 
 function EarlierRecord({ path, entries }) {
- const slug=path.split('/').pop();const {data,error,loading}=useApi('/entries/'+encodeURIComponent(slug));
+ const parts=path.split('/');const slug=path.startsWith('/locations/')&&parts.length>3?parts.slice(2).join('-'):parts.pop();const {data,error,loading}=useApi('/entries/'+encodeURIComponent(slug));
  if(loading)return <div className="directory-body"><Skeleton className="h-72"/></div>;
  if(error)return error.response?.status===404?<NotFound/>:<DataError/>;
  if(!data)return <NotFound/>;
  const oldRouteAllowed=/^\/(archive|garage|missions|style|locations|characters|vehicles|weapons|properties|wildlife|trophies|guides|news|collectibles|gangs)\//.test(path);
- if(!oldRouteAllowed)return <NotFound/>;
+ if(!oldRouteAllowed&&data.path!==path)return <NotFound/>;
  if(!data.retired&&data.path!==path)return <Navigate to={data.path} replace/>;
  return <EntryDetail entry={data} entries={entries}/>;
 }

@@ -81,7 +81,7 @@ def publish_records(records, record, slugify):
 
     props=[("Mitchel Auto Center","$4,000–$5,000","Route 628, east of Port Gellhorn","port-gellhorn"),("Persistence Road Garage","$7,600–$9,500","West Belville",None),("7th Avenue Garage","$12,000–$15,000","Salton, east of Vice City International Airport","vice-city"),("Store 'N' Bolt","$16,800–$21,000","North Ambrosia","ambrosia"),("Wyatt Motors","$21,600–$27,000","Allied Crystal, Ambrosia","ambrosia")]
     for title,price,location,region in props:
-        put("propriedades",slugify(title),title,f"GTA Town lists a one-vehicle garage at {location}, with a reported price range of {price}. Prices are source observations, not live purchase offers.",GT+"/properties","property","Garage",region=region,facts=[["Capacity","1 vehicle"],["Reported price",price],["Location",location]])
+        put("propriedades",slugify(title),title,f"GTA Town lists a one-vehicle garage at {location}, with a reported price range of {price}. Prices are source observations, not live purchase offers.",GT+"/properties","property","Garage",path="/properties/"+slugify(title),region=region,facts=[["Capacity","1 vehicle"],["Reported price",price],["Location",location]])
     put("propriedades","jasons-safehouse","Jason's safehouse","Rockstar's Brian Heder profile describes Brian renting a property to Jason in the Keys. This character detail does not establish a sale price or player-purchase option.",RS,"boat","Safehouse",True,path="/properties/jasons-safehouse",region="leonida-keys",facts=[["Associated characters","Jason Duval; Brian Heder"],["Region","Leonida Keys"]])
 
     for title,description in [("Vice Got a Price!","Earn the other 54 trophies."),("Just Like Paradise","Complete Gone Fishing."),("A Long Road","Attain 100% completion."),("Cunning Stunts","Complete 250 stunts.")]:
@@ -132,6 +132,7 @@ def publish_records(records, record, slugify):
     for c,s,title,source,summary,image,group in topics:
         put(c,s,title,summary,source,image,group)
         if c=="style": result[s]["path"]="/style/outfits/"+s
+        if c=="gangues": result[s]["path"]="/gangs/"+s
 
     # New public entries replace the source-empty demonstration activities.
     for s in ["coastal-drive","wildlife-spotting","photo-walk","discover-six-regions","build-a-shortlist"]:
