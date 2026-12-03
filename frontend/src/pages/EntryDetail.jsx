@@ -9,14 +9,29 @@ import { VehiclePhoto, VehicleStats } from '../components/VehicleMedia';
 import { Breadcrumb, Counter, FavButton, Sources, VerifiedTag } from '../components/kit';
 import { ContentNotice, EntryCard, SpoilerGate } from '../components/Directory';
 
+function VehicleAcquisition({ places }) {
+ return <div className="vehicle-location-list">{places.map((place,i)=><div key={i}>
+  <MapPin size={16} aria-hidden="true"/>
+  <div><p>{place.description}</p>
+   {place.map&&<a href={place.map} target="_blank" rel="noreferrer">View reported map area <ArrowUpRight size={13}/></a>}
+   {place.guide&&<Link to={place.guide}>Story Mode cheat guide <ArrowUpRight size={13}/></Link>}
+  </div>
+ </div>)}</div>;
+}
+
 function VehicleDetails({e}) {
+ const places=e.vehicle_locations||[];
+ const visible=places.filter(place=>!place.spoiler);
+ const hidden=places.filter(place=>place.spoiler);
  return <section className="dossier-section" data-testid="vehicle-specifications">
   <h2>Performance</h2><p className="muted">Community-reported in-game ratings, on a 0–10 scale. Missing values are not estimated.</p>
   <VehicleStats e={e}/>
   <h2>Where to find / how to obtain</h2>
-  {e.vehicle_locations?.length?<div className="vehicle-location-list">{e.vehicle_locations.map((l,i)=><div key={i}><MapPin size={16}/><div><p>{l.description}</p></div></div>)}</div>:<p className="muted">A specific location has not been documented in this imported record. Consult the linked source for updates.</p>}
+  {visible.length>0&&<VehicleAcquisition places={visible}/>}
+  {hidden.length>0&&<SpoilerGate label="Acquisition details may contain story spoilers."><VehicleAcquisition places={hidden}/></SpoilerGate>}
+  {!places.length&&<p className="muted">No acquisition method or specific location is documented for this vehicle.</p>}
   {e.vehicle_notes?.length>0&&<><h2>Additional information</h2><ul>{e.vehicle_notes.map((n,i)=><li key={i}>{n}</li>)}</ul></>}
-  <p className="muted">{e.vehicle_detail_level==='index'?'Index record; details not yet imported':'Source-attributed record'}</p>
+  <p className="muted">{e.vehicle_detail_level==='index'?'Catalogue reference only':'Source-attributed record'}</p>
  </section>;
 }
 
@@ -56,7 +71,7 @@ function Dossier({ e, entries }) {
  const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);toast.success('Link copied');}catch{toast.error('Copy the link from your address bar.');}};
  return <article className={`dossier ${editorial?'editorial-dossier':''}`} data-testid={`entry-page-${e.slug}`}>
   <div className={`dossier-art ${e.kind==='vehicles'?'vehicle-dossier-photo':e.category==='personagens'?'character-dossier-photo':''}`}>{e.kind==='vehicles'?<VehiclePhoto e={e}/>:e.category==='personagens'?<CharacterPhoto e={e}/>:<img src={img(e.image)} alt="Original companion illustration — not an in-game screenshot"/>}{e.kind!=='vehicles'&&e.category!=='personagens'&&<span>ORIGINAL COMPANION ARTWORK</span>}</div>
-  <div className="dossier-content"><Breadcrumb items={[{label:'Home',to:'/'},{label:CAT_LABEL[e.category]||e.category,to:character?'/characters':'/sitemap'},{label:e.title}]}/>
+  <div className="dossier-content"><Breadcrumb items={[{label:'Home',to:'/'},{label:CAT_LABEL[e.category]||e.category,to:character?'/characters':e.kind==='vehicles'?'/vehicles':'/sitemap'},{label:e.title}]}/>
    <div className="dossier-title"><VerifiedTag v={e.verified}/><h1 data-testid="page-title">{e.title}</h1><p>{e.subtitle}</p></div>
    <div className="dossier-columns"><div className="dossier-main">
     {e.retired&&<ContentNotice text="This earlier record has been withdrawn from public listings because its claims were not verified. Your bookmark is preserved; it is not a published game fact."/>}

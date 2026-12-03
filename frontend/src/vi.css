@@ -154,3 +154,5 @@
 }
 @media(prefers-reduced-motion:reduce){.vi-scroll{animation:none}}
 [data-motion=off] .vi-scroll{animation:none}
+
+.vehicle-data-link{display:inline-block;margin-top:.35rem;color:var(--cream);font-size:11px;text-decoration:underline;text-underline-offset:.18em}.vehicle-location-list a{display:inline-flex;align-items:center;gap:.3rem;color:var(--cream);font-size:.875rem;text-decoration:underline;text-underline-offset:.18em;margin-top:.3rem}
