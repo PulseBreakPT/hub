@@ -12,6 +12,11 @@
    "stats": {
     "speed": 7.7,
     "acceleration": 7.1
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-1010-cheetah.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-1010-cheetah",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -24,6 +29,11 @@
    "stats": {
     "speed": 2,
     "acceleration": 1.5
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-1776-phantom.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-1776-phantom",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -36,6 +46,11 @@
    "stats": {
     "speed": 3.2,
     "acceleration": 3.1
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-acid-youga.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-acid-youga",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -47,6 +62,11 @@
    "stats": {
     "speed": 5.6,
     "acceleration": 6
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-ahol-blista.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-ahol-blista",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -68,6 +88,11 @@
    "stats": {
     "speed": 4.2,
     "acceleration": 4.1
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-albany-buccaneer-65.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-albany-buccaneer-65",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -79,6 +104,11 @@
    "stats": {
     "speed": 4.7,
     "acceleration": 5.8
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-albany-cavalcade-xl.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-albany-cavalcade-xl",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -91,6 +121,11 @@
    "stats": {
     "speed": 4.4,
     "acceleration": 4.5
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-albany-devanity-59.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-albany-devanity-59",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -115,6 +150,11 @@
    "stats": {
     "speed": 5.5,
     "acceleration": 6.1
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-albany-hermes-50.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-albany-hermes-50",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -138,6 +178,11 @@
    "stats": {
     "speed": 4,
     "acceleration": 4.1
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-albany-primo.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-albany-primo",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -149,6 +194,11 @@
    "stats": {
     "speed": 7,
     "acceleration": 7.2
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-albany-v-str.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-albany-v-str",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -160,6 +210,11 @@
    "stats": {
     "speed": 4,
     "acceleration": 3.8
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-allegiance-dorado.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-allegiance-dorado",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -172,6 +227,11 @@
    "stats": {
     "speed": 5.1,
     "acceleration": 6.8
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-alpha-bison.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-alpha-bison",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -192,6 +252,11 @@
    "stats": {
     "speed": 5.9,
     "acceleration": 6.4
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-anarchist-dominator.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-anarchist-dominator",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -214,7 +279,12 @@
     "## How to get it",
     "- spawn: One-off spawn. Left unlocked.",
     "Note: Real-life inspiration follows its base model, the Truffade Thrax. GameSpot reports its aftermarket parts make it faster than the stock Thrax. A player report says it has no advanced tracker."
-   ]
+   ],
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-andrew-nodes-thrax.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-andrew-nodes-thrax",
+    "license": "CC BY 4.0"
+   }
   },
   {
    "slug": "annis-elegy-90",
@@ -226,6 +296,11 @@
    "stats": {
     "speed": 5.5,
     "acceleration": 6.4
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-annis-elegy-90.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-annis-elegy-90",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -238,6 +313,11 @@
    "stats": {
     "speed": 3.1,
     "acceleration": 3.4
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-annis-hellion-95.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-annis-hellion-95",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -249,6 +329,11 @@
    "stats": {
     "speed": 6,
     "acceleration": 6.4
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-apocalypse-stallion.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-apocalypse-stallion",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -260,6 +345,11 @@
    "stats": {
     "speed": 3.9,
     "acceleration": 5.1
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-applesauce-bobcat.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-applesauce-bobcat",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -271,6 +361,11 @@
    "stats": {
     "speed": 6.2,
     "acceleration": 7.2
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-ascot-paragon.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-ascot-paragon",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -292,6 +387,11 @@
    "stats": {
     "speed": 4.7,
     "acceleration": 6.9
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-audacity-sanchez.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-audacity-sanchez",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -304,6 +404,11 @@
    "stats": {
     "speed": 3.3,
     "acceleration": 4.1
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-audacity-sandking.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-audacity-sandking",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -324,6 +429,11 @@
    "stats": {
     "speed": 5.1,
     "acceleration": 5.8
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-axanthic-transgressor.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-axanthic-transgressor",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -336,6 +446,11 @@
    "stats": {
     "speed": 2.8,
     "acceleration": 5.4
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-azalea-street-blazer.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-azalea-street-blazer",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -356,6 +471,11 @@
    "stats": {
     "speed": 7.2,
     "acceleration": 7.8
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-bareback-cypher.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-bareback-cypher",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -368,6 +488,11 @@
    "stats": {
     "speed": 5.8,
     "acceleration": 5.5
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-battler-picador.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-battler-picador",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -380,6 +505,11 @@
    "stats": {
     "speed": 4.3,
     "acceleration": 4.8
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-beach-candy-bobcat.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-beach-candy-bobcat",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -391,6 +521,11 @@
    "stats": {
     "speed": 4.8,
     "acceleration": 5.3
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-beast-chino.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-beast-chino",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -402,6 +537,11 @@
    "stats": {
     "speed": 3.6,
     "acceleration": 6
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-beer-buggy-bandito.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-beer-buggy-bandito",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -413,6 +553,11 @@
    "stats": {
     "speed": 3.3,
     "acceleration": 4.1
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-beer-monster-marshall.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-beer-monster-marshall",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -425,6 +570,11 @@
    "stats": {
     "speed": 3.8,
     "acceleration": 4.3
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-beer-nuts-yosemite.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-beer-nuts-yosemite",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -447,6 +597,11 @@
    "stats": {
     "speed": 4.8,
     "acceleration": 5.7
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-benefactor-schafter-s.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-benefactor-schafter-s",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -481,6 +636,11 @@
    "stats": {
     "speed": 2.3,
     "acceleration": 2.2
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-benefactor-spritz.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-benefactor-spritz",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -492,6 +652,11 @@
    "stats": {
     "speed": 4.4,
     "acceleration": 5.3
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-benefactor-xls.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-benefactor-xls",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -504,6 +669,11 @@
    "stats": {
     "speed": 3.9,
     "acceleration": 5.9
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-berserker-sanchez.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-berserker-sanchez",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -516,6 +686,11 @@
    "stats": {
     "speed": 3.6,
     "acceleration": 6
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-bf-bandito-77.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-bf-bandito-77",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -527,6 +702,11 @@
    "stats": {
     "speed": 4.3,
     "acceleration": 4.7
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-bf-greta.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-bf-greta",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -549,7 +729,12 @@
     "- Mode: story",
     "## How to get it",
     "- steal: Steal from traffic or parking, then register it. 24 fixed parking spots."
-   ]
+   ],
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-bf-injection-73.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-bf-injection-73",
+    "license": "CC BY 4.0"
+   }
   },
   {
    "slug": "big-cat-furia",
@@ -560,6 +745,11 @@
    "stats": {
     "speed": 7.8,
     "acceleration": 8.2
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-big-cat-furia.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-big-cat-furia",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -580,6 +770,11 @@
    "stats": {
     "speed": 5.3,
     "acceleration": 6.4
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-big-shot-baller-std.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-big-shot-baller-std",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -609,6 +804,11 @@
    "stats": {
     "speed": 5.4,
     "acceleration": 6.9
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-black-moth-kamacho.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-black-moth-kamacho",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -633,7 +833,12 @@
     "- steal: Parks in this area.",
     "Note: Real-life inspiration follows its base model, the Progen Emerus.",
     "Status: not yet confirmed by two sources."
-   ]
+   ],
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-black-widow-emerus.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-black-widow-emerus",
+    "license": "CC BY 4.0"
+   }
   },
   {
    "slug": "blade-500",
@@ -653,6 +858,11 @@
    "stats": {
     "speed": 5,
     "acceleration": 5.5
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-blazin-phoenix.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-blazin-phoenix",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -674,6 +884,11 @@
    "stats": {
     "speed": 5.9,
     "acceleration": 6.3
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-blood-fever-sovereign.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-blood-fever-sovereign",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -685,6 +900,11 @@
    "stats": {
     "speed": 3.9,
     "acceleration": 6.8
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-blood-moon-bandito.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-blood-moon-bandito",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -696,6 +916,11 @@
    "stats": {
     "speed": 6.2,
     "acceleration": 6.7
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-bloodbath-phoenix.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-bloodbath-phoenix",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -707,6 +932,11 @@
    "stats": {
     "speed": 7.4,
     "acceleration": 8.2
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-bloodless-jugular.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-bloodless-jugular",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -718,6 +948,11 @@
    "stats": {
     "speed": 6.3,
     "acceleration": 6.9
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-blue-drake-penumbra.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-blue-drake-penumbra",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -730,6 +965,11 @@
    "stats": {
     "speed": 4.9,
     "acceleration": 5.2
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-blue-silk-walton.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-blue-silk-walton",
+    "license": "CC BY 4.0"
    }
   },
   {
@@ -759,6 +999,11 @@
    "stats": {
     "speed": 4.7,
     "acceleration": 5.8
+   },
+   "card": {
+    "url": "https://tiles.gtatown.com/creators/graphics/previews/stat-card-vehicle-booty-bang-cavalcade.webp",
+    "source": "https://gtatown.com/creators/graphics/stat-card-vehicle-booty-bang-cavalcade",
+    "license": "CC BY 4.0"
    }
   },
   {
