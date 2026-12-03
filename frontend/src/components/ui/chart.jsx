@@ -1,0 +1,4 @@
+// Hub-compatible JSX adaptation of shadcn/ui (MIT), upstream 4057453399be6b9737a1645da46a78acc415c93a.
+import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts';
+export function ChartContainer({children,height=200,label}) { return <div role="group" aria-label={label} style={{width:'100%',height,minWidth:0}}><ResponsiveContainer width="100%" height="100%">{children}</ResponsiveContainer></div>; }
+export function HubBarChart({data=[],label='Chart'}) { return <ChartContainer label={label}><BarChart data={data}><XAxis dataKey="label" stroke="var(--ui-muted)"/><YAxis stroke="var(--ui-muted)"/><Tooltip contentStyle={{background:'var(--ui-panel)',borderColor:'var(--ui-border)',color:'var(--ui-text)'}}/><Bar dataKey="value" fill="var(--ui-accent)" isAnimationActive={false}/></BarChart></ChartContainer>; }

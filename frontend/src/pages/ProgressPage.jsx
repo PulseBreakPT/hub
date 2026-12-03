@@ -1,3 +1,5 @@
+import { Input } from '../components/ui/input';
+import { Empty,EmptyDescription } from '../components/ui/empty';
 import { NumberTicker } from '../components/premium/NumberTicker';
 import { SiteSelectField } from '../components/SiteSelect';
 import { useState } from "react";
@@ -32,7 +34,7 @@ export function Checklist({ entries }) {
  const pool=entries.filter(e=>['missoes','trofeus','mapa','wildlife','side-missions','story-missions','collectibles','secrets','challenges'].includes(e.category));
  const done=e=>e.total>0?(st.counts[e.slug]||0)>=e.total:!!st.checks[e.slug];
  const shown=pool.filter(e=>(category==='All'||e.category===category)&&(state==='All'||done(e)===(state==='Complete'))&&(!q||`${e.spoiler&&!st.spoilers?'':e.title} ${e.subtitle}`.toLowerCase().includes(q.toLowerCase())));
- return <section data-testid="checklist"><div className="catalogue-toolbar"><label className="field search-field">Search your checklist<input data-testid="checklist-search" value={q} onChange={e=>setQ(e.target.value)}/></label><SiteSelectField label="Category" testId="checklist-category" value={category} onValueChange={setCategory} options={['All',...[...new Set(pool.map(e=>e.category))].map(c=>({value:c,label:CAT_LABEL[c]||c}))]}/><SiteSelectField label="Progress" testId="checklist-state" value={state} onValueChange={setState} options={['All','Incomplete','Complete']}/></div><p className="muted mb-5" data-testid="checklist-count">{shown.length} records · {pool.filter(done).length} complete</p><div className="entry-collection list-view">{shown.map(e=><EntryCard key={e.slug} e={e} list checkable={!e.total}/>)}</div>{!shown.length&&<div className="empty-directory" data-testid="checklist-empty">No records match this view.</div>}</section>;
+ return <section data-testid="checklist"><div className="catalogue-toolbar"><label className="field search-field">Search your checklist<Input data-testid="checklist-search" value={q} onChange={e=>setQ(e.target.value)}/></label><SiteSelectField label="Category" testId="checklist-category" value={category} onValueChange={setCategory} options={['All',...[...new Set(pool.map(e=>e.category))].map(c=>({value:c,label:CAT_LABEL[c]||c}))]}/><SiteSelectField label="Progress" testId="checklist-state" value={state} onValueChange={setState} options={['All','Incomplete','Complete']}/></div><p className="muted mb-5" data-testid="checklist-count">{shown.length} records · {pool.filter(done).length} complete</p><div className="entry-collection list-view">{shown.map(e=><EntryCard key={e.slug} e={e} list checkable={!e.total}/>)}</div>{!shown.length&&<Empty className="empty-directory" data-testid="checklist-empty"><EmptyDescription>No records match this view.</EmptyDescription></Empty>}</section>;
 }
 export default function ProgressPage({ page, entries }) {
  const st=useStore();const [confirm,setConfirm]=useState(false);const progress=computeProgress(entries,st);

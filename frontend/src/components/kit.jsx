@@ -1,3 +1,7 @@
+import { Progress } from './ui/progress';
+import { Skeleton as UISkeleton } from './ui/skeleton';
+import { ButtonGroup } from './ui/button-group';
+import { Empty as UIEmpty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyContent } from './ui/empty';
 import { Button } from './ui/button';
 import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
@@ -67,10 +71,10 @@ export const Counter = ({ slug, total, required }) => {
         <div className="font-display text-4xl font-bold leading-none">
           <span data-testid={`counter-value-${slug}`}>{n}</span><span className="text-white/40 text-2xl"> / {total}</span>
         </div>
-        <div className="flex items-center gap-2">
+        <ButtonGroup aria-label="Adjust count">
           <Button variant="ghost" size="icon" type="button" className="btn-circle" aria-label="Decrease" onClick={(e) => { e.preventDefault(); setCount(slug, n - 1); }} data-testid={`counter-minus-${slug}`}><Minus size={16} /></Button>
           <Button variant="default" size="icon" type="button" className="btn-circle !bg-[var(--pink)] text-[#1c1b33]" aria-label="Increase" onClick={(e) => { e.preventDefault(); setCount(slug, Math.min(cap, n + 1)); }} data-testid={`counter-plus-${slug}`}><Plus size={16} /></Button>
-        </div>
+        </ButtonGroup>
       </div>
       <Bar pct={pct} testid={`counter-bar-${slug}`} />
       {required ? <p className="text-xs text-white/60">Source-reported target: <b className="text-[var(--cream)]">{required}</b></p> : required === 0 ? <p className="text-xs text-white/60">Not included in your completion average</p> : null}
@@ -78,11 +82,7 @@ export const Counter = ({ slug, total, required }) => {
   );
 };
 
-export const Bar = ({ pct, tone = "var(--pink)", testid='progress-bar' }) => (
-  <div data-testid={testid} role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100} className="h-1.5 rounded-full bg-white/10 overflow-hidden">
-    <motion.div className="h-full rounded-full" style={{ background: tone }} initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }} />
-  </div>
-);
+export const Bar = ({ pct, tone = "var(--pink)", testid='progress-bar' }) => <Progress data-testid={testid} value={Number.isFinite(pct)?Math.min(100,Math.max(0,Math.round(pct))):0} tone={tone} className="h-1.5 bg-white/10"/>;
 
 export const VerifiedTag = ({ v, testid = 'verified-tag' }) => (
   <span className={`content-label ${v === 'example' ? 'is-example' : ''}`} data-testid={testid}>
@@ -110,12 +110,6 @@ export const Seg = ({ options, value, onChange, testid }) => (
   </div>
 );
 
-export const Skeleton = ({ className = "" }) => <div aria-hidden="true" className={`guide-skeleton ${className}`} />;
+export const Skeleton = ({ className = "" }) => <UISkeleton aria-hidden="true" className={`guide-skeleton ${className}`} />;
 
-export const Empty = ({ title, text, cta }) => (
-  <div className="card-glass p-10 text-center" data-testid="empty-state">
-    <p className="font-display text-3xl font-bold uppercase text-[var(--lav)]">{title}</p>
-    <p className="mt-2 text-white/70">{text}</p>
-    {cta && <div className="mt-6">{cta}</div>}
-  </div>
-);
+export const Empty = ({title,text,cta}) => <UIEmpty className="card-glass p-6" data-testid="empty-state"><EmptyHeader><EmptyTitle className="uppercase">{title}</EmptyTitle><EmptyDescription>{text}</EmptyDescription></EmptyHeader>{cta&&<EmptyContent>{cta}</EmptyContent>}</UIEmpty>;

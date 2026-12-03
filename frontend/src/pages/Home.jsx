@@ -1,3 +1,4 @@
+import { Item,ItemContent,ItemTitle,ItemDescription,ItemMedia,ItemActions } from '../components/ui/item';
 import BlurText from '../components/premium/BlurText';
 import { NumberTicker } from '../components/premium/NumberTicker';
 import { useEffect, useMemo, useState } from "react";
@@ -38,10 +39,10 @@ function FieldIndex({ entries, spoilers }) {
   return <nav className="field-index" aria-labelledby="field-index-title">
     <div className="field-index-heading"><h2 id="field-index-title">Field index</h2><Link to="/sitemap">All pages <ArrowUpRight size={14}/></Link></div>
     <div className="field-index-links">{links.map(({to,label,image,count}) =>
-      <Link to={to} key={to}><img {...stillProps(image,'64px')} width="60" height="44" alt="" loading="lazy"/>
-        <span><strong>{label}</strong><small>{count == null ? 'Browse collection' : count.toLocaleString('en-US')+' records'}</small></span>
-        <ArrowUpRight size={16} aria-hidden="true"/>
-      </Link>)}</div>
+      <Item asChild key={to}><Link to={to}><ItemMedia><img {...stillProps(image,'64px')} width="60" height="44" alt="" loading="lazy"/></ItemMedia>
+        <ItemContent><ItemTitle><strong>{label}</strong></ItemTitle><ItemDescription>{count == null ? 'Browse collection' : count.toLocaleString('en-US')+' records'}</ItemDescription></ItemContent>
+        <ItemActions><ArrowUpRight size={16} aria-hidden="true"/></ItemActions>
+      </Link></Item>)}</div>
   </nav>;
 }
 
