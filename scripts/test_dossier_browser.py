@@ -16,6 +16,9 @@ records = [e for e in catalogue if e.get("published") and not e.get("retired") a
 vehicles = [e for e in records if e.get("kind") == "vehicles"]
 weapons = [e for e in records if e.get("kind") == "weapons"]
 assert vehicles and weapons
+TEST_VEHICLES = os.environ.get("TEST_VEHICLES", "true") == "true"
+TEST_WEAPONS = os.environ.get("TEST_WEAPONS", "true") == "true"
+TEST_PALETTE = os.environ.get("TEST_PALETTE", "true") == "true"
 prefix = "/" + os.environ.get("GITHUB_REPOSITORY", "PulseBreakPT/hub").split("/")[-1]
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -41,7 +44,11 @@ with tempfile.TemporaryDirectory() as directory:
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             example = next((e for e in weapons if e["slug"] == "kolt-and-associates-556"), weapons[0])
-            sample = [vehicles[0], next((e for e in vehicles if not e.get("vehicle_photo")), vehicles[-1]), example, next((e for e in weapons if not e.get("weapon_photo")), weapons[-1])]
+            sample = []
+            if TEST_VEHICLES:
+                sample += [vehicles[0], next((e for e in vehicles if not e.get("vehicle_photo")), vehicles[-1])]
+            if TEST_WEAPONS:
+                sample += [example, next((e for e in weapons if not e.get("weapon_photo")), weapons[-1])]
             for entry in {e["slug"]:e for e in sample}.values():
                 page.goto(base + entry["path"], wait_until="domcontentloaded")
                 page.get_by_test_id("entry-page-" + entry["slug"]).wait_for(state="visible", timeout=20000)
@@ -64,7 +71,7 @@ with tempfile.TemporaryDirectory() as directory:
                     page.locator(".wd-garage-switch summary").click()
                 page.screenshot(path=str(root / f"dossier-{width}-{entry['slug']}.png"))
                 print(f"PASS {width}px {entry['path']}")
-            for path, tone in [("/explore", "turquoise"), ("/gangs", "yellow"), ("/progress", "lime"), ("/radio", "purple"), ("/search", "turquoise")]:
+            for path, tone in ([("/explore", "turquoise"), ("/gangs", "yellow"), ("/progress", "lime"), ("/radio", "purple"), ("/search", "turquoise")] if TEST_PALETTE else []):
                 page.goto(base + path, wait_until="domcontentloaded")
                 page.get_by_test_id("directory-heading").wait_for(state="visible", timeout=20000)
                 assert page.get_by_test_id("hub-page-frame").get_attribute("data-hud-tone") == tone
