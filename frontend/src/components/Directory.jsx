@@ -1,3 +1,6 @@
+import { Alert } from './ui/alert';
+import { Input } from './ui/input';
+import { Spinner } from './ui/spinner';
 import { SiteSelectField } from './SiteSelect';
 import GuideHeading from './GuideHeading';
 import { navigationContext } from '../lib/navigationContext.mjs';
@@ -27,11 +30,11 @@ export function PageHeading({ page, children, compact = false }) {
 }
 export function PageLoading() {
  return <div className="directory-body guide-loading" role="status" data-testid="page-loading">
-   <span className="sr-only">Loading the guide…</span><Skeleton className="loading-title"/><Skeleton className="loading-line"/><Skeleton className="loading-panel"/>
+   <span className="sr-only">Loading the guide…</span><Spinner aria-hidden="true" role="presentation" className="text-muted-foreground"/><Skeleton className="loading-title"/><Skeleton className="loading-line"/><Skeleton className="loading-panel"/>
  </div>;
 }
 export const ContentNotice = ({ text = 'Sources are labelled as official, community-reported or companion editorial. Missing measurements and unavailable evidence are never filled with invented values.' }) => <aside className="content-notice" data-testid="content-notice"><Info size={16}/><p>{text} <Link to="/methodology" data-testid="notice-methodology-link">Our methodology <ArrowUpRight size={12}/></Link></p></aside>;
-export const DataError = () => <div className="data-error" role="alert" data-testid="data-error"><h2>We could not load the catalogue.</h2><p>Your local data is still on this device. Reload to try the connection again.</p><button className="btn btn-peach" data-testid="retry-catalogue" onClick={()=>window.location.reload()}>Try again</button></div>;
+export const DataError = () => <Alert className="data-error" data-testid="data-error"><h2>We could not load the catalogue.</h2><p>Your local data is still on this device. Reload to try the connection again.</p><button className="btn btn-peach" data-testid="retry-catalogue" onClick={()=>window.location.reload()}>Try again</button></Alert>;
 
 export function SpoilerGate({ children, label='Story details are hidden.' }) {
  const { spoilers }=useStore();
@@ -92,5 +95,5 @@ export function DirectoryPage({ entries }) {
  const st=useStore(); const dossiers=uniqueRecords(entries).filter(e=>!q||(!e.spoiler||st.spoilers)&&e.title.toLowerCase().includes(q.toLowerCase()));
  const groups=GROUPS;
  const pages=CANONICAL_PAGES.filter(p=>(group==='All'||p.group===group)&&`${p.title} ${p.path} ${p.description}`.toLowerCase().includes(q.toLowerCase()));
- return <div className="directory-body"><div className="catalogue-toolbar"><label className="field search-field">Find a page<input data-testid="sitemap-search" value={q} onChange={e=>setQ(e.target.value)} placeholder="Map, clothes, missions…"/></label><SiteSelectField label="Section" testId="sitemap-group" value={group} onValueChange={setGroup} options={['All',...groups]}/><span className="result-total" data-testid="sitemap-count">{pages.length} pages</span></div>{groups.map(g=>{const list=pages.filter(p=>p.group===g);return !list.length?null:<section className="sitemap-group" key={g}><h2>{g}</h2><div>{list.map(p=><Link key={p.path} to={p.path} data-testid={`sitemap-${pathId(p.path)}`}><span>{p.path}</span><small>{p.title}</small><ArrowUpRight size={16}/></Link>)}</div></section>})}<section className="sitemap-group"><h2>Individual dossiers</h2><p className="muted">{dossiers.length} records, each with its own detail page. Story titles respect your spoiler setting.</p><div>{dossiers.slice(0,limit).map(e=><Link key={e.slug} to={entryPath(e)} data-testid={`sitemap-entry-${e.slug}`}><span><SafeTitle e={e}/></span><small>{LABELS[e.category]}</small><ArrowUpRight size={16}/></Link>)}</div>{dossiers.length>limit&&<button type="button" className="btn btn-ghost sss-more" onClick={()=>setLimit(n=>n+60)}>Show more records</button>}</section></div>;
+ return <div className="directory-body"><div className="catalogue-toolbar"><label className="field search-field">Find a page<Input data-testid="sitemap-search" value={q} onChange={e=>setQ(e.target.value)} placeholder="Map, clothes, missions…"/></label><SiteSelectField label="Section" testId="sitemap-group" value={group} onValueChange={setGroup} options={['All',...groups]}/><span className="result-total" data-testid="sitemap-count">{pages.length} pages</span></div>{groups.map(g=>{const list=pages.filter(p=>p.group===g);return !list.length?null:<section className="sitemap-group" key={g}><h2>{g}</h2><div>{list.map(p=><Link key={p.path} to={p.path} data-testid={`sitemap-${pathId(p.path)}`}><span>{p.path}</span><small>{p.title}</small><ArrowUpRight size={16}/></Link>)}</div></section>})}<section className="sitemap-group"><h2>Individual dossiers</h2><p className="muted">{dossiers.length} records, each with its own detail page. Story titles respect your spoiler setting.</p><div>{dossiers.slice(0,limit).map(e=><Link key={e.slug} to={entryPath(e)} data-testid={`sitemap-entry-${e.slug}`}><span><SafeTitle e={e}/></span><small>{LABELS[e.category]}</small><ArrowUpRight size={16}/></Link>)}</div>{dossiers.length>limit&&<button type="button" className="btn btn-ghost sss-more" onClick={()=>setLimit(n=>n+60)}>Show more records</button>}</section></div>;
 }

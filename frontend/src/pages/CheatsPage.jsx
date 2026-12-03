@@ -1,3 +1,6 @@
+import { InputGroup,InputGroupInput,InputGroupAddon } from '../components/ui/input-group';
+import { Kbd,KbdGroup } from '../components/ui/kbd';
+import { Search } from 'lucide-react';
 import { RadioGroup, RadioGroupItem } from '../components/ui/radio-group';
 import { SiteSelectField } from '../components/SiteSelect';
 import { useState } from 'react';
@@ -49,7 +52,7 @@ export default function CheatsPage() {
   </div>
   <aside className="content-notice"><Info size={18} aria-hidden="true"/><p><strong>Save first.</strong> Activating a cheat prevents saving and earning {selected.award} in that session. Quit and reload your clean save to resume normal progress.</p></aside>
   <div className="catalogue-toolbar cheat-toolbar">
-   <label className="field search-field">Find a cheat<input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Money, weather, tank…"/></label>
+   <label className="field search-field">Find a cheat<InputGroup><InputGroupAddon><Search size={16} aria-hidden="true"/></InputGroupAddon><InputGroupInput type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Money, weather, tank…"/></InputGroup></label>
    <SiteSelectField label="Category" testId="cheat-category" value={category} onValueChange={setCategory} options={[{value:'',label:'All categories'},...groups.map(group=>({value:group.id,label:group.title}))]}/>
    <p role="status" className="result-total">{count} of {total} cheats</p>
   </div>
@@ -64,7 +67,7 @@ export default function CheatsPage() {
      <div className="cheat-sequence">
       <p className="eyebrow cheat-kicker">{selected.title} · {selected.keys}</p>
       <span className="sr-only">D-pad sequence: {Array.from(record.code, direction => names[direction]).join(', ')}</span>
-      <span className="cheat-keys" aria-hidden="true">{Array.from(record.code, (direction, index) => <kbd key={index}>{direction}</kbd>)}</span>
+      <KbdGroup className="cheat-keys" aria-hidden="true">{Array.from(record.code, (direction, index) => <Kbd key={index}>{direction}</Kbd>)}</KbdGroup>
      </div>
     </li>)}
    </ul>

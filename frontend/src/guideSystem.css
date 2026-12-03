@@ -164,3 +164,14 @@
 .premium-blur-text {display:inline;color:inherit;font:inherit}
 .premium-blur-word {display:inline-block}
 .premium-number {font-variant-numeric:tabular-nums;font-feature-settings:'tnum';color:inherit}
+
+/* Shared shadcn adapters: preserve specialist route geometry. */
+.hub-ui-input-group{display:flex;align-items:center;gap:8px;min-width:0;width:100%;border:1px solid var(--ui-border);background:var(--ui-panel);border-radius:var(--radius-control);padding-inline:10px;color:var(--ui-muted)}
+.hub-ui-input-group:focus-within{outline:var(--ui-focus);outline-offset:2px}
+.field .hub-ui-input-group input[data-slot=input-group-control]{min-width:0;flex:1;background:transparent;border:0;box-shadow:none;padding-inline:0;outline:none}
+.hub-ui-item{min-width:0;transition:background-color var(--duration-ui) var(--ease-ui)}
+.field-index-links [data-slot=item-content]{min-width:0}
+.field-index-links [data-slot=item-title]{display:block;overflow:hidden;text-overflow:ellipsis}
+.field-index-links [data-slot=item-description]{font-size:12px;color:var(--ui-muted);line-height:1.35}
+[data-motion=off] [data-slot=spinner],[data-site-motion=off] [data-slot=spinner]{animation:none}
+[data-motion=off] [role=progressbar]>div,[data-site-motion=off] [role=progressbar]>div{transition:none}
