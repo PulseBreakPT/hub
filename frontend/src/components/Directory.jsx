@@ -5,24 +5,17 @@ import { ArrowUpRight, Eye, Info, Check } from 'lucide-react';
 import { recordStill, still, stillProps } from '../lib/images';
 import { VehiclePhoto, VehicleStats } from './VehicleMedia';
 import { CharacterPhoto } from './CharacterMedia';
-import { PAGE_BY_PATH, CANONICAL_PAGES, GROUPS, groupLinks, pathId, LABELS } from '../lib/site';
+import { CANONICAL_PAGES, GROUPS, groupLinks, pathId, LABELS } from '../lib/site';
 import { HUB_DESTINATIONS, factValue, uniqueRecords } from '../lib/routeProfiles.mjs';
 import { entryPath } from '../lib/api';
 import { useStore } from '../lib/store';
 import { Breadcrumb, Counter, FavButton, VerifiedTag } from './kit';
 
-const GROUP_HOME={Explore:'/explore',Story:'/story',Garage:'/garage',Progress:'/progress',Guides:'/guides',Style:'/style',News:'/news',Media:'/media',You:'/workspace',About:'/about'};
-function pageCrumbs(page) {
- const parent=page.path?.split('/').slice(0,-1).join('/');
- const home=GROUP_HOME[page.group];
- const target=parent&&PAGE_BY_PATH[parent]?parent:home;
- return [{label:'Home',to:'/'},...(target&&target!==page.path?[{label:PAGE_BY_PATH[target]?.title||page.group,to:target}]:[]),{label:page.title}];
-}
 export const PageHeading = ({ page, children, compact = false }) => (
  <header className={`directory-heading ${compact ? 'compact' : ''}`} data-testid="directory-heading">
   <div className="directory-heading-copy">
-   <Breadcrumb items={pageCrumbs(page)} />
-   <p className="eyebrow directory-kicker" data-testid="page-kicker">{page.group || 'FIELD GUIDE'}</p>
+   <Breadcrumb items={[{label:'Home',to:'/'},{label:page.group || 'Companion',to:'/sitemap'},{label:page.path?.split('/').pop()?.replace(/-/g,' ') || page.title}]} />
+   <p className="eyebrow directory-kicker" data-testid="page-kicker">LEONIDA COMPANION / {page.group || 'FIELD GUIDE'}</p>
    <h1 data-testid="page-title">{page.title}</h1>
    <p className="directory-description" data-testid="page-description">{page.description}</p>
    {children}

@@ -7,6 +7,6 @@ function scan(folder){for(const item of readdirSync(folder,{withFileTypes:true})
 scan(decodeURIComponent(source.pathname));
 const accessible=new Set(CANONICAL_PAGES.flatMap(p=>groupLinks(p.group).map(x=>x.to)));
 for(const page of CANONICAL_PAGES){if(page.type==='chapter'||page.path==='/sitemap')continue;assert.ok(accessible.has(page.path),page.path+' missing from side navigation or institutional directory');}
-const css=readFileSync(new URL('../src/pageSystem.css',import.meta.url),'utf8');
-assert.ok(css.includes('.hub-page-frame:not(.hub-page-home)'),'Homepage must stay outside the inner-page system');
-console.log('Shared horizontal menus removed; routes remain accessible; inner-page styling is scoped away from homepage.');
+const app=readFileSync(new URL('../src/App.js',import.meta.url),'utf8');
+assert.ok(!app.includes('pageSystem.css'),'Do not load the global inner-page override that regressed Locations and specialized layouts');
+console.log('Shared horizontal menus removed; routes remain accessible; original page-specific styles preserved.');
