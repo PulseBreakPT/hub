@@ -50,7 +50,7 @@ def image_refs(im):
                 if not bits:continue
                 url=urljoin(INDEX,bits[0]); u=urlsplit(url)
                 if u.hostname!="gtatown.com" or u.scheme!="https" or not re.search(r"\.(webp|avif|png|jpe?g)$",u.path,re.I):continue
-                if any(word in u.path.lower() for word in ("logo","icon","stat-card","placeholder","avatar")):continue
+                if any(word in u.path.lower() for word in ("logo","icon","stat-card","placeholder")):continue
                 size=re.search(r"-(\d+)\.(?:webp|avif|png|jpe?g)$",u.path,re.I)
                 score=abs(int(size[1])-600) if size else 500
                 out.append((score,url))
@@ -61,11 +61,21 @@ def portrait(root,slug,title="",bound=False):
         alt=im.get("alt","")
         for score,url in image_refs(im):
             path=urlsplit(url).path.lower()
-            exact=bool(re.search(r"(?:^|/)"+re.escape(slug)+r"(?:-\d+)?\.(?:webp|avif|png|jpe?g)$",path))
+            exact=bool(re.search(r"(?:^|/)(?:face-|portrait-)?"+re.escape(slug)+r"(?:-(?:face|portrait|headshot|art))?(?:-\d+)?\.(?:webp|avif|png|jpe?g)$",path))
             label=bool(title and normalized(title) and normalized(title) in normalized(alt))
-            if not (exact or (label and ("/character" in path or slug in path)) or (bound and "/character" in path)):continue
+            if not (exact or (label and ("/character" in path or "/faces/" in path or "/portraits/" in path or slug in path)) or (bound and ("/character" in path or "/faces/" in path or "/portraits/" in path))):continue
             if hidden(im) and not bound:continue
             candidates.append((0 if exact else 1,score,url))
+    # Some first-party portraits use CSS background images or data attributes.
+    # Require the exact character identifier in the image filename.
+    for node in root.select("[style],[data-image],[data-portrait],[data-src],[data-bg]"):
+        for attr in ("style","data-image","data-portrait","data-src","data-bg"):
+            raw=str(node.get(attr,""))
+            for candidate in re.findall(r"(?:https://gtatown\.com)?/[a-zA-Z0-9_./%-]+\.(?:webp|avif|png|jpe?g)",raw,re.I):
+                url=urljoin(INDEX,candidate)
+                path=urlsplit(url).path.lower()
+                if re.search(r"(?:^|/)(?:face-|portrait-)?"+re.escape(slug)+r"(?:-(?:face|portrait|headshot|art))?(?:-\d+)?\.(?:webp|avif|png|jpe?g)$",path) and (bound or not hidden(node)):
+                    candidates.append((0,600,url))
     return min(candidates)[2] if candidates else None
 def index_data(soup):
     found={}

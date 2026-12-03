@@ -152,3 +152,5 @@ Leonida Companion is an independent fan project. It is not affiliated with or en
 ### Character catalogue
 
 Character facts are linked to individual GTA Town records. The build discovers character identities, structured facts, mission and relationship links, and exact public portrait references; no full source biographies are mirrored. Spoiler-sensitive newly discovered characters are hidden by the existing spoiler controls. Missing portraits stay labelled as unavailable. The catalogue uses a single readable data attribution per collection and dossier, instead of duplicating external links on every card. Character relationships, mission appearances and locations link internally when an exact record is available; otherwise they remain plain text.
+
+Character photo fallback references are maintained in `backend/data/character_photo_references.json`. They are matched by exact source slug or explicitly recorded name variants. Only source-labelled game imagery is used; external URLs can fail or change, so the interface tries alternate documented images before the neutral placeholder. Source links are consolidated in the dossier attribution area.
