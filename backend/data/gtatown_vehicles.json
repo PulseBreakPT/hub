@@ -49,6 +49,17 @@
    }
   },
   {
+   "slug": "albany-cavalcade-xl",
+   "name": "Albany Cavalcade XL",
+   "url": "https://gtatown.com/garage/vehicles/albany-cavalcade-xl",
+   "vehicleClass": "SUVs",
+   "manufacturer": "Albany",
+   "stats": {
+    "speed": 4.7,
+    "acceleration": 5.8
+   }
+  },
+  {
    "slug": "albany-devanity-59",
    "name": "'59 Albany Devanity",
    "url": "https://gtatown.com/garage/vehicles/albany-devanity-59",
@@ -97,6 +108,28 @@
    }
   },
   {
+   "slug": "albany-primo",
+   "name": "Albany Primo",
+   "url": "https://gtatown.com/garage/vehicles/albany-primo",
+   "vehicleClass": "Sedans",
+   "manufacturer": "Albany",
+   "stats": {
+    "speed": 4,
+    "acceleration": 4.1
+   }
+  },
+  {
+   "slug": "albany-v-str",
+   "name": "Albany V-STR",
+   "url": "https://gtatown.com/garage/vehicles/albany-v-str",
+   "vehicleClass": "Sedans",
+   "manufacturer": "Albany",
+   "stats": {
+    "speed": 7,
+    "acceleration": 7.2
+   }
+  },
+  {
    "slug": "alpha-bison",
    "name": "Alpha Bison",
    "url": "https://gtatown.com/garage/vehicles/alpha-bison",
@@ -139,6 +172,17 @@
    "stats": {
     "speed": 3.1,
     "acceleration": 3.4
+   }
+  },
+  {
+   "slug": "ascot-paragon",
+   "name": "Ascot Paragon",
+   "url": "https://gtatown.com/garage/vehicles/ascot-paragon",
+   "vehicleClass": "Coupes",
+   "manufacturer": "Ascot",
+   "stats": {
+    "speed": 6.2,
+    "acceleration": 7.2
    }
   },
   {
@@ -229,6 +273,39 @@
    }
   },
   {
+   "slug": "benefactor-dubsta",
+   "name": "Benefactor Dubsta",
+   "url": "https://gtatown.com/garage/vehicles/benefactor-dubsta",
+   "vehicleClass": "SUVs",
+   "manufacturer": "Benefactor",
+   "stats": {
+    "speed": 4.7,
+    "acceleration": 5.5
+   }
+  },
+  {
+   "slug": "benefactor-schafter-s",
+   "name": "Benefactor Schafter S",
+   "url": "https://gtatown.com/garage/vehicles/benefactor-schafter-s",
+   "vehicleClass": "Sedans",
+   "manufacturer": "Benefactor",
+   "stats": {
+    "speed": 4.8,
+    "acceleration": 5.7
+   }
+  },
+  {
+   "slug": "benefactor-schutzen",
+   "name": "Benefactor Schutzen",
+   "url": "https://gtatown.com/garage/vehicles/benefactor-schutzen",
+   "vehicleClass": "Coupes",
+   "manufacturer": "Benefactor",
+   "stats": {
+    "speed": 6.7,
+    "acceleration": 7.1
+   }
+  },
+  {
    "slug": "benefactor-spritz",
    "name": "Benefactor Spritz",
    "url": "https://gtatown.com/garage/vehicles/benefactor-spritz",
@@ -238,6 +315,17 @@
    "stats": {
     "speed": 2.3,
     "acceleration": 2.2
+   }
+  },
+  {
+   "slug": "benefactor-xls",
+   "name": "Benefactor XLS",
+   "url": "https://gtatown.com/garage/vehicles/benefactor-xls",
+   "vehicleClass": "SUVs",
+   "manufacturer": "Benefactor",
+   "stats": {
+    "speed": 4.4,
+    "acceleration": 5.3
    }
   },
   {
@@ -262,6 +350,17 @@
    "stats": {
     "speed": 3.6,
     "acceleration": 6
+   }
+  },
+  {
+   "slug": "bf-greta",
+   "name": "BF Greta",
+   "url": "https://gtatown.com/garage/vehicles/bf-greta",
+   "vehicleClass": "Sedans",
+   "manufacturer": "BF",
+   "stats": {
+    "speed": 4.3,
+    "acceleration": 4.7
    }
   },
   {
@@ -481,6 +580,17 @@
    }
   },
   {
+   "slug": "bravado-bogan",
+   "name": "Bravado Bogan",
+   "url": "https://gtatown.com/garage/vehicles/bravado-bogan",
+   "vehicleClass": "Sedans",
+   "manufacturer": "Bravado",
+   "stats": {
+    "speed": 4.2,
+    "acceleration": 4.1
+   }
+  },
+  {
    "slug": "bravado-buffalo-07",
    "name": "'07 Bravado Buffalo",
    "url": "https://gtatown.com/garage/vehicles/bravado-buffalo-07",
@@ -505,6 +615,17 @@
    }
   },
   {
+   "slug": "bravado-dorado",
+   "name": "Bravado Dorado",
+   "url": "https://gtatown.com/garage/vehicles/bravado-dorado",
+   "vehicleClass": "SUVs",
+   "manufacturer": "Bravado",
+   "stats": {
+    "speed": 3.7,
+    "acceleration": 3.6
+   }
+  },
+  {
    "slug": "bravado-gauntlet-custom-69",
    "name": "'69 Bravado Gauntlet Custom",
    "url": "https://gtatown.com/garage/vehicles/bravado-gauntlet-custom-69",
@@ -517,6 +638,28 @@
    }
   },
   {
+   "slug": "bravado-gauntlet-hellfire",
+   "name": "Bravado Gauntlet Hellfire",
+   "url": "https://gtatown.com/garage/vehicles/bravado-gauntlet-hellfire",
+   "vehicleClass": "Muscle Cars",
+   "manufacturer": "Bravado",
+   "stats": {
+    "speed": 7.8,
+    "acceleration": 7.8
+   }
+  },
+  {
+   "slug": "bravado-gresley-xt",
+   "name": "Bravado Gresley XT",
+   "url": "https://gtatown.com/garage/vehicles/bravado-gresley-xt",
+   "vehicleClass": "SUVs",
+   "manufacturer": "Bravado",
+   "stats": {
+    "speed": 4.3,
+    "acceleration": 5.6
+   }
+  },
+  {
    "slug": "bravado-sojourn",
    "name": "Bravado Sojourn",
    "url": "https://gtatown.com/garage/vehicles/bravado-sojourn",
@@ -526,6 +669,17 @@
    "stats": {
     "speed": 4.5,
     "acceleration": 4.8
+   }
+  },
+  {
+   "slug": "bravado-swamp-blaster",
+   "name": "Bravado Swamp Blaster",
+   "url": "https://gtatown.com/garage/vehicles/bravado-swamp-blaster",
+   "vehicleClass": "Off-Road Vehicles",
+   "manufacturer": "Bravado",
+   "stats": {
+    "speed": 1.7,
+    "acceleration": 2.9
    }
   },
   {
@@ -628,6 +782,17 @@
    "stats": {}
   },
   {
+   "slug": "buckingham-jubilee",
+   "name": "Buckingham Jubilee",
+   "url": "https://gtatown.com/garage/vehicles/buckingham-jubilee",
+   "vehicleClass": "SUVs",
+   "manufacturer": "Buckingham",
+   "stats": {
+    "speed": 5.4,
+    "acceleration": 6.1
+   }
+  },
+  {
    "slug": "buckingham-maverick",
    "name": "Buckingham Maverick",
    "url": "https://gtatown.com/garage/vehicles/buckingham-maverick",
@@ -680,6 +845,17 @@
    "vehicleClass": "Aircraft",
    "manufacturer": "Buckingham",
    "stats": {}
+  },
+  {
+   "slug": "buckingham-windsor-drop",
+   "name": "Buckingham Windsor Drop",
+   "url": "https://gtatown.com/garage/vehicles/buckingham-windsor-drop",
+   "vehicleClass": "Coupes",
+   "manufacturer": "Buckingham",
+   "stats": {
+    "speed": 6,
+    "acceleration": 6.9
+   }
   },
   {
    "slug": "bugstars-burrito",
@@ -802,6 +978,28 @@
    "stats": {
     "speed": 2.7,
     "acceleration": 3
+   }
+  },
+  {
+   "slug": "canis-kamacho",
+   "name": "Canis Kamacho",
+   "url": "https://gtatown.com/garage/vehicles/canis-kamacho",
+   "vehicleClass": "SUVs",
+   "manufacturer": "Canis",
+   "stats": {
+    "speed": 3.7,
+    "acceleration": 4.7
+   }
+  },
+  {
+   "slug": "canis-mesa",
+   "name": "Canis Mesa",
+   "url": "https://gtatown.com/garage/vehicles/canis-mesa",
+   "vehicleClass": "SUVs",
+   "manufacturer": "Canis",
+   "stats": {
+    "speed": 4.4,
+    "acceleration": 5.4
    }
   },
   {
@@ -931,6 +1129,17 @@
    }
   },
   {
+   "slug": "coil-raiden",
+   "name": "Coil Raiden",
+   "url": "https://gtatown.com/garage/vehicles/coil-raiden",
+   "vehicleClass": "Sedans",
+   "manufacturer": "Coil",
+   "stats": {
+    "speed": 6.7,
+    "acceleration": 7.7
+   }
+  },
+  {
    "slug": "cold-case-l35p",
    "name": "Cold Case L35P",
    "url": "https://gtatown.com/garage/vehicles/cold-case-l35p",
@@ -994,6 +1203,17 @@
    "stats": {}
   },
   {
+   "slug": "declasse-akane",
+   "name": "Declasse Akane",
+   "url": "https://gtatown.com/garage/vehicles/declasse-akane",
+   "vehicleClass": "Coupes",
+   "manufacturer": "Declasse",
+   "stats": {
+    "speed": 4.3,
+    "acceleration": 5
+   }
+  },
+  {
    "slug": "declasse-ambulance",
    "name": "Declasse Ambulance",
    "url": "https://gtatown.com/garage/vehicles/declasse-ambulance",
@@ -1051,6 +1271,28 @@
    "stats": {
     "speed": 2.9,
     "acceleration": 2.6
+   }
+  },
+  {
+   "slug": "declasse-granger",
+   "name": "Declasse Granger",
+   "url": "https://gtatown.com/garage/vehicles/declasse-granger",
+   "vehicleClass": "SUVs",
+   "manufacturer": "Declasse",
+   "stats": {
+    "speed": 3.6,
+    "acceleration": 4
+   }
+  },
+  {
+   "slug": "declasse-granger-3600lx",
+   "name": "Declasse Granger 3600LX",
+   "url": "https://gtatown.com/garage/vehicles/declasse-granger-3600lx",
+   "vehicleClass": "SUVs",
+   "manufacturer": "Declasse",
+   "stats": {
+    "speed": 4,
+    "acceleration": 4.5
    }
   },
   {
@@ -1174,6 +1416,17 @@
    }
   },
   {
+   "slug": "declasse-vigero-zx-convertible",
+   "name": "Declasse Vigero ZX Convertible",
+   "url": "https://gtatown.com/garage/vehicles/declasse-vigero-zx-convertible",
+   "vehicleClass": "Muscle Cars",
+   "manufacturer": "Declasse",
+   "stats": {
+    "speed": 6.6,
+    "acceleration": 6.8
+   }
+  },
+  {
    "slug": "declasse-walton-81",
    "name": "'81 Declasse Walton",
    "url": "https://gtatown.com/garage/vehicles/declasse-walton-81",
@@ -1237,6 +1490,14 @@
    "stats": {}
   },
   {
+   "slug": "dingus-garda",
+   "name": "Dingus Garda",
+   "url": "https://gtatown.com/garage/vehicles/dingus-garda",
+   "vehicleClass": "Emergency Vehicles",
+   "manufacturer": "Dingus",
+   "stats": {}
+  },
+  {
    "slug": "dingus-nepa",
    "name": "Dingus Nepa",
    "url": "https://gtatown.com/garage/vehicles/dingus-nepa",
@@ -1255,6 +1516,17 @@
    "stats": {
     "speed": 4.5,
     "acceleration": 4.7
+   }
+  },
+  {
+   "slug": "dinka-chavos-xs",
+   "name": "Dinka Chavos XS",
+   "url": "https://gtatown.com/garage/vehicles/dinka-chavos-xs",
+   "vehicleClass": "Sedans",
+   "manufacturer": "Dinka",
+   "stats": {
+    "speed": 5.2,
+    "acceleration": 5.7
    }
   },
   {
@@ -1279,6 +1551,17 @@
    "stats": {
     "speed": 3.9,
     "acceleration": 5.7
+   }
+  },
+  {
+   "slug": "dinka-sugoi",
+   "name": "Dinka Sugoi",
+   "url": "https://gtatown.com/garage/vehicles/dinka-sugoi",
+   "vehicleClass": "Sedans",
+   "manufacturer": "Dinka",
+   "stats": {
+    "speed": 5,
+    "acceleration": 5.8
    }
   },
   {
@@ -1450,6 +1733,17 @@
    }
   },
   {
+   "slug": "dundreary-landstalker-xl",
+   "name": "Dundreary Landstalker XL",
+   "url": "https://gtatown.com/garage/vehicles/dundreary-landstalker-xl",
+   "vehicleClass": "SUVs",
+   "manufacturer": "Dundreary",
+   "stats": {
+    "speed": 4.4,
+    "acceleration": 5.2
+   }
+  },
+  {
    "slug": "elven-queen-youga",
    "name": "Elven Queen Youga",
    "url": "https://gtatown.com/garage/vehicles/elven-queen-youga",
@@ -1486,6 +1780,17 @@
    }
   },
   {
+   "slug": "emperor-vectre",
+   "name": "Emperor Vectre",
+   "url": "https://gtatown.com/garage/vehicles/emperor-vectre",
+   "vehicleClass": "Coupes",
+   "manufacturer": "Emperor",
+   "stats": {
+    "speed": 5.6,
+    "acceleration": 6.5
+   }
+  },
+  {
    "slug": "endurex-aerobike",
    "name": "Endurex Aerobike",
    "url": "https://gtatown.com/garage/vehicles/endurex-aerobike",
@@ -1504,6 +1809,17 @@
    "stats": {
     "speed": 2.4,
     "acceleration": 1.8
+   }
+  },
+  {
+   "slug": "fathom-fr36",
+   "name": "Fathom FR36",
+   "url": "https://gtatown.com/garage/vehicles/fathom-fr36",
+   "vehicleClass": "Coupes",
+   "manufacturer": "Fathom",
+   "stats": {
+    "speed": 5.3,
+    "acceleration": 5.8
    }
   },
   {
@@ -1555,6 +1871,28 @@
    }
   },
   {
+   "slug": "gallivanter-baller",
+   "name": "Gallivanter Baller",
+   "url": "https://gtatown.com/garage/vehicles/gallivanter-baller",
+   "vehicleClass": "SUVs",
+   "manufacturer": "Gallivanter",
+   "stats": {
+    "speed": 5.1,
+    "acceleration": 6.2
+   }
+  },
+  {
+   "slug": "gallivanter-baller-st-d",
+   "name": "Gallivanter Baller ST-D",
+   "url": "https://gtatown.com/garage/vehicles/gallivanter-baller-st-d",
+   "vehicleClass": "SUVs",
+   "manufacturer": "Gallivanter",
+   "stats": {
+    "speed": 5.3,
+    "acceleration": 6.4
+   }
+  },
+  {
    "slug": "ghost-cruiser",
    "name": "Ghost Cruiser",
    "url": "https://gtatown.com/garage/vehicles/ghost-cruiser",
@@ -1585,6 +1923,17 @@
    }
   },
   {
+   "slug": "granforma-zorrusso",
+   "name": "Granforma Zorrusso",
+   "url": "https://gtatown.com/garage/vehicles/granforma-zorrusso",
+   "vehicleClass": "Supercars",
+   "manufacturer": "Granforma",
+   "stats": {
+    "speed": 7.5,
+    "acceleration": 7.8
+   }
+  },
+  {
    "slug": "grotti-cheetah-95",
    "name": "'95 Grotti Cheetah",
    "url": "https://gtatown.com/garage/vehicles/grotti-cheetah-95",
@@ -1597,6 +1946,17 @@
    }
   },
   {
+   "slug": "grotti-itali-rsx",
+   "name": "Grotti Itali RSX",
+   "url": "https://gtatown.com/garage/vehicles/grotti-itali-rsx",
+   "vehicleClass": "Supercars",
+   "manufacturer": "Grotti",
+   "stats": {
+    "speed": 7.5,
+    "acceleration": 8.1
+   }
+  },
+  {
    "slug": "hauners-apc",
    "name": "Hauners APC",
    "url": "https://gtatown.com/garage/vehicles/hauners-apc",
@@ -1604,6 +1964,17 @@
    "vehicleClass": "Military Vehicles",
    "manufacturer": "Hauners",
    "stats": {}
+  },
+  {
+   "slug": "hauners-brigade",
+   "name": "Hauners Brigade",
+   "url": "https://gtatown.com/garage/vehicles/hauners-brigade",
+   "vehicleClass": "Emergency Vehicles",
+   "manufacturer": "Hauners",
+   "stats": {
+    "speed": 1.6,
+    "acceleration": 1.1
+   }
   },
   {
    "slug": "hauners-cargobob",
@@ -1702,6 +2073,14 @@
    "stats": {}
   },
   {
+   "slug": "hulls-seacab",
+   "name": "Hulls Seacab",
+   "url": "https://gtatown.com/garage/vehicles/hulls-seacab",
+   "vehicleClass": "Transport Vehicles",
+   "manufacturer": "Hulls",
+   "stats": {}
+  },
+  {
    "slug": "hung-carbon-rs",
    "name": "Hung Carbon RS",
    "url": "https://gtatown.com/garage/vehicles/hung-carbon-rs",
@@ -1721,6 +2100,25 @@
    "vehicleClass": "Utility Vehicles",
    "manufacturer": "HVY",
    "stats": {}
+  },
+  {
+   "slug": "hvy-bulldozer",
+   "name": "HVY Bulldozer",
+   "url": "https://gtatown.com/garage/vehicles/hvy-bulldozer",
+   "vehicleClass": "Industrial Vehicles",
+   "manufacturer": "HVY",
+   "stats": {}
+  },
+  {
+   "slug": "hvy-wastelander",
+   "name": "HVY Wastelander",
+   "url": "https://gtatown.com/garage/vehicles/hvy-wastelander",
+   "vehicleClass": "Off-Road Vehicles",
+   "manufacturer": "HVY",
+   "stats": {
+    "speed": 3.1,
+    "acceleration": 3.8
+   }
   },
   {
    "slug": "immortal-bmx",
@@ -1777,6 +2175,17 @@
    "stats": {}
   },
   {
+   "slug": "interstate-ambulance",
+   "name": "Interstate Ambulance",
+   "url": "https://gtatown.com/garage/vehicles/interstate-ambulance",
+   "vehicleClass": "Emergency Vehicles",
+   "manufacturer": "Interstate",
+   "stats": {
+    "speed": 2.8,
+    "acceleration": 2.3
+   }
+  },
+  {
    "slug": "interstate-benson-97",
    "name": "'97 Interstate Benson",
    "url": "https://gtatown.com/garage/vehicles/interstate-benson-97",
@@ -1786,6 +2195,17 @@
    "stats": {
     "speed": 2.4,
     "acceleration": 1.7
+   }
+  },
+  {
+   "slug": "interstate-stockade-99",
+   "name": "'99 Interstate Stockade",
+   "url": "https://gtatown.com/garage/vehicles/interstate-stockade-99",
+   "vehicleClass": "Emergency Vehicles",
+   "manufacturer": "Interstate",
+   "stats": {
+    "speed": 2.4,
+    "acceleration": 1.4
    }
   },
   {
@@ -1831,6 +2251,17 @@
    }
   },
   {
+   "slug": "jobuilt-mb2-10",
+   "name": "JoBuilt MB2-10",
+   "url": "https://gtatown.com/garage/vehicles/jobuilt-mb2-10",
+   "vehicleClass": "Trucks",
+   "manufacturer": "JoBuilt",
+   "stats": {
+    "speed": 1.8,
+    "acceleration": 1.4
+   }
+  },
+  {
    "slug": "jobuilt-phantom-custom-81",
    "name": "'81 JoBuilt Phantom Custom",
    "url": "https://gtatown.com/garage/vehicles/jobuilt-phantom-custom-81",
@@ -1840,6 +2271,61 @@
    "stats": {
     "speed": 2,
     "acceleration": 1.5
+   }
+  },
+  {
+   "slug": "jobuilt-rubble",
+   "name": "JoBuilt Rubble",
+   "url": "https://gtatown.com/garage/vehicles/jobuilt-rubble",
+   "vehicleClass": "Trucks",
+   "manufacturer": "JoBuilt",
+   "stats": {
+    "speed": 2.4,
+    "acceleration": 2
+   }
+  },
+  {
+   "slug": "karin-allander",
+   "name": "Karin Allander",
+   "url": "https://gtatown.com/garage/vehicles/karin-allander",
+   "vehicleClass": "SUVs",
+   "manufacturer": "Karin",
+   "stats": {
+    "speed": 3.6,
+    "acceleration": 4.4
+   }
+  },
+  {
+   "slug": "karin-asterope-gz",
+   "name": "Karin Asterope GZ",
+   "url": "https://gtatown.com/garage/vehicles/karin-asterope-gz",
+   "vehicleClass": "Sedans",
+   "manufacturer": "Karin",
+   "stats": {
+    "speed": 4.4,
+    "acceleration": 4.5
+   }
+  },
+  {
+   "slug": "karin-contender",
+   "name": "Karin Contender",
+   "url": "https://gtatown.com/garage/vehicles/karin-contender",
+   "vehicleClass": "Pickups",
+   "manufacturer": "Karin",
+   "stats": {
+    "speed": 4.5,
+    "acceleration": 5.5
+   }
+  },
+  {
+   "slug": "karin-feroci-98",
+   "name": "'98 Karin Feroci",
+   "url": "https://gtatown.com/garage/vehicles/karin-feroci-98",
+   "vehicleClass": "Sedans",
+   "manufacturer": "Karin",
+   "stats": {
+    "speed": 5,
+    "acceleration": 5.4
    }
   },
   {
@@ -1855,6 +2341,17 @@
    }
   },
   {
+   "slug": "karin-intruder",
+   "name": "Karin Intruder",
+   "url": "https://gtatown.com/garage/vehicles/karin-intruder",
+   "vehicleClass": "Sedans",
+   "manufacturer": "Karin",
+   "stats": {
+    "speed": 5.5,
+    "acceleration": 5.8
+   }
+  },
+  {
    "slug": "karin-rebel-84",
    "name": "'84 Karin Rebel",
    "url": "https://gtatown.com/garage/vehicles/karin-rebel-84",
@@ -1864,6 +2361,17 @@
    "stats": {
     "speed": 3.8,
     "acceleration": 4.4
+   }
+  },
+  {
+   "slug": "karin-vivanite",
+   "name": "Karin Vivanite",
+   "url": "https://gtatown.com/garage/vehicles/karin-vivanite",
+   "vehicleClass": "Vans",
+   "manufacturer": "Karin",
+   "stats": {
+    "speed": 4.5,
+    "acceleration": 4.2
    }
   },
   {
@@ -2065,6 +2573,17 @@
    "stats": {}
   },
   {
+   "slug": "maibatsu-iota",
+   "name": "Maibatsu Iota",
+   "url": "https://gtatown.com/garage/vehicles/maibatsu-iota",
+   "vehicleClass": "Trucks",
+   "manufacturer": "Maibatsu",
+   "stats": {
+    "speed": 2.6,
+    "acceleration": 2.2
+   }
+  },
+  {
    "slug": "maibatsu-manchez",
    "name": "Maibatsu Manchez",
    "url": "https://gtatown.com/garage/vehicles/maibatsu-manchez",
@@ -2074,6 +2593,28 @@
    "stats": {
     "speed": 3.9,
     "acceleration": 5.8
+   }
+  },
+  {
+   "slug": "maibatsu-mule",
+   "name": "Maibatsu Mule",
+   "url": "https://gtatown.com/garage/vehicles/maibatsu-mule",
+   "vehicleClass": "Trucks",
+   "manufacturer": "Maibatsu",
+   "stats": {
+    "speed": 2.6,
+    "acceleration": 1.9
+   }
+  },
+  {
+   "slug": "maibatsu-penumbra",
+   "name": "Maibatsu Penumbra",
+   "url": "https://gtatown.com/garage/vehicles/maibatsu-penumbra",
+   "vehicleClass": "Coupes",
+   "manufacturer": "Maibatsu",
+   "stats": {
+    "speed": 5.3,
+    "acceleration": 5.7
    }
   },
   {
@@ -2140,6 +2681,28 @@
    "stats": {
     "speed": 4.2,
     "acceleration": 6.3
+   }
+  },
+  {
+   "slug": "mer-can-blast",
+   "name": "Mer-Can Blast",
+   "url": "https://gtatown.com/garage/vehicles/mer-can-blast",
+   "vehicleClass": "Off-Road Vehicles",
+   "manufacturer": "Mer-Can",
+   "stats": {
+    "speed": 2,
+    "acceleration": 3.4
+   }
+  },
+  {
+   "slug": "mer-can-outlaw",
+   "name": "Mer-Can Outlaw",
+   "url": "https://gtatown.com/garage/vehicles/mer-can-outlaw",
+   "vehicleClass": "Off-Road Vehicles",
+   "manufacturer": "Mer-Can",
+   "stats": {
+    "speed": 3.3,
+    "acceleration": 5.8
    }
   },
   {
@@ -2213,6 +2776,36 @@
    "vehicleClass": "Standout: Ultra-Luxe",
    "manufacturer": "Calder",
    "stats": {}
+  },
+  {
+   "slug": "mtl-cr5013",
+   "name": "MTL CR5013",
+   "url": "https://gtatown.com/garage/vehicles/mtl-cr5013",
+   "vehicleClass": "Industrial Vehicles",
+   "manufacturer": "MTL",
+   "stats": {}
+  },
+  {
+   "slug": "mtl-packer",
+   "name": "MTL Packer",
+   "url": "https://gtatown.com/garage/vehicles/mtl-packer",
+   "vehicleClass": "Trucks",
+   "manufacturer": "MTL",
+   "stats": {
+    "speed": 2.6,
+    "acceleration": 1.7
+   }
+  },
+  {
+   "slug": "mtl-pumper",
+   "name": "MTL Pumper",
+   "url": "https://gtatown.com/garage/vehicles/mtl-pumper",
+   "vehicleClass": "Emergency Vehicles",
+   "manufacturer": "MTL",
+   "stats": {
+    "speed": 2.5,
+    "acceleration": 1.8
+   }
   },
   {
    "slug": "myways-manchez",
@@ -2314,6 +2907,39 @@
    }
   },
   {
+   "slug": "obey-8f-drafter",
+   "name": "Obey 8F Drafter",
+   "url": "https://gtatown.com/garage/vehicles/obey-8f-drafter",
+   "vehicleClass": "Coupes",
+   "manufacturer": "Obey",
+   "stats": {
+    "speed": 5.3,
+    "acceleration": 6.6
+   }
+  },
+  {
+   "slug": "obey-animus",
+   "name": "Obey Animus",
+   "url": "https://gtatown.com/garage/vehicles/obey-animus",
+   "vehicleClass": "Sedans",
+   "manufacturer": "Obey",
+   "stats": {
+    "speed": 4.6,
+    "acceleration": 5.6
+   }
+  },
+  {
+   "slug": "obey-tailgater-s",
+   "name": "Obey Tailgater S",
+   "url": "https://gtatown.com/garage/vehicles/obey-tailgater-s",
+   "vehicleClass": "Sedans",
+   "manufacturer": "Obey",
+   "stats": {
+    "speed": 4.8,
+    "acceleration": 5.9
+   }
+  },
+  {
    "slug": "obsidian-sovereign",
    "name": "Obsidian Sovereign",
    "url": "https://gtatown.com/garage/vehicles/obsidian-sovereign",
@@ -2333,6 +2959,17 @@
    "vehicleClass": "Standout: Girlypop",
    "manufacturer": "Calder",
    "stats": {}
+  },
+  {
+   "slug": "ocelot-jugular",
+   "name": "Ocelot Jugular",
+   "url": "https://gtatown.com/garage/vehicles/ocelot-jugular",
+   "vehicleClass": "Sedans",
+   "manufacturer": "Ocelot",
+   "stats": {
+    "speed": 6.5,
+    "acceleration": 7.3
+   }
   },
   {
    "slug": "osprey-journey-78",
@@ -2407,6 +3044,50 @@
    }
   },
   {
+   "slug": "pegassi-tempesta",
+   "name": "Pegassi Tempesta",
+   "url": "https://gtatown.com/garage/vehicles/pegassi-tempesta",
+   "vehicleClass": "Supercars",
+   "manufacturer": "Pegassi",
+   "stats": {
+    "speed": 7.6,
+    "acceleration": 7.8
+   }
+  },
+  {
+   "slug": "pegassi-toros",
+   "name": "Pegassi Toros",
+   "url": "https://gtatown.com/garage/vehicles/pegassi-toros",
+   "vehicleClass": "SUVs",
+   "manufacturer": "Pegassi",
+   "stats": {
+    "speed": 6,
+    "acceleration": 7
+   }
+  },
+  {
+   "slug": "pegassi-vitello",
+   "name": "Pegassi Vitello",
+   "url": "https://gtatown.com/garage/vehicles/pegassi-vitello",
+   "vehicleClass": "Supercars",
+   "manufacturer": "Pegassi",
+   "stats": {
+    "speed": 8.2,
+    "acceleration": 8.4
+   }
+  },
+  {
+   "slug": "pfister-astron",
+   "name": "Pfister Astron",
+   "url": "https://gtatown.com/garage/vehicles/pfister-astron",
+   "vehicleClass": "SUVs",
+   "manufacturer": "Pfister",
+   "stats": {
+    "speed": 5.3,
+    "acceleration": 6.5
+   }
+  },
+  {
    "slug": "pfister-comet-88",
    "name": "'88 Pfister Comet",
    "url": "https://gtatown.com/garage/vehicles/pfister-comet-88",
@@ -2428,6 +3109,17 @@
    "stats": {
     "speed": 5,
     "acceleration": 7.3
+   }
+  },
+  {
+   "slug": "piccia-furia",
+   "name": "Piccia Furia",
+   "url": "https://gtatown.com/garage/vehicles/piccia-furia",
+   "vehicleClass": "Supercars",
+   "manufacturer": "Piccia",
+   "stats": {
+    "speed": 7.8,
+    "acceleration": 8.2
    }
   },
   {
@@ -2476,6 +3168,17 @@
    "stats": {
     "speed": 6.4,
     "acceleration": 7.4
+   }
+  },
+  {
+   "slug": "progen-emerus",
+   "name": "Progen Emerus",
+   "url": "https://gtatown.com/garage/vehicles/progen-emerus",
+   "vehicleClass": "Supercars",
+   "manufacturer": "Progen",
+   "stats": {
+    "speed": 8.3,
+    "acceleration": 8.3
    }
   },
   {
@@ -2599,6 +3302,17 @@
    }
   },
   {
+   "slug": "schyster-pmp-700",
+   "name": "Schyster PMP 700",
+   "url": "https://gtatown.com/garage/vehicles/schyster-pmp-700",
+   "vehicleClass": "Sedans",
+   "manufacturer": "Schyster",
+   "stats": {
+    "speed": 5.8,
+    "acceleration": 6.4
+   }
+  },
+  {
    "slug": "schyster-woodland-85",
    "name": "'85 Schyster Woodland",
    "url": "https://gtatown.com/garage/vehicles/schyster-woodland-85",
@@ -2701,12 +3415,31 @@
    }
   },
   {
+   "slug": "smokescreen-carbon-rs",
+   "name": "Smokescreen Carbon RS",
+   "url": "https://gtatown.com/garage/vehicles/smokescreen-carbon-rs",
+   "vehicleClass": "Standout: Race Bikes",
+   "manufacturer": "Nagasaki",
+   "stats": {
+    "speed": 7,
+    "acceleration": 8
+   }
+  },
+  {
    "slug": "speeder-700-gt",
    "name": "Speeder 700 GT",
    "url": "https://gtatown.com/garage/vehicles/speeder-700-gt",
    "type": "boat",
    "vehicleClass": "Watercraft",
    "manufacturer": "Speeder",
+   "stats": {}
+  },
+  {
+   "slug": "stanley-furrow-tc-2350",
+   "name": "Stanley Furrow TC 2350",
+   "url": "https://gtatown.com/garage/vehicles/stanley-furrow-tc-2350",
+   "vehicleClass": "Industrial Vehicles",
+   "manufacturer": "Stanley",
    "stats": {}
   },
   {
@@ -2752,6 +3485,17 @@
    }
   },
   {
+   "slug": "taci-ragno",
+   "name": "Taci Ragno",
+   "url": "https://gtatown.com/garage/vehicles/taci-ragno",
+   "vehicleClass": "Bikes",
+   "manufacturer": "Taci",
+   "stats": {
+    "speed": 2.6,
+    "acceleration": 3.6
+   }
+  },
+  {
    "slug": "tactical-caddy",
    "name": "Tactical Caddy",
    "url": "https://gtatown.com/garage/vehicles/tactical-caddy",
@@ -2761,6 +3505,17 @@
    "stats": {
     "speed": 1,
     "acceleration": 0.9
+   }
+  },
+  {
+   "slug": "taxi",
+   "name": "Taxi",
+   "url": "https://gtatown.com/garage/vehicles/taxi",
+   "vehicleClass": "Transport Vehicles",
+   "manufacturer": null,
+   "stats": {
+    "speed": 2.1,
+    "acceleration": 1.4
    }
   },
   {
@@ -2785,6 +3540,28 @@
    }
   },
   {
+   "slug": "tropical-manchez",
+   "name": "Tropical Manchez",
+   "url": "https://gtatown.com/garage/vehicles/tropical-manchez",
+   "vehicleClass": "Standout: Race Bikes",
+   "manufacturer": "Maibatsu",
+   "stats": {
+    "speed": 4.7,
+    "acceleration": 6.8
+   }
+  },
+  {
+   "slug": "truffade-thrax",
+   "name": "Truffade Thrax",
+   "url": "https://gtatown.com/garage/vehicles/truffade-thrax",
+   "vehicleClass": "Supercars",
+   "manufacturer": "Truffade",
+   "stats": {
+    "speed": 8.7,
+    "acceleration": 8.6
+   }
+  },
+  {
    "slug": "tuff-bmx",
    "name": "Tuff BMX",
    "url": "https://gtatown.com/garage/vehicles/tuff-bmx",
@@ -2803,6 +3580,50 @@
    "stats": {}
   },
   {
+   "slug": "ubermacht-apoc",
+   "name": "Übermacht APOC",
+   "url": "https://gtatown.com/garage/vehicles/ubermacht-apoc",
+   "vehicleClass": "Coupes",
+   "manufacturer": "Übermacht",
+   "stats": {
+    "speed": 4.8,
+    "acceleration": 5.4
+   }
+  },
+  {
+   "slug": "ubermacht-cypher",
+   "name": "Übermacht Cypher",
+   "url": "https://gtatown.com/garage/vehicles/ubermacht-cypher",
+   "vehicleClass": "Coupes",
+   "manufacturer": "Übermacht",
+   "stats": {
+    "speed": 6.5,
+    "acceleration": 7.2
+   }
+  },
+  {
+   "slug": "ubermacht-fcr-1000",
+   "name": "Übermacht FCR 1000",
+   "url": "https://gtatown.com/garage/vehicles/ubermacht-fcr-1000",
+   "vehicleClass": "Bikes",
+   "manufacturer": "Übermacht",
+   "stats": {
+    "speed": 5.9,
+    "acceleration": 7.4
+   }
+  },
+  {
+   "slug": "ubermacht-rebla-gts",
+   "name": "Übermacht Rebla GTS",
+   "url": "https://gtatown.com/garage/vehicles/ubermacht-rebla-gts",
+   "vehicleClass": "SUVs",
+   "manufacturer": "Übermacht",
+   "stats": {
+    "speed": 4.7,
+    "acceleration": 5.8
+   }
+  },
+  {
    "slug": "ubermacht-sentinel-85",
    "name": "'85 Übermacht Sentinel",
    "url": "https://gtatown.com/garage/vehicles/ubermacht-sentinel-85",
@@ -2812,6 +3633,39 @@
    "stats": {
     "speed": 4.7,
     "acceleration": 4.9
+   }
+  },
+  {
+   "slug": "vapid-aleutian",
+   "name": "Vapid Aleutian",
+   "url": "https://gtatown.com/garage/vehicles/vapid-aleutian",
+   "vehicleClass": "SUVs",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 4.3,
+    "acceleration": 5.1
+   }
+  },
+  {
+   "slug": "vapid-caracara-4x4",
+   "name": "Vapid Caracara 4x4",
+   "url": "https://gtatown.com/garage/vehicles/vapid-caracara-4x4",
+   "vehicleClass": "Pickups",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 4.2,
+    "acceleration": 5.1
+   }
+  },
+  {
+   "slug": "vapid-dominator",
+   "name": "Vapid Dominator",
+   "url": "https://gtatown.com/garage/vehicles/vapid-dominator",
+   "vehicleClass": "Muscle Cars",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 5.6,
+    "acceleration": 6
    }
   },
   {
@@ -2827,6 +3681,17 @@
    }
   },
   {
+   "slug": "vapid-dominator-asp",
+   "name": "Vapid Dominator ASP",
+   "url": "https://gtatown.com/garage/vehicles/vapid-dominator-asp",
+   "vehicleClass": "Muscle Cars",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 5.7,
+    "acceleration": 6.2
+   }
+  },
+  {
    "slug": "vapid-dominator-buggy-67",
    "name": "'67 Vapid Dominator Buggy",
    "url": "https://gtatown.com/garage/vehicles/vapid-dominator-buggy-67",
@@ -2836,6 +3701,17 @@
    "stats": {
     "speed": 5,
     "acceleration": 6.1
+   }
+  },
+  {
+   "slug": "vapid-dominator-gt",
+   "name": "Vapid Dominator GT",
+   "url": "https://gtatown.com/garage/vehicles/vapid-dominator-gt",
+   "vehicleClass": "Muscle Cars",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 6.3,
+    "acceleration": 6.8
    }
   },
   {
@@ -2860,6 +3736,17 @@
    "stats": {}
   },
   {
+   "slug": "vapid-guardian-tx2",
+   "name": "Vapid Guardian TX2",
+   "url": "https://gtatown.com/garage/vehicles/vapid-guardian-tx2",
+   "vehicleClass": "Trucks",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 2.6,
+    "acceleration": 2.1
+   }
+  },
+  {
    "slug": "vapid-hustler-32",
    "name": "'32 Vapid Hustler",
    "url": "https://gtatown.com/garage/vehicles/vapid-hustler-32",
@@ -2869,6 +3756,72 @@
    "stats": {
     "speed": 3.2,
     "acceleration": 2.7
+   }
+  },
+  {
+   "slug": "vapid-lowline",
+   "name": "Vapid Lowline",
+   "url": "https://gtatown.com/garage/vehicles/vapid-lowline",
+   "vehicleClass": "Sedans",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 4.8,
+    "acceleration": 5.6
+   }
+  },
+  {
+   "slug": "vapid-marshall",
+   "name": "Vapid Marshall",
+   "url": "https://gtatown.com/garage/vehicles/vapid-marshall",
+   "vehicleClass": "Off-Road Vehicles",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 3.3,
+    "acceleration": 4.1
+   }
+  },
+  {
+   "slug": "vapid-montagne",
+   "name": "Vapid Montagne",
+   "url": "https://gtatown.com/garage/vehicles/vapid-montagne",
+   "vehicleClass": "SUVs",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 4,
+    "acceleration": 4.6
+   }
+  },
+  {
+   "slug": "vapid-montagne-pickup",
+   "name": "Vapid Montagne Pickup",
+   "url": "https://gtatown.com/garage/vehicles/vapid-montagne-pickup",
+   "vehicleClass": "Pickups",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 3.5,
+    "acceleration": 4.3
+   }
+  },
+  {
+   "slug": "vapid-montagne-xl",
+   "name": "Vapid Montagne XL",
+   "url": "https://gtatown.com/garage/vehicles/vapid-montagne-xl",
+   "vehicleClass": "SUVs",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 3.8,
+    "acceleration": 3.7
+   }
+  },
+  {
+   "slug": "vapid-reclaimer",
+   "name": "Vapid Reclaimer",
+   "url": "https://gtatown.com/garage/vehicles/vapid-reclaimer",
+   "vehicleClass": "Pickups",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 4,
+    "acceleration": 5.3
    }
   },
   {
@@ -2884,6 +3837,17 @@
    }
   },
   {
+   "slug": "vapid-riata",
+   "name": "Vapid Riata",
+   "url": "https://gtatown.com/garage/vehicles/vapid-riata",
+   "vehicleClass": "Pickups",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 4.4,
+    "acceleration": 5.7
+   }
+  },
+  {
    "slug": "vapid-riata-70",
    "name": "'70 Vapid Riata",
    "url": "https://gtatown.com/garage/vehicles/vapid-riata-70",
@@ -2893,6 +3857,61 @@
    "stats": {
     "speed": 2.8,
     "acceleration": 2.6
+   }
+  },
+  {
+   "slug": "vapid-rumpo",
+   "name": "Vapid Rumpo",
+   "url": "https://gtatown.com/garage/vehicles/vapid-rumpo",
+   "vehicleClass": "Vans",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 3.2,
+    "acceleration": 3.7
+   }
+  },
+  {
+   "slug": "vapid-sandking-xl",
+   "name": "Vapid Sandking XL",
+   "url": "https://gtatown.com/garage/vehicles/vapid-sandking-xl",
+   "vehicleClass": "Pickups",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 3.6,
+    "acceleration": 4.3
+   }
+  },
+  {
+   "slug": "vapid-sandking-xt",
+   "name": "Vapid Sandking XT",
+   "url": "https://gtatown.com/garage/vehicles/vapid-sandking-xt",
+   "vehicleClass": "Pickups",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 3.6,
+    "acceleration": 4.3
+   }
+  },
+  {
+   "slug": "vapid-shifter",
+   "name": "Vapid Shifter",
+   "url": "https://gtatown.com/garage/vehicles/vapid-shifter",
+   "vehicleClass": "Vans",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 3.6,
+    "acceleration": 4.2
+   }
+  },
+  {
+   "slug": "vapid-shuttle",
+   "name": "Vapid Shuttle",
+   "url": "https://gtatown.com/garage/vehicles/vapid-shuttle",
+   "vehicleClass": "Vans",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 2.9,
+    "acceleration": 3.1
    }
   },
   {
@@ -2908,6 +3927,17 @@
    }
   },
   {
+   "slug": "vapid-speedo",
+   "name": "Vapid Speedo",
+   "url": "https://gtatown.com/garage/vehicles/vapid-speedo",
+   "vehicleClass": "Vans",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 3.4,
+    "acceleration": 3.6
+   }
+  },
+  {
    "slug": "vapid-stanier-55",
    "name": "'55 Vapid Stanier",
    "url": "https://gtatown.com/garage/vehicles/vapid-stanier-55",
@@ -2917,6 +3947,28 @@
    "stats": {
     "speed": 3.9,
     "acceleration": 3.7
+   }
+  },
+  {
+   "slug": "vapid-stanier-98",
+   "name": "'98 Vapid Stanier",
+   "url": "https://gtatown.com/garage/vehicles/vapid-stanier-98",
+   "vehicleClass": "Sedans",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 4.5,
+    "acceleration": 4.6
+   }
+  },
+  {
+   "slug": "vapid-stanier-g2",
+   "name": "Vapid Stanier G2",
+   "url": "https://gtatown.com/garage/vehicles/vapid-stanier-g2",
+   "vehicleClass": "Sedans",
+   "manufacturer": "Vapid",
+   "stats": {
+    "speed": 4.5,
+    "acceleration": 4.7
    }
   },
   {
@@ -2968,6 +4020,72 @@
    }
   },
   {
+   "slug": "western-nightblade",
+   "name": "Western Nightblade",
+   "url": "https://gtatown.com/garage/vehicles/western-nightblade",
+   "vehicleClass": "Bikes",
+   "manufacturer": "Western",
+   "stats": {
+    "speed": 4.4,
+    "acceleration": 5.9
+   }
+  },
+  {
+   "slug": "western-sovereign-107",
+   "name": "Western Sovereign 107",
+   "url": "https://gtatown.com/garage/vehicles/western-sovereign-107",
+   "vehicleClass": "Bikes",
+   "manufacturer": "Western",
+   "stats": {
+    "speed": 4.9,
+    "acceleration": 5.8
+   }
+  },
+  {
+   "slug": "western-zombie-bobber",
+   "name": "Western Zombie Bobber",
+   "url": "https://gtatown.com/garage/vehicles/western-zombie-bobber",
+   "vehicleClass": "Bikes",
+   "manufacturer": "Western",
+   "stats": {
+    "speed": 4.4,
+    "acceleration": 5.3
+   }
+  },
+  {
+   "slug": "whiffler-airport-bus",
+   "name": "Whiffler Airport Bus",
+   "url": "https://gtatown.com/garage/vehicles/whiffler-airport-bus",
+   "vehicleClass": "Transport Vehicles",
+   "manufacturer": "Whiffler",
+   "stats": {
+    "speed": 2.1,
+    "acceleration": 1.4
+   }
+  },
+  {
+   "slug": "whiffler-bus",
+   "name": "Whiffler Bus",
+   "url": "https://gtatown.com/garage/vehicles/whiffler-bus",
+   "vehicleClass": "Transport Vehicles",
+   "manufacturer": "Whiffler",
+   "stats": {
+    "speed": 2.1,
+    "acceleration": 1.4
+   }
+  },
+  {
+   "slug": "whiffler-dashound",
+   "name": "Whiffler Dashound",
+   "url": "https://gtatown.com/garage/vehicles/whiffler-dashound",
+   "vehicleClass": "Transport Vehicles",
+   "manufacturer": "Whiffler",
+   "stats": {
+    "speed": 2,
+    "acceleration": 1.3
+   }
+  },
+  {
    "slug": "will-o-the-wisp-airboat",
    "name": "Will O' The Wisp Airboat",
    "url": "https://gtatown.com/garage/vehicles/will-o-the-wisp-airboat",
@@ -3010,6 +4128,17 @@
    "stats": {
     "speed": 2.5,
     "acceleration": 1.4
+   }
+  },
+  {
+   "slug": "willard-transient",
+   "name": "Willard Transient",
+   "url": "https://gtatown.com/garage/vehicles/willard-transient",
+   "vehicleClass": "Sedans",
+   "manufacturer": "Willard",
+   "stats": {
+    "speed": 4.8,
+    "acceleration": 5.2
    }
   },
   {
