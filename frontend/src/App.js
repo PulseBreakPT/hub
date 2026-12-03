@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import "@/App.css";
 import "@/vi.css";
+import "@/cinemaMotion.css";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import { MotionConfig } from "framer-motion";
 import { StoreProvider, useStore } from "./lib/store";
 import { Header, Footer, MobileTabBar } from "./components/Chrome";
 import { SearchOverlay } from "./components/SearchOverlay";
@@ -12,16 +13,18 @@ import { Toaster } from './components/ui/sonner';
 
 function AnimatedRoutes() {
   const loc = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [loc.pathname]);
+  useEffect(() => {
+    // A site-wide smooth scroll must not replay all of the previous page
+    // when the user jumps between routes. Query-only filters do not scroll.
+    if (!window.location.hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [loc.pathname]);
   return (
-    <AnimatePresence mode="wait">
-      <motion.main key={loc.pathname} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>
-        <Routes location={loc}>
-          <Route path="/" element={<Home />} />
-          <Route path="*" element={<RoutePage />} />
-        </Routes>
-      </motion.main>
-    </AnimatePresence>
+    <main key={loc.pathname} className={`hub-page-frame ${loc.pathname==="/" ? "hub-page-home" : ""}`} data-testid="hub-page-frame">
+      <Routes location={loc}>
+        <Route path="/" element={<Home />} />
+        <Route path="*" element={<RoutePage />} />
+      </Routes>
+    </main>
   );
 }
 
@@ -35,7 +38,7 @@ function Shell() {
   }, []);
   return (
     <MotionConfig reducedMotion={mo === "off" ? "always" : "user"}>
-      <div className="page-bg grain">
+      <div className="page-bg grain" data-site-motion={mo}>
         <a href="#conteudo" data-testid="skip-to-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[80] btn btn-peach">Skip to content</a>
         <Header onSearch={() => setSearch(true)} />
         {storageError && <div role="alert" className="storage-warning" data-testid="storage-warning">Your browser could not save the latest changes. Export your data from Progress before leaving.</div>}

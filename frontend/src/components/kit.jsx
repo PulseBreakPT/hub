@@ -1,13 +1,19 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, Heart, Minus, Plus, Check, ShieldCheck, Users, ExternalLink } from "lucide-react";
 import { useStore } from "../lib/store";
 
-export const Reveal = ({ children, delay = 0, className = "", y = 24 }) => (
-  <motion.div className={className} initial={{ opacity: 0, y }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}>
+export function Reveal({ children, delay = 0, className = "", y = 24 }) {
+  const { motion: setting } = useStore();
+  const osReduced = useReducedMotion();
+  const enabled = setting !== "off" && !osReduced;
+  if (!enabled) return <div className={className}>{children}</div>;
+  return <motion.div className={className} initial={{ opacity: 0.72, y: Math.min(y, 15) }}
+    whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-24px" }}
+    transition={{ duration: 0.43, delay: Math.min(delay, 0.14), ease: [0.2, 0.7, 0.3, 1] }}>
     {children}
-  </motion.div>
-);
+  </motion.div>;
+}
 
 export const SectionTitle = ({ title, count, to, testid, className = "" }) => (
   <div className={`section-title flex items-center justify-between gap-4 ${className}`}>
