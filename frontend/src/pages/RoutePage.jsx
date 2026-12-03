@@ -66,6 +66,6 @@ export default function RoutePage() {
  if(page.type==='catalogue')return <Category page={page} entries={entries}/>;
  if(page.type==='map')return <MapPage page={page} entries={entries}/>;
  if(page.type==='progress')return <ProgressPage page={page} entries={entries}/>;
- const compact=['notes','pins','search','compare','checklist','tiers','loadout','wardrobe','sitemap','money','builds','outfits'].includes(page.type);
- return <div data-testid={`route-page-${page.type}`}><PageHeading page={page} compact={compact}/>{!['You','About'].includes(page.group)&&<SectionNav page={page}/>}<div className="directory-body"><PageBody page={page} entries={entries}/></div></div>;
+ const compact=page.presentation?.compact;
+ return <div className={`sss-route sss-format-${page.presentation?.format||page.type}`} data-testid={`route-page-${page.type}`}><PageHeading page={page} compact={compact}/>{!['You','About'].includes(page.group)&&<SectionNav page={page}/>}<div className="directory-body"><PageBody page={page} entries={entries}/></div></div>;
 }

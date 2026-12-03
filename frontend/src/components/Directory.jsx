@@ -5,7 +5,8 @@ import { ArrowUpRight, Eye, Info, Check } from 'lucide-react';
 import { recordStill, still, stillProps } from '../lib/images';
 import { VehiclePhoto, VehicleStats } from './VehicleMedia';
 import { CharacterPhoto } from './CharacterMedia';
-import { PAGES, pathId, LABELS, pageLabel, byLabel } from '../lib/site';
+import { PAGES, CANONICAL_PAGES, GROUPS, groupLinks, pathId, LABELS, pageLabel, byLabel } from '../lib/site';
+import { HUB_DESTINATIONS, factValue, uniqueRecords } from '../lib/routeProfiles.mjs';
 import { entryPath } from '../lib/api';
 import { useStore } from '../lib/store';
 import { Breadcrumb, Counter, FavButton, VerifiedTag } from './kit';
@@ -23,7 +24,7 @@ export const PageHeading = ({ page, children, compact = false }) => (
  </header>
 );
 export const SectionNav = ({ page }) => {
- const links = PAGES.filter(p=>p.group===page.group && p.path!==page.path && !['chapter','tiers'].includes(p.type) && p.path.split('/').length<4).sort((a,b)=>byLabel({label:pageLabel(a), to:a.path},{label:pageLabel(b), to:b.path}));
+ const links = groupLinks(page.group).map(n=>CANONICAL_PAGES.find(p=>p.path===n.to)).filter(p=>p&&p.path!==page.path);
  return <nav className="section-ribbon no-scrollbar" aria-label={`${page.group} sections`} data-testid="section-navigation">{links.map(p=><Link key={p.path} to={p.path} data-testid={`section-link-${pathId(p.path)}`}>{pageLabel(p)}<ArrowUpRight size={12}/></Link>)}</nav>;
 };
 export const ContentNotice = ({ text = 'Sources are labelled as official, community-reported or companion editorial. Missing measurements and unavailable evidence are never filled with invented values.' }) => <aside className="content-notice" data-testid="content-notice"><Info size={16}/><p>{text} <Link to="/methodology" data-testid="notice-methodology-link">Our methodology <ArrowUpRight size={12}/></Link></p></aside>;
@@ -37,17 +38,17 @@ export function SpoilerGate({ children, label='Story details are hidden.' }) {
 }
 export const SafeTitle = ({ e }) => { const {spoilers}=useStore(); return e.spoiler&&!spoilers ? (e.chapter ? `Chapter ${e.chapter} · Hidden story entry` : 'Hidden story entry') : e.title; };
 
-export function EntryCard({ e, list = false, checkable = false }) {
+export function EntryCard({ e, list = false, checkable = false, compact = false, textOnly = false }) {
  const st=useStore();
  const hidden=e.spoiler&&!st.spoilers;
  const vehicle=e.kind==='vehicles';
  const character=e.category==='personagens';
- return <article className={`directory-card ${list?'is-list':''} ${vehicle?'vehicle-directory-card':character?'character-directory-card':''}`} data-testid={`entry-card-${e.slug}`}>
-  <Link to={entryPath(e)} className="directory-card-image" data-testid={`entry-image-${e.slug}`}>{vehicle?<VehiclePhoto e={e} hidden={hidden}/>:character?<CharacterPhoto e={e} hidden={hidden}/>:<img {...stillProps(recordStill(e),"(max-width: 700px) 52vw, 34vw")} alt="" loading="lazy"/>}<span className="round-arrow"><ArrowUpRight size={19}/></span></Link>
+ return <article className={`directory-card ${compact?'sss-card':''} ${textOnly?'sss-text-row':''} ${list?'is-list':''} ${vehicle?'vehicle-directory-card':character?'character-directory-card':''}`} data-testid={`entry-card-${e.slug}`}>
+  {!textOnly&&<Link to={entryPath(e)} className="directory-card-image" data-testid={`entry-image-${e.slug}`}>{vehicle?<VehiclePhoto e={e} hidden={hidden}/>:character?<CharacterPhoto e={e} hidden={hidden}/>:<img {...stillProps(recordStill(e),"(max-width: 700px) 52vw, 34vw")} alt="" loading="lazy"/>}<span className="round-arrow"><ArrowUpRight size={19}/></span></Link>}
   <div className="directory-card-copy">
    <div className="entry-topline"><span>{e.subtitle || LABELS[e.category]}{vehicle&&e.manufacturer?` · ${e.manufacturer}`:""}</span><FavButton slug={e.slug} size={15}/></div>
    <Link to={entryPath(e)} className="entry-title" data-testid={`entry-link-${e.slug}`}><SafeTitle e={e}/></Link>
-   {vehicle&&!hidden?<><VehicleStats e={e} compact/>{e.vehicle_source&&<a className="vehicle-data-link" href={e.vehicle_source} target="_blank" rel="noreferrer">Data: GTA Town</a>}</>:<p data-testid={`entry-summary-${e.slug}`}>{hidden?'Spoiler-protected research entry. Open to choose whether to reveal the details.':e.summary}</p>}
+   {compact&&!hidden&&vehicle?<p className="sss-card-meta">{[e.sub_group, factValue(e,'Purchase price')||factValue(e,'Price')].filter(Boolean).join(' · ')}</p>:vehicle&&!hidden?<><VehicleStats e={e} compact/>{e.vehicle_source&&<a className="vehicle-data-link" href={e.vehicle_source} target="_blank" rel="noreferrer">Data: GTA Town</a>}</>:(!compact||list)&&<p data-testid={`entry-summary-${e.slug}`}>{hidden?'Spoiler-protected research entry. Open to choose whether to reveal the details.':e.summary}</p>}
    <div className="entry-bottom"><VerifiedTag v={e.verified} testid={`entry-status-${e.slug}`}/>{checkable&&<button className={`check-pill ${st.checks[e.slug]?'checked':''}`} aria-pressed={!!st.checks[e.slug]} onClick={()=>st.toggleCheck(e.slug)} data-testid={`entry-check-${e.slug}`}><Check size={14}/>{st.checks[e.slug]?'Done':'Mark done'}</button>}</div>
    {e.total>0&&<div className="entry-counter"><Counter slug={e.slug} total={e.total} required={e.required}/></div>}
   </div>
@@ -57,15 +58,15 @@ export function HubLinks({ pages, id='hub' }) {
  return <div className="hub-destinations">{pages.map((p,i)=><Link to={p.path} key={p.path} className={`hub-destination ${i===0?'lead':''}`} data-testid={`${id}-link-${pathId(p.path)}`}><img {...stillProps(p.image)} alt="" loading="lazy"/><div><span className="eyebrow">{p.group} / {String(i+1).padStart(2,'0')}</span><h2>{p.path.split('/').pop().replace(/-/g,' ')}</h2><p>{p.description}</p><span className="round-arrow"><ArrowUpRight size={22}/></span></div></Link>)}</div>;
 }
 export function HubPage({ page }) {
- let pages=PAGES.filter(p=>p.group===page.group&&p.path!==page.path&&!['hub','chapter','tiers'].includes(p.type));
- if(page.path==='/tools') pages=PAGES.filter(p=>['/garage/compare','/weapons/loadout','/money','/tier-lists','/notes','/pins'].includes(p.path));
- if(page.path==='/world') pages=PAGES.filter(p=>['/locations','/characters','/wildlife','/radio','/brands','/properties'].includes(p.path));
- return <div data-testid="hub-page"><PageHeading page={page}/><SectionNav page={page}/><div className="directory-body"><div className="section-heading"><h2>Find your next obsession.</h2><span data-testid="hub-section-count">{pages.length} destinations</span></div><HubLinks pages={pages}/><ContentNotice/></div></div>;
+ const paths=HUB_DESTINATIONS[page.path]||groupLinks(page.group).map(n=>n.to).filter(p=>p!==page.path);
+ const pages=paths.map(path=>CANONICAL_PAGES.find(p=>p.path===path)).filter(Boolean);
+ return <div className="sss-hub" data-testid="hub-page"><PageHeading page={page} compact={page.presentation?.compact}/><SectionNav page={page}/><div className="directory-body"><div className="section-heading"><h2>Find your next obsession.</h2><span data-testid="hub-section-count">{pages.length} destinations</span></div><HubLinks pages={pages}/><ContentNotice/></div></div>;
 }
 
 export function DirectoryPage({ entries }) {
- const [q,setQ]=useState(''); const [group,setGroup]=useState('All');
- const groups=['Explore','Garage','Story','Style','Progress','Guides','News','You','About'];
- const pages=PAGES.filter(p=>(group==='All'||p.group===group)&&`${p.title} ${p.path} ${p.description}`.toLowerCase().includes(q.toLowerCase()));
- return <div className="directory-body"><div className="catalogue-toolbar"><label className="field search-field">Find a page<input data-testid="sitemap-search" value={q} onChange={e=>setQ(e.target.value)} placeholder="Map, clothes, missions…"/></label><SiteSelectField label="Section" testId="sitemap-group" value={group} onValueChange={setGroup} options={['All',...groups]}/><span className="result-total" data-testid="sitemap-count">{pages.length} pages</span></div>{groups.map(g=>{const list=pages.filter(p=>p.group===g);return !list.length?null:<section className="sitemap-group" key={g}><h2>{g}</h2><div>{list.map(p=><Link key={p.path} to={p.path} data-testid={`sitemap-${pathId(p.path)}`}><span>{p.path}</span><small>{p.title}</small><ArrowUpRight size={16}/></Link>)}</div></section>})}<section className="sitemap-group"><h2>Individual dossiers</h2><p className="muted">{entries.length} records, each with its own detail page. Story titles respect your spoiler setting.</p><div>{entries.map(e=><Link key={e.slug} to={entryPath(e)} data-testid={`sitemap-entry-${e.slug}`}><span><SafeTitle e={e}/></span><small>{LABELS[e.category]}</small><ArrowUpRight size={16}/></Link>)}</div></section></div>;
+ const [q,setQ]=useState(''); const [group,setGroup]=useState('All'); const [limit,setLimit]=useState(60);
+ const dossiers=uniqueRecords(entries).filter(e=>!q||!e.spoiler&&e.title.toLowerCase().includes(q.toLowerCase()));
+ const groups=GROUPS;
+ const pages=CANONICAL_PAGES.filter(p=>(group==='All'||p.group===group)&&`${p.title} ${p.path} ${p.description}`.toLowerCase().includes(q.toLowerCase()));
+ return <div className="directory-body"><div className="catalogue-toolbar"><label className="field search-field">Find a page<input data-testid="sitemap-search" value={q} onChange={e=>setQ(e.target.value)} placeholder="Map, clothes, missions…"/></label><SiteSelectField label="Section" testId="sitemap-group" value={group} onValueChange={setGroup} options={['All',...groups]}/><span className="result-total" data-testid="sitemap-count">{pages.length} pages</span></div>{groups.map(g=>{const list=pages.filter(p=>p.group===g);return !list.length?null:<section className="sitemap-group" key={g}><h2>{g}</h2><div>{list.map(p=><Link key={p.path} to={p.path} data-testid={`sitemap-${pathId(p.path)}`}><span>{p.path}</span><small>{p.title}</small><ArrowUpRight size={16}/></Link>)}</div></section>})}<section className="sitemap-group"><h2>Individual dossiers</h2><p className="muted">{dossiers.length} records, each with its own detail page. Story titles respect your spoiler setting.</p><div>{dossiers.slice(0,limit).map(e=><Link key={e.slug} to={entryPath(e)} data-testid={`sitemap-entry-${e.slug}`}><span><SafeTitle e={e}/></span><small>{LABELS[e.category]}</small><ArrowUpRight size={16}/></Link>)}</div>{dossiers.length>limit&&<button type="button" className="btn btn-ghost sss-more" onClick={()=>setLimit(n=>n+60)}>Show more records</button>}</section></div>;
 }

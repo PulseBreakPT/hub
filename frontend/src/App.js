@@ -3,6 +3,7 @@ import "@/App.css";
 import "@/vi.css";
 import "@/cinemaMotion.css";
 import "@/cinematicHeader.css";
+import "@/routeArchitecture.css";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 import { StoreProvider, useStore } from "./lib/store";

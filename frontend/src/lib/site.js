@@ -1,4 +1,5 @@
 import { sidebarOrder } from './sidebarOrder.mjs';
+import { REDIRECTS, routeProfile, uniqueRecords, documentedFree, sectionFor } from './routeProfiles.mjs';
 
 // Every public destination has a concrete page type and navigation group.
 const definitions = [];
@@ -146,8 +147,25 @@ const rumours=definitions.find(p=>p.path==='/news/rumours');delete rumours.statu
 add('/locations/vice-dale','Vice-Dale districts','Community-source district records around Vice City. Boundaries are not reconstructed on the illustrated atlas.','Explore','catalogue','map',{categories:['districts'],regionFilter:'vice-city'});
 add('/locations/mariana','Mariana locations','Community-source locations around the Keys and southern wetlands.','Explore','catalogue','boat',{categories:['districts'],regionFilter:'leonida-keys'});
 add('/weapons/best/sniper','Sniper rifles: your picks','Rank source-listed sniper records. Your personal order is not an official performance ranking.','Garage','tiers','crew',{topic:'weapons',classFilter:'sniper'});
+// Distinct subjects only: preserve legacy record paths and saved IDs.
+const override=(path,patch)=>Object.assign(definitions.find(p=>p.path===path),patch);
+override('/properties',{categories:['propriedades'],excludeGroups:['Style stores']});
+override('/shops',{categories:['propriedades','style-stores'],groups:['Style stores']});
+override('/strangers-and-freaks',{categories:['strangers-and-freaks']});
+override('/encounters',{categories:['encounters']});
+override('/easter-eggs',{categories:['easter-eggs']});
+override('/style/outfits',{categories:['outfits']});
+override('/news/guides',{categories:['guide-updates']});
+override('/news/community',{categories:['community-news']});
+override('/news/industry',{categories:['industry-news']});
+override('/news/rumours',{categories:['rumours']});
+override('/style/hair-and-beauty',{type:'hub'});
+override('/garage/free-cars',{freeOnly:true,layout:'list'});
+override('/cast',{layout:'list'});
+for(const p of definitions) { p.group=sectionFor(p); p.presentation=routeProfile(p); }
 export const PAGE_BY_PATH = Object.fromEntries(PAGES.map(p=>[p.path,p]));
-export const GROUPS = ['Explore','Garage','Story','Style','Progress','Guides','News','You','About'];
+export const CANONICAL_PAGES=PAGES.filter(p=>!REDIRECTS[p.path]);
+export const GROUPS = ['Explore','Garage','Story','Style','Progress','Guides','News','Media','You','About'];
 const alphabetical = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
 export const byLabel = (a,b) => alphabetical.compare(a.label,b.label) || alphabetical.compare(a.to || '',b.to || '');
 export const pageLabel = ({ path }) => {
@@ -162,10 +180,10 @@ export const pageLabel = ({ path }) => {
  return label;
 };
 // Keep presentation priority separate from the shared catalogue groups and routes.
-export const SIDEBAR_GROUPS = Object.keys(sidebarOrder);
+export const SIDEBAR_GROUPS = Object.keys(sidebarOrder).filter(g=>g!=='About');
 export const groupLinks = group => {
  const order = new Map((sidebarOrder[group] || []).map((path, index) => [path, index]));
- return PAGES.filter(p => p.group === group && p.path !== '/sitemap')
+ return CANONICAL_PAGES.filter(p => p.group === group && p.path !== '/sitemap' && order.has(p.path))
   .map(p => ({ to: p.path, label: pageLabel(p) }))
   .sort((a,b) => (order.get(a.to) ?? Number.MAX_SAFE_INTEGER) - (order.get(b.to) ?? Number.MAX_SAFE_INTEGER) || byLabel(a,b));
 };
@@ -181,13 +199,14 @@ export const ALIASES = {
 };
 export function canonicalPath(path) {
  if (/^\/(?:cheats\/|(?:archive|guias|guides)\/cheats(?:\/|$)|(?:archive|guias|guides)\/cheat-)/.test(path)) return '/cheats';
- if(ALIASES[path]) return ALIASES[path];
+ if(REDIRECTS[path]) return REDIRECTS[path];
+ if(ALIASES[path]) return REDIRECTS[ALIASES[path]] || ALIASES[path];
  const prefix=Object.keys(ALIASES).sort((a,b)=>b.length-a.length).find(k=>path.startsWith(k+'/'));
  return prefix ? ALIASES[prefix]+path.slice(prefix.length) : path;
 }
 export const pathId = path => path.replace(/^\//,'').replace(/\//g,'-') || 'home';
 export function selectEntries(entries, page) {
- return entries.filter(e=>(!page.categories||page.categories.includes(e.category))&&(!page.regionFilter||e.region===page.regionFilter)&&(!page.kind||e.kind===page.kind)&&(!page.groups||page.groups.includes(e.sub_group))&&(!page.excludeGroups||!page.excludeGroups.includes(e.sub_group))&&(!page.slugs||page.slugs.includes(e.slug))&&(!page.status||e.verified===page.status));
+ return uniqueRecords(entries).filter(e=>(!page.freeOnly||documentedFree(e))&&(!page.categories||page.categories.includes(e.category))&&(!page.regionFilter||e.region===page.regionFilter)&&(!page.kind||e.kind===page.kind)&&(!page.groups||page.groups.includes(e.sub_group))&&(!page.excludeGroups||!page.excludeGroups.includes(e.sub_group))&&(!page.slugs||page.slugs.includes(e.slug))&&(!page.status||e.verified===page.status));
 }
 export const LABELS = Object.fromEntries([
  ['personagens','Characters'],['veiculos-armas','Garage'],['missoes','Chapters'],['story-missions','Missions'],['propriedades','Properties'],['vestuario','Style'],['gangues','Gangs'],['fauna','Wildlife'],['colecionaveis','Collectibles'],['trofeus','Trophies'],['guias','Guides'],['noticias','News'],['mapa','Locations'],['districts','Districts'],['collectibles','Collectibles'],['style-stores','Style stores'],
