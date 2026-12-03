@@ -1,0 +1,5 @@
+# Impeccable integration
+
+Official upstream: https://github.com/pbakaus/impeccable (Apache-2.0). The project pins version 4.13.1. From the repository root, run `sh scripts/impeccable-setup.sh` to install the official skill for Codex and GitHub Copilot in the project; then use `$impeccable` with the project context. Hooks are intentionally disabled so the developer can explicitly enable/trust them. Run `sh scripts/impeccable-audit.sh --json` for a source scan. The independent design-audit workflow installs and runs the same tool on UI PRs, reporting findings without blocking deployment for legacy advisory findings. Installation in CI is ephemeral; install locally for persistent agent integration.
+
+The initial refinement used the upstream quieter, audit and polish guidance: replace competing yellow highlights with a restrained neutral token, preserve existing content and layouts, centralize repeated accent values, and verify contrast. Rendered review and actual detector output must be checked separately.
