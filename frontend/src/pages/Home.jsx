@@ -1,3 +1,5 @@
+import BlurText from '../components/premium/BlurText';
+import { NumberTicker } from '../components/premium/NumberTicker';
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, ChevronDown, ExternalLink, Check } from "lucide-react";
@@ -74,7 +76,7 @@ function Hero() {
       <div className="hub-film-content">
         <p className="hub-film-kicker" data-testid="hero-eyebrow">Grand Theft Auto VI <span/> Regional atlas</p>
         <div className="hub-film-story" aria-live="polite">
-          <h1 data-testid="hero-title">{scene.name}</h1>
+          <h1 data-testid="hero-title"><BlurText key={scene.name} text={scene.name}/></h1>
           <p data-testid="hero-description">{scene.line}</p>
         </div>
         <Link to={`/map?region=${scene.region}`} className="hub-film-cta" data-testid="hero-map-btn">Open the map <ArrowUpRight size={18}/></Link>
@@ -134,7 +136,7 @@ function ProgressPanel({ progress, ready }) {
       <Link to="/progress" className="home-progress-link">Track progress <ArrowRight size={18}/></Link>
     </div>
     <div className="home-progress-meter">
-      <div><strong data-testid="home-progress-value">{ready ? progress+"%" : "—"}</strong><span>Complete</span></div>
+      <div><strong data-testid="home-progress-value">{ready ? <NumberTicker value={progress} suffix="%"/> : "—"}</strong><span>Complete</span></div>
       <Bar pct={progress} tone="#ffc4d4"/>
     </div>
   </section>;

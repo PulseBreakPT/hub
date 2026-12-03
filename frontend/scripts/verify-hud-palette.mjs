@@ -35,3 +35,6 @@ console.log('Neutral reading roles, original menu and Tailwind palette verified.
 const lum=hex=>{const [r,g,b]=hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b;};
 for(const bg of ['#0f1020','#392943','#0b0d1a']) assert.ok((lum('#e2e2e7')+.05)/(lum(bg)+.05)>=7,'Pearl gray contrast '+bg);
 for(const path of ['../src/index.css','../src/App.css','../src/pages/ProgressPage.jsx']) assert.doesNotMatch(read(path),/#(?:fff9cb|fff5ba|f5e7a0|ead59c)\b/i,path+' old yellow accent');
+
+// Premium sources must stay connected to the actual product, not just configured.
+for (const [file, component] of [['../src/pages/Home.jsx','BlurText'],['../src/pages/PersonalDashboard.jsx','NumberTicker'],['../src/pages/Workspace.jsx','AutosizeTextarea'],['../src/components/kit.jsx','<Button']]) assert.ok(read(file).includes(component),file+' missing premium adapter');

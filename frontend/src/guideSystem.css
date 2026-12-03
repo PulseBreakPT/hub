@@ -159,3 +159,8 @@
 .hub-page-frame :is(.entry-topline>span,.card-attribute dt,.guide-heading-meta,.source-date,.local-caption,.guide-photo-note,.vd-facts dt,.wd-facts dt,.vd-quickfacts small,.radio-card small,.radio-number) {color:var(--ui-muted)}
 .hub-page-frame :is(.card-attribute dd,.vd-facts dd,.wd-facts dd,.vd-quickfacts strong,.wd-stat b) {color:var(--ui-text)}
 .hub-page-frame :is(.guide-heading .guide-heading-copy h1,.page-hero-title,.dossier-title h1) {color:var(--ui-title)}
+
+/* Premium library adapters inherit Hub type and colour; no independent themes. */
+.premium-blur-text {display:inline;color:inherit;font:inherit}
+.premium-blur-word {display:inline-block}
+.premium-number {font-variant-numeric:tabular-nums;font-feature-settings:'tnum';color:inherit}
