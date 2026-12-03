@@ -1,22 +1,47 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, ChevronDown, ExternalLink, MapPin, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, ExternalLink, Check } from "lucide-react";
 import { useApi, formatDate, entryPath } from "../lib/api";
 import { still, stillProps, regionStill } from "../lib/images";
 import { computeProgress, useStore } from "../lib/store";
 import { Skeleton, Bar } from "../components/kit";
-import { ContentNotice } from '../components/Directory';
+import { ContentNotice, DataError } from '../components/Directory';
 import { VehiclePhoto } from '../components/VehicleMedia';
 import { CharacterPhoto } from '../components/CharacterMedia';
-import { PAGES } from '../lib/site';
+import { PAGE_BY_PATH, selectEntries } from '../lib/site';
 
 
 const SCENES = [
-  { image: "hero", name: "Vice City", title: "Where the\nsun burns.", line: "The city is only the beginning.", position: "50% 48%" },
-  { image: "map", name: "Leonida Keys", title: "Beyond the\nshore.", line: "Discover the islands and waterways.", position: "54% 44%" },
-  { image: "west-coast", name: "Port Gellhorn", title: "Chase the\nhorizon.", line: "Every road leads somewhere.", position: "54% 48%" },
-  { image: "grassrivers", name: "Grassrivers", title: "Into the\nwild.", line: "Explore Leonida beyond the skyline.", position: "52% 48%" },
+  { image: 'hero', region: 'vice-city', name: 'Vice City', line: 'The city is only the beginning.', position: '52% 55%' },
+  { image: 'map', region: 'leonida-keys', name: 'Leonida Keys', line: 'Discover the islands and waterways.', position: '52% 47%' },
+  { image: 'west-coast', region: 'port-gellhorn', name: 'Port Gellhorn', line: 'Every road leads somewhere.', position: '54% 48%' },
+  { image: 'grassrivers', region: 'grassrivers', name: 'Grassrivers', line: 'Explore Leonida beyond the skyline.', position: '50% 48%' },
 ];
+
+const INDEX_LINKS = [
+  { to: '/vehicles', label: 'Vehicles', image: 'car' },
+  { to: '/characters', label: 'Characters', image: 'duo' },
+  { to: '/locations', label: 'Locations', image: 'map' },
+  { to: '/weapons', label: 'Weapons', image: 'weapons' },
+  { to: '/gangs', label: 'Gangs & factions', image: 'ambrosia' },
+  { to: '/radio', label: 'Radio', image: 'music' },
+];
+
+function FieldIndex({ entries, spoilers }) {
+  const links = useMemo(() => INDEX_LINKS.map(item => {
+    const rows = entries && selectEntries(entries, PAGE_BY_PATH[item.to]);
+    const visible = rows?.filter(e => spoilers || !e.spoiler || !['/characters', '/vehicles'].includes(item.to));
+    return { ...item, count: visible?.length };
+  }), [entries, spoilers]);
+  return <nav className="field-index" aria-labelledby="field-index-title">
+    <div className="field-index-heading"><h2 id="field-index-title">Field index</h2><Link to="/sitemap">All pages <ArrowUpRight size={14}/></Link></div>
+    <div className="field-index-links">{links.map(({to,label,image,count}) =>
+      <Link to={to} key={to}><img {...stillProps(image,'64px')} width="60" height="44" alt="" loading="lazy"/>
+        <span><strong>{label}</strong><small>{count == null ? 'Browse collection' : count.toLocaleString('en-US')+' records'}</small></span>
+        <ArrowUpRight size={16} aria-hidden="true"/>
+      </Link>)}</div>
+  </nav>;
+}
 
 function Hero() {
   const [selected, setSelected] = useState(0);
@@ -39,7 +64,7 @@ function Hero() {
         {visited.map(index => {
           const item = SCENES[index];
           return <img key={item.image} id={`opening-scene-${index}`} className={index === loaded ? "is-current" : ""}
-            {...stillProps(item.image, "100vw")} alt="" style={{ objectPosition: item.position }}
+            {...stillProps(item.image, "(min-width: 960px) 67vw, 100vw")} alt="" style={{ objectPosition: item.position }}
             fetchPriority={index === 0 ? "high" : "auto"}
             onLoad={() => { if (selected === index) setLoaded(index); }}
             onError={() => { if (selected === index) setSelected(loaded); }} />;
@@ -47,23 +72,22 @@ function Hero() {
       </div>
       <div className="hub-film-shade" aria-hidden="true" />
       <div className="hub-film-content">
-        <p className="hub-film-kicker" data-testid="hero-eyebrow"><span /> Independent fan guide <span className="hub-film-kicker-rule" /> GTA VI</p>
-        <div className="hub-film-story" key={scene.image} aria-live="polite">
-          <p className="hub-film-location"><MapPin size={14} /> {scene.name}</p>
-          <h1 data-testid="hero-title">{scene.title}</h1>
-          <p className="hub-film-description" data-testid="hero-description">{scene.line} Free to explore. No login.</p>
+        <p className="hub-film-kicker" data-testid="hero-eyebrow">Grand Theft Auto VI <span/> Regional atlas</p>
+        <div className="hub-film-story" aria-live="polite">
+          <h1 data-testid="hero-title">{scene.name}</h1>
+          <p data-testid="hero-description">{scene.line}</p>
         </div>
-        <Link to="/map" className="hub-film-cta" data-testid="hero-map-btn">Explore Leonida <ArrowUpRight size={20} /></Link>
+        <Link to={`/map?region=${scene.region}`} className="hub-film-cta" data-testid="hero-map-btn">Open the map <ArrowUpRight size={18}/></Link>
       </div>
       <div className="hub-film-footer">
-        <div className="hub-film-index" aria-hidden="true"><strong>{String(loaded + 1).padStart(2, "0")}</strong><span> / 04</span></div>
         <div className="hub-film-chapters" role="group" aria-label="Choose a region">
-          {SCENES.map((item, index) => <button key={item.image} type="button" className={index === selected ? "is-selected" : ""}
-            aria-pressed={index === selected} onClick={() => select(index)}><span className="hub-film-chapter-line" /><span className="hub-film-chapter-name">{item.name}</span></button>)}
+          {SCENES.map((item, index) => <button key={item.image} type="button" aria-pressed={index === selected} onClick={() => select(index)}>{item.name}</button>)}
         </div>
-        <a href="#home-progress" className="hub-film-scroll" aria-label="Scroll for more content" data-testid="hero-explore-btn"><ChevronDown size={25} /></a>
+        <div className="hub-film-caption">
+          <a className="hub-film-credit" href="https://www.rockstargames.com/VI/media/screenshots" target="_blank" rel="noreferrer">Screenshots © Rockstar Games</a>
+          <a href="#home-progress" className="hub-film-scroll" aria-label="Scroll to your progress" data-testid="hero-explore-btn"><ChevronDown size={16}/></a>
+        </div>
       </div>
-      <a className="hub-film-credit" href="https://www.rockstargames.com/VI/media/screenshots" target="_blank" rel="noreferrer">Screenshots © Rockstar Games</a>
     </section>
   );
 }
@@ -158,20 +182,24 @@ export default function Home() {
   useEffect(() => { document.title = 'Leonida Companion · Unofficial GTA VI Guide'; }, []);
   const cats = useApi("/categories");
   const regions = useApi("/regions");
-  const news = useApi("/entries?category=noticias");
+
   const all = useApi("/entries");
-  const vehicles = useApi("/entries?kind=vehicles");
-  const characters = useApi("/entries?category=personagens");
-  const trophies = useApi("/entries?category=trofeus");
+
   const st = useStore();
   const progress = all.data ? computeProgress(all.data, st).overall : 0;
-  const vehicleRows=pick(vehicles.data || [],e=>e.kind==="vehicles",e=>e.vehicle_photo?.path);
-  const characterRows=pick(characters.data || [],e=>e.category==="personagens",e=>e.character_photo || e.character_photo_candidates?.length);
-  const newsRows=unique((news.data || []).filter(e=>!e.spoiler)).sort((a,b)=>(b.date || "").localeCompare(a.date || "")).slice(0,6);
-  const trophyRows=unique((trophies.data || []).filter(e=>!e.spoiler)).slice(0,6);
+  const {vehicleRows, characterRows, newsRows, trophyRows} = useMemo(() => {
+    const rows = all.data || [];
+    return {
+      vehicleRows: pick(rows, e=>e.kind==="vehicles", e=>e.vehicle_photo?.path),
+      characterRows: pick(rows, e=>e.category==="personagens", e=>e.character_photo || e.character_photo_candidates?.length),
+      newsRows: unique(rows.filter(e=>e.category==="noticias" && !e.spoiler)).sort((a,b)=>(b.date || "").localeCompare(a.date || "")).slice(0,6),
+      trophyRows: unique(rows.filter(e=>e.category==="trofeus" && !e.spoiler)).slice(0,6)
+    };
+  }, [all.data]);
   return <div className="home-page home-editorial" data-testid="home-page">
-    <Hero/>
+    <div className="home-opening"><Hero/><FieldIndex entries={all.data} spoilers={st.spoilers}/></div>
     <div className="vi-wrap home-editorial-body">
+      {all.error && <DataError/>}
       <ProgressPanel progress={progress} ready={Boolean(all.data)}/>
       <HomeSection id="home-explore" title="Explore the catalogue" to="/sitemap" cta="All pages">
         <CategoryTiles cats={cats.data}/>
@@ -180,16 +208,16 @@ export default function Home() {
         {regions.loading ? <Skeleton className="h-40"/> : regions.data?.length ? <RegionTiles regions={regions.data}/> : <Empty/>}
       </HomeSection>
       <HomeSection id="home-vehicles" title="Featured vehicles" to="/vehicles">
-        {vehicles.loading ? <Skeleton className="h-40"/> : vehicleRows.length ? <FeaturedEntries rows={vehicleRows} type="vehicle"/> : <Empty/>}
+        {all.loading ? <Skeleton className="h-40"/> : vehicleRows.length ? <FeaturedEntries rows={vehicleRows} type="vehicle"/> : <Empty/>}
       </HomeSection>
       <HomeSection id="home-characters" title="Featured characters" to="/characters">
-        {characters.loading ? <Skeleton className="h-40"/> : characterRows.length ? <FeaturedEntries rows={characterRows} type="character"/> : <Empty/>}
+        {all.loading ? <Skeleton className="h-40"/> : characterRows.length ? <FeaturedEntries rows={characterRows} type="character"/> : <Empty/>}
       </HomeSection>
       <HomeSection id="home-updates" title="Latest news" to="/news">
-        {news.loading ? <Skeleton className="h-40"/> : newsRows.length ? <NewsTiles rows={newsRows}/> : <Empty/>}
+        {all.loading ? <Skeleton className="h-40"/> : newsRows.length ? <NewsTiles rows={newsRows}/> : <Empty/>}
       </HomeSection>
       <HomeSection id="home-trophies" title="Trophies" to="/trophies">
-        {trophies.loading ? <Skeleton className="h-40"/> : trophyRows.length ? <TrophyTiles rows={trophyRows} st={st}/> : <Empty/>}
+        {all.loading ? <Skeleton className="h-40"/> : trophyRows.length ? <TrophyTiles rows={trophyRows} st={st}/> : <Empty/>}
       </HomeSection>
       <Synopsis/>
       <div className="home-source-note"><ContentNotice/></div>

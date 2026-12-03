@@ -9,8 +9,9 @@ import { useStore } from '../lib/store';
 import { entryPath, CAT_LABEL, CAT_ROUTES } from '../lib/api';
 import { recordStill, still, stillProps } from '../lib/images';
 import { CharacterPhoto } from '../components/CharacterMedia';
-import { VehiclePhoto, VehicleStats } from '../components/VehicleMedia';
-import { Breadcrumb, Counter, FavButton, Sources, VerifiedTag } from '../components/kit';
+import { VehicleStats } from '../components/VehicleMedia';
+import GuideHeading from '../components/GuideHeading';
+import { Counter, FavButton, Sources, VerifiedTag } from '../components/kit';
 import { ContentNotice, EntryCard, SpoilerGate, SafeTitle } from '../components/Directory';
 
 function VehicleAcquisition({ places }) {
@@ -134,9 +135,14 @@ function Dossier({ e, entries }) {
  const editorial=['noticias','guias','patches','fixes','reviews','sales','answers'].includes(e.category);
  const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);toast.success('Link copied');}catch{toast.error('Copy the link from your address bar.');}};
  return <article className={`dossier sss-dossier ${editorial?'editorial-dossier':''}`} data-testid={`entry-page-${e.slug}`}>
-  <div className={`dossier-art ${e.kind==='vehicles'?'vehicle-dossier-photo':e.category==='personagens'?'character-dossier-photo':''}`}>{e.kind==='vehicles'?<VehiclePhoto e={e}/>:e.category==='personagens'?<CharacterPhoto e={e}/>:<img {...stillProps(recordStill(e),"100vw")} alt={still(recordStill(e)).alt}/>}{e.kind!=='vehicles'&&e.category!=='personagens'&&<span>{e.category==='gangues'?'CONTEXTUAL GTA VI SCREENSHOT':'GTA VI SCREENSHOT'} · ROCKSTAR GAMES</span>}</div>
-  <div className="dossier-content"><Breadcrumb items={[{label:'Home',to:'/'},{label:CAT_LABEL[e.category]||e.category,to:character?'/characters':e.kind==='vehicles'?'/vehicles':e.kind==='weapons'?'/weapons':CAT_ROUTES[e.category]||'/sitemap'},{label:e.title}]}/>
-   <div className="dossier-title"><VerifiedTag v={e.verified}/><h1 data-testid="page-title">{e.title}</h1><p>{e.subtitle}</p></div>
+  <GuideHeading crumbs={[{label:'Home',to:'/'},{label:CAT_LABEL[e.category]||e.category,to:character?'/characters':CAT_ROUTES[e.category]||'/sitemap'}]}
+    title={e.title} description={e.subtitle} meta={<VerifiedTag v={e.verified}/>}
+    media={character ? (e.character_photo || e.character_photo_candidates?.length ? <CharacterPhoto e={e} priority/> : null) :
+      <img {...stillProps(recordStill(e),"(min-width: 760px) 42vw, 100vw")} alt={still(recordStill(e)).alt}/>}
+    credit={!character && 'Contextual GTA VI screenshot · Rockstar Games'}>
+    {character && !e.character_photo && !e.character_photo_candidates?.length && <small className="guide-photo-note">Portrait unavailable.</small>}
+  </GuideHeading>
+  <div className="dossier-content">
    <nav className="sss-dossier-nav" aria-label="Dossier sections"><a href="#dossier-overview">Overview</a><a href="#dossier-facts">Details</a>{(e.kind==='vehicles'&&e.vehicle_source)&&<a href="#dossier-performance">Performance & acquisition</a>}{related.length>0&&<a href="#dossier-related">Related</a>}<a href="#dossier-sources">Sources</a></nav><div className="dossier-columns" id="dossier-overview"><div className="dossier-main">
     {e.retired&&<ContentNotice text="This earlier record has been withdrawn from public listings because its claims were not verified. Your bookmark is preserved; it is not a published game fact."/>}
     <p className="dossier-summary" data-testid="entry-summary">{e.summary}</p>

@@ -1,0 +1,107 @@
+/* Shared editorial layout. Route renderers own their tools and data. */
+.guide-heading {color:var(--ink);border-bottom:1px solid var(--edge)}
+.guide-heading-inner,.hub-page-frame .directory-body,.home-editorial .home-editorial-body {
+  box-sizing:border-box;max-width:var(--guide-width);margin-inline:auto;padding-inline:var(--page-gutter);
+}
+.guide-heading-inner {display:grid;min-width:0;padding-block:var(--space-5)}
+.guide-heading-copy {min-width:0;align-self:center}
+.guide-crumbs ol {display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.guide-crumbs li {display:flex;align-items:center;gap:7px;font:500 12px/1.45 var(--font-body);color:var(--muted)}
+.guide-crumbs li+li::before {content:'/';color:var(--muted);opacity:.7}
+.guide-crumbs a:hover {color:var(--pink);text-decoration:underline}
+.guide-heading .guide-heading-copy h1 {
+  margin:7px 0 0;color:var(--cream);font:700 var(--type-title)/.99 var(--font-display);
+  letter-spacing:-.02em;text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance;
+}
+.guide-heading .guide-description {max-width:67ch;margin:9px 0 0;color:var(--muted);font:400 clamp(14px,1.2vw,17px)/1.5 var(--font-body);overflow-wrap:anywhere}
+.guide-heading-meta {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:12px}
+.guide-heading-media {position:relative;min-width:0;margin:var(--space-4) 0 0;overflow:hidden;border-radius:var(--radius-panel);background:var(--surface);height:clamp(138px,38vw,245px)}
+.guide-heading-media>img,.guide-heading-media>[role=img],.guide-heading-media>.character-photo-placeholder {width:100%;height:100%;object-fit:cover}
+.guide-heading-media>img.character-photo {object-position:center 25%}
+.guide-heading-media :is(img.vehicle-photo,img.wd-weapon-img) {object-fit:contain}
+.guide-heading-media figcaption {position:absolute;right:5px;bottom:5px;max-width:calc(100% - 10px);padding:3px 6px;background:#0b0d1add;color:#eee9f0;font:500 10px/1.35 var(--font-body);border-radius:3px}
+.guide-heading-media figcaption:empty {display:none}
+.guide-heading-media figcaption a {color:inherit;text-decoration:underline;text-underline-offset:2px}
+.guide-heading-media .vehicle-photo-credit {color:inherit;font-size:inherit}
+.guide-photo-note {display:block;margin-top:12px;color:var(--muted);font-size:12px}
+@media(min-width:760px) {
+  .guide-heading-inner {padding-block:clamp(20px,2.1vw,30px)}
+  .guide-heading.with-media .guide-heading-inner {grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:clamp(24px,4vw,70px)}
+  .guide-heading-media {width:100%;height:auto;min-height:0;max-height:340px;aspect-ratio:2.1;align-self:center;margin:0}
+}
+
+/* Catalogue controls, records and panels share a surface, type scale and focus treatment. */
+.page-bg .btn {min-height:var(--control-touch);border-radius:var(--radius-control);font:600 14px/1.3 var(--font-body);box-shadow:none}
+.page-bg .btn-ghost {background:var(--surface-raised);color:var(--ink);border:1px solid var(--edge)}
+.page-bg .btn-ghost:hover {background:var(--plum)}
+.page-bg :where(.field) {font-size:12px;color:var(--muted);letter-spacing:normal}
+.hub-select-trigger,.field input,.field textarea,.vehicle-search>span {border-radius:var(--radius-control);border-color:var(--edge);background:var(--surface);color:var(--ink)}
+.hub-select-trigger:hover {background:var(--surface-raised);border-color:var(--muted)}
+.hub-page-frame .view-switch {border-radius:var(--radius-control);background:var(--surface);border:1px solid var(--edge)}
+.hub-page-frame .view-switch button {min-height:42px;width:42px;border-radius:3px}
+.hub-page-frame :is(.catalogue-desktop-filters,.vehicle-desktop-filters) {border:1px solid var(--edge);border-radius:var(--radius-panel);background:var(--surface);padding:var(--space-5)}
+.hub-page-frame :is(.catalogue-desktop-filters,.vehicle-desktop-filters) h2 {font:700 23px/1 var(--font-display);color:var(--ink)}
+.hub-page-frame :is(.result-heading,.vehicle-result-bar) {min-height:36px;border-bottom:1px solid var(--edge);padding-bottom:var(--space-2)}
+.hub-page-frame .vehicle-result-bar>p,.hub-page-frame .result-heading>[role=status] {color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.sss-catalogue .sss-card,.hub-page-frame .directory-card {background:var(--surface);border:1px solid var(--edge);border-radius:var(--radius-panel);box-shadow:none}
+.sss-catalogue .sss-card .entry-title {font:600 clamp(15px,1.3vw,19px)/1.2 var(--font-body);letter-spacing:-.015em;color:var(--ink)}
+.sss-catalogue .sss-card .entry-topline {margin:0 0 4px;gap:4px}
+.sss-catalogue .sss-card .entry-topline>span {font:500 11px/1.3 var(--font-body);letter-spacing:normal;text-transform:none;color:var(--muted)}
+.sss-catalogue .sss-card .entry-topline .btn-circle {width:34px;height:34px;flex:none;background:transparent}
+.sss-catalogue .sss-card .entry-topline .btn-circle:hover {background:var(--surface-raised)}
+.sss-catalogue .sss-card .directory-card-image {aspect-ratio:16/10;background:var(--navy)}
+.sss-catalogue .sss-card.character-directory-card .directory-card-image {aspect-ratio:4/4.5}
+.sss-catalogue .sss-card .directory-card-image .round-arrow {width:22px;height:22px;color:var(--ink);background:#0b0d1abf;border:0;border-radius:3px;bottom:6px;right:6px}
+.sss-catalogue .sss-card .directory-card-image .round-arrow svg {width:13px;height:13px}
+.directory-card-image .wd-photo-placeholder,.guide-heading-media .wd-photo-placeholder {display:grid;place-content:center;height:100%;min-height:0;gap:8px;text-align:center;background:var(--surface);color:var(--muted)}
+.directory-card-image .wd-weapon-img {object-fit:contain}
+.page-bg .content-label {display:inline-flex;align-items:center;min-height:18px;gap:4px;border:0;border-radius:0;padding:0;background:none;color:var(--muted);font:500 11px/1.35 var(--font-body);letter-spacing:normal}
+.content-label svg {flex:none}
+.card-attribute dt,.card-attribute dd {font-size:12px;line-height:1.35}
+.card-attribute dd,.card-attribute-track {font-variant-numeric:tabular-nums}
+.sss-catalogue .sss-text-row {border-radius:0;border-width:0 0 1px;background:transparent}
+.sss-catalogue .sss-grid.list-view:has(.sss-text-row) {gap:0;border-top:1px solid var(--edge)}
+.sss-catalogue .sss-text-row .directory-card-copy {padding:var(--space-4) 0}
+.sss-catalogue .sss-text-row .directory-card-copy>p {font-size:14px;max-width:78ch;color:var(--muted)}
+.sss-catalogue .sss-text-row .card-attributes {grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:4px 16px}
+.sss-catalogue .sss-text-row .card-attribute {display:flex;flex-direction:column;align-items:flex-start;border:0;gap:2px}
+.sss-hub .hub-destination,.sss-hub .hub-destination.lead {border-radius:var(--radius-panel);aspect-ratio:1.65}
+.sss-hub .hub-destination h2 {line-height:1.05}
+.sss-hub .hub-destination::after {background:linear-gradient(0deg,#0b0d1af2,transparent 82%)}
+.hub-page-frame :is(.atlas-viewport,.atlas-sidebar,.saved-record,.workspace-editor,.spoiler-gate,.dossier-factcard,.media-card,.home-editorial-tile,.home-trophy-tile) {border-radius:var(--radius-panel)}
+.hub-page-frame :is(.saved-record,.workspace-editor,.spoiler-gate,.dossier-factcard) {background:var(--surface);border:1px solid var(--edge)}
+.hub-page-frame :is(.data-error,.empty-directory) {padding:clamp(18px,3vw,32px);border:1px solid var(--edge);border-left:3px solid var(--pink);border-radius:var(--radius-control);background:var(--surface);color:var(--muted)}
+.hub-page-frame :is(.data-error,.empty-directory) h2 {font:700 var(--type-section)/1.1 var(--font-display);color:var(--ink)}
+.guide-skeleton {background:var(--surface-raised);border-radius:var(--radius-control);max-width:100%}
+.guide-loading {display:grid;align-content:start;gap:12px;min-height:52vh}
+.loading-title {width:42%;height:38px}.loading-line {width:64%;height:16px}.loading-panel {height:140px}
+
+/* Reading pages and specialist dossiers keep their own controls inside the same column. */
+.hub-page-frame :is(.dossier-content,.vd-container,.wd-container),.hub-page-frame :is(.dossier,.vehicle-dossier,.weapon-dossier) .guide-heading-inner {max-width:var(--reading-width);width:100%;margin-inline:auto;padding-inline:var(--page-gutter)}
+.hub-page-frame :is(.vd-container,.wd-container) {padding-top:var(--space-5)}
+.hub-page-frame :is(.vd-actions,.wd-actions,.vd-quickfacts) {margin:14px 0 0}
+.hub-page-frame .vd-mini-meta {padding:0;margin:12px 0 0;background:none;justify-content:flex-start;column-gap:12px}
+.hub-page-frame .wd-pill {min-height:44px;background:var(--surface-raised);border:1px solid var(--edge);border-radius:var(--radius-control);padding:8px 12px;font-size:14px}
+.hub-page-frame .wd-pill[aria-pressed=true] {background:var(--pink);color:var(--navy)}
+.hub-page-frame .vd-overview {display:block}
+.hub-page-frame .vd-map-card {display:flex;flex-flow:row wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--edge);background:var(--surface);border-radius:var(--radius-panel)}
+.hub-page-frame .vd-map-preview {display:flex;flex:1 1 200px;flex-direction:row;width:auto;aspect-ratio:auto;justify-content:flex-start;background:none;padding:0;border:0;text-align:left}
+.vd-map-preview>svg {width:30px;height:30px;flex:none;color:var(--pink)}
+.hub-page-frame .vd-map-preview p {max-width:54ch}
+.hub-page-frame :is(.sss-dossier-nav,.vd-jumps) {gap:6px;margin-block:12px}
+.hub-page-frame :is(.sss-dossier-nav,.vd-jumps) a {display:inline-flex;align-items:center;min-height:40px;padding:5px 10px;border-radius:var(--radius-control);border:1px solid var(--edge);background:var(--surface);color:var(--ink);font-size:13px}
+.hub-page-frame :is(.dossier-section,.vd-section,.wd-section)>h2,.hub-page-frame .vd-section>header>h2 {font:700 var(--type-section)/1.12 var(--font-display);color:var(--ink)}
+.home-editorial .home-progress-panel {grid-template-columns:minmax(0,1fr) minmax(96px,.45fr);gap:16px;background:var(--surface);border-color:var(--edge);border-radius:var(--radius-panel);padding:clamp(14px,2vw,24px)}
+.home-progress-info h2,.home-progress-meter strong {font-size:clamp(28px,3.8vw,52px);margin:4px 0}
+.home-editorial .home-progress-meter>div:first-child {margin-bottom:6px;flex-wrap:wrap;gap:3px 8px}
+.home-progress-info>p:not(.home-mini-label) {color:var(--muted)}
+.home-progress-link {min-height:38px;margin-top:2px}
+.home-section-head h2 {font:700 var(--type-section)/1.1 var(--font-display);color:var(--ink)}
+@media(hover:hover) {
+  .page-bg .directory-card:has(.entry-title:hover),.page-bg .directory-card:has(.directory-card-image:hover) {border-color:var(--muted);box-shadow:none}
+}
+@media(max-width:759px) {
+  .card-attribute dt,.card-attribute dd {font-size:11px}
+  .hub-page-frame .vd-quickfacts {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hub-page-frame .generic-catalogue .catalogue-actions button,.hub-page-frame .vehicle-layout-actions button {min-height:44px}
+}

@@ -26,13 +26,10 @@ export const SectionTitle = ({ title, count, to, testid, className = "" }) => (
 );
 
 export const Breadcrumb = ({ items }) => (
-  <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-3 text-sm font-semibold text-white/90" data-testid="breadcrumb">
-    {items.map((it, i) => (
-      <span key={it.label} className="flex items-center gap-3">
-        {i > 0 && <span className="text-white/40 text-xl font-light -mt-0.5">/</span>}
-        {it.to ? <Link to={it.to} data-testid={`breadcrumb-link-${i}`} className="hover:text-[var(--pink)] transition-colors">{it.label}</Link> : <span className="text-white/60">{it.label}</span>}
-      </span>
-    ))}
+  <nav aria-label="Breadcrumb" className="guide-crumbs" data-testid="breadcrumb">
+    <ol>{items.map((item, index) => <li key={item.to || index}>
+      {item.to ? <Link to={item.to} data-testid={`breadcrumb-link-${index}`}>{item.label}</Link> : <span>{item.label}</span>}
+    </li>)}</ol>
   </nav>
 );
 
@@ -112,7 +109,7 @@ export const Seg = ({ options, value, onChange, testid }) => (
   </div>
 );
 
-export const Skeleton = ({ className = "" }) => <div className={`animate-pulse rounded-2xl bg-white/5 ${className}`} />;
+export const Skeleton = ({ className = "" }) => <div aria-hidden="true" className={`guide-skeleton ${className}`} />;
 
 export const Empty = ({ title, text, cta }) => (
   <div className="card-glass p-10 text-center" data-testid="empty-state">
