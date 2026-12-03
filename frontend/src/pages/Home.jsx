@@ -1,132 +1,141 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, ArrowUpRight, ChevronDown, ExternalLink, MapPin } from "lucide-react";
 import { useApi, CAT_ROUTES, formatDate, entryPath } from "../lib/api";
 import { img } from "../lib/images";
 import { computeProgress, useStore } from "../lib/store";
-import { Reveal, SectionTitle, Skeleton, Bar } from "../components/kit";
+import { Reveal, Skeleton, Bar } from "../components/kit";
 import { EntryCard, ContentNotice } from '../components/Directory';
 import { PAGES } from '../lib/site';
 
+const POSTER = [["wild", "style"], ["duo", "car"], ["boat", "crew"], ["property", "guide"]];
+const HUBS = [["/explore", "Explore", "map"], ["/garage", "Garage", "car"], ["/story", "Story", "crew"], ["/style", "Style", "style"]];
+const REGIONS = ["Vice City", "Leonida Keys", "Grassrivers", "Port Gellhorn", "Ambrosia", "Mount Kalaga"];
+
 function Hero() {
-  const ref = useRef(null);
-  const { motion: preference } = useStore();
-  const reduced = useReducedMotion() || preference === "off";
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "16%"]);
   return (
-    <section ref={ref} className="home-hero" data-testid="home-hero">
-      <motion.img style={reduced ? undefined : { y }} src={img("hero")} alt="Sunset over a coastal city, original companion illustration" className="hero-artwork" />
-      <div className="hero-shade" />
-      <motion.div className="hero-lockup" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduced ? 0 : 1.2 }}>
-        <p className="hero-eyebrow" data-testid="hero-eyebrow">Grand Theft Auto</p>
-        <div className="hero-wordmark" aria-hidden="true">
-          <svg viewBox="0 0 500 300" fill="none"><path d="M15 12 H115 L207 193 L300 12 H397 L207 286 Z M413 12 H485 V286 H413 Z" stroke="currentColor" strokeWidth="4" /></svg>
-          <span>Companion</span>
-        </div>
-        <h1 className="hero-title" data-testid="hero-title">Welcome to Leonida.</h1>
-        <p className="hero-description" data-testid="hero-description">A whole state. Your next story.</p>
-        <div className="hero-actions">
-          <Link to="/map" className="btn btn-peach" data-testid="hero-map-btn">Explore Leonida <ArrowUpRight size={19} /></Link>
-          <a href="#destaques" className="hero-explore" data-testid="hero-explore-btn">Discover the companion <ArrowRight size={16} /></a>
+    <section className="vi-hero" data-testid="home-hero">
+      <div className="vi-hero-glow" />
+      <motion.div className="vi-poster" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}>
+        {POSTER.map((col, i) => <div className="vi-poster-col" key={i}>{col.map((k) => <img key={k} src={img(k)} alt="" />)}</div>)}
+        <div className="vi-poster-mark" aria-hidden="true">
+          <svg viewBox="0 0 500 300">
+            <defs><linearGradient id="vi-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#5b3fd0" /><stop offset=".5" stopColor="#e25cb0" /><stop offset="1" stopColor="#ffb057" /></linearGradient></defs>
+            <path d="M15 12 H115 L207 193 L300 12 H397 L207 286 Z M413 12 H485 V286 H413 Z" fill="url(#vi-mark)" stroke="#1d103f" strokeWidth="12" strokeLinejoin="round" />
+          </svg>
+          <span>Leonida Companion</span>
         </div>
       </motion.div>
-      <p className="hero-disclaimer" data-testid="hero-disclaimer">Unofficial fan project · Original illustrations</p>
-      <span className="hero-side-note" aria-hidden="true">VICE CITY & BEYOND — LEONIDA COMPANION</span>
+      <div className="vi-hero-bar">
+        <div>
+          <p className="vi-hero-status" data-testid="hero-eyebrow">Unofficial companion</p>
+          <h1 data-testid="hero-title">Welcome to Leonida</h1>
+        </div>
+        <Link to="/map" className="btn btn-pink" data-testid="hero-map-btn">Explore Leonida</Link>
+        <p className="vi-hero-note" data-testid="hero-description">Independent fan guide<br />Free · No login</p>
+      </div>
+      <a href="#watch" className="vi-scroll" aria-label="Scroll for more content" data-testid="hero-explore-btn"><ChevronDown size={34} strokeWidth={3} /></a>
     </section>
   );
 }
 
-function HomeNavigation() {
-  return (
-    <nav className="home-navigation" aria-label="On this page" data-testid="home-section-nav">
-      <span>Your field guide to Leonida</span>
-      <div>{[["destaques", "Highlights"], ["explorar", "Explore"], ["atualizacoes", "Dispatch"], ["regioes", "Regions"]].map(([id, label]) => <a key={id} href={`#${id}`} data-testid={`home-anchor-${id}`}>{label}<ArrowUpRight size={14} /></a>)}</div>
-    </nav>
-  );
-}
+const Cinema = () => (
+  <Link to="/map" id="watch" className="vi-cinema" data-testid="featured-map-card">
+    <img src={img("hero")} alt="Sunset over a coastal city, original companion illustration" />
+    <div className="vi-cinema-copy"><p className="vi-label">Explore</p><h2>The Leonida Map</h2></div>
+    <span className="vi-play" aria-hidden="true"><MapPin size={50} fill="currentColor" stroke="#fffafc" /></span>
+  </Link>
+);
 
-function Featured({ progress }) {
-  return (
-    <div className="featured-layout">
-      <Reveal>
-        <Link to="/map" className="featured-map group relative block overflow-hidden" data-testid="featured-map-card">
-          <img src={img("map")} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-[1200ms] group-hover:scale-105" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#213d57] via-[#213d57]/35 to-transparent" />
-          <div className="featured-map-copy absolute bottom-0 left-0">
-            <p className="font-display uppercase tracking-wider text-sm text-[#b8e2e8]">Illustrated atlas</p>
-            <p className="map-headline font-display uppercase font-bold text-5xl md:text-6xl leading-[0.95] text-[var(--cream)] mt-2">Leonida.<br />A world waiting for you.</p>
-            <p className="map-description mt-4 text-white/90">From Vice City to the Keys. Discover six different sides of the state.</p>
-            <span className="btn btn-lime mt-6 text-sm">Explore the map <ArrowRight size={17} /></span>
-          </div>
+const HubRow = () => (
+  <div className="vi-wrap"><div className="vi-row">
+    {HUBS.map(([path, label, image], i) => (
+      <Reveal key={path} delay={i * 0.06}>
+        <Link to={path} className="vi-tall" data-testid={`home-hub-${path.slice(1)}`}>
+          <img src={img(image)} alt="" loading="lazy" />
+          <div><p className="vi-label">Browse</p><h3 className="vi-display">{label}</h3></div>
         </Link>
       </Reveal>
-      <div className="grid gap-5">
-        <Reveal delay={0.1}>
-          <Link to="/progress" className="featured-progress block p-7 md:p-9 h-full hover:bg-[#302d4b] transition-colors" data-testid="featured-progress-card">
-            <p className="eyebrow text-[10px] text-white/65">Your story. All the way.</p>
-            <p className="mt-4 font-display text-7xl font-black text-[var(--pink)] leading-none" data-testid="home-progress-value">{progress}%</p>
-            <p className="mt-3 text-white/75 text-sm leading-relaxed">Every discovery counts. Your personal lists and achievements, saved on this device.</p>
-            <div className="mt-6"><Bar pct={progress} /></div>
-            <span className="mt-6 flex items-center gap-2 text-sm font-semibold text-[var(--cream)]">Pick up the adventure <ArrowUpRight size={16} /></span>
-          </Link>
-        </Reveal>
-        <Reveal delay={0.18}>
-          <Link to="/guides" className="featured-guide group relative block overflow-hidden min-h-[230px] h-full" data-testid="featured-guides-card">
-            <img src={img("guide")} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#1c1b33]/95 to-transparent" />
-            <div className="relative p-7 md:p-9">
-              <p className="font-display uppercase font-extrabold text-4xl leading-none">Guides &<br />discoveries</p>
-              <p className="mt-3 text-sm text-white/80 max-w-[14rem]">Plan your next adventure in Leonida.</p>
-              <ArrowUpRight className="mt-5 text-[var(--cream)]" size={22} />
-            </div>
-          </Link>
-        </Reveal>
-      </div>
-    </div>
-  );
-}
+    ))}
+  </div></div>
+);
 
-function Categories({ cats }) {
-  return (
-    <div className="category-grid">
-      {cats.map((c, i) => (
-        <Reveal key={c.slug} delay={(i % 3) * 0.04}>
-          <Link to={CAT_ROUTES[c.slug]} className="category-card group block overflow-hidden h-full" data-testid={`category-card-${c.slug}`}>
-            <div className="category-image overflow-hidden relative">
-              <img src={img(c.image)} alt="" loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-              <span className="absolute right-4 bottom-4 w-10 h-10 rounded-full bg-white text-[#1c1d36] flex items-center justify-center"><ArrowUpRight size={20} /></span>
-            </div>
-            <div className="category-caption">
-              <p className="text-xs text-white/60" data-testid={`category-count-${c.slug}`}>{c.kicker} · {c.count} records</p>
-              <p className="mt-2 font-semibold leading-tight">{c.title}</p>
-            </div>
-          </Link>
-        </Reveal>
-      ))}
-    </div>
-  );
-}
+const Panels = ({ progress }) => (
+  <div className="vi-wrap">
+    <Reveal>
+      <Link to="/progress" className="vi-panel is-sunset" data-testid="featured-progress-card">
+        <div className="vi-panel-art"><small>Your Leonida</small><img src={img("map")} alt="" loading="lazy" /></div>
+        <div>
+          <h2 className="vi-display">100%<br />Completion</h2>
+          <p>Missions, collectibles, trophies and challenges. Every discovery counts, saved privately on this device.</p>
+          <div className="vi-panel-progress"><strong data-testid="home-progress-value">{progress}%</strong><span>complete</span></div>
+          <div className="vi-panel-bar"><Bar pct={progress} tone="#fff9cb" /></div>
+          <span className="btn btn-peach">Track Progress <ArrowRight size={20} /></span>
+        </div>
+      </Link>
+    </Reveal>
+    <Reveal>
+      <Link to="/guides" className="vi-panel is-night" data-testid="featured-guides-card">
+        <div className="vi-panel-art"><img src={img("guide")} alt="" loading="lazy" /></div>
+        <div>
+          <p className="vi-label">Field guide</p>
+          <h2 className="vi-display" style={{ marginTop: 12 }}>Guides &<br />Discoveries</h2>
+          <p>Source-labelled walkthroughs, answers and tips to plan your next move across the state.</p>
+          <span className="btn btn-peach">Learn More <ArrowRight size={20} /></span>
+        </div>
+      </Link>
+    </Reveal>
+    <Reveal>
+      <section className="vi-synopsis" data-testid="home-synopsis">
+        <img src={img("duo")} alt="" loading="lazy" />
+        <div>
+          <h2 className="vi-display">Vice City, USA.</h2>
+          <p>Jason and Lucia have always known the deck is stacked against them. But when an easy score goes wrong, they find themselves on the darkest side of the sunniest place in America, in the middle of a criminal conspiracy stretching across the state of Leonida — forced to rely on each other more than ever if they want to make it out alive.</p>
+          <a href="https://www.rockstargames.com/VI" target="_blank" rel="noopener noreferrer" data-testid="synopsis-source-link">Official synopsis · rockstargames.com <ExternalLink size={14} /></a>
+        </div>
+      </section>
+    </Reveal>
+  </div>
+);
 
-function News({ list }) {
-  return (
-    <div className="grid md:grid-cols-2 gap-5">
-      {list.slice(0, 4).map((n, i) => (
-        <Reveal key={n.slug} delay={i * 0.06}>
-          <Link to={entryPath(n)} className={`group card-glass overflow-hidden flex ${i === 0 ? "md:row-span-2 flex-col" : "flex-row"} h-full`} data-testid={`news-card-${n.slug}`}>
-            <div className={`overflow-hidden ${i === 0 ? "aspect-[16/9]" : "w-32 sm:w-44 shrink-0"}`}><img src={img(n.image)} alt="" loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" /></div>
-            <div className="p-5">
-              <p className="text-xs text-white/55">{formatDate(n.date)}</p>
-              <p className={`mt-1 font-semibold leading-snug group-hover:text-[var(--pink)] transition-colors ${i === 0 ? "text-2xl" : "text-base"}`}>{n.title}</p>
-              {i === 0 && <p className="mt-2 text-[var(--cream)] font-semibold">{n.subtitle}</p>}
-            </div>
-          </Link>
-        </Reveal>
-      ))}
-    </div>
-  );
-}
+const Categories = ({ cats }) => (
+  <div className="vi-features">
+    {cats.map((c, i) => (
+      <Reveal key={c.slug} delay={(i % 3) * 0.05} className="h-full">
+        <Link to={CAT_ROUTES[c.slug]} className="vi-feature h-full" data-testid={`category-card-${c.slug}`}>
+          <div className="vi-feature-copy">
+            <span data-testid={`category-count-${c.slug}`}>{c.kicker} · {c.count} records</span>
+            <h3 className="vi-display">{c.title}</h3>
+            <em>Explore More</em>
+          </div>
+          <div className="vi-feature-art"><img src={img(c.image)} alt="" loading="lazy" /></div>
+        </Link>
+      </Reveal>
+    ))}
+  </div>
+);
+
+const News = ({ list }) => (
+  <div className="vi-news">
+    {list.slice(0, 3).map((n, i) => (
+      <Reveal key={n.slug} delay={i * 0.06}>
+        <Link to={entryPath(n)} className="vi-news-card block" data-testid={`news-card-${n.slug}`}>
+          <div><img src={img(n.image)} alt="" loading="lazy" /></div>
+          <h3>{n.title}</h3>
+          <p>{formatDate(n.date)}</p>
+        </Link>
+      </Reveal>
+    ))}
+  </div>
+);
+
+const Head = ({ title, to, cta, testid }) => (
+  <div className="vi-head">
+    <h2 data-testid={`${testid}-title`}>{title}</h2>
+    {to && <Link to={to} className="btn" data-testid={`${testid}-link`}>{cta}</Link>}
+  </div>
+);
 
 export default function Home() {
   useEffect(() => { document.title = 'Leonida Companion · Unofficial GTA VI Guide'; }, []);
@@ -137,43 +146,40 @@ export default function Home() {
   const st = useStore();
   const progress = all.data ? computeProgress(all.data, st).overall : 0;
   return (
-    <div data-testid="home-page">
+    <div className="home-page" data-testid="home-page">
       <Hero />
-      <HomeNavigation />
-      <div className="home-universe">{PAGES.filter(p=>['/explore','/garage','/story','/style','/progress','/guides','/news'].includes(p.path)).map((p,i)=><Link to={p.path} key={p.path} data-testid={`home-hub-${p.path.slice(1)}`}><span>0{i+1}</span><strong>{p.path.slice(1)}</strong><ArrowUpRight size={16}/></Link>)}</div>
-      <div className="home-content">
-        <section id="destaques" data-testid="home-highlights">
-          <SectionTitle title="Highlights from Leonida" testid="section-highlights" className="mb-8" />
-          <Featured progress={progress} />
-        </section>
-        <section id="explorar" data-testid="home-explore">
-          <SectionTitle title="Explore the companion" count={cats.data?.length} testid="section-categories" className="mb-8" />
+      <Cinema />
+      <HubRow />
+      <Panels progress={progress} />
+      <div className="vi-wrap">
+        <section data-testid="home-explore">
+          <Head title="Only in Leonida" to="/sitemap" cta="View All" testid="section-categories" />
           {cats.data ? <Categories cats={cats.data} /> : <Skeleton className="h-64" />}
         </section>
-        <section id="atualizacoes" className="grid lg:grid-cols-[1fr_1.1fr] gap-12" data-testid="home-updates">
-          <div>
-            <SectionTitle title="The dispatch" count={news.data?.length} to="/news" testid="section-news" className="mb-8" />
-            {news.data ? <News list={news.data} /> : <Skeleton className="h-80" />}
-          </div>
-          <div>
-            <SectionTitle title="Trophies" count={troph.data?.length} to="/trophies" testid="section-trophies" className="mb-8" />
-            <div className="space-y-2.5">{troph.data ? troph.data.slice(0, 6).map((t, i) => <EntryCard key={t.slug} e={t} list checkable />) : <Skeleton className="h-80" />}</div>
-            <div className="mt-6 flex justify-center"><Link to="/trophies" className="btn btn-ghost" data-testid="see-all-trophies">View all trophies <ArrowRight size={16} /></Link></div>
-          </div>
+        <section data-testid="home-updates">
+          <Head title="Featured News" to="/news" cta="View all dispatches" testid="section-news" />
+          {news.data ? <News list={news.data} /> : <Skeleton className="h-64" />}
         </section>
-        <section id="regioes" className="relative overflow-hidden rounded-[16px]" data-testid="home-regions-cta">
+        <section data-testid="home-trophies">
+          <Head title="Trophies" to="/trophies" cta="View all trophies" testid="section-trophies" />
+          <div className="vi-trophies">{troph.data ? troph.data.slice(0, 6).map((t) => <EntryCard key={t.slug} e={t} list checkable />) : <Skeleton className="h-64" />}</div>
+        </section>
+        <section className="vi-regions" data-testid="home-regions-cta">
           <img src={img("boat")} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#2b1b3a]/95 via-[#2b1b3a]/60 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#251e4e]/95 via-[#251e4e]/60 to-transparent" />
           <div className="relative p-8 md:p-16 max-w-xl">
-            <p className="eyebrow text-xs text-[var(--cream)]">Only in Leonida</p>
-            <p className="mt-3 text-4xl md:text-5xl font-bold text-[var(--pink)] leading-tight">Vice City, the Keys and everywhere in between.</p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {["Vice City", "Leonida Keys", "Grassrivers", "Port Gellhorn", "Ambrosia", "Mount Kalaga"].map((r) => <Link key={r} to="/map" className="btn btn-ghost !py-2 !px-4 text-sm" data-testid={`home-region-${r.toLowerCase().replace(/ /g, "-")}`}><MapPin size={14} />{r}</Link>)}
+            <p className="vi-label">People & Places</p>
+            <p className="vi-display mt-3 text-5xl md:text-6xl">Vice City, the Keys and everywhere in between.</p>
+            <div className="mt-7 flex flex-wrap gap-2">
+              {REGIONS.map((r) => <Link key={r} to="/map" className="btn btn-ghost !py-2 !px-4 text-sm" data-testid={`home-region-${r.toLowerCase().replace(/ /g, "-")}`}><MapPin size={14} />{r}</Link>)}
             </div>
           </div>
         </section>
+        <div className="vi-end">
+          <ContentNotice />
+          <Link to="/sitemap" className="all-pages-cta" data-testid="home-all-pages"><span>EVERY ROAD. EVERY DISCOVERY.</span><strong>The complete companion directory <ArrowUpRight size={28} /></strong><small>{PAGES.length} pages, plus individual dossiers</small></Link>
+        </div>
       </div>
-      <div className="home-content home-directory-ending"><ContentNotice/><Link to="/sitemap" className="all-pages-cta" data-testid="home-all-pages"><span>EVERY ROAD. EVERY DISCOVERY.</span><strong>The complete companion directory <ArrowUpRight size={28}/></strong><small>{PAGES.length} pages, plus individual dossiers</small></Link></div>
     </div>
   );
 }

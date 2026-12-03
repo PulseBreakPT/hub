@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import "@/App.css";
+import "@/vi.css";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { StoreProvider, useStore } from "./lib/store";
-import { Header, PromoBanner, Footer, MobileTabBar } from "./components/Chrome";
+import { Header, Footer, MobileTabBar } from "./components/Chrome";
 import { SearchOverlay } from "./components/SearchOverlay";
 import Home from "./pages/Home";
 import RoutePage from './pages/RoutePage';
@@ -36,7 +37,6 @@ function Shell() {
     <MotionConfig reducedMotion={mo === "off" ? "always" : "user"}>
       <div className="page-bg grain">
         <a href="#conteudo" data-testid="skip-to-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[80] btn btn-peach">Skip to content</a>
-        <PromoBanner />
         <Header onSearch={() => setSearch(true)} />
         {storageError && <div role="alert" className="storage-warning" data-testid="storage-warning">Your browser could not save the latest changes. Export your data from Progress before leaving.</div>}
         <Toaster theme="dark" position="bottom-right" />

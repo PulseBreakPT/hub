@@ -44,9 +44,16 @@ export function Header({ onSearch }) {
   const { favorites } = useStore();
   const loc = useLocation();
   useEffect(() => setOpen(false), [loc.pathname]);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   return (
     <>
-      <header className="site-header" data-testid="site-header">
+      <header className={`site-header ${scrolled ? "is-scrolled" : ""}`} data-testid="site-header">
         <div className="header-inner">
           <Link to="/" data-testid="logo-link"><Logo /></Link>
           <nav className="desktop-nav" aria-label="Main navigation">

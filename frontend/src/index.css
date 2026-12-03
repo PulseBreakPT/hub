@@ -1,16 +1,16 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Yellowtail&family=JetBrains+Mono:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Yellowtail&family=JetBrains+Mono:wght@500;600&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
   --navy: #0b0d1a;
-  --indigo: #1c1d36;
+  --indigo: #0f1020;
   --plum: #392943;
   --violet: #4a2a55;
-  --pink: #f4a3c4;
+  --pink: #ffbfd0;
   --coral: #ff6b8b;
-  --cream: #f5e7a0;
+  --cream: #fff9cb;
   --peach: #ffd8b8;
   --lime: #e5ff98;
   --lav: #ccc2f5;
@@ -23,7 +23,7 @@ body {
   margin: 0;
   background: var(--indigo);
   color: #fff;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -36,7 +36,7 @@ body {
 .font-mono { font-family: 'JetBrains Mono', monospace; }
 
 .page-bg {
-  background: #1c1d36;
+  background: #0f1020;
   min-height: 100vh;
 }
 

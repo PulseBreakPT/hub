@@ -47,7 +47,7 @@ export function PageHero({ image, crumbs, title, subtitle, children, testid = "p
     <section ref={ref} className="relative overflow-hidden" data-testid={testid}>
       <div className="page-hero-art relative overflow-hidden">
         <motion.img style={reduced ? undefined : { y }} src={img(image)} alt="" className="absolute inset-0 w-full h-[118%] object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#1c1d36]/10 via-[#1c1d36]/30 to-[#1c1d36]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0f1020]/10 via-[#0f1020]/30 to-[#0f1020]" />
       </div>
       <div className="page-hero-content">
         {crumbs && <Breadcrumb items={crumbs} />}
