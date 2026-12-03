@@ -63,7 +63,7 @@
   "scripts": {
     "start": "craco start",
     "build": "craco build",
-    "postbuild": "node scripts/prepare-guide.cjs",
+    "postbuild": "node scripts/verify-vehicle-filters.mjs && node scripts/prepare-guide.cjs",
     "test": "craco test"
   },
   "browserslist": {

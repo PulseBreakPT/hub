@@ -8,8 +8,10 @@
 .cheat-platform { display: flex; flex-wrap: wrap; gap: .45rem; padding: 0; border: 0; margin: 0; }
 .cheat-platform legend { font-weight: 650; font-size: .82rem; padding-bottom: .45rem; }
 .cheat-platform label { display: inline-flex; gap: .45rem; align-items: center; min-height: 44px; cursor: pointer; border: 1px solid #fff4; border-radius: .55rem; padding: .45rem .7rem; }
-.cheat-platform label:has(input:checked) { color: #20192f; background: var(--cream); }
-.cheat-platform input { accent-color: #772749; }
+.cheat-platform label:has([data-state="checked"]) { color: #20192f; background: var(--cream); }
+.cheat-platform-options { display:flex; flex-wrap:wrap; gap:.45rem; }
+.cheat-platform-options [role="radio"] { border-color:currentColor; color:inherit; }
+.cheat-platform-options [role="radio"] svg { fill:currentColor; }
 .cheat-guide .content-notice { margin: 0; }
 .cheat-toolbar { margin: .35rem 0 0; }
 .cheat-group { min-width: 0; }
