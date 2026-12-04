@@ -45,6 +45,7 @@ export default function WeaponDossier({e,entries}){
    {!e.weapon_photo?.path && <small className="guide-photo-note">No exact weapon image documented.</small>}
   </GuideHeading>
   <div className="wd-container">
+   <nav className="hub-dossier-jumps" aria-label="Weapon sections"><a href="#weapon-stats">Stats</a><a href="#dossier-facts">Details</a><a href="#weapon-acquisition">How to get</a><a href="#weapon-tier">Personal tier</a><a href="#dossier-sources">Sources</a></nav>
    <TierPanel e={e} entries={entries}/>
    <details className="wd-garage-switch"><summary><span className="wd-garage-title"><Crosshair size={21}/><strong>Weapons</strong><span data-testid="weapon-count">{weapons.length}</span></span><span className="wd-garage-more">{garage.length} more in Garage <ChevronDown size={20}/></span></summary><nav aria-label="Garage sections"><Link to="/garage">Garage home <ChevronRight size={16}/></Link>{garage.map(path=>{const p=PAGE_BY_PATH[path];return <Link key={path} to={path}><span>{pageLabel(p)}{p.categories&&<small> {selectEntries(visible,p).length}</small>}</span><ChevronRight size={16}/></Link>;})}</nav></details>
    <Section id="weapon-stats" title="Stats">
@@ -53,9 +54,9 @@ export default function WeaponDossier({e,entries}){
    </Section>
    <Section id="dossier-facts" title="Details"><dl className="wd-facts">{(e.facts||[]).map(([k,v],i)=><div key={k+i}><dt>{k}</dt><dd data-testid={'detail-fact-'+i}>{v}</dd></div>)}</dl></Section>
    <Section id="weapon-acquisition" title="How to get it">
-    {(e.weapon_locations||[]).map((p,i)=><div className="wd-place" key={i}><MapPin size={19}/><span>{p.description}{p.guide&&p.guide.startsWith("/")&&!p.guide.startsWith("//")&&<Link to={p.guide}>View location dossier <ArrowUpRight size={13}/></Link>}{safeExternal(p.map)&&<a href={safeExternal(p.map)} target="_blank" rel="noreferrer">Map <ArrowUpRight size={13}/></a>}</span></div>)}
+    {(e.weapon_locations||[]).filter(p=>!p.spoiler||st.spoilers).map((p,i)=><div className="wd-place" key={i}><MapPin size={19}/><span>{p.description}{p.guide&&p.guide.startsWith("/")&&!p.guide.startsWith("//")&&<Link to={p.guide}>View location dossier <ArrowUpRight size={13}/></Link>}{safeExternal(p.map)&&<a href={safeExternal(p.map)} target="_blank" rel="noreferrer">Map <ArrowUpRight size={13}/></a>}</span></div>)}
     {loot.map(p=><div className="wd-place" key={p.path+p.name}><MapPin size={19}/><span>{p.name} · {p.gang}<Link to={p.path}>Gang dossier <ArrowUpRight size={13}/></Link>{p.map&&<a href={p.map} target="_blank" rel="noreferrer">Map <ArrowUpRight size={13}/></a>}</span></div>)}
-    {!e.weapon_locations?.length&&!loot.length&&<p className="wd-muted">No confirmed acquisition location documented in this record.</p>}
+    {!(e.weapon_locations||[]).some(p=>!p.spoiler||st.spoilers)&&!loot.length&&<p className="wd-muted">No confirmed acquisition location documented in this record.</p>}
    </Section>
    {ranks.length>0&&<Section id="weapon-ranks" title="Where it ranks"><dl className="wd-facts">{ranks.map(r=><div key={r.key}><dt>{r.key}</dt><dd>#{r.rank} / {r.total}</dd></div>)}</dl><p className="wd-muted">Rank within documented Hub records in this class, not the full game catalogue.</p></Section>}
    <Section id="weapon-tier" title="Your tier"><div className="wd-tiers">{['S','A','B','C','D'].map(t=><button key={t} aria-pressed={st.tiers[e.slug]===t} onClick={()=>st.update('tiers',old=>({...old,[e.slug]:old[e.slug]===t?'':t}))}>{t}</button>)}</div><p className="wd-muted">Personal ranking · saved on this device.</p></Section>

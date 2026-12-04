@@ -1,3 +1,5 @@
+import { rankedPool, rankGear, compareRanks } from '../lib/tierRanking.mjs';
+import { WeaponPhoto } from '../components/WeaponMedia';
 import { matchesRankingClass, isPublicRecord } from '../lib/pageArchitecture.mjs';
 import { useRouteViewState } from '../hooks/useFrontendPolicy';
 import { TierBadge, AutomaticTierList } from '../components/TierRanking';
@@ -15,7 +17,6 @@ import { Check, Plus, Pencil, Trash2, ArrowUpRight, Download, Copy } from 'lucid
 import { toast } from 'sonner';
 import { useStore } from '../lib/store';
 import { entryPath } from '../lib/api';
-import { img } from '../lib/images';
 import { VehiclePhoto } from '../components/VehicleMedia';
 import { SafeTitle, ContentNotice, EntryCard } from '../components/Directory';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../components/ui/dialog';
@@ -55,7 +56,7 @@ export function RecordsWorkspace({ type, entries }) {
 
 export function CompareTool({ entries }) {
  const [params,setParams]=useSearchParams(); const kind=params.get('kind')==='weapons'?'weapons':'vehicles';
- const pool=entries.filter(e=>e.kind===kind); const max=kind==='weapons'?2:4;
+ const st=useStore();const pool=entries.filter(e=>e.kind===kind&&isPublicRecord(e,st.spoilers)); const max=kind==='weapons'?2:4;
  const ids=[...new Set((params.get('ids')||'').split(',').filter(id=>pool.some(e=>e.slug===id)))].slice(0,max);
  const selected=ids.map(id=>pool.find(e=>e.slug===id));
  const update=(newIds,newKind=kind)=>setParams({kind:newKind,...(newIds.length?{ids:newIds.join(',')}: {})});
@@ -63,7 +64,7 @@ export function CompareTool({ entries }) {
  const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);toast.success('Comparison link copied');}catch{toast.error('Copy the URL from your address bar.');}};
  return <section data-testid="compare-tool"><div className="tool-toolbar"><div className="seg">{['vehicles','weapons'].map(k=><button key={k} data-testid={`compare-kind-${k}`} data-active={kind===k} onClick={()=>{update([],k);setPick('');}}>{k}</button>)}</div><button className="btn btn-ghost" onClick={copy} data-testid="compare-share"><Copy size={15}/>Share comparison</button></div>
   <div className="compare-picker"><SiteSelectField searchable label={`Add a ${kind==='vehicles'?'vehicle':'weapon'} (${selected.length}/${max})`} testId="compare-select" value={pick} onValueChange={setPick} disabled={ids.length===max} options={[{value:'',label:'Choose a record'},...pool.filter(e=>!ids.includes(e.slug)).map(e=>({value:e.slug,label:e.title}))]}/><button className="btn btn-peach" disabled={!pick||ids.length===max} data-testid="compare-add" onClick={()=>{update([...ids,pick]);setPick('');}}><Plus size={16}/>Add to comparison</button></div>
-  {!selected.length?<div className="empty-directory" data-testid="compare-empty"><h2>Find your perfect match.</h2><p>Choose your first record above. Compare source-reported specifications without filling gaps with guesses.</p></div>:<div className="comparison-scroll"><Table className="comparison-table" data-testid="comparison-table"><TableHeader><TableRow><TableHead>THE DETAILS</TableHead>{selected.map(e=><TableHead key={e.slug}>{e.kind==='vehicles'?<VehiclePhoto e={e} compact/>:<img src={img(e.image)} alt=""/>}<Link to={entryPath(e)} data-testid={`compare-detail-${e.slug}`}>{e.title}</Link><TierBadge e={e}/><button data-testid={`compare-remove-${e.slug}`} onClick={()=>update(ids.filter(id=>id!==e.slug))}>Remove</button></TableHead>)}</TableRow></TableHeader><TableBody>{['Category','Manufacturer',...statKeys,'Evidence'].map(field=><TableRow key={field}><TableHead>{field}</TableHead>{selected.map(e=><TableCell key={e.slug} data-testid={`compare-value-${e.slug}-${field.toLowerCase().replace(/[^a-z0-9]+/g,'-')}`}>{field==='Category'?e.sub_group:field==='Manufacturer'?e.manufacturer||'Not documented':field==='Evidence'?e.verified==='official'?'Official source':'Community database':e.stats?.[field]??'Not documented'}</TableCell>)}</TableRow>)}</TableBody></Table></div>}<ContentNotice text="Ratings are attributed to the linked community databases. They are not measured speeds, damage values or independent testing by this companion."/>
+  {!selected.length?<div className="empty-directory" data-testid="compare-empty"><h2>Find your perfect match.</h2><p>Choose your first record above. Compare source-reported specifications without filling gaps with guesses.</p></div>:<div className="comparison-scroll"><Table className="comparison-table" data-testid="comparison-table"><TableHeader><TableRow><TableHead>THE DETAILS</TableHead>{selected.map(e=><TableHead key={e.slug}>{e.kind==='vehicles'?<VehiclePhoto e={e} compact/>:<WeaponPhoto e={e} compact/>}<Link to={entryPath(e)} data-testid={`compare-detail-${e.slug}`}>{e.title}</Link><TierBadge e={e}/><button data-testid={`compare-remove-${e.slug}`} onClick={()=>update(ids.filter(id=>id!==e.slug))}>Remove</button></TableHead>)}</TableRow></TableHeader><TableBody>{['Category','Manufacturer',...statKeys,'Evidence'].map(field=><TableRow key={field}><TableHead>{field}</TableHead>{selected.map(e=><TableCell key={e.slug} data-testid={`compare-value-${e.slug}-${field.toLowerCase().replace(/[^a-z0-9]+/g,'-')}`}>{field==='Category'?e.sub_group:field==='Manufacturer'?e.manufacturer||'Not documented':field==='Evidence'?e.verified==='official'?'Official source':'Community database':e.stats?.[field]??'Not documented'}</TableCell>)}</TableRow>)}</TableBody></Table></div>}<ContentNotice text="Ratings are attributed to the linked community databases. They are not measured speeds, damage values or independent testing by this companion."/>
  </section>;
 }
 
@@ -85,8 +86,12 @@ export function MoneyTool() {
  return <section className="money-planner" data-testid="money-tool"><div><h2>Set your target.</h2><p className="muted">Use your own in-game amounts. No real money moves.</p>{[['balance','Current balance'],['goal','Savings goal'],['earnings','Estimated earnings per session']].map(([key,label])=><label className="field" key={key}>{label}<Input data-testid={`money-${key}`} type="number" min="0" max="1000000000000" value={st.money[key]} onChange={e=>st.update('money',{...st.money,[key]:Math.max(0,Math.min(1000000000000,Number(e.target.value)||0))})}/></label>)}</div><div className="money-result"><span>YOUR PLAN</span><strong data-testid="money-remaining">${remaining.toLocaleString('en-US')}</strong><p>still to your goal</p><Separator/><h3 data-testid="money-sessions">{remaining===0?'Goal reached':sessions===null?'Enter positive earnings':`${sessions.toLocaleString('en-US')} session${sessions===1?'':'s'}`}</h3><p>An estimate based only on your inputs. Earnings are not guaranteed.</p></div></section>;
 }
 export function CarFinder({ entries }) {
- const [purpose,setPurpose]=useState('Road driving');const classes={'Road driving':['Sports','Super','Muscle','Sports Cars','Sport Cars','Supercars','Muscle Cars'],'Off-road':['Off-road','Off-Road Vehicles'],'Two wheels':['Motorcycle','Bikes'],'On the water':['Boat','Watercraft']};
- return <section><SiteSelectField className="max-w-sm" label="What is your plan?" testId="car-purpose" value={purpose} onValueChange={setPurpose} options={Object.keys(classes)}/><p className="muted my-6">Class-based matches, not tested recommendations or performance rankings.</p><div className="entry-collection">{entries.filter(e=>e.kind==='vehicles'&&classes[purpose].includes(e.sub_group)).map(e=><EntryCard key={e.slug} e={e}/>)}</div></section>;
+ const st=useStore();const [purpose,setPurpose]=useState('Road driving'),[limit,setLimit]=useState(24);
+ const profiles={'Road driving':{rank:'Overall',classFilter:null},'Racing':{rank:'Racing'},'Escape':{rank:'Escape'},'Off-road':{rank:'Off-road'},'Two wheels':{rank:'Overall',classFilter:'motorcycle'},'On the water':{rank:'Overall',classFilter:'boat'},'Transport':{rank:'Transport'},'Protection (strength proxy)':{rank:'Protection'}};
+ const profile=profiles[purpose];
+ const pool=rankedPool(entries.filter(e=>isPublicRecord(e,st.spoilers)&&matchesRankingClass(e,profile.classFilter)), 'vehicles', profile.rank).filter(e=>rankGear(e,profile.rank).applicable);
+ const rows=pool.filter(e=>rankGear(e,profile.rank).score!==null).sort((a,b)=>compareRanks(a,b,profile.rank));
+ return <section><SiteSelectField className="max-w-sm" label="What is your plan?" testId="car-purpose" value={purpose} onValueChange={v=>{setPurpose(v);setLimit(24);}} options={Object.keys(profiles)}/><p className="muted my-6">Ranked using source-reported ratings and the shared Tier engine. {rows.length} scored candidates; {pool.length-rows.length} lack sufficient evidence. Strength is not verified armor.</p><div className="entry-collection">{rows.slice(0,limit).map(e=><EntryCard key={e.slug} e={e} compact showAttributes rankPurpose={profile.rank}/>)}</div>{!rows.length&&<p className="empty-directory">No sufficiently documented vehicle matches this purpose.</p>}{rows.length>limit&&<button className="btn btn-ghost sss-more" onClick={()=>setLimit(n=>n+24)}>Show more</button>}<ContentNotice/></section>;
 }
 export function BackupTools() {
  const st=useStore();const [text,setText]=useState(''),[open,setOpen]=useState(false),[error,setError]=useState('');
