@@ -24,15 +24,16 @@ export default function Category({ page, entries }) {
  const characterCatalogue=page.path==='/characters'||all.some(e=>e.category==='personagens')&&all.every(e=>e.category==='personagens');
  const base=all.filter(e=>!characterCatalogue||st.spoilers||!e.spoiler);
  const groups=['All',...[...new Set(base.map(e=>e.sub_group).filter(Boolean))].sort()];
- const regions=['All',...new Set(base.map(e=>e.region).filter(Boolean))];
- let shown=base.filter(e=>(group==='All'||e.sub_group===group)&&(region==='All'||e.region===region)&&(status==='All'||(status==='Saved'?st.favorites.includes(e.slug):e.verified===status))&&`${e.spoiler&&!st.spoilers?'':e.title+' '+e.summary+' '+(e.subtitle||'')+(factionCatalogue?' '+(e.facts||[]).flat().join(' ')+' '+(e.items||[]).join(' ')+(st.spoilers?' '+(e.gang_story||[]).flat().join(' '):''):'')}`.toLowerCase().includes(deferredQuery.toLowerCase()));
+ const regionValue=e=>e.source_county||e.region;
+ const regions=['All',...new Set(base.map(regionValue).filter(Boolean))];
+ let shown=base.filter(e=>(group==='All'||e.sub_group===group)&&(region==='All'||regionValue(e)===region)&&(status==='All'||(status==='Saved'?st.favorites.includes(e.slug):e.verified===status))&&`${e.spoiler&&!st.spoilers?'':e.title+' '+e.summary+' '+(e.subtitle||'')+' '+[e.source_area,e.source_county,e.source_set,e.source_type,e.source_category].filter(Boolean).join(' ')+' '+(e.source_dataset?(e.facts||[]).flat().join(' '):'')+(factionCatalogue?' '+(e.facts||[]).flat().join(' ')+' '+(e.items||[]).join(' ')+(st.spoilers?' '+(e.gang_story||[]).flat().join(' '):''):'')}`.toLowerCase().includes(deferredQuery.toLowerCase()));
  shown=[...shown].sort((a,b)=>sort==='A–Z'?a.title.localeCompare(b.title):sort==='Z–A'?b.title.localeCompare(a.title):sort==='Newest'?(b.date||'').localeCompare(a.date||''):sort==='Speed'?(b.stats?.['Speed rating / 10']??-1)-(a.stats?.['Speed rating / 10']??-1):sort==='Acceleration'?(b.stats?.['Acceleration rating / 10']??-1)-(a.stats?.['Acceleration rating / 10']??-1):a.order-b.order);
  const chips=[['group','Category',group],['status','Source',status],['region','Region',region]].filter(([, ,value])=>value!=='All');
  const resetFilters=()=>{resetWindow();setParams(previous=>{const next=new URLSearchParams(previous);for(const key of ['group','status','region'])next.delete(key);return next;},{replace:true});};
  const filterFields=prefix=><div className="catalogue-filter-fields">
    {(groups.length>2||group!=='All')&&<SiteSelectField label="Category" testId={prefix+'-group'} value={group} onValueChange={v=>update('group',v)} options={groups}/>}
    <SiteSelectField label="Source" testId={prefix+'-status'} value={status} onValueChange={v=>update('status',v)} options={['All',{value:'official',label:'Official sources'},{value:'community',label:'Community sources'},{value:'editorial',label:'Companion guides'},'Saved']}/>
-   {(regions.length>2||region!=='All')&&<SiteSelectField label="Region" testId={prefix+'-region'} value={region} onValueChange={v=>update('region',v)} options={regions.map(r=>({value:r,label:r==='All'?r:r.replace(/-/g,' ')}))}/>}
+   {(regions.length>2||region!=='All')&&<SiteSelectField label="Region / county" testId={prefix+'-region'} value={region} onValueChange={v=>update('region',v)} options={regions.map(r=>({value:r,label:r==='All'?r:r.replace(/-/g,' ')}))}/>}
    <button type="button" className="reset-filters" data-testid={prefix+'-reset'} disabled={!chips.length} onClick={resetFilters}>Reset filters</button>
  </div>;
  const compare=(page.kind==='vehicles'||page.kind==='weapons')&&<Link to={`/garage/compare?kind=${page.kind}`} className="btn btn-ghost" data-testid="catalogue-compare">Compare <ArrowUpRight size={14}/></Link>;

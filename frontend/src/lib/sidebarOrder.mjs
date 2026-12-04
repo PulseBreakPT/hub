@@ -1,7 +1,7 @@
 /* Player-first menu. Secondary pages remain available from their parent hub or sitemap. */
 export const sidebarOrder = {
  Explore:['/map','/map/3d','/locations','/locations/vice-dale','/locations/mariana','/properties','/shops','/activities','/wildlife','/wildlife/birds','/wildlife/fishing','/wildlife/hunting','/wildlife/legendary','/wildlife/target-decks','/secrets','/easter-eggs','/explore'],
- Story:['/missions','/characters','/side-missions','/strangers-and-freaks','/encounters','/robberies','/gangs','/cast','/radio','/brands','/story'],
+ Story:['/missions','/missions/all','/characters','/side-missions','/strangers-and-freaks','/encounters','/robberies','/gangs','/cast','/radio','/brands','/story'],
  Garage:['/vehicles','/weapons','/garage/compare','/garage/free-cars','/garage/collections','/garage/best-car-for','/garage/builds','/vehicles/best/sports','/vehicles/best/off-road','/vehicles/best/motorcycle','/vehicles/best/boat','/weapons/loadout','/weapons/best/firearm','/weapons/best/pistol','/weapons/best/revolver','/weapons/best/sniper','/weapons/best/melee','/garage'],
  Progress:['/progress','/checklist','/trophies','/collectibles','/collectibles/cards','/collectibles/stashes','/challenges'],
  Guides:['/cheats','/guides','/tools','/money','/answers','/tier-lists','/tier-lists/vehicles','/tier-lists/weapons','/tier-lists/characters','/editions','/creators','/creators/guide','/developers/api'],

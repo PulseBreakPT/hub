@@ -142,7 +142,7 @@ jobs:
           path: |
             frontend/public/catalogue.json
             frontend/public/entries.json
-          key: catalogue-v1-${{ hashFiles('backend/*.py', 'backend/data/**/*.json', 'scripts/export_catalogue.py') }}
+          key: catalogue-v1-${{ hashFiles('backend/*.py', 'backend/data/**/*.json', 'backend/data/**/*.csv', 'scripts/export_catalogue.py') }}
       - name: Export and validate public catalogue
         if: steps.catalogue-cache.outputs.cache-hit != 'true' || needs.changes.outputs.catalogue == 'true'
         run: python scripts/export_catalogue.py

@@ -63,7 +63,7 @@ export default function CheatsPage() {
     {group.records.map(record => <li key={record.id} id={record.id} className="cheat-row card-glass" data-testid="cheat-row">
      <div><h3>{record.name}</h3><p className="cheat-effect">{record.effect}</p>
      <p className="cheat-unlock"><strong>How to unlock</strong> {record.requirement}</p>
-     {record.note && <p className="cheat-note">{record.note}</p>}</div>
+     {record.note && <p className="cheat-note">{record.note}</p>}{record.source&&<p className="cheat-note"><a href={record.source} target="_blank" rel="noreferrer">Data: GTA Town</a> · {record.codeSource} · {record.disablesSaving?'Disables saving':'Saving restriction not reported'} · {record.disablesTrophies?'Disables trophies':'Trophy restriction not reported'}</p>}</div>
      <div className="cheat-sequence">
       <p className="eyebrow cheat-kicker">{selected.title} · {selected.keys}</p>
       <span className="sr-only">D-pad sequence: {Array.from(record.code, direction => names[direction]).join(', ')}</span>

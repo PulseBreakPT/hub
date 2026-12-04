@@ -206,4 +206,5 @@ def build_entries():
     from gang_catalogue import extend_gangs
     from faction_intelligence import enrich_gangs
     from weapon_dossiers import extend_weapon_dossiers
-    return extend_weapon_dossiers(enrich_gangs(extend_gangs(extend_characters(extend_catalogue(publish_records(out, record, slugify))), record), record), record)
+    from gtatown_csv import merge_csv
+    return merge_csv(extend_weapon_dossiers(enrich_gangs(extend_gangs(extend_characters(extend_catalogue(publish_records(out, record, slugify))), record), record), record))
