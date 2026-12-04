@@ -8,6 +8,7 @@ assert.equal(groups.length, 5);
 assert.equal(rows.length, 61);
 assert.equal(new Set(rows.map(row => row.id)).size, rows.length);
 assert(rows.every(row => row.name && row.effect && row.requirement && /^[↑↓←→]{4,16}$/.test(row.code)));
+assert(rows.every(row=>row.source_fields?.slug===row.id&&row.source===row.source_fields.url));
 
 if (process.env.REACT_APP_STATIC_CATALOGUE === 'true') {
  const build = path.resolve(__dirname, '../build');

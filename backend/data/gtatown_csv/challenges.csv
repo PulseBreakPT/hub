@@ -1,0 +1,81 @@
+slug,name,category,requirement,target,missable,quick_win,spoiler,url
+speed-kills,Speed Kills,combat,Kill 3 enemies within 30 seconds.,3,false,true,false,https://gtatown.com/challenges/speed-kills
+melee-combat,Melee Combat,combat,"Kill or knock out 5 enemies in a row with melee weapons, without dying.",5,false,true,false,https://gtatown.com/challenges/melee-combat
+explosive-combat,Explosive Combat,combat,Kill or injure 3 enemies with one explosive.,3,false,true,false,https://gtatown.com/challenges/explosive-combat
+headshots,Headshots,combat,Kill 4 enemies with headshots during one Combat Focus activation.,4,false,true,false,https://gtatown.com/challenges/headshots
+drive-bys,Drive-Bys,combat,Kill 5 enemies with drive-by shots within 1 minute without leaving the vehicle.,5,false,true,false,https://gtatown.com/challenges/drive-bys
+stealth-sniping,Stealth Sniping,combat,Kill 7 unaware enemies with a scoped sniper rifle without dying or getting arrested.,7,false,false,false,https://gtatown.com/challenges/stealth-sniping
+incendiary,Incendiary,combat,Kill or injure 5 enemies with fire within 15 seconds.,5,false,true,false,https://gtatown.com/challenges/incendiary
+revolver-headshots,Revolver Headshots,combat,Kill 6 enemies with revolver headshots without reloading or switching weapons.,6,false,false,false,https://gtatown.com/challenges/revolver-headshots
+long-range-sniping,Long-Range Sniping,combat,Kill 3 enemies within 10 seconds with a scoped sniper rifle from at least 300 ft.,3,false,false,false,https://gtatown.com/challenges/long-range-sniping
+high-explosive,High Explosive,combat,Kill or injure 8 enemies with explosives within 20 seconds without taking damage.,8,false,false,false,https://gtatown.com/challenges/high-explosive
+mugging,Mugging,criminal,Rob 5 pedestrians.,5,false,true,false,https://gtatown.com/challenges/mugging
+stick-ups,Stick Ups,criminal,Rob 3 stores in one in-game day without dying or getting arrested.,3,false,true,false,https://gtatown.com/challenges/stick-ups
+carjacking,Carjacking,criminal,Carjack 3 vehicles and take each to a Pay 'n' Spray in one in-game day without dying or getting arrested.,3,false,false,true,https://gtatown.com/challenges/carjacking
+mugging-spree,Mugging Spree,criminal,Steal $500 cash from pedestrians in one in-game day without dying or getting arrested.,500,false,true,false,https://gtatown.com/challenges/mugging-spree
+cop-car-theft,Cop Car Theft,criminal,Keep a wanted level for 5 minutes while in a stolen police vehicle.,5,false,true,false,https://gtatown.com/challenges/cop-car-theft
+cop-weapon-theft,Cop Weapon Theft,criminal,Take a weapon from the trunk of 5 different police vehicles without dying or getting arrested.,5,false,false,false,https://gtatown.com/challenges/cop-weapon-theft
+stick-up-spree,Stick Up Spree,criminal,Rob 2 stores in each of the 5 counties within 20 minutes without dying or getting arrested.,10,false,false,false,https://gtatown.com/challenges/stick-up-spree
+cop-tow,Cop Tow,criminal,Tow an occupied police vehicle for 1 mile without stopping.,1,false,false,false,https://gtatown.com/challenges/cop-tow
+carjacking-spree,Carjacking Spree,criminal,Register or respray stolen cars from 10 different manufacturers at a Pay 'n' Spray within 30 minutes without dying or getting arrested.,10,false,false,true,https://gtatown.com/challenges/carjacking-spree
+carjacking-pro,Carjacking Pro,criminal,"Earn $100,000 selling stolen cars to fences or a Pay 'n' Spray in one in-game day without dying or getting arrested.",100000,false,false,true,https://gtatown.com/challenges/carjacking-pro
+waink-locations,WAiNK Locations,exploration,"Scan any 4 landmarks, curiosities or sculptures with WAiNK.",4,false,true,false,https://gtatown.com/challenges/waink-locations
+skyscrapers,Skyscrapers,exploration,Reach the top of the 5 tallest skyscrapers in Vice-Dale County.,5,false,false,false,https://gtatown.com/challenges/skyscrapers
+collectible-cards,Collectible Cards,exploration,Find 3 collectible cards in each of the 5 counties.,15,false,false,false,https://gtatown.com/challenges/collectible-cards
+encyclopedia,Encyclopedia,exploration,"Discover 100 animals, vehicles and weapons (combined).",100,false,false,false,https://gtatown.com/challenges/encyclopedia
+underwater-discoveries,Underwater Discoveries,exploration,Find and explore any 25 of the unusual sights on the sea floor.,25,false,false,false,https://gtatown.com/challenges/underwater-discoveries
+rail-tour,Rail Tour,exploration,Ride a train for 1 mile in each of the 5 counties in one in-game day without skipping the ride.,5,false,false,false,https://gtatown.com/challenges/rail-tour
+underwater-treasures,Underwater Treasures,exploration,Find 85 underwater treasures.,85,false,false,false,https://gtatown.com/challenges/underwater-treasures
+black-hole-wrecks,Black Hole Wrecks,exploration,Find all 11 ocean 'black hole' wrecks.,11,false,false,false,https://gtatown.com/challenges/black-hole-wrecks
+road-trip,Road Trip,exploration,"Drive to every city and town in Leonida in one in-game day, leaving the vehicle only to refuel.",,false,false,false,https://gtatown.com/challenges/road-trip
+helipad-flyovers,Helipad Flyovers,exploration,Fly at or below 100 ft over all 41 helipads in Vice City and Vice Beach within 10 minutes.,41,false,false,false,https://gtatown.com/challenges/helipad-flyovers
+gym-member,Gym Member,fitness,Become a member at any gym.,1,false,true,false,https://gtatown.com/challenges/gym-member
+foot-travel,Foot Travel,fitness,Travel 5 miles on foot in one in-game day.,5,false,false,false,https://gtatown.com/challenges/foot-travel
+pro-cyclist,Pro Cyclist,fitness,Cycle 15 miles in one in-game day.,15,false,false,false,https://gtatown.com/challenges/pro-cyclist
+pro-swimmer,Pro Swimmer,fitness,Swim 3 miles in one in-game day.,3,false,false,false,https://gtatown.com/challenges/pro-swimmer
+balanced-workout,Balanced Workout,fitness,Do a workout on every type of gym equipment in one in-game day.,,false,true,false,https://gtatown.com/challenges/balanced-workout
+strength-regime,Strength Regime,fitness,Keep Strength at level 4 for both Jason and Lucia at the same time for 5 days in a row.,5,false,false,false,https://gtatown.com/challenges/strength-regime
+cardio-regime,Cardio Regime,fitness,Keep Cardio at level 4 for both Jason and Lucia at the same time for 5 days in a row.,5,false,false,false,https://gtatown.com/challenges/cardio-regime
+waning-sands-run,Waning Sands Run,fitness,Go on foot from The Tip pier gate to Waning Sands within 13 minutes without taking damage.,13,false,false,false,https://gtatown.com/challenges/waning-sands-run
+tequesta-swim,Tequesta Swim,fitness,Swim from Tequesta Retreat to Starfish Island within 15 minutes.,15,false,false,false,https://gtatown.com/challenges/tequesta-swim
+southwind-cycle,Southwind Cycle,fitness,Bike from Williams Guest House in Grayson to Chicky's Tiki Bar in Southwind within 22 minutes without falling off.,22,false,false,false,https://gtatown.com/challenges/southwind-cycle
+vehicle-modder,Vehicle Modder,shopping,Make 5 modifications to a vehicle at a mod shop.,5,false,true,false,https://gtatown.com/challenges/vehicle-modder
+grocery-shopper,Grocery Shopper,shopping,Spend over $250 at convenience or liquor stores in one in-game day.,250,false,true,false,https://gtatown.com/challenges/grocery-shopper
+well-armed,Well Armed,shopping,Buy 3 sidearms and 3 long guns from Ammu-Nation.,6,false,true,false,https://gtatown.com/challenges/well-armed
+well-groomed,Well Groomed,shopping,"Spend over $1,000 at barbers, hairdressers or salons.",1000,false,true,false,https://gtatown.com/challenges/well-groomed
+stylishly-armed,Stylishly Armed,shopping,Buy cosmetic upgrades for 5 sidearms and 5 long guns at Ammu-Nation.,10,false,true,false,https://gtatown.com/challenges/stylishly-armed
+well-dressed,Well Dressed,shopping,"Spend over $5,000 on clothing.",5000,false,true,false,https://gtatown.com/challenges/well-dressed
+custom-ride,Custom Ride,shopping,"Spend over $20,000 in a single mod shop visit.",20000,false,true,false,https://gtatown.com/challenges/custom-ride
+heavily-armed,Heavily Armed,shopping,"Spend over $50,000 at Ammu-Nation (weapons and attachments).",50000,false,false,false,https://gtatown.com/challenges/heavily-armed
+serious-modder,Serious Modder,shopping,"Spend over $125,000 at mod shops in total.",125000,false,false,false,https://gtatown.com/challenges/serious-modder
+nest-egg,Nest Egg,shopping,"Hold $1,500,000 in your BuckMe checking account.",1500000,false,false,false,https://gtatown.com/challenges/nest-egg
+basketball-rookie,Basketball Rookie,sports,Score at 3 different hoops in one in-game day.,3,false,true,false,https://gtatown.com/challenges/basketball-rookie
+golf-rookie,Golf Rookie,sports,Play 18 holes at King Gator or Frontier Adventure Golf within 30 minutes and finish 3 under par or better.,18,false,false,false,https://gtatown.com/challenges/golf-rookie
+basketball-streak,Basketball Streak,sports,Score 10 shots in a row within 2 minutes.,10,false,true,false,https://gtatown.com/challenges/basketball-streak
+pool-streak,Pool Streak,sports,Win a game of pool at 3 different locations in one in-game day without losing or quitting.,3,false,false,false,https://gtatown.com/challenges/pool-streak
+basketball-tour,Basketball Tour,sports,Score at least one shot in every county.,5,false,false,false,https://gtatown.com/challenges/basketball-tour
+golf-pro,Golf Pro,sports,"Play 18 holes at both King Gator and Frontier Adventure Golf in one in-game day, finishing par or better on each.",36,false,false,false,https://gtatown.com/challenges/golf-pro
+triple-bank,Triple Bank,sports,Bounce the cue ball off 3 cushions before potting a ball.,3,false,true,false,https://gtatown.com/challenges/triple-bank
+basketball-pro,Basketball Pro,sports,Score a shot at every hoop in Leonida (100).,100,false,false,false,https://gtatown.com/challenges/basketball-pro
+8-ball-break,8-Ball Break,sports,Win a pool game by potting the 8-ball on the break.,1,false,true,false,https://gtatown.com/challenges/8-ball-break
+double-hole-in-one,Double Hole in One,sports,Get two holes in one back to back in one round at King Gator or Frontier Adventure Golf.,2,false,false,false,https://gtatown.com/challenges/double-hole-in-one
+alligator-kills,Alligator Kills,survival,Kill 3 wild alligators.,3,false,true,false,https://gtatown.com/challenges/alligator-kills
+big-fish,Big Fish,survival,Catch a fish of 20 lb or heavier.,20,false,false,false,https://gtatown.com/challenges/big-fish
+marksman,Marksman,survival,Earn a medal at both shooting ranges in one in-game day.,2,false,true,false,https://gtatown.com/challenges/marksman
+catch-of-the-day,Catch of the Day,survival,"Catch 3 fish with each lure size, freshwater and saltwater, in one in-game day.",15,false,false,false,https://gtatown.com/challenges/catch-of-the-day
+zoologist,Zoologist,survival,Study 20 different animal species.,20,false,true,false,https://gtatown.com/challenges/zoologist
+angler,Angler,survival,Catch 4 different fish species within 6 minutes.,4,false,true,false,https://gtatown.com/challenges/angler
+pro-marksman,Pro Marksman,survival,Win gold in the Master challenge of 3 different shooting range events in a row without failing or quitting.,3,false,false,false,https://gtatown.com/challenges/pro-marksman
+hunting-spree,Hunting Spree,survival,"Kill a boar, a rattlesnake and a panther within 15 minutes without taking damage from people or animals.",3,false,false,false,https://gtatown.com/challenges/hunting-spree
+pro-angler,Pro Angler,survival,Catch every fish species (35).,35,false,false,false,https://gtatown.com/challenges/pro-angler
+legendary-hunter,Legendary Hunter,survival,Kill all 8 unique animals.,8,false,false,true,https://gtatown.com/challenges/legendary-hunter
+vehicle-discovery,Vehicle Discovery,vehicle,Examine or discover 6 different vehicles.,6,false,true,false,https://gtatown.com/challenges/vehicle-discovery
+wheelie,Wheelie,vehicle,Hold a wheelie for 0.25 miles.,0.25,false,true,false,https://gtatown.com/challenges/wheelie
+winning-streak,Winning Streak,vehicle,"Win any 3 races, one each in a muscle car, a sports car and a supercar.",3,false,false,false,https://gtatown.com/challenges/winning-streak
+throttled,Throttled,vehicle,Hold over 100 mph in a motor vehicle for 2 miles.,2,false,true,false,https://gtatown.com/challenges/throttled
+drawbridge-jump,Drawbridge Jump,vehicle,Jump a vehicle over 100 ft across a raised drawbridge 3 times without getting out.,3,false,false,false,https://gtatown.com/challenges/drawbridge-jump
+top-speed,Top Speed,vehicle,"Reach 175 mph in a car, truck or motorcycle.",175,false,true,false,https://gtatown.com/challenges/top-speed
+train-landing,Train Landing,vehicle,Land a flying plane on a moving train without destroying it.,1,false,false,false,https://gtatown.com/challenges/train-landing
+oceanarium-jump,Oceanarium Jump,vehicle,Jump from an aircraft at 0.5 miles or higher and parachute into the Oceanarium orca or dolphin tank without dying.,1,false,false,false,https://gtatown.com/challenges/oceanarium-jump
+rally-winner,Rally Winner,vehicle,"Win at Thrillbilly Mud Club, Gellhorn International Raceway and Boone Speedway, three 1st places in a row, in one in-game day without quitting or restarting.",3,false,false,false,https://gtatown.com/challenges/rally-winner
+train-jump,Train Jump,vehicle,"Jump a motorcycle 75 ft or more and land on a moving train, twice within 20 minutes.",2,false,false,false,https://gtatown.com/challenges/train-jump
