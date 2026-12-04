@@ -1,3 +1,5 @@
+import { specializedFacets, completionState } from '../lib/pageArchitecture.mjs';
+import { PageContext, FacetShortcuts } from '../components/PageContext';
 import { TIERS, purposes, rankGear, compareRanks } from '../lib/tierRanking.mjs';
 import { useDeferredValue, useMemo, useState } from 'react';
 import { useCatalogueWindow } from '../hooks/useFrontendPolicy';
@@ -25,18 +27,24 @@ export default function Category({ page, entries }) {
  const gangDiscovered=gangGroups.reduce((n,e)=>n+(e.items||[]).filter((site,i)=>st.checks[e.slug+':discovered:'+site]||st.checks[e.slug+':partner:'+site]||st.checks[`${e.slug}:${i}`]).length,0);
  const characterCatalogue=page.path==='/characters'||all.some(e=>e.category==='personagens')&&all.every(e=>e.category==='personagens');
  const base=all.filter(e=>!characterCatalogue||st.spoilers||!e.spoiler);
- const groups=['All',...[...new Set(base.map(e=>e.sub_group).filter(Boolean))].sort()];
+ const publicRows=base.filter(e=>!e.spoiler||st.spoilers);
+ const groups=['All',...[...new Set(publicRows.map(e=>e.sub_group).filter(Boolean))].sort()];
+ const extra=specializedFacets(page.path,publicRows,st.spoilers);
+ const completion=params.get('completion')||'All';
  const regionValue=e=>e.source_county||e.region;
- const regions=['All',...new Set(base.map(regionValue).filter(Boolean))];
- let shown=base.filter(e=>(group==='All'||e.sub_group===group)&&(region==='All'||regionValue(e)===region)&&(status==='All'||(status==='Saved'?st.favorites.includes(e.slug):e.verified===status))&&`${e.spoiler&&!st.spoilers?'':e.title+' '+e.summary+' '+(e.subtitle||'')+' '+[e.source_area,e.source_county,e.source_set,e.source_type,e.source_category].filter(Boolean).join(' ')+' '+(e.source_dataset?(e.facts||[]).flat().join(' '):'')+(factionCatalogue?' '+(e.facts||[]).flat().join(' ')+' '+(e.items||[]).join(' ')+(st.spoilers?' '+(e.gang_story||[]).flat().join(' '):''):'')}`.toLowerCase().includes(deferredQuery.toLowerCase()));
+ const regions=['All',...new Set(publicRows.map(regionValue).filter(Boolean))];
+ let shown=base.filter(e=>(group==='All'||(!e.spoiler||st.spoilers)&&e.sub_group===group)&&(region==='All'||(!e.spoiler||st.spoilers)&&regionValue(e)===region)&&(status==='All'||(status==='Saved'?st.favorites.includes(e.slug):e.verified===status))&&`${e.spoiler&&!st.spoilers?'':e.title+' '+e.summary+' '+(e.subtitle||'')+' '+[e.source_area,e.source_county,e.source_set,e.source_type,e.source_category].filter(Boolean).join(' ')+' '+(e.source_dataset?(e.facts||[]).flat().join(' '):'')+(factionCatalogue?' '+(e.facts||[]).flat().join(' ')+' '+(e.items||[]).join(' ')+(st.spoilers?' '+(e.gang_story||[]).flat().join(' '):''):'')}`.toLowerCase().includes(deferredQuery.toLowerCase()));
+ shown=shown.filter(e=>extra.every(f=>!params.get(f.key)||params.get(f.key)==='All'||f.value(e)===params.get(f.key))&&(completion==='All'||completionState(e,st)===(completion==='Complete')));
  if(gear&&tier!=='All')shown=shown.filter(e=>rankGear(e,purpose).tier===tier);
  shown=[...shown].sort((a,b)=>gear&&sort==='Score'?compareRanks(a,b,purpose):sort==='A–Z'?a.title.localeCompare(b.title):sort==='Z–A'?b.title.localeCompare(a.title):sort==='Newest'?(b.date||'').localeCompare(a.date||''):sort==='Speed'?(b.stats?.['Speed rating / 10']??-1)-(a.stats?.['Speed rating / 10']??-1):sort==='Acceleration'?(b.stats?.['Acceleration rating / 10']??-1)-(a.stats?.['Acceleration rating / 10']??-1):a.order-b.order);
- const chips=[['group','Category',group],['status','Source',status],['region','Region',region],...(gear?[['tier','Tier',tier],['purpose','Purpose',purpose==='Overall'?'All':purpose]]:[])].filter(([, ,value])=>value!=='All');
- const resetFilters=()=>{resetWindow();setParams(previous=>{const next=new URLSearchParams(previous);for(const key of ['group','status','region','tier','purpose'])next.delete(key);return next;},{replace:true});};
+ const chips=[...extra.map(f=>[f.key,f.label,params.get(f.key)||'All']),['completion','Progress',completion],['group','Category',group],['status','Source',status],['region','Region',region],...(gear?[['tier','Tier',tier],['purpose','Purpose',purpose==='Overall'?'All':purpose]]:[])].filter(([, ,value])=>value!=='All');
+ const resetFilters=()=>{resetWindow();setParams(previous=>{const next=new URLSearchParams(previous);for(const key of ['group','status','region','tier','purpose','completion',...extra.map(f=>f.key)])next.delete(key);return next;},{replace:true});};
  const filterFields=prefix=><div className="catalogue-filter-fields">
    {(groups.length>2||group!=='All')&&<SiteSelectField label="Category" testId={prefix+'-group'} value={group} onValueChange={v=>update('group',v)} options={groups}/>}
    <SiteSelectField label="Source" testId={prefix+'-status'} value={status} onValueChange={v=>update('status',v)} options={['All',{value:'official',label:'Official sources'},{value:'community',label:'Community sources'},{value:'editorial',label:'Companion guides'},'Saved']}/>
    {(regions.length>2||region!=='All')&&<SiteSelectField label="Region / county" testId={prefix+'-region'} value={region} onValueChange={v=>update('region',v)} options={regions.map(r=>({value:r,label:r==='All'?r:r.replace(/-/g,' ')}))}/>}
+   {extra.map(f=><SiteSelectField key={f.key} label={f.label} testId={prefix+"-"+f.key} value={params.get(f.key)||"All"} options={f.options} onValueChange={v=>update(f.key,v)}/>)}
+   {checkable&&<SiteSelectField label="Progress" value={completion} options={["All","Incomplete","Complete"]} onValueChange={v=>update("completion",v)}/>}
    {gear&&<><SiteSelectField label="Tier" value={tier} options={['All',...TIERS]} onValueChange={v=>update('tier',v)}/><SiteSelectField label="Purpose" value={purpose} options={purposes(page.kind)} onValueChange={v=>update('purpose',v)}/></>}
    <button type="button" className="reset-filters" data-testid={prefix+'-reset'} disabled={!chips.length} onClick={resetFilters}>Reset filters</button>
  </div>;
@@ -47,7 +55,7 @@ export default function Category({ page, entries }) {
   <div className="directory-body">
    {factionCatalogue&&<p className="catalogue-attribution" data-testid="gang-operation-progress"><strong>{gangDone} / {gangTotal} standard operations completed</strong> · {gangDiscovered} / {gangTotal} discovered · 33 compounds · 6 fronts · 1 optional Ultimate Edition site (not counted). <span data-testid="gang-partner-progress">Partner clears: {partnerDone} / 25 for Pinhole (reported challenge).</span> Progress is saved on this device.</p>}
    <div className="catalogue-toolbar">
-    <label className="field search-field">Search this collection<input data-testid="catalogue-search" value={q} onChange={e=>update('q',e.target.value)} placeholder="Find a name, category or detail…"/></label>
+    <label className="field search-field">Search {page.path.split("/").pop().replace(/-/g," ")}<input data-testid="catalogue-search" value={q} onChange={e=>update('q',e.target.value)} placeholder="Find a name, category or detail…"/></label>
     <SiteSelectField className="catalogue-sort-field" label="Sort by" testId="catalogue-sort" value={sort} onValueChange={v=>update('sort',v)} options={['Featured','A–Z','Z–A','Newest',...(gear?['Score']:[])]}/>
     <div className="catalogue-actions">{!profile.locked&&<div className="view-switch" aria-label="Display mode"><button data-testid="catalogue-grid" aria-label="Grid view" aria-pressed={view==='grid'} onClick={()=>update('view','grid')}><LayoutGrid size={18}/></button><button data-testid="catalogue-list" aria-label="List view" aria-pressed={view==='list'} onClick={()=>update('view','list')}><List size={18}/></button></div>}
      <Sheet open={filtersOpen} onOpenChange={setFiltersOpen}>
@@ -62,10 +70,11 @@ export default function Category({ page, entries }) {
    </div>
    <div className="catalogue-layout"><aside className="catalogue-filters catalogue-desktop-filters" data-testid="catalogue-filters" aria-label="Catalogue filters"><h2><SlidersHorizontal size={15}/> Filters</h2>{filterFields('catalogue')}</aside>
    <section className="catalogue-results" aria-busy={deferredQuery!==q}><div className="result-heading"><span data-testid="catalogue-count" role="status">{shown.length} of {base.length} records{characterCatalogue&&!st.spoilers&&all.length>base.length?` · ${all.length-base.length} story characters hidden`:''}</span>{compare}{gear&&<Link className="hub-rank-link" to={'/tier-lists/'+page.kind}>Tier rankings</Link>}</div>
+    {groups.length>2&&<FacetShortcuts label={gear?"Weapon class":"Browse categories"} values={groups} current={group} onChange={v=>update("group",v)}/>}
     {chips.length>0&&<ul className="catalogue-active-filters" aria-label="Active filters">{chips.map(([key,label,value])=><li key={key}><button type="button" onClick={()=>update(key,'All')} aria-label={`Remove ${label} filter`}>{label}: {value.replace(/-/g,' ')} <X size={14}/></button></li>)}</ul>}
     {shown.length?<div className={`entry-collection sss-grid sss-cols-${profile.columns||3} ${view==='list'?'list-view':''} ${page.kind==='vehicles'&&view!=='list'?'vehicle-grid':''} ${characterCatalogue&&view!=='list'?'character-grid':''}`}>{shown.slice(0,visibleLimit).map(e=><EntryCard e={e} key={e.slug} list={view==='list'} checkable={checkable&&(e.category!=='gangues'||Number.isInteger(e.gang_standard_operations))} compact showAttributes rankPurpose={purpose} textOnly={view==='list'&&profile.locked}/>)}</div>:<div className="empty-directory" data-testid="catalogue-empty"><h2>{base.length?'No records match these filters.':'What the checked sources establish'}</h2><p>{base.length?'Try another term or reset your filters.':'Detailed records are not available in the material checked for this section. We do not replace missing evidence with invented entries. Read the methodology and explore related source-backed pages above.'}</p><button onClick={()=>setParams({})} data-testid="catalogue-empty-reset" className="btn btn-ghost">Reset filters</button>{page.path==='/style/outfits'?<Link to="/style/create" className="btn btn-peach">Create your own outfit</Link>:<Link to="/methodology" data-testid="catalogue-methodology" className="btn btn-peach">Read our source policy</Link>}</div>}
    {shown.length>visibleLimit&&<button type="button" className="btn btn-ghost sss-more" onClick={showMore}>Show more · {Math.min(visibleLimit,shown.length)} / {shown.length}</button>}
-   </section></div>{base.some(e=>e.vehicle_source||e.character_source)&&<p className="catalogue-attribution">Data: <a href="https://gtatown.com/" target="_blank" rel="noreferrer">GTA Town</a></p>}<ContentNotice/>
+   </section></div>{base.some(e=>e.vehicle_source||e.character_source)&&<p className="catalogue-attribution">Data: <a href="https://gtatown.com/" target="_blank" rel="noreferrer">GTA Town</a></p>}<ContentNotice/><PageContext page={page}/>
   </div>
  </div>;
 }

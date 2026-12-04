@@ -18,7 +18,7 @@ const item=(value,label)=>({value,label});
 const withAll=(items,label)=>[item('All',label),...items];
 const choices=(rows,get)=>[...new Set(rows.map(get).filter(validText))].sort(collator.compare).map(v=>item(v,v));
 export const SORTS=['Featured','A–Z','Z–A','Newest',...METRICS,'Lowest registration','Highest resale'];
-export const FILTER_KEYS=['q','group','maker','type','drive','seats','speedMin','variant','acquisition','photo','registration','status','region'];
+export const FILTER_KEYS=['q','group','maker','type','drive','seats','speedMin','accelMin','handlingMin','strengthMin','purchase','variant','acquisition','photo','registration','status','region'];
 export function vehicleFacets(rows) {
  return {
   group:withAll(choices(rows,e=>e.sub_group),'All classes'),
@@ -27,6 +27,10 @@ export function vehicleFacets(rows) {
   drive:withAll(choices(rows,drive),'Any drivetrain'),
   seats:withAll(choices(rows,seats),'Any seat count'),
   speedMin:withAll([4,5,6,7,8,9].map(v=>item(String(v),v+'+ / 10')),'Any speed'),
+  accelMin:withAll([4,5,6,7,8,9].map(v=>item(String(v),v+'+ / 10')),'Any acceleration'),
+  handlingMin:withAll([4,5,6,7,8,9].map(v=>item(String(v),v+'+ / 10')),'Any handling'),
+  strengthMin:withAll([4,5,6,7,8,9].map(v=>item(String(v),v+'+ / 10')),'Any strength rating'),
+  purchase:withAll([item('known','Documented purchase price'),item('free','Documented $0 price'),item('under50000','Up to $50,000'),item('under100000','Up to $100,000')],'Any purchase price'),
   variant:withAll([item('standout','Standout only')],'All variants'),
   acquisition:withAll([item('map','With map reference'),item('documented','With acquisition notes'),item('missing','Without acquisition notes')],'Any acquisition status'),
   photo:withAll([item('with','With a photo'),item('without','Without a photo')],'Any photo status'),
@@ -53,6 +57,8 @@ export function filterVehicleRows(rows,filters,query,sort,favorites=[]) {
   if(f.photo!=='All'&&Boolean(e.vehicle_photo?.path)!==(f.photo==='with'))return false;
   if(f.acquisition==='map'&&!maps(e)||f.acquisition==='documented'&&!locations(e)||f.acquisition==='missing'&&locations(e))return false;
   if(f.speedMin!=='All'&&(metric(e,'Speed')===null||metric(e,'Speed')<Number(f.speedMin)))return false;
+  for(const [key,name] of [['accelMin','Acceleration'],['handlingMin','Handling'],['strengthMin','Strength']])if(f[key]&&f[key]!=='All'&&(metric(e,name)===null||metric(e,name)<Number(f[key])))return false;
+  if(f.purchase&&f.purchase!=='All'){const cost=price(e,'Purchase price')??price(e,'Price');if(cost===null||f.purchase==='free'&&cost!==0||f.purchase.startsWith('under')&&cost>Number(f.purchase.slice(5)))return false;}
   if(f.registration!=='All'){
    const fee=price(e,'Registration cost');
    if(fee===null||f.registration.startsWith('fee')&&fee>Number(f.registration.slice(3)))return false;

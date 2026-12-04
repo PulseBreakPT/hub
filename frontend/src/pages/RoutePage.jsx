@@ -1,3 +1,4 @@
+import { PageContext } from '../components/PageContext';
 import { lazy, useEffect } from 'react';
 import { Navigate, useLocation, Link } from 'react-router-dom';
 import { useApi } from '../lib/api';
@@ -63,7 +64,7 @@ export default function RoutePage() {
  const entry=entries?.find(e=>e.path===path);
  useEffect(()=>{document.title=`${page?.title||((entry?.spoiler&&!st.spoilers)?'Story dossier':entry?.title)||'Explore'} · Leonida Companion`;},[page,entry,st.spoilers]);
  if(path!==loc.pathname)return <Navigate to={path+loc.search+loc.hash} replace/>;
- if(page?.type==='cheats')return <div data-testid="route-page-cheats"><PageHeading page={page} compact/><div className="directory-body"><CheatsPage/></div></div>;
+ if(page?.type==='cheats')return <div data-testid="route-page-cheats"><PageHeading page={page} compact/><div className="directory-body"><CheatsPage/><PageContext page={page}/></div></div>;
  if(error)return <DataError/>;
  if(loading||!entries)return <PageLoading/>;
  if(!page){if(entry)return <EntryDetail entry={entry} entries={entries}/>;const prefix=PAGES.some(p=>path.startsWith(p.path+'/'))||path.startsWith('/archive/');return prefix?<EarlierRecord path={path} entries={entries}/>:<NotFound/>;}
@@ -75,5 +76,5 @@ export default function RoutePage() {
  if(page.type==='map')return <MapPage page={page} entries={entries}/>;
  if(page.type==='progress')return <ProgressPage page={page} entries={entries}/>;
  const compact=page.presentation?.compact;
- return <div className={`sss-route sss-format-${page.presentation?.format||page.type}`} data-testid={`route-page-${page.type}`}><PageHeading page={page} compact={compact}/><div className="directory-body"><PageBody page={page} entries={entries}/></div></div>;
+ return <div className={`sss-route sss-format-${page.presentation?.format||page.type}`} data-testid={`route-page-${page.type}`}><PageHeading page={page} compact={compact}/><div className="directory-body"><PageBody page={page} entries={entries}/><PageContext page={page}/></div></div>;
 }
