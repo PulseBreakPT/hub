@@ -1,3 +1,4 @@
+import { useRouteViewState } from '../hooks/useFrontendPolicy';
 import { catalogueUrl } from "../lib/api";
 import { useState } from 'react';
 import { useStore } from '../lib/store';
@@ -19,7 +20,7 @@ export function ChaptersPage({ entries }) {
  return <div className="chapter-directory" data-testid="chapters-page"><aside><span className="eyebrow">THE STORY JOURNAL</span><strong>05</strong><p>Chapters in the source walkthrough. Your counters are saved on this device.</p><ContentNotice text="Chapter names and counts are attributed to GTA Town's walkthrough, reviewed December 3, 2026."/></aside><div className="chapter-records">{entries.filter(e=>e.category==='missoes').sort((a,b)=>a.chapter-b.chapter).map(e=><article key={e.slug} className="chapter-record" data-testid={`chapter-${e.chapter}`}><div><span className="chapter-number">0{e.chapter}</span><Link to={`/missions/chapter-${e.chapter}`} data-testid={`chapter-open-${e.chapter}`}><SafeTitle e={e}/><ArrowUpRight size={20}/></Link><p>{e.total} source-listed missions</p></div><Counter slug={e.slug} total={e.total}/></article>)}</div></div>;
 }
 export function AnswersPage({ entries }) {
- const [q,setQ]=useState('');const answers=entries.filter(e=>e.category==='answers'&&e.title.toLowerCase().includes(q.toLowerCase()));
+ const [q,setQ]=useRouteViewState('answers:q','');const answers=entries.filter(e=>e.category==='answers'&&e.title.toLowerCase().includes(q.toLowerCase()));
  return <section className="answers-panel"><label className="field">Find an answer<input data-testid="answers-search" value={q} onChange={e=>setQ(e.target.value)} placeholder="Progress, map, sources…"/></label>{answers.map(e=><details className="editorial-accordion" key={e.slug} data-testid={`answer-${e.slug}`}><summary data-testid={`answer-toggle-${e.slug}`}>{e.title}<ChevronDown size={18}/></summary><div><p>{e.summary}</p><Link to={entryPath(e)} data-testid={`answer-detail-${e.slug}`}>Open answer <ArrowUpRight size={14}/></Link></div></details>)}{!answers.length&&<p data-testid="answers-empty" className="empty-directory">No answer matches. Try another term.</p>}</section>;
 }
 
@@ -135,7 +136,7 @@ export function MediaPage({ page }) {
 
 export function CastPage({ entries }) {
  const { spoilers }=useStore();
- const [q,setQ]=useState('');
+ const [q,setQ]=useRouteViewState('cast:q','');
  const actors=new Map();
  for(const e of entries){
   if(e.category!=='personagens'||e.spoiler&&!spoilers)continue;

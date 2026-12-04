@@ -1,25 +1,31 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { staticApi } from "./staticApi";
+import { createReadPool } from "./requestPool.mjs";
 
 const staticMode = process.env.REACT_APP_STATIC_CATALOGUE === "true";
 export const catalogueUrl = staticMode ? `${process.env.PUBLIC_URL}/entries.json` : `${process.env.REACT_APP_BACKEND_URL || ""}/api/entries`;
 export const api = staticMode ? staticApi : axios.create({ baseURL: `${process.env.REACT_APP_BACKEND_URL || ""}/api` });
-const cache = new Map();
+const reads=createReadPool(path=>api.get(path).then(response=>response.data));
+const idle={ data:null, loading:false, error:null };
+const waiting={ data:null, loading:true, error:null };
+const ready=data=>({ data, loading:false, error:null });
 
 export function useApi(path) {
-  const [state, setState] = useState(() => ({ data: cache.get(path), loading: !cache.has(path), error: null }));
+  const [result,setResult]=useState(null);
   useEffect(() => {
-    if (!path) return;
-    let alive = true;
-    if (cache.has(path)) { setState({ data: cache.get(path), loading: false, error: null }); return; }
-    setState({ data: null, loading: true, error: null });
-    api.get(path)
-      .then((r) => { cache.set(path, r.data); if (alive) setState({ data: r.data, loading: false, error: null }); })
-      .catch((e) => alive && setState({ data: null, loading: false, error: e }));
-    return () => { alive = false; };
-  }, [path]);
-  return state;
+    if(!path||reads.has(path))return;
+    let alive=true;
+    reads.get(path).then(data=>{
+      if(alive)setResult({path,state:ready(data)});
+    },error=>{
+      if(alive)setResult({path,state:{data:null,loading:false,error}});
+    });
+    return ()=>{alive=false;};
+  },[path]);
+  if(!path)return idle;
+  if(reads.has(path))return ready(reads.peek(path));
+  return result?.path===path?result.state:waiting;
 }
 
 export const CAT_ROUTES = {

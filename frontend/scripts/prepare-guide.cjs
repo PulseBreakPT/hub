@@ -9,14 +9,20 @@ assert.equal(rows.length, 61);
 assert.equal(new Set(rows.map(row => row.id)).size, rows.length);
 assert(rows.every(row => row.name && row.effect && row.requirement && /^[↑↓←→]{4,16}$/.test(row.code)));
 
-if (process.env.REACT_APP_STATIC_CATALOGUE === 'true') {
- const build = path.resolve(__dirname, '../build');
- const entries = JSON.parse(fs.readFileSync(path.join(build, 'entries.json'), 'utf8'));
- const dossierPaths = entries.filter(row => row.category === 'personagens' || row.kind === 'vehicles').map(row => row.path);
- for (const route of ['/cheats', '/characters', '/vehicles', '/media', '/media/artwork', '/media/screenshots', '/media/videos', '/map', '/map/3d', ...dossierPaths]) {
-  assert(/^\/(cheats|media(?:\/(?:artwork|screenshots|videos))?|map(?:\/3d)?|(?:characters|vehicles)(?:\/[a-z0-9-]+)?)$/.test(route), `Unexpected public guide route: ${route}`);
-  const folder = path.join(build, route.slice(1));
-  fs.mkdirSync(folder, { recursive: true });
-  fs.copyFileSync(path.join(build, 'index.html'), path.join(folder, 'index.html'));
+async function prepare() {
+ if (process.env.REACT_APP_STATIC_CATALOGUE !== 'true') return;
+ const {ALIASES,CANONICAL_PAGES}=await import('../src/lib/site.js');
+ const build=path.resolve(__dirname,'../build');
+ const entries=JSON.parse(fs.readFileSync(path.join(build,'entries.json'),'utf8'));
+ const routes=new Set([...CANONICAL_PAGES.map(page=>page.path),...entries.map(row=>row.path),...Object.keys(ALIASES)]);
+ for(const route of routes){
+  if(route==='/')continue;
+  assert(/^\/(?:[a-z0-9][a-z0-9_-]*)(?:\/[a-z0-9][a-z0-9_-]*)*$/.test(route),`Unexpected public guide route: ${route}`);
+  const folder=path.join(build,route.slice(1));
+  assert(folder.startsWith(build+path.sep),`Invalid public guide route: ${route}`);
+  fs.mkdirSync(folder,{recursive:true});
+  fs.copyFileSync(path.join(build,'index.html'),path.join(folder,'index.html'));
  }
+ console.log(`Prepared ${routes.size} public Pages routes (canonical and direct aliases).`);
 }
+prepare().catch(error=>{console.error(error);process.exitCode=1;});

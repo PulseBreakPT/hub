@@ -35,15 +35,14 @@ export const PromoBanner = () => (
 );
 
 // One shared header for every route, including individual dossiers.
-export function Header({ onSearch, compact=false }) {
-  const [open, setOpen] = useState(false);
+export function Header({ onSearch, compact=false, menuOpen:open, setMenuOpen:setOpen }) {
   const trigger = useRef(null);
   const bubble = useRef(null);
   const { spoilers, update } = useStore();
   const loc = useLocation();
   const context = navigationContext(canonicalPath(loc.pathname.replace(/\/$/,'')||'/'), PAGES);
-  useEffect(() => setOpen(false), [loc.pathname]);
-  const restoreFocus=()=>{(compact?bubble.current:trigger.current)?.focus({preventScroll:true});};
+  useEffect(() => setOpen(false), [loc.pathname,setOpen]);
+  const restoreFocus=()=>{if(!document.querySelector('.hub-fullscreen-search[data-state="open"]'))(compact?bubble.current:trigger.current)?.focus({preventScroll:true});};
   useEffect(()=>{
    if(!open&&compact&&trigger.current?.closest("header")?.contains(document.activeElement))bubble.current?.focus({preventScroll:true});
    if(!open&&!compact&&document.activeElement===bubble.current)trigger.current?.focus({preventScroll:true});
@@ -68,7 +67,7 @@ export function Header({ onSearch, compact=false }) {
         </div>
       </header>
       <button ref={bubble} type="button" className="hub-menu-bubble" aria-label="Open navigation menu" aria-expanded={open} aria-controls="site-menu" data-testid="menu-bubble" onClick={()=>setOpen(true)}><span className="hub-bubble-lines" aria-hidden="true"><i/><i/></span></button>
-      <FullMenu open={open} onClose={() => setOpen(false)} restoreFocus={restoreFocus} onSearch={()=>{setOpen(false);onSearch();}} />
+      <FullMenu open={open} onClose={() => setOpen(false)} restoreFocus={restoreFocus} onSearch={onSearch} />
     </>
   );
 }

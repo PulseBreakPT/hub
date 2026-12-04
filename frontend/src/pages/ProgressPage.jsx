@@ -1,3 +1,4 @@
+import { useRouteViewState } from '../hooks/useFrontendPolicy';
 import { Input } from '../components/ui/input';
 import { Empty,EmptyDescription } from '../components/ui/empty';
 import { NumberTicker } from '../components/premium/NumberTicker';
@@ -30,7 +31,7 @@ function Ring({ pct }) {
 }
 
 export function Checklist({ entries }) {
- const st=useStore();const [q,setQ]=useState(''),[category,setCategory]=useState('All'),[state,setState]=useState('All');
+ const st=useStore();const [q,setQ]=useRouteViewState('checklist:q',''),[category,setCategory]=useRouteViewState('checklist:category','All'),[state,setState]=useRouteViewState('checklist:state','All');
  const pool=entries.filter(e=>['missoes','trofeus','mapa','wildlife','side-missions','story-missions','collectibles','secrets','challenges'].includes(e.category));
  const done=e=>e.total>0?(st.counts[e.slug]||0)>=e.total:!!st.checks[e.slug];
  const shown=pool.filter(e=>(category==='All'||e.category===category)&&(state==='All'||done(e)===(state==='Complete'))&&(!q||`${e.spoiler&&!st.spoilers?'':e.title} ${e.subtitle}`.toLowerCase().includes(q.toLowerCase())));

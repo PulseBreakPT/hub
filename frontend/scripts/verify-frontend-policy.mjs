@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import {anchorId,editableTarget,mayWarm,pageWindow,rememberBounded} from '../src/lib/frontendPolicy.mjs';
+import {initialScrollChrome,scrollChrome} from '../src/lib/scrollChrome.mjs';
+import {createReadPool} from '../src/lib/requestPool.mjs';
+
+const pages=new Map();
+for(let index=0;index<60;index++)rememberBounded(pages,index,{view:'/vehicles?q=grotti',limit:96});
+assert.equal(pages.size,40);assert(!pages.has(19));
+assert.equal(pageWindow({action:'POP',key:20,view:'/vehicles?q=grotti',memory:pages,step:48}),96);
+assert.equal(pageWindow({action:'PUSH',key:20,view:'/vehicles?q=grotti',memory:pages,step:48}),48);
+assert.equal(pageWindow({action:'POP',key:20,view:'/vehicles?q=other',memory:pages,step:48}),48);
+assert.equal(anchorId('#some%20text'),'some text');assert.equal(anchorId('#%bad'),'');
+assert(!editableTarget(null));
+assert(mayWarm({}));assert(!mayWarm({saveData:true}));assert(!mayWarm({deviceMemory:1}));
+assert(!mayWarm({effectiveType:'slow-2g'}));assert(!mayWarm({hidden:true}));
+let chrome=scrollChrome(initialScrollChrome,90,20);
+assert.equal(chrome.top,false);assert.equal(chrome.dock,false);
+chrome=scrollChrome(chrome,86,26);assert.equal(chrome.dock,false);
+chrome=scrollChrome(chrome,60,35);assert.equal(chrome.dock,true);
+chrome=scrollChrome(chrome,100,390);assert.equal(chrome.dock,false);
+assert.equal(scrollChrome(chrome,0,410).top,true);
+let calls=0;
+const pool=createReadPool(async path=>{
+ calls++;
+ if(path==='unavailable')throw new Error('Temporary error');
+ return path+'.value';
+},2);
+const first=pool.get('a');
+assert.equal(first,pool.get('a'));
+assert.equal(await first,'a.value');assert.equal(await pool.get('a'),'a.value');
+assert.equal(calls,1);
+await pool.get('b');await pool.get('c');
+assert(!pool.has('a'));assert.equal(pool.peek('b'),'b.value');
+await assert.rejects(pool.get('unavailable'));await assert.rejects(pool.get('unavailable'));
+assert.equal(calls,5);
+console.log('Frontend policy: bounded state, Back restoration policy, velocity, resource guard and request cache verified.');

@@ -111,7 +111,7 @@ console.table(pairs.map(([role,surface,contrast])=>({role,surface,contrast})));
 import {initialScrollChrome,scrollChrome} from '../src/lib/scrollChrome.mjs';
 let sc=scrollChrome(initialScrollChrome,0);assert.equal(sc.top,true);
 sc=scrollChrome(sc,50);assert.equal(sc.top,false);assert.equal(sc.dock,false);
-const stable=sc;sc=scrollChrome(sc,54);assert.equal(sc,stable);
+const stable=sc;sc=scrollChrome(sc,54);assert.equal(sc.top,stable.top);assert.equal(sc.dock,stable.dock);assert.equal(sc.anchor,stable.anchor);
 sc=scrollChrome(sc,30);assert.equal(sc.top,false);assert.equal(sc.dock,true);
 sc=scrollChrome(sc,80);assert.equal(sc.dock,false);
 sc=scrollChrome(sc,0);assert.equal(sc.top,true);assert.equal(sc.dock,true);
