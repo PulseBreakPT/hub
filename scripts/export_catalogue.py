@@ -54,6 +54,12 @@ def main():
     assert all(0 <= score <= 10 for e in vehicles for score in e["stats"].values()), "Bad vehicle rating"
     assert all(e["vehicle_source"] in e["sources"] for e in vehicles), "Missing vehicle data attribution"
     assert all(spot.get("map", "").startswith("https://gtatown.com/map?m=") for e in vehicles for spot in e["vehicle_locations"] if spot.get("map")), "Unexpected map link"
+    source_snapshot=json.loads((ROOT / "backend/data/gtatown_vehicles.json").read_text(encoding="utf-8"))
+    expected={row["slug"] for row in source_snapshot["vehicles"]}
+    by_source={row["vehicle_source_slug"]:row for row in vehicles}
+    assert expected <= by_source.keys(), "Missing licensed vehicle identities: "+str(sorted(expected-by_source.keys()))
+    assert sum(row.get("free_spawn") is True for row in source_snapshot["vehicles"]) == source_snapshot["free_spawn_count"], "Source free-spawn count mismatch"
+    assert all(by_source[row["slug"]].get("vehicle_free_spawn") == row.get("free_spawn") for row in source_snapshot["vehicles"]), "Free-spawn source classification lost"
     print("Vehicle dossiers exported:", len(vehicles), "photos:", sum(bool(row.get("vehicle_photo")) for row in vehicles), "ratings:", sum(bool(row["stats"]) for row in vehicles), "acquisition:", sum(bool(row["vehicle_locations"]) for row in vehicles))
     counts = Counter(e["category"] for e in public)
     aliases = {"vestuario": ["vestuario", "style"], "fauna": ["fauna", "wildlife"], "colecionaveis": ["colecionaveis", "collectibles"]}
