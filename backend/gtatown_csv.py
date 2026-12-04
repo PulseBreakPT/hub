@@ -204,6 +204,27 @@ def merge_csv(entries):
             count=sum(x.get("source_dataset")=="missions" and x.get("mission_kind")=="Story mission" and x.get("chapter")==e.get("chapter") for x in result)
             e["total"]=count
             e["summary"]=f"GTA Town lists {count} story missions in this chapter. Story tasks and side missions have their own records."
+    # Keep physical point records separate from equipment identities. Only exact,
+    # unique normalized names provide enough evidence to create a relationship.
+    gear=defaultdict(list)
+    for e in result:
+        if e.get("published") and not e.get("retired") and e.get("kind") in ("vehicles","weapons"):
+            gear[(e["kind"],norm(e["title"]))].append(e)
+    for marker in result:
+        if marker.get("source_dataset")!="collectibles":continue
+        kind={"Free cars":"vehicles","Weapons":"weapons"}.get(marker.get("source_category"))
+        if not kind:continue
+        matched=gear.get((kind,norm(marker["title"])),[])
+        if len(matched)!=1:continue
+        e=matched[0]
+        marker["related_equipment_path"]=e["path"]
+        marker["related_equipment_spoiler"]=bool(e.get("spoiler"))
+        label=" · ".join(v for v in (marker.get("source_area"),marker.get("source_county")) if v)
+        location={"description":(label or marker["title"])+" (GTA Town map record)",
+                  "source":marker["gtatown_source"],"guide":marker["path"],"spoiler":bool(marker.get("spoiler"))}
+        field="vehicle_locations" if kind=="vehicles" else "weapon_locations"
+        spots=e.setdefault(field,[])
+        if not any(x.get("source")==location["source"] for x in spots):spots.append(location)
     assert_coverage(result,data)
     return result
 

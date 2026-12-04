@@ -51,7 +51,7 @@ export default function WeaponDossier({e,entries}){
    </Section>
    <Section id="dossier-facts" title="Details"><dl className="wd-facts">{(e.facts||[]).map(([k,v],i)=><div key={k+i}><dt>{k}</dt><dd data-testid={'detail-fact-'+i}>{v}</dd></div>)}</dl></Section>
    <Section id="weapon-acquisition" title="How to get it">
-    {(e.weapon_locations||[]).map((p,i)=><div className="wd-place" key={i}><MapPin size={19}/><span>{p.description}{safeExternal(p.map)&&<a href={safeExternal(p.map)} target="_blank" rel="noreferrer">Map <ArrowUpRight size={13}/></a>}</span></div>)}
+    {(e.weapon_locations||[]).map((p,i)=><div className="wd-place" key={i}><MapPin size={19}/><span>{p.description}{p.guide&&p.guide.startsWith("/")&&!p.guide.startsWith("//")&&<Link to={p.guide}>View location dossier <ArrowUpRight size={13}/></Link>}{safeExternal(p.map)&&<a href={safeExternal(p.map)} target="_blank" rel="noreferrer">Map <ArrowUpRight size={13}/></a>}</span></div>)}
     {loot.map(p=><div className="wd-place" key={p.path+p.name}><MapPin size={19}/><span>{p.name} · {p.gang}<Link to={p.path}>Gang dossier <ArrowUpRight size={13}/></Link>{p.map&&<a href={p.map} target="_blank" rel="noreferrer">Map <ArrowUpRight size={13}/></a>}</span></div>)}
     {!e.weapon_locations?.length&&!loot.length&&<p className="wd-muted">No confirmed acquisition location documented in this record.</p>}
    </Section>

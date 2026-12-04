@@ -14,6 +14,14 @@ def main():
     public = [e for e in entries if e.get("published") is True]
     from gtatown_csv import assert_coverage
     print("Uploaded CSV dossier coverage:", dict(assert_coverage(public)))
+    from gtatown_csv import read_source
+    cheats=json.loads((ROOT / "frontend/src/data/cheats.json").read_text(encoding="utf-8"))
+    cheat_rows=[row for group in cheats for row in group["records"]]
+    actual={row["id"]:row["source_fields"] for row in cheat_rows}
+    expected={row["slug"]:row for row in read_source("cheats")}
+    assert len(cheat_rows)==len(actual)==61 and actual==expected, "Missing, duplicate or altered cheat CSV row"
+    print("Cheat CSV coverage:",len(actual))
+    print("Exact equipment-map relationships:",sum(bool(e.get("related_equipment_path")) for e in public))
     assert len(public) >= 150, "Unexpectedly small public catalogue"
     assert len({e["slug"] for e in entries}) == len(entries), "Duplicate slug"
     assert len({e["path"] for e in public}) == len(public), "Duplicate public path"
