@@ -149,12 +149,19 @@ add('/locations/mariana','Mariana locations','Community-source locations around 
 add('/weapons/best/sniper','Sniper rifles: your picks','Rank source-listed sniper records. Your personal order is not an official performance ranking.','Garage','tiers','crew',{topic:'weapons',classFilter:'sniper'});
 // Distinct subjects only: preserve legacy record paths and saved IDs.
 const override=(path,patch)=>Object.assign(definitions.find(p=>p.path===path),patch);
+override('/locations',{categories:['mapa','locations','districts'],description:'Browse source-linked locations, counties and map points.'});
+override('/locations/vice-dale',{categories:['locations','districts'],regionFilter:undefined,countyFilter:'Vice-Dale County'});
+override('/locations/mariana',{categories:['locations','districts'],regionFilter:undefined,countyFilter:'Mariana County'});
+override('/collectibles',{categories:['colecionaveis','collectibles'],description:'Browse source-listed discoveries, pickups, stunts and map markers.'});
+override('/trophies',{description:'Source-listed trophies, gamerscore, hidden and missable flags.'});
+override('/challenges',{description:'Source-listed challenges, requirements, targets and completion tracking.'});
+add('/missions/all','All missions','Every source-listed story mission, story task and side mission.','Story','catalogue','crew',{categories:['story-missions','side-missions'],layout:'checklist'});
 override('/properties',{categories:['propriedades'],excludeGroups:['Style stores']});
-override('/shops',{categories:['propriedades','style-stores'],groups:['Style stores']});
+override('/shops',{categories:['propriedades','style-stores','locations'],groups:['Style stores','Shops']});
 override('/strangers-and-freaks',{categories:['strangers-and-freaks']});
 override('/encounters',{categories:['encounters']});
-override('/secrets',{excludeGroups:['Easter eggs']});
-override('/easter-eggs',{categories:['easter-eggs','secrets'],recordFilter:'easter-eggs'});
+override('/secrets',{categories:['secrets','collectibles'],sourceCategory:'Secrets',excludeGroups:['Easter eggs','Easter egg']});
+override('/easter-eggs',{categories:['easter-eggs','secrets','collectibles'],recordFilter:'easter-eggs'});
 override('/style/outfits',{categories:['outfits']});
 override('/news/guides',{categories:['guide-updates']});
 override('/news/community',{categories:['community-news']});
@@ -174,6 +181,7 @@ export const byLabel = (a,b) => alphabetical.compare(a.label,b.label) || alphabe
 export const pageLabel = ({ path }) => {
  const label = path.split('/').pop().replace(/-/g, ' ');
  if (['/explore','/garage','/story','/style'].includes(path)) return label + ' hub';
+ if(path==='/missions/all')return 'all missions';
  if (path.startsWith('/missions/chapter-')) return 'missions ' + label;
  if (path.startsWith('/walkthrough/chapter-')) return 'walkthrough ' + label;
  if (path.startsWith('/vehicles/best/')) return 'best ' + label + ' vehicles';
@@ -209,9 +217,9 @@ export function canonicalPath(path) {
 }
 export const pathId = path => path.replace(/^\//,'').replace(/\//g,'-') || 'home';
 export function selectEntries(entries, page) {
- return uniqueRecords(entries).filter(e=>(!page.freeOnly||documentedFree(e))&&(!page.recordFilter||page.recordFilter==='easter-eggs'&&(e.category==='easter-eggs'||e.sub_group==='Easter eggs'))&&(!page.categories||page.categories.includes(e.category))&&(!page.regionFilter||e.region===page.regionFilter)&&(!page.kind||e.kind===page.kind)&&(!page.groups||page.groups.includes(e.sub_group))&&(!page.excludeGroups||!page.excludeGroups.includes(e.sub_group))&&(!page.slugs||page.slugs.includes(e.slug))&&(!page.status||e.verified===page.status));
+ return uniqueRecords(entries).filter(e=>(!page.freeOnly||documentedFree(e))&&(!page.recordFilter||page.recordFilter==='easter-eggs'&&(e.category==='easter-eggs'||e.sub_group==='Easter eggs'||e.source_type==='Easter egg'))&&(!page.categories||page.categories.includes(e.category))&&(!page.regionFilter||e.region===page.regionFilter)&&(!page.countyFilter||e.source_county===page.countyFilter||e.category==='districts'&&(page.countyFilter==='Vice-Dale County'?e.region==='vice-city':e.region==='leonida-keys'))&&(!page.sourceCategory||e.source_category===page.sourceCategory||e.category==='secrets')&&(!page.kind||e.kind===page.kind)&&(!page.groups||page.groups.includes(e.sub_group))&&(!page.excludeGroups||!page.excludeGroups.includes(e.sub_group))&&(!page.slugs||page.slugs.includes(e.slug))&&(!page.status||e.verified===page.status));
 }
 export const LABELS = Object.fromEntries([
- ['personagens','Characters'],['veiculos-armas','Garage'],['missoes','Chapters'],['story-missions','Missions'],['propriedades','Properties'],['vestuario','Style'],['gangues','Gangs'],['fauna','Wildlife'],['colecionaveis','Collectibles'],['trofeus','Trophies'],['guias','Guides'],['noticias','News'],['mapa','Locations'],['districts','Districts'],['collectibles','Collectibles'],['style-stores','Style stores'],
+ ['personagens','Characters'],['veiculos-armas','Garage'],['missoes','Chapters'],['story-missions','Missions'],['propriedades','Properties'],['vestuario','Style'],['gangues','Gangs'],['fauna','Wildlife'],['colecionaveis','Collectibles'],['trofeus','Trophies'],['guias','Guides'],['noticias','News'],['mapa','Locations'],['locations','Locations'],['districts','Districts'],['collectibles','Collectibles'],['style-stores','Style stores'],
  ...['wildlife','style','radio','brands','activities','challenges','patches','fixes','reviews','sales','secrets','easter-eggs','side-missions','strangers-and-freaks','answers','robberies'].map(s=>[s,s.replace(/-/g,' ').replace(/\b\w/g,l=>l.toUpperCase())])
 ]);

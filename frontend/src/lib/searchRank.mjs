@@ -31,6 +31,6 @@ export function ranked(rows,q,title,secondary){
 export function recordGroup(e){
  if(e.kind==='vehicles')return 'Vehicles';
  if(e.kind==='weapons')return 'Weapons';
- return ({personagens:'Characters',mapa:'Locations',gangues:'Gangs & factions',missoes:'Missions','story-missions':'Missions',fauna:'Wildlife',radio:'Radio',vestuario:'Style',propriedades:'Properties',colecionaveis:'Collectibles',trofeus:'Trophies',guias:'Guides',noticias:'News'})[e.category]||'Other records';
+ return ({personagens:'Characters',mapa:'Locations',locations:'Locations',collectibles:'Collectibles',challenges:'Challenges','side-missions':'Side missions',gangues:'Gangs & factions',missoes:'Missions','story-missions':'Missions',fauna:'Wildlife',radio:'Radio',vestuario:'Style',propriedades:'Properties',colecionaveis:'Collectibles',trofeus:'Trophies',guias:'Guides',noticias:'News'})[e.category]||'Other records';
 }
-export const recordSearchText=e=>[e.subtitle,e.manufacturer,e.sub_group,e.region,e.summary,...(Array.isArray(e.items)?e.items:[])].filter(x=>typeof x==='string').join(' ');
+export const recordSearchText=e=>[e.subtitle,e.manufacturer,e.sub_group,e.region,e.summary,e.source_area,e.source_county,e.source_set,e.source_type,e.source_category,...(Array.isArray(e.items)?e.items:[])].filter(x=>typeof x==='string').join(' ');
