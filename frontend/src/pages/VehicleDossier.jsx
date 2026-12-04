@@ -1,3 +1,4 @@
+import { TierPanel } from '../components/TierRanking';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, MapPin, Check, Copy, FilePenLine, Wrench, Trophy, ChevronLeft, ChevronRight, Plus, Play, Map as MapIcon, ExternalLink } from 'lucide-react';
@@ -56,6 +57,7 @@ export default function VehicleDossier({e,entries}) {
     <div className="vd-mini-meta"><span>{e.vehicle_detail_level==='index'?'Catalogue reference':'Source-attributed record'}</span>{e.checked_at&&<span data-testid="source-checked-date">Reviewed {e.checked_at}</span>}</div>
   </GuideHeading>
   <div className="vd-container vd-body">
+   <TierPanel e={e} entries={entries}/>
    <div className="vd-overview">
     <div className="vd-map-card">
      <div className="vd-map-preview"><MapIcon size={50} strokeWidth={1}/><div><strong>{map?'Reported vehicle location':'Location not documented'}</strong><p>{map?'Open the community map for the source marker.':'No verified location marker is available for this vehicle.'}</p></div></div>

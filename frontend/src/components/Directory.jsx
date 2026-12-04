@@ -1,3 +1,4 @@
+import { TierBadge } from './TierRanking';
 import { Alert } from './ui/alert';
 import { Input } from './ui/input';
 import { Spinner } from './ui/spinner';
@@ -62,7 +63,7 @@ function CardAttributes({e, gear, spoilers}) {
  </dl>;
 }
 
-export function EntryCard({ e, list = false, checkable = false, compact = false, textOnly = false, showAttributes = false }) {
+export function EntryCard({ e, list = false, checkable = false, compact = false, textOnly = false, showAttributes = false, rankPurpose = 'Overall' }) {
  const st=useStore();
  const hidden=e.spoiler&&!st.spoilers;
  const vehicle=e.kind==='vehicles';
@@ -74,6 +75,7 @@ export function EntryCard({ e, list = false, checkable = false, compact = false,
   <div className="directory-card-copy">
    <div className="entry-topline"><span>{hidden?'Spoiler-protected':e.subtitle || LABELS[e.category]}{!hidden&&vehicle&&e.manufacturer?` · ${e.manufacturer}`:""}</span><FavButton slug={e.slug} size={15}/></div>
    <Link to={entryPath(e)} className="entry-title" data-testid={`entry-link-${e.slug}`}><SafeTitle e={e}/></Link>
+   {!hidden&&<TierBadge e={e} purpose={rankPurpose}/>}
    {attributes&&gear?<><CardAttributes e={e} gear spoilers={st.spoilers}/>{e.vehicle_source&&<a className="vehicle-data-link" href={e.vehicle_source} target="_blank" rel="noreferrer">Data: GTA Town</a>}</>:compact&&!hidden&&vehicle?<p className="sss-card-meta">{[e.sub_group, factValue(e,'Purchase price')||factValue(e,'Price')].filter(Boolean).join(' · ')}</p>:vehicle&&!hidden?<><VehicleStats e={e} compact/>{e.vehicle_source&&<a className="vehicle-data-link" href={e.vehicle_source} target="_blank" rel="noreferrer">Data: GTA Town</a>}</>:(!compact||list)&&<p data-testid={`entry-summary-${e.slug}`} >{hidden?'Spoiler-protected research entry. Open to choose whether to reveal the details.':e.summary}</p>}
    {attributes&&!gear&&<CardAttributes e={e} gear={false} spoilers={st.spoilers}/>}
    <div className="entry-bottom"><VerifiedTag v={e.verified} testid={`entry-status-${e.slug}`}/>{checkable&&<button className={`check-pill ${st.checks[e.slug]?'checked':''}`} aria-pressed={!!st.checks[e.slug]} onClick={()=>st.toggleCheck(e.slug)} data-testid={`entry-check-${e.slug}`}><Check size={14}/>{st.checks[e.slug]?'Done':'Mark done'}</button>}</div>
