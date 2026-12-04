@@ -9,7 +9,7 @@ export function useScrollChrome(){
   const sync=()=>{
    frame=0;
    const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
-   const next=scrollChrome(state.current,Math.min(max,Math.max(0,window.scrollY)));
+   const next=scrollChrome(state.current,Math.min(max,Math.max(0,window.scrollY)),performance.now());
    if(next.top!==state.current.top||next.dock!==state.current.dock)setView({top:next.top,dock:next.dock});
    state.current=next;
   };

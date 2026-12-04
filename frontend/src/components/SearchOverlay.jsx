@@ -140,7 +140,21 @@ export function SearchOverlay({ open, onClose }) {
    <DialogPrimitive.Content className="hub-fullscreen-search" data-testid="search-overlay" onKeyDown={keyboard} onOpenAutoFocus={event=>{
     event.preventDefault();returnFocus.current=document.activeElement;
     if(window.matchMedia('(pointer:coarse)').matches)close.current?.focus({preventScroll:true});else input.current?.focus();
-   }} onCloseAutoFocus={event=>{event.preventDefault();if(returnFocus.current?.isConnected&&typeof returnFocus.current.focus==='function')returnFocus.current.focus();else document.querySelector('[data-testid="search-open-btn"]')?.focus();}}>
+   }} onCloseAutoFocus={event=>{
+    event.preventDefault();
+    // Radix releases the focus scope and portal locks during unmount.
+    // Wait a frame before returning focus to the visible trigger.
+    const original=returnFocus.current;
+    requestAnimationFrame(()=>{
+      if(document.querySelector('[role="dialog"][data-state="open"]')||document.activeElement?.closest?.('main'))return;
+      const compact=document.querySelector('.page-bg')?.dataset.scrollChrome==='compact';
+      const fallback=document.querySelector(compact?'[data-testid="menu-bubble"]':'[data-testid="search-open-btn"]');
+      const usable=original instanceof HTMLElement&&original!==document.body&&original.isConnected
+        &&!original.closest('[data-state=closed],#site-menu,.hub-fullscreen-search')
+        &&getComputedStyle(original).visibility==='visible';
+      (usable?original:fallback)?.focus({preventScroll:true});
+    });
+   }}>
     <DialogTitle className="sr-only">Search Leonida Companion</DialogTitle><DialogDescription className="sr-only">Find pages, locations, vehicles, cheats and your recent visits.</DialogDescription>
     <div className="fs-search-shell">
      <header className="fs-search-top">

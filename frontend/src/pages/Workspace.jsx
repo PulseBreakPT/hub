@@ -1,3 +1,4 @@
+import { useRouteViewState } from '../hooks/useFrontendPolicy';
 import { TierBadge, AutomaticTierList } from '../components/TierRanking';
 import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel, AlertDialogAction } from '../components/ui/alert-dialog';
 import { Input } from '../components/ui/input';
@@ -66,7 +67,7 @@ export function CompareTool({ entries }) {
 }
 
 export function TierTool({ page, entries }) {
- const st=useStore();const [topic,setTopic]=useState(page.topic||'vehicles');const [q,setQ]=useState('');const [limit,setLimit]=useState(48);
+ const st=useStore();const [topic,setTopic]=useRouteViewState('tier:topic',page.topic||'vehicles');const [q,setQ]=useRouteViewState('tier:q','');const [limit,setLimit]=useRouteViewState('tier:limit',48);
  let pool=entries.filter(e=>(!e.spoiler||st.spoilers)&&(topic==='characters'?e.category==='personagens':e.kind===topic));
  if(page.classFilter)pool=pool.filter(e=>(String(e.sub_group||'').toLowerCase()===page.classFilter||({'sports':['sports cars','sport cars'],'off-road':['off-road vehicles'],'motorcycle':['bikes'],'boat':['watercraft']}[page.classFilter]||[]).includes(e.sub_group.toLowerCase())));
  const visible=pool.filter(e=>e.title.toLowerCase().includes(q.toLowerCase()));

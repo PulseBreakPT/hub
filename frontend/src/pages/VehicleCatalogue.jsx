@@ -1,5 +1,6 @@
 import { TIERS, purposes, rankGear, compareRanks } from '../lib/tierRanking.mjs';
-import { useMemo, useState } from 'react';
+import { useDeferredValue, useMemo, useState } from 'react';
+import { useCatalogueWindow } from '../hooks/useFrontendPolicy';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, LayoutGrid, List, Search, SlidersHorizontal, X } from 'lucide-react';
 import { ContentNotice, EntryCard, PageHeading } from '../components/Directory';
@@ -35,24 +36,25 @@ function VehicleFilters({ facets, filters, update, active, reset, prefix }) {
 export default function VehicleCatalogue({ page, entries }) {
  const st=useStore();
  const [params,setParams]=useSearchParams();
- const [filtersOpen,setFiltersOpen]=useState(false);const [limit,setLimit]=useState(48);
+ const [filtersOpen,setFiltersOpen]=useState(false);const [limit,showMore,resetWindow]=useCatalogueWindow('vehicles');
  const rows=useMemo(()=>selectEntries(entries,page).filter(e=>!e.spoiler||st.spoilers),[entries,page,st.spoilers]);
  const facets=useMemo(()=>vehicleFacets(rows),[rows]);
  const filters=readVehicleFilters(params,facets);
  const query=params.get('q')||'';
+ const deferredQuery=useDeferredValue(query);
  const sort=[...SORTS,'Score'].includes(params.get('sort'))?params.get('sort'):'Featured';
  const tier=params.get('tier')||'All',purpose=purposes('vehicles').includes(params.get('purpose'))?params.get('purpose'):'Overall';
  const preferred=page.presentation?.view||'grid';
  const view=page.presentation?.locked?preferred:['list','grid'].includes(params.get('view'))?params.get('view'):preferred;
- const matched=filterVehicleRows(rows,filters,query,sort==='Score'?'Featured':sort,st.favorites).filter(e=>tier==='All'||rankGear(e,purpose).tier===tier);
+ const matched=filterVehicleRows(rows,filters,deferredQuery,sort==='Score'?'Featured':sort,st.favorites).filter(e=>tier==='All'||rankGear(e,purpose).tier===tier);
  const shown=sort==='Score'?[...matched].sort((a,b)=>compareRanks(a,b,purpose)):matched;
- const update=(key,value)=>{setLimit(48);setParams(previous=>{
+ const update=(key,value)=>{resetWindow();setParams(previous=>{
   const current=new URLSearchParams(previous);
   if(!value||value==='All'||key==='sort'&&value==='Featured'||key==='view'&&value===preferred)current.delete(key);
   else current.set(key,value);
   return current;
  },{replace:true});};
- const reset=()=>setParams(previous=>{const current=new URLSearchParams(previous);[...FILTER_KEYS,'tier','purpose'].forEach(key=>current.delete(key));return current;},{replace:true});
+ const reset=()=>{resetWindow();setParams(previous=>{const current=new URLSearchParams(previous);[...FILTER_KEYS,'tier','purpose'].forEach(key=>current.delete(key));return current;},{replace:true});};
  const chips=Object.entries(filters).filter(([,v])=>v!=='All');
  const active=chips.length+(query.trim()?1:0)+(tier!=='All'?1:0)+(purpose!=='Overall'?1:0);
  const rankFilters=<div className="vehicle-filter-fields"><SiteSelectField label="Tier" value={tier} options={['All',...TIERS]} onValueChange={v=>update('tier',v)}/><SiteSelectField label="Purpose" value={purpose} options={purposes('vehicles')} onValueChange={v=>update('purpose',v)}/></div>;
@@ -86,15 +88,15 @@ export default function VehicleCatalogue({ page, entries }) {
      <div className="vehicle-filter-heading"><SlidersHorizontal size={17}/><h2>Filters</h2>{active>0&&<span>{active}</span>}</div>
      {rankFilters}<VehicleFilters {...{facets,filters,update,active,reset}} prefix="catalogue"/>
     </aside>
-    <section className="vehicle-results">
+    <section className="vehicle-results" aria-busy={deferredQuery!==query}>
      <div className="vehicle-result-bar"><p role="status" data-testid="catalogue-count"><strong>{shown.length}</strong> of {rows.length} vehicles</p>{compare}<Link className="hub-rank-link" to="/tier-lists/vehicles">Tier rankings</Link></div>
-     {(!!query.trim()||!!chips.length)&&<ul className="vehicle-filter-chips" aria-label="Active filters">
+     {(!!query.trim()||!!chips.length||tier!=='All'||purpose!=='Overall')&&<ul className="vehicle-filter-chips" aria-label="Active filters">
       {!!query.trim()&&<li><button type="button" onClick={()=>update('q','')} aria-label="Remove search filter">Search: {query}<X aria-hidden="true" size={14}/></button></li>}
-      {chips.map(([key,value])=><li key={key}><button type="button" onClick={()=>update(key,'All')} aria-label={`Remove ${LABELS[key]} filter`}>{LABELS[key]}: {facets[key].find(option=>option.value===value)?.label}<X aria-hidden="true" size={14}/></button></li>)}
+      {tier!=='All'&&<li><button type="button" onClick={()=>update('tier','All')}>Tier: {tier}<X size={14}/></button></li>}{purpose!=='Overall'&&<li><button type="button" onClick={()=>update('purpose','Overall')}>Purpose: {purpose}<X size={14}/></button></li>}{chips.map(([key,value])=><li key={key}><button type="button" onClick={()=>update(key,'All')} aria-label={`Remove ${LABELS[key]} filter`}>{LABELS[key]}: {facets[key].find(option=>option.value===value)?.label}<X aria-hidden="true" size={14}/></button></li>)}
      </ul>}
      {shown.length>0?<div className={`entry-collection sss-grid sss-cols-4 ${view==='list'?'list-view':'vehicle-grid'}`}>{shown.slice(0,limit).map(e=><EntryCard key={e.slug} e={e} list={view==='list'} compact showAttributes rankPurpose={purpose} textOnly={page.presentation?.locked&&view==='list'} checkable={page.layout==='checklist'}/>)}</div>:
       <div className="empty-directory" data-testid="catalogue-empty"><h2>No vehicles match these filters.</h2><p>Change a filter or clear them to see more vehicles.</p><Button type="button" className="btn btn-peach" onClick={reset}>Clear all filters</Button></div>}
-    {shown.length>limit&&<button type="button" className="btn btn-ghost sss-more" onClick={()=>setLimit(n=>n+48)}>Show more · {limit} / {shown.length}</button>}
+    {shown.length>limit&&<button type="button" className="btn btn-ghost sss-more" onClick={showMore}>Show more · {limit} / {shown.length}</button>}
     </section>
    </div>
    <ContentNotice text="Filters use documented catalogue values. Vehicles without a reported rating, registration fee or location are not treated as zero."/>

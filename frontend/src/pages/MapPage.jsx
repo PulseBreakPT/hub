@@ -1,3 +1,4 @@
+import { useRouteViewState } from '../hooks/useFrontendPolicy';
 import { Slider } from '../components/ui/slider';
 import { SiteSelectField } from '../components/SiteSelect';
 import { useRef, useState } from 'react';
@@ -18,7 +19,7 @@ export function PinsPage() {
 
 export default function MapPage({ page, entries }) {
  const regions=entries.filter(e=>e.category==='mapa');const st=useStore(); const [params,setParams]=useSearchParams();
- const [zoom,setZoom]=useState(1),[pan,setPan]=useState({x:0,y:0}),[angle,setAngle]=useState(-12),[tilt,setTilt]=useState(40),[q,setQ]=useState(''),[layer,setLayer]=useState('All'),[adding,setAdding]=useState(false),[draft,setDraft]=useState(null);
+ const [zoom,setZoom]=useRouteViewState('map:zoom',1),[pan,setPan]=useRouteViewState('map:pan',{x:0,y:0}),[angle,setAngle]=useRouteViewState('map:angle',-12),[tilt,setTilt]=useRouteViewState('map:tilt',40),[q,setQ]=useRouteViewState('map:q',''),[layer,setLayer]=useRouteViewState('map:layer','All'),[adding,setAdding]=useState(false),[draft,setDraft]=useState(null);
  const drag=useRef(null),moved=useRef(false),plane=useRef(null);
  const selected=st.pins.find(p=>p.id===params.get('pin'))||regions.find(r=>r.slug===params.get('region'))||regions[0];
  const matches=item=>item.title.toLowerCase().includes(q.toLowerCase());
