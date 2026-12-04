@@ -12,6 +12,8 @@ from character_catalogue import reviewed_characters
 def main():
     entries = sorted(build_entries(), key=lambda e: e.get("order", 0))
     public = [e for e in entries if e.get("published") is True]
+    from gtatown_csv import assert_coverage
+    print("Uploaded CSV dossier coverage:", dict(assert_coverage(public)))
     assert len(public) >= 150, "Unexpectedly small public catalogue"
     assert len({e["slug"] for e in entries}) == len(entries), "Duplicate slug"
     assert len({e["path"] for e in public}) == len(public), "Duplicate public path"

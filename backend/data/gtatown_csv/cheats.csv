@@ -1,0 +1,62 @@
+slug,name,category,effect,inputs,hold,phone_number,platforms,disables_trophies,disables_saving,spoiler,url
+money-250000,"$250,000",player,"Adds $250,000 cash. Lost on reload, since saving is off while cheating.",up; right; down; left; up; left; down; right,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/money-250000
+drunk,Drunk,player,Makes you and your partner drunk instantly.,up; left; right; up; up; left; right; up; left; right,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/drunk
+raise-heat-level,Raise Heat Level,player,Raises police heat across the map.,left; down; right; down; up; down; up,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/raise-heat-level
+raise-wanted-level,Raise Wanted Level,player,Adds to your current wanted level.,left; down; right; down; up; right; up,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/raise-wanted-level
+unlimited-focus,Unlimited Focus,player,Your Focus meter never drains.,down; up; up; down; up; down; up; down; up; right,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/unlimited-focus
+no-fall-damage,No Fall Damage,player,Falls no longer hurt you.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/no-fall-damage
+parachute,Parachute,player,Puts a parachute in your loadout.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/parachute
+body-armor,Body Armor,player,Puts body armor in your loadout.,down; up; left; up; up; up; up; up; down; down,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/body-armor
+repair-vehicle,Repair Vehicle,player,Fully repairs the vehicle you are in.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/repair-vehicle
+unlimited-nitrous,Unlimited Nitrous,player,Nitrous and fuel never run out.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/unlimited-nitrous
+max-ammo,Max Ammo,weapons,Tops up ammo for every weapon you carry.,down; up; right; down; left; left; up; up; down; left,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/max-ammo
+infinite-ammo,Infinite Ammo,weapons,Your ammo never runs out.,down; up; right; down; left; left; up; down; down; down,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/infinite-ammo
+no-reload,No Reload,weapons,Endless ammo and no reloading.,down; up; right; down; left; left; up; down; down; up,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/no-reload
+all-explosive-weapons,All Explosive Weapons,weapons,Gives every explosive weapon with full ammo.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/all-explosive-weapons
+incendiary-ammo,Incendiary Ammo,weapons,All your rounds set targets on fire.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/incendiary-ammo
+exploding-bottles,Exploding Bottles,weapons,Bottles in the world explode when damaged.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/exploding-bottles
+explosive-shotgun,Explosive Shotgun,weapons,Gives a Mason & Keen Shortstraw shotgun that fires explosive shells.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/explosive-shotgun
+hauners-h-at,Hauners H-AT,weapons,Puts the Hauners H-AT launcher in your loadout.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/hauners-h-at
+attack-force,Attack Force,weapons,Bullets and melee hits send targets flying.,down; up; left; left; right; down; down; up; down,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/attack-force
+exploding-balls,Exploding Balls,weapons,Sports balls explode on impact.,down; up; left; left; right; down; down; up; right,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/exploding-balls
+vehicle-force,Vehicle Force,weapons,Anyone you hit with a vehicle gets launched.,down; up; left; left; right; down; left; up; down,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/vehicle-force
+spawn-interstate-ambulance,Interstate Ambulance,vehicles,Spawns the Interstate Ambulance near you.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/spawn-interstate-ambulance
+spawn-airboat-09,Airboat 09,vehicles,Spawns the Airboat 09 near you.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/spawn-airboat-09
+spawn-bravado-banshee,Bravado Banshee,vehicles,Spawns the Bravado Banshee near you.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/spawn-bravado-banshee
+spawn-tuff-bmx,Tuff BMX,vehicles,Spawns the Tuff BMX near you.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/spawn-tuff-bmx
+spawn-maibatsu-boomazoom,Maibatsu Boomazoom,vehicles,Spawns the Maibatsu Boomazoom near you.,left; up; right; down; left; left; up; left,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/spawn-maibatsu-boomazoom
+spawn-nagasaki-carbon-rs,Nagasaki Carbon RS,vehicles,Spawns the Nagasaki Carbon RS near you.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/spawn-nagasaki-carbon-rs
+spawn-65-vapid-dominator,'65 Vapid Dominator,vehicles,Spawns the '65 Vapid Dominator near you.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/spawn-65-vapid-dominator
+spawn-progen-emerus,Progen Emerus,vehicles,Spawns the Progen Emerus near you.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/spawn-progen-emerus
+spawn-inflatable-flamingo,Inflatable Flamingo,vehicles,Spawns the Inflatable Flamingo near you.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/spawn-inflatable-flamingo
+spawn-mtl-pumper,MTL Pumper,vehicles,Spawns the MTL Pumper near you.,left; up; right; down; left; right; right; up,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/spawn-mtl-pumper
+spawn-vapid-stanier-g2-taxi,Vapid Stanier G2 Taxi,vehicles,Spawns the Vapid Stanier G2 Taxi near you.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/spawn-vapid-stanier-g2-taxi
+spawn-hauners-p-996-lazer,Hauners P-996 Lazer,vehicles,Spawns the Hauners P-996 Lazer near you.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/spawn-hauners-p-996-lazer
+spawn-hvy-bulldozer,HVY Bulldozer,vehicles,Spawns the HVY Bulldozer near you.,left; up; right; down; left; right; right; down,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/spawn-hvy-bulldozer
+spawn-lapwing-mallard,Lapwing Mallard,vehicles,Spawns the Lapwing Mallard near you.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/spawn-lapwing-mallard
+spawn-brimstone-golfer,Brimstone Golfer,vehicles,Spawns the Brimstone Golfer near you.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/spawn-brimstone-golfer
+spawn-hauners-rhino-tank,Hauners Rhino Tank,vehicles,Spawns the Hauners Rhino Tank near you.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/spawn-hauners-rhino-tank
+spawn-maibatsu-sanchez,Maibatsu Sanchez,vehicles,Spawns the Maibatsu Sanchez near you.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/spawn-maibatsu-sanchez
+spawn-nagasaki-sea-sparrow,Nagasaki Sea Sparrow,vehicles,Spawns the Nagasaki Sea Sparrow near you.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/spawn-nagasaki-sea-sparrow
+spawn-speeder-700-gt,Speeder 700 GT,vehicles,Spawns the Speeder 700 GT near you.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/spawn-speeder-700-gt
+spawn-truffade-thrax,Truffade Thrax,vehicles,Spawns the Truffade Thrax near you.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/spawn-truffade-thrax
+spawn-western-zombie-bobber,Western Zombie Bobber,vehicles,Spawns the Western Zombie Bobber near you.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/spawn-western-zombie-bobber
+move-time-forward,Move Time Forward,world,Pushes the clock forward.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/move-time-forward
+pause-time-of-day,Pause Time of Day,world,Freezes the time of day.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/pause-time-of-day
+cycle-weather,Cycle Weather,world,Switches to the next weather type.,down; right; up; down; right; up; right,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/cycle-weather
+filter-golden-hour,Golden Hour,fun,Golden tint with a widescreen frame.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/filter-golden-hour
+filter-powdered-sugar,Powdered Sugar,fun,White world with sparkling highlights.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/filter-powdered-sugar
+filter-pinhole,Pinhole,fun,Pinhole camera look.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/filter-pinhole
+filter-neon-jungle,Neon Jungle,fun,Neon highlights across the world.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/filter-neon-jungle
+filter-yesteryear,Yesteryear,fun,Black and white old CRT TV look.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/filter-yesteryear
+filter-cataclysm,Cataclysm,fun,"Thick, murky smoke fills the world.",down; down; up; right; right; up; left; left; right; right,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/filter-cataclysm
+filter-videotape,Videotape,fun,VHS tape look.,down; down; up; right; right; up; left; left; right; down,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/filter-videotape
+filter-dark-mirror,Dark Mirror,fun,Flips the world upside down and darkens it.,down; down; up; right; right; up; left; left; right; left,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/filter-dark-mirror
+filter-migraine,Migraine,fun,"Blurry, warped view.",,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/filter-migraine
+filter-dollhouse,Dollhouse,fun,Vivid colours with a narrow frame.,down; down; up; right; right; up; left; left; down; right,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/filter-dollhouse
+filter-bubblegum,Bubblegum,fun,Purple and yellow world with sparkles.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/filter-bubblegum
+filter-fast-forward,Fast Forward,fun,Motion blur and fast-moving clouds.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/filter-fast-forward
+filter-fisheye,Fisheye,fun,Fisheye lens view.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/filter-fisheye
+filter-faded-glory,Faded Glory,fun,Old colour CRT TV look.,down; down; up; right; right; up; left; left; left; right,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/filter-faded-glory
+filter-pixel-art,Pixel Art,fun,Retro pixelated view.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/filter-pixel-art
+filter-hellscape,Hellscape,fun,Red and orange world with heat haze.,,l1-lb; r1-rb,,ps5; xbox,true,true,false,https://gtatown.com/cheats/filter-hellscape
