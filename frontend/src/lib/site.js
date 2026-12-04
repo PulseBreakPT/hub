@@ -91,7 +91,7 @@ add('/style/create','Your next look.','Save an outfit idea with a character, tit
 add('/style/challenges','Style challenges','Try an original weekly styling prompt and save your interpretation locally.','Style','style-challenge','style');
 add('/style/creators','Your look book','Your saved outfit concepts. There is no public creator ranking or fabricated popularity.','Style','outfits','style');
 add('/tier-lists','Your rules. Your rankings.','Make a personal S-to-D tier list. Rankings are opinions, not verified performance statistics.','Guides','tiers','car');
-for(const topic of ['vehicles','weapons','characters']) add(`/tier-lists/${topic}`,`${topic[0].toUpperCase()+topic.slice(1)} tier list`,'Your personal rankings, saved on this device.','Guides','tiers','car',{topic});
+for(const topic of ['vehicles','weapons','characters']) add(`/tier-lists/${topic}`,`${topic[0].toUpperCase()+topic.slice(1)} tier list`,'Source-backed performance tiers where available, plus personal rankings saved on this device.','Guides','tiers','car',{topic});
 for(const topic of ['sports','off-road','motorcycle','boat']) add(`/vehicles/best/${topic}`,`Best ${topic.replace('-',' ')}: your picks`,'Rank the available research records for this class. No unsupported performance claims.','Garage','tiers','car',{topic:'vehicles',classFilter:topic});
 for(const topic of ['pistol','revolver','melee','firearm']) add(`/weapons/best/${topic}`,`Best ${topic}: your picks`,'Rank your preferred research entries, not invented damage or accuracy numbers.','Garage','tiers','crew',{topic:'weapons',classFilter:topic});
 add('/garage/best-car-for','The right car for you.','Choose a use case, review the matching research classes and build a shortlist.','Garage','car-finder','car');

@@ -1,3 +1,4 @@
+import { TierPanel } from '../components/TierRanking';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Bookmark, Scale, Ellipsis, ChevronDown, ChevronRight, Crosshair, Check, Plus, Copy, MapPin, FilePenLine, ArrowUpRight } from 'lucide-react';
@@ -44,6 +45,7 @@ export default function WeaponDossier({e,entries}){
    {!e.weapon_photo?.path && <small className="guide-photo-note">No exact weapon image documented.</small>}
   </GuideHeading>
   <div className="wd-container">
+   <TierPanel e={e} entries={entries}/>
    <details className="wd-garage-switch"><summary><span className="wd-garage-title"><Crosshair size={21}/><strong>Weapons</strong><span data-testid="weapon-count">{weapons.length}</span></span><span className="wd-garage-more">{garage.length} more in Garage <ChevronDown size={20}/></span></summary><nav aria-label="Garage sections"><Link to="/garage">Garage home <ChevronRight size={16}/></Link>{garage.map(path=>{const p=PAGE_BY_PATH[path];return <Link key={path} to={path}><span>{pageLabel(p)}{p.categories&&<small> {selectEntries(visible,p).length}</small>}</span><ChevronRight size={16}/></Link>;})}</nav></details>
    <Section id="weapon-stats" title="Stats">
     {metrics.some(key=>metric(e,key)!==null)?<div className="wd-stats">{metrics.map(key=>{const n=metric(e,key);return <div className="wd-stat" key={key}><span>{key}</span><div className="wd-track" {...(n!==null?{role:'meter','aria-label':key,'aria-valuemin':0,'aria-valuemax':10,'aria-valuenow':n}:{})}>{n!==null&&<i style={{width:n*10+'%'}}/>}</div><b>{n===null?'—':n.toFixed(1)}</b></div>;})}</div>:<p className="wd-muted">No numerical ratings documented.</p>}

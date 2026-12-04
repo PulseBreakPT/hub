@@ -1,3 +1,4 @@
+import { TierBadge } from './TierRanking';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Search, ArrowUpRight, ChevronRight, X, Trophy, Car, Gamepad2, CircleDollarSign, LockKeyhole, Diamond, Map as MapIcon, Flag, Users, Crosshair, Music2, Shirt, BookOpen, MapPin, FileText } from 'lucide-react';
@@ -33,7 +34,7 @@ function Highlight({text,query}){
  if(index<0)return value;
  return <>{value.slice(0,index)}<mark className="fs-search-highlight">{value.slice(index,index+term.length)}</mark>{value.slice(index+term.length)}</>;
 }
-export const ResultRow = ({ e, onClick, scope='search', query='' }) => {const st=useStore();const hidden=e.spoiler&&!st.spoilers;return <Link to={entryPath(e)} onClick={onClick} className="search-result-row" data-testid={`${scope}-result-${e.slug}`}>{e.kind==='vehicles'?<VehiclePhoto e={e} hidden={hidden} compact/>:!hidden&&e.kind==='weapons'?<WeaponPhoto e={e} compact/>:e.category==='personagens'?<CharacterPhoto e={e} hidden={hidden}/>:hidden?<span aria-hidden="true"/>:<img src={img(e.image)} alt="" loading="lazy"/>}<div><small>{CAT_LABEL[e.category]||e.category}</small><strong>{query&&!hidden?<Highlight text={e.title} query={query}/>:<SafeTitle e={e}/>}</strong><span>{hidden?'Spoiler-protected record':e.subtitle}</span></div><ArrowUpRight size={18}/></Link>;};
+export const ResultRow = ({ e, onClick, scope='search', query='' }) => {const st=useStore();const hidden=e.spoiler&&!st.spoilers;return <Link to={entryPath(e)} onClick={onClick} className="search-result-row" data-testid={`${scope}-result-${e.slug}`}>{e.kind==='vehicles'?<VehiclePhoto e={e} hidden={hidden} compact/>:!hidden&&e.kind==='weapons'?<WeaponPhoto e={e} compact/>:e.category==='personagens'?<CharacterPhoto e={e} hidden={hidden}/>:hidden?<span aria-hidden="true"/>:<img src={img(e.image)} alt="" loading="lazy"/>}<div><small>{CAT_LABEL[e.category]||e.category}</small><strong>{query&&!hidden?<Highlight text={e.title} query={query}/>:<SafeTitle e={e}/>}</strong><span>{hidden?'Spoiler-protected record':e.subtitle}</span>{!hidden&&<TierBadge e={e}/>}</div><ArrowUpRight size={18}/></Link>;};
 export const PageResult = ({ p, onClick, scope='search' }) => <Link to={p.path} onClick={onClick} className="page-search-result" data-testid={`${scope}-page-${pathId(p.path)}`}><div><small>{p.group} / PAGE</small><strong>{p.path.split('/').pop().replace(/-/g,' ')}</strong></div><ArrowUpRight size={17}/></Link>;
 // Curated quick destinations, not claimed traffic rankings.
 const JUMP=[
