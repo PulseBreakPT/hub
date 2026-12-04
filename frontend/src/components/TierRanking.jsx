@@ -1,3 +1,4 @@
+import { matchesRankingClass } from '../lib/pageArchitecture.mjs';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SiteSelectField } from './SiteSelect';
@@ -26,7 +27,7 @@ export function TierPanel({e,entries}){
 export function AutomaticTierList({kind,entries,classFilter}){
  const [purpose,setPurpose]=useState('Overall'),[tier,setTier]=useState('All'),[group,setGroup]=useState('All'),[q,setQ]=useState(''),[limit,setLimit]=useState(48);
  const st=useStore();
- const pool=rankedPool(entries.filter(e=>!e.spoiler||st.spoilers),kind,purpose).filter(e=>!classFilter||String(e.sub_group||'').toLowerCase()===classFilter||({'sports':['sports cars','sport cars'],'off-road':['off-road vehicles'],'motorcycle':['bikes'],'boat':['watercraft']}[classFilter]||[]).includes(String(e.sub_group||'').toLowerCase()));
+ const pool=rankedPool(entries.filter(e=>!e.spoiler||st.spoilers),kind,purpose).filter(e=>matchesRankingClass(e,classFilter));
  const groups=['All',...[...new Set(pool.map(e=>e.sub_group).filter(Boolean))].sort()];
  const shown=pool.filter(e=>(tier==='All'||rankGear(e,purpose).tier===tier)&&(group==='All'||e.sub_group===group)&&String(e.title).toLowerCase().includes(q.toLowerCase()));
  const change=fn=>v=>{fn(v);setLimit(48);};

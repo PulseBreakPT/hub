@@ -1,3 +1,4 @@
+import { PageContext, FacetShortcuts } from '../components/PageContext';
 import { TIERS, purposes, rankGear, compareRanks } from '../lib/tierRanking.mjs';
 import { useDeferredValue, useMemo, useState } from 'react';
 import { useCatalogueWindow } from '../hooks/useFrontendPolicy';
@@ -14,9 +15,9 @@ import { pathId, selectEntries } from '../lib/site';
 import { FILTER_KEYS, SORTS, filterVehicleRows, readVehicleFilters, vehicleFacets } from '../lib/vehicleFilters.mjs';
 import './vehicleCatalogue.css';
 
-const LABELS={group:'Class',maker:'Manufacturer',type:'Vehicle type',drive:'Drivetrain',seats:'Seats',speedMin:'Minimum speed',variant:'Variant',acquisition:'Acquisition',photo:'Photo',registration:'Registration fee',status:'Source / saved',region:'Region'};
+const LABELS={group:'Class',maker:'Manufacturer',type:'Vehicle type',drive:'Drivetrain',seats:'Seats',speedMin:'Minimum speed rating',accelMin:'Minimum acceleration rating',handlingMin:'Minimum handling rating',strengthMin:'Minimum strength rating',purchase:'Purchase price',variant:'Variant',acquisition:'Acquisition',photo:'Photo',registration:'Registration fee',status:'Source / saved',region:'Region'};
 const BROWSE=['group','maker','type','variant'];
-const ADVANCED=['drive','seats','speedMin','acquisition','photo','registration','status','region'];
+const ADVANCED=['drive','seats','speedMin','accelMin','handlingMin','strengthMin','purchase','acquisition','photo','registration','status','region'];
 
 function VehicleFilters({ facets, filters, update, active, reset, prefix }) {
  const draw=key=>facets[key].length>1&&<SiteSelectField key={key} label={LABELS[key]} options={facets[key]} value={filters[key]}
@@ -90,6 +91,7 @@ export default function VehicleCatalogue({ page, entries }) {
     </aside>
     <section className="vehicle-results" aria-busy={deferredQuery!==query}>
      <div className="vehicle-result-bar"><p role="status" data-testid="catalogue-count"><strong>{shown.length}</strong> of {rows.length} vehicles</p>{compare}<Link className="hub-rank-link" to="/tier-lists/vehicles">Tier rankings</Link></div>
+     {facets.group.length>2&&<FacetShortcuts label="Vehicle classes" values={facets.group.map(o=>o.value)} current={filters.group} onChange={value=>update("group",value)}/>}
      {(!!query.trim()||!!chips.length||tier!=='All'||purpose!=='Overall')&&<ul className="vehicle-filter-chips" aria-label="Active filters">
       {!!query.trim()&&<li><button type="button" onClick={()=>update('q','')} aria-label="Remove search filter">Search: {query}<X aria-hidden="true" size={14}/></button></li>}
       {tier!=='All'&&<li><button type="button" onClick={()=>update('tier','All')}>Tier: {tier}<X size={14}/></button></li>}{purpose!=='Overall'&&<li><button type="button" onClick={()=>update('purpose','Overall')}>Purpose: {purpose}<X size={14}/></button></li>}{chips.map(([key,value])=><li key={key}><button type="button" onClick={()=>update(key,'All')} aria-label={`Remove ${LABELS[key]} filter`}>{LABELS[key]}: {facets[key].find(option=>option.value===value)?.label}<X aria-hidden="true" size={14}/></button></li>)}
@@ -99,7 +101,7 @@ export default function VehicleCatalogue({ page, entries }) {
     {shown.length>limit&&<button type="button" className="btn btn-ghost sss-more" onClick={showMore}>Show more · {limit} / {shown.length}</button>}
     </section>
    </div>
-   <ContentNotice text="Filters use documented catalogue values. Vehicles without a reported rating, registration fee or location are not treated as zero."/>
+   <ContentNotice text="Filters use documented catalogue values. Vehicles without a reported rating, registration fee or location are not treated as zero."/><PageContext page={page}/>
   </div>
  </div>;
 }

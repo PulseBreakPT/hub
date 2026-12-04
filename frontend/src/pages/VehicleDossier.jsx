@@ -57,6 +57,7 @@ export default function VehicleDossier({e,entries}) {
     <div className="vd-mini-meta"><span>{e.vehicle_detail_level==='index'?'Catalogue reference':'Source-attributed record'}</span>{e.checked_at&&<span data-testid="source-checked-date">Reviewed {e.checked_at}</span>}</div>
   </GuideHeading>
   <div className="vd-container vd-body">
+   <nav className="vd-jumps" aria-label="Vehicle sections"><a href="#vehicle-specifications">Specs</a><a href="#vehicle-performance">Stats</a><a href="#vehicle-acquisition">How to get</a><a href="#vehicle-customization">Builds</a><a href="#vehicle-related">Related</a><a href="#dossier-sources">Sources</a></nav>
    <TierPanel e={e} entries={entries}/>
    <div className="vd-overview">
     <div className="vd-map-card">
@@ -64,7 +65,6 @@ export default function VehicleDossier({e,entries}) {
      {map?<a href={map} target="_blank" rel="noreferrer" className="btn btn-pink"><MapPin size={16}/>Open the full map <ArrowUpRight size={15}/></a>:<Link to="/map" className="btn btn-ghost">Explore the Hub atlas <MapPin size={15}/></Link>}
     </div>
    </div>
-   <nav className="vd-jumps" aria-label="Vehicle sections"><a href="#vehicle-specifications">Specs</a><a href="#vehicle-performance">Stats</a><a href="#vehicle-acquisition">How to get</a><a href="#vehicle-related">Related</a></nav>
    <Block id="vehicle-specifications" title="Specifications">
     {facts.length?<dl className="vd-facts">{facts.map(([k,v],i)=><div key={k+i}><dt>{k}</dt><dd data-testid={'detail-fact-'+i}>{k==='Manufacturer'&&brand?<Link to={entryPath(brand)}>{v}</Link>:v}</dd></div>)}</dl>:<p className="vd-muted">No detailed specifications documented.</p>}
     {moneyLabels.some(k=>fact(e,k)!==undefined)&&<p className="vd-muted">Registration, purchase and resale values are different amounts. Only documented values are shown.</p>}

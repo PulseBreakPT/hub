@@ -1,3 +1,4 @@
+import '../components/pageContext.css';
 import DecryptedText from '../components/premium/DecryptedText';
 import { useSurfaceMotion } from '../components/premium/surfaceMotion';
 import { Item,ItemContent,ItemTitle,ItemDescription,ItemMedia,ItemActions } from '../components/ui/item';
@@ -10,8 +11,11 @@ import { useApi, formatDate, entryPath } from "../lib/api";
 import { stillProps } from "../lib/images";
 import { computeProgress, useStore } from "../lib/store";
 import { Skeleton, Bar } from "../components/kit";
-import { ContentNotice, DataError } from '../components/Directory';
-import { SIDEBAR_NAV, LABELS } from '../lib/site';
+import { recentVisits } from '../lib/recentVisits';
+import { isPublicRecord } from '../lib/pageArchitecture.mjs';
+import { rankedPool, rankGear } from '../lib/tierRanking.mjs';
+import { ContentNotice, DataError, EntryCard, SafeTitle } from '../components/Directory';
+import { SIDEBAR_NAV, LABELS, PAGE_BY_PATH, pageLabel } from '../lib/site';
 import { buildMenuCounts } from '../lib/menuCounts.mjs';
 import { homeFeeds } from '../lib/homeFeed.mjs';
 import cheats from '../data/cheats.json';
@@ -35,6 +39,8 @@ const MAIN_LINKS = [
 const QUICK_LINKS = [
   {to:'/vehicles',title:'Vehicles',image:'car',note:'Browse the garage'},
   {to:'/weapons',title:'Weapons',image:'weapons',note:'Explore the arsenal'},
+  {to:'/characters',title:'Characters',image:'duo',note:'Meet the cast'},
+  {to:'/missions',title:'Missions',image:'guide',note:'Follow the story'},
   {to:'/cheats',title:'Cheats',image:'guide',note:'PS5 and Xbox'},
   {to:'/collectibles',title:'Collectibles',image:'boat',note:'Track discoveries'},
 ];
@@ -120,7 +126,7 @@ function QuickLinks(){
 }
 function ProgressPanel({ progress, ready }) {
  return <section id="home-progress" className="home-progress-panel home-progress-compact" data-rb-surface="spotlight" data-testid="featured-progress-card">
-  <div className="home-progress-info"><h2>100% Completion</h2><p>Your personal companion progress</p></div>
+  <div className="home-progress-info"><h2>Completion tracker</h2><p>Your personal companion progress</p></div>
   <div className="home-progress-meter">
    <div><strong data-testid="home-progress-value">{ready?<NumberTicker value={progress} suffix="%"/>:"—"}</strong><span>Complete</span></div>
    <Bar pct={progress} tone="var(--pink)"/>
@@ -138,6 +144,19 @@ function Feed({rows,loading,error,news=false}){
  </Link></Item></li>)}</ul>;
 }
 
+function HomeHistory({entries}) {
+ const [history]=useState(recentVisits);
+ const records=new Map(entries.filter(e=>isPublicRecord(e,true)).map(e=>[entryPath(e),e]));
+ const rows=history.map(path=>({path,page:PAGE_BY_PATH[path],entry:records.get(path)})).filter(r=>r.page||r.entry).slice(0,4);
+ if(!rows.length)return null;
+ return <HomeSection id="home-continue" title="Continue exploring" to="/workspace"><div className="hub-home-history">{rows.map(r=><Link className="text-link-row" key={r.path} to={r.path}>{r.entry?<SafeTitle e={r.entry}/>:pageLabel(r.page)}<ArrowUpRight size={15}/></Link>)}</div></HomeSection>;
+}
+function FeaturedCollections({entries,spoilers}) {
+ const visible=entries.filter(e=>isPublicRecord(e,spoilers));
+ const gear=kind=>rankedPool(visible,kind).filter(e=>rankGear(e).score!==null).slice(0,3);
+ const sections=[['Vehicles','/vehicles',gear('vehicles')],['Weapons','/weapons',gear('weapons')],['Characters','/characters',visible.filter(e=>e.category==='personagens').sort((a,b)=>(a.order??0)-(b.order??0)).slice(0,3)]];
+ return <>{sections.filter(([, ,rows])=>rows.length).map(([label,to,rows])=><HomeSection key={to} id={'home-featured-'+label.toLowerCase()} title={'Featured '+label.toLowerCase()} to={to}><div className="hub-home-featured">{rows.map(e=><EntryCard key={e.slug} e={e} compact showAttributes/>)}</div></HomeSection>)}<HomeSection id="home-rankings" title="Performance rankings" to="/tier-lists"><div className="hub-context-links"><Link to="/tier-lists/vehicles">Vehicle tiers <ArrowUpRight size={16}/></Link><Link to="/tier-lists/weapons">Weapon tiers <ArrowUpRight size={16}/></Link><Link to="/tier-lists/characters">Personal character rankings <ArrowUpRight size={16}/></Link></div></HomeSection></>;
+}
 export default function Home() {
  useEffect(()=>{document.title='Leonida Companion · Unofficial GTA VI Guide';},[]);
  const surfaceRef=useSurfaceMotion();
@@ -149,12 +168,14 @@ export default function Home() {
   <div className="home-opening"><Hero/><FieldIndex entries={all.data} state={st}/></div>
   <div className="vi-wrap home-editorial-body">
    {all.error&&<DataError/>}
-   <ProgressPanel progress={progress} ready={Boolean(all.data)}/>
    <HomeSection id="home-jump" title="Jump in"><QuickLinks/></HomeSection>
+   {all.data&&<HomeHistory entries={all.data}/>}
+   {all.data&&<FeaturedCollections entries={all.data} spoilers={st.spoilers}/>}
    <div className="home-feed-columns">
     <HomeSection id="home-updates" title="Latest news" to="/news"><Feed rows={news} loading={all.loading} error={all.error} news/></HomeSection>
     <HomeSection id="home-recent" title={recentTitle}><p className="home-feed-description">{recentDescription}</p><Feed rows={recent} loading={all.loading} error={all.error}/></HomeSection>
    </div>
+   <ProgressPanel progress={progress} ready={Boolean(all.data)}/>
    <div className="home-source-note"><ContentNotice/></div>
   </div>
  </div>;

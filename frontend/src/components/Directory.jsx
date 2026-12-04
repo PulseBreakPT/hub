@@ -1,3 +1,4 @@
+import { HUB_SECTIONS } from '../lib/pageArchitecture.mjs';
 import { TierBadge } from './TierRanking';
 import { Alert } from './ui/alert';
 import { Input } from './ui/input';
@@ -25,6 +26,7 @@ export function PageHeading({ page, children, compact = false }) {
  const group = navigationContext(page.path, PAGES);
  const crumbs = [{label:'Home', to:'/'}];
  if (group.to !== '/') crumbs.push({label:group.label, to:group.to === page.path ? undefined : group.to});
+ if(group.to!==page.path) crumbs.push({label:page.path.split('/').pop().replace(/-/g,' ')});
  const artwork = !compact && page.image;
  return <GuideHeading crumbs={crumbs} title={page.title} description={page.description}
    testId="directory-heading"
@@ -93,8 +95,9 @@ export function HubLinks({ pages, id='hub' }) {
 }
 export function HubPage({ page }) {
  const paths=HUB_DESTINATIONS[page.path]||groupLinks(page.group).map(n=>n.to).filter(p=>p!==page.path);
- const pages=paths.map(path=>CANONICAL_PAGES.find(p=>p.path===path)).filter(Boolean);
- return <div className="sss-hub" data-testid="hub-page"><PageHeading page={page} compact={page.presentation?.compact}/><div className="directory-body"><div className="section-heading"><h2>Browse this section</h2><span data-testid="hub-section-count">{pages.length} destinations</span></div><HubLinks pages={pages}/><ContentNotice/></div></div>;
+ const groups=HUB_SECTIONS[page.path]||[['Browse this section',paths]];
+ const pages=[...new Set(groups.flatMap(([,items])=>items))].map(path=>CANONICAL_PAGES.find(p=>p.path===path)).filter(Boolean);
+ return <div className="sss-hub" data-testid="hub-page"><PageHeading page={page} compact={page.presentation?.compact}/><div className="directory-body"><p className="muted" data-testid="hub-section-count">{pages.length} destinations</p>{groups.map(([label,items])=><section className="hub-section-group" key={label}><div className="hub-section-heading"><h2>{label}</h2></div><HubLinks pages={items.map(path=>pages.find(p=>p.path===path)).filter(Boolean)}/></section>)}<ContentNotice/></div></div>;
 }
 
 export function DirectoryPage({ entries }) {
