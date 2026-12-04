@@ -7,7 +7,7 @@ export function VehiclePhoto({ e, hidden = false, compact = false, priority = fa
  const photo=e.vehicle_photo;
  const src=photo?.path ? (photo.path.startsWith('https://') ? photo.path : `${process.env.PUBLIC_URL || ''}/${photo.path}`) : null;
  const [failedSrc,setFailedSrc]=useState(null);
- if(!hidden && src && failedSrc!==src) return <img className="vehicle-photo" src={src} referrerPolicy="strict-origin-when-cross-origin" alt={e.title} loading={priority ? "eager" : "lazy"} decoding="async" onError={()=>setFailedSrc(src)}/>;
+ if(!hidden && src && failedSrc!==src) return <img className="vehicle-photo" src={src} referrerPolicy="strict-origin-when-cross-origin" alt={e.title} loading={priority ? "eager" : "lazy"} decoding="async" fetchPriority={priority?"high":undefined} onError={()=>setFailedSrc(src)}/>;
  return <div className={`vehicle-photo-placeholder ${compact?'compact':''}`} role="img" aria-label={hidden?'Spoiler-protected vehicle':'Vehicle photograph unavailable'}><CarFront aria-hidden="true" size={compact?20:52} strokeWidth={1.2}/>{!compact&&<span>{hidden?'Vehicle hidden':'Vehicle photo unavailable'}</span>}</div>;
 }
 

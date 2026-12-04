@@ -5,13 +5,15 @@ import { SiteSelectField } from './SiteSelect';
 import GuideHeading from './GuideHeading';
 import { navigationContext } from '../lib/navigationContext.mjs';
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { useCatalogueWindow, useRouteViewState } from '../hooks/useFrontendPolicy';
+import { FRONTEND_POLICY } from '../lib/frontendPolicy.mjs';
 import { ArrowUpRight, Eye, Info, Check } from 'lucide-react';
 import { recordStill, still, stillProps } from '../lib/images';
 import { VehiclePhoto, VehicleStats } from './VehicleMedia';
 import { WeaponPhoto } from './WeaponMedia';
 import { CharacterPhoto } from './CharacterMedia';
-import { PAGES, CANONICAL_PAGES, GROUPS, groupLinks, pathId, LABELS } from '../lib/site';
+import { PAGES, CANONICAL_PAGES, PAGE_BY_PATH, GROUPS, groupLinks, pathId, LABELS } from '../lib/site';
 import { HUB_DESTINATIONS, factValue, uniqueRecords } from '../lib/routeProfiles.mjs';
 import { cardAttributeRows } from '../lib/cardAttributes.mjs';
 import { entryPath } from '../lib/api';
@@ -29,7 +31,10 @@ export function PageHeading({ page, children, compact = false }) {
    credit={artwork && still(page.image).title}>{children}</GuideHeading>;
 }
 export function PageLoading() {
- return <div className="directory-body guide-loading" role="status" data-testid="page-loading">
+ const {pathname}=useLocation();
+ const path=pathname.replace(/\/$/,'')||'/';
+ const layout=PAGE_BY_PATH[path]?.type==='catalogue'?'collection':!PAGE_BY_PATH[path]&&path.split('/').filter(Boolean).length>1?'dossier':'guide';
+ return <div className="directory-body guide-loading" role="status" data-testid="page-loading" data-layout={layout}>
    <span className="sr-only">Loading the guide…</span><Spinner aria-hidden="true" role="presentation" className="text-muted-foreground"/><Skeleton className="loading-title"/><Skeleton className="loading-line"/><Skeleton className="loading-panel"/>
  </div>;
 }
@@ -91,9 +96,9 @@ export function HubPage({ page }) {
 }
 
 export function DirectoryPage({ entries }) {
- const [q,setQ]=useState(''); const [group,setGroup]=useState('All'); const [limit,setLimit]=useState(60);
+ const [q,setQ]=useRouteViewState('sitemap:q',''); const [group,setGroup]=useRouteViewState('sitemap:group','All'); const [limit,showMore]=useCatalogueWindow('sitemap',FRONTEND_POLICY.directoryBatch);
  const st=useStore(); const dossiers=uniqueRecords(entries).filter(e=>!q||(!e.spoiler||st.spoilers)&&e.title.toLowerCase().includes(q.toLowerCase()));
  const groups=GROUPS;
  const pages=CANONICAL_PAGES.filter(p=>(group==='All'||p.group===group)&&`${p.title} ${p.path} ${p.description}`.toLowerCase().includes(q.toLowerCase()));
- return <div className="directory-body"><div className="catalogue-toolbar"><label className="field search-field">Find a page<Input data-testid="sitemap-search" value={q} onChange={e=>setQ(e.target.value)} placeholder="Map, clothes, missions…"/></label><SiteSelectField label="Section" testId="sitemap-group" value={group} onValueChange={setGroup} options={['All',...groups]}/><span className="result-total" data-testid="sitemap-count">{pages.length} pages</span></div>{groups.map(g=>{const list=pages.filter(p=>p.group===g);return !list.length?null:<section className="sitemap-group" key={g}><h2>{g}</h2><div>{list.map(p=><Link key={p.path} to={p.path} data-testid={`sitemap-${pathId(p.path)}`}><span>{p.path}</span><small>{p.title}</small><ArrowUpRight size={16}/></Link>)}</div></section>})}<section className="sitemap-group"><h2>Individual dossiers</h2><p className="muted">{dossiers.length} records, each with its own detail page. Story titles respect your spoiler setting.</p><div>{dossiers.slice(0,limit).map(e=><Link key={e.slug} to={entryPath(e)} data-testid={`sitemap-entry-${e.slug}`}><span><SafeTitle e={e}/></span><small>{LABELS[e.category]}</small><ArrowUpRight size={16}/></Link>)}</div>{dossiers.length>limit&&<button type="button" className="btn btn-ghost sss-more" onClick={()=>setLimit(n=>n+60)}>Show more records</button>}</section></div>;
+ return <div className="directory-body"><div className="catalogue-toolbar"><label className="field search-field">Find a page<Input data-testid="sitemap-search" value={q} onChange={e=>setQ(e.target.value)} placeholder="Map, clothes, missions…"/></label><SiteSelectField label="Section" testId="sitemap-group" value={group} onValueChange={setGroup} options={['All',...groups]}/><span className="result-total" data-testid="sitemap-count">{pages.length} pages</span></div>{groups.map(g=>{const list=pages.filter(p=>p.group===g);return !list.length?null:<section className="sitemap-group" key={g}><h2>{g}</h2><div>{list.map(p=><Link key={p.path} to={p.path} data-testid={`sitemap-${pathId(p.path)}`}><span>{p.path}</span><small>{p.title}</small><ArrowUpRight size={16}/></Link>)}</div></section>})}<section className="sitemap-group"><h2>Individual dossiers</h2><p className="muted">{dossiers.length} records, each with its own detail page. Story titles respect your spoiler setting.</p><div>{dossiers.slice(0,limit).map(e=><Link key={e.slug} to={entryPath(e)} data-testid={`sitemap-entry-${e.slug}`}><span><SafeTitle e={e}/></span><small>{LABELS[e.category]}</small><ArrowUpRight size={16}/></Link>)}</div>{dossiers.length>limit&&<button type="button" className="btn btn-ghost sss-more" onClick={showMore}>Show more records</button>}</section></div>;
 }

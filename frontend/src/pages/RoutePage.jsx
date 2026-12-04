@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, useEffect } from 'react';
 import { Navigate, useLocation, Link } from 'react-router-dom';
 import { useApi } from '../lib/api';
 import { canonicalPath, PAGE_BY_PATH, PAGES } from '../lib/site';
@@ -8,7 +8,7 @@ import Category from './Category';
 import RadioPage from './RadioPage';
 import VehicleCatalogue from './VehicleCatalogue';
 import EntryDetail from './EntryDetail';
-import MapPage, { PinsPage } from './MapPage';
+
 import ProgressPage, { Checklist } from './ProgressPage';
 import { FavoritesPage, SearchPage } from './Misc';
 import { CompareTool, TierTool, CollectionTool, MoneyTool, CarFinder, RecordsWorkspace } from './Workspace';
@@ -16,6 +16,10 @@ import { InfoPage, ContactPage, StatusPage, EditionsPage, MediaPage, ChaptersPag
 import NotFound from './NotFound';
 import CheatsPage from './CheatsPage';
 import PersonalDashboard from './PersonalDashboard';
+
+const loadMap = () => import('./MapPage');
+const MapPage = lazy(loadMap);
+const PinsPage = lazy(() => loadMap().then(module => ({ default: module.PinsPage })));
 
 function EarlierRecord({ path, entries }) {
  const parts=path.split('/');const slug=path.startsWith('/locations/')&&parts.length>3?parts.slice(2).join('-'):parts.pop();const {data,error,loading}=useApi('/entries/'+encodeURIComponent(slug));

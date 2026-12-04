@@ -1,3 +1,4 @@
+import { useRouteViewState } from '../hooks/useFrontendPolicy';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Radio, Music2, Mic2, ArrowUpRight, Search } from 'lucide-react';
@@ -20,7 +21,7 @@ function TrackRows({rows,showStation=false}){
  </li>)}</ol>;
 }
 export function RadioTracklist({entry}){
- const [q,setQ]=useState(''),[limit,setLimit]=useState(60);
+ const [q,setQ]=useRouteViewState('radio-track:q',''),[limit,setLimit]=useRouteViewState('radio-track:limit',60);
  const rows=(entry.radio_tracks||[]).filter(t=>matches(q,t.title,t.artist,t.mix));
  return <section className="dossier-section radio-detail" data-testid="radio-tracklist">
   <h2>Tracklist {entry.radio_tracks?.length>0&&<small> · {entry.radio_tracks.length}</small>}</h2>
@@ -30,7 +31,7 @@ export function RadioTracklist({entry}){
 }
 export default function RadioPage({page,entries}){
  const stations=useMemo(()=>entries.filter(e=>e.category==='radio'&&e.radio_source&&!e.retired),[entries]);
- const [q,setQ]=useState(''),[filter,setFilter]=useState('All'),[view,setView]=useState('stations'),[limit,setLimit]=useState(60);
+ const [q,setQ]=useRouteViewState('radio:q',''),[filter,setFilter]=useRouteViewState('radio:filter','All'),[view,setView]=useRouteViewState('radio:view','stations'),[limit,setLimit]=useRouteViewState('radio:limit',60);
  const [spin,setSpin]=useState(null);
  const filtered=stations.filter(e=>(filter==='All'||e.radio_filter===filter)&&matches(q,e.title,e.radio_genre,e.radio_host,...(e.radio_official_hosts||[]))||((filter==='All'||e.radio_filter===filter)&&(e.radio_tracks||[]).some(t=>matches(q,t.title,t.artist))));
  const tracks=useMemo(()=>stations.filter(e=>filter==='All'||e.radio_filter===filter).flatMap(station=>(station.radio_tracks||[]).filter(t=>matches(q,t.title,t.artist,station.title)).map(t=>({...t,station}))),[stations,q,filter]);

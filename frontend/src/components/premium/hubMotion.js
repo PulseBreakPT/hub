@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 // permanent RAF loop, scroll hijacking, or mandatory browser API.
 const CARD = '.entry-collection > .directory-card';
 const MAX_CARDS = 24;
+const matchDuration=distance=>Math.round(Math.max(150,Math.min(290,145+distance*.48)));
 const EASE = 'cubic-bezier(.22,.75,.25,1)';
 const visible = r => r.width > 0 && r.height > 0 &&
   r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;
@@ -54,7 +55,7 @@ export function useHubMotion(preference) {
         next.set(card,pos);
       }
       prior=next;
-      for(const [card,dx,dy] of changes)play(card,[{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0,0)'}],240);
+      for(const [card,dx,dy] of changes)play(card,[{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0,0)'}],matchDuration(Math.hypot(dx,dy)));
       // A matching, already-loaded catalogue image may grow into its dossier.
       // Missing/mismatched artwork or a slow route uses the normal CSS entrance.
       if(pending){

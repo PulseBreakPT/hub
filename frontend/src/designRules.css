@@ -10,3 +10,38 @@
  html {scroll-behavior:auto}
  :where(.page-bg,[role=dialog]) :is(.hub-dock-indicator,.menu-link,.fs-search-row,.header-icon) {transition:none;animation:none}
 }
+
+/* Runtime defaults: components retain their role and appearance, not a second theme. */
+html {scroll-padding-block-start:calc(var(--chrome-height) + env(safe-area-inset-top,0px) + var(--space-4))}
+.hub-page-frame:focus {outline:none}
+.hub-page-frame :is(.directory-body,.catalogue-results,.vehicle-results,.guide-heading-inner,.entry-collection,.dossier-columns,.workspace-layout) {min-inline-size:0;max-inline-size:100%}
+.hub-page-frame :is(.guide-heading-copy,.directory-card-copy,.vd-section,.wd-section,.dossier-section) :is(dt,dd,a,p,li) {overflow-wrap:anywhere}
+.hub-page-frame :is(.entry-collection,.hub-destinations,.dossier-columns) > * {min-inline-size:0}
+.hub-page-frame :is(.guide-description,.directory-description,.dossier-summary,.vd-summary,.wd-description) {text-wrap:pretty}
+.hub-page-frame :is(.catalogue-toolbar,.vehicle-toolbar,.view-switch) :is(button,input,[role=combobox]) {max-inline-size:100%}
+.hub-page-frame :is(.catalogue-toolbar,.vehicle-toolbar,.tool-toolbar) :is(input,textarea)::placeholder {color:var(--ui-placeholder);opacity:1}
+:where(.hub-page-frame,[role=dialog]) :is(button,[role=button],a,input,select,textarea):focus-visible {outline-color:var(--ui-focus-ring)}
+:where(.hub-page-frame,[role=dialog]) :is(button,[role=button],[role=combobox]):not([disabled]) {touch-action:manipulation}
+:where(.hub-page-frame,[role=dialog]) :is(button,input,textarea):disabled {cursor:not-allowed}
+:where(.page-bg) :is(.directory-card-image,.guide-heading-media) :is(img,picture) {max-inline-size:100%}
+:where(.catalogue-filter-sheet,.vehicle-filter-sheet) > button:first-of-type {min-inline-size:var(--control-touch);min-block-size:var(--control-touch)}
+:where(.catalogue-filter-sheet,.vehicle-filter-sheet) :is(.vehicle-sheet-scroller,.catalogue-sheet-scroll) {overscroll-behavior:contain}
+:where(.catalogue-filter-sheet,.vehicle-filter-sheet) :is(.vehicle-sheet-footer,.catalogue-sheet-footer) {padding-block-end:max(var(--space-4),env(safe-area-inset-bottom,0px))}
+:where(.page-bg) .directory-card {container:hub-entry / inline-size}
+@container hub-entry (max-width: 13rem) {
+ .directory-card-copy :is(.entry-topline,.entry-bottom) {flex-wrap:wrap}
+ .directory-card-copy .card-attribute :is(dt,dd) {white-space:normal;overflow-wrap:anywhere}
+}
+@media (any-pointer:coarse) {
+ .hub-page-frame :is(.view-switch button,.catalogue-filter-trigger,.check-pill,.sss-more) {min-block-size:var(--control-touch)}
+ .hub-page-frame :is(.catalogue-toolbar,.vehicle-toolbar,.tool-toolbar) :is(input,textarea) {font-size:max(1rem,var(--type-body))}
+}
+@media (orientation:landscape) and (max-height:520px) {
+ .hub-fullscreen-search .fs-search-top {padding-block:var(--space-1)}
+ .hub-fullscreen-menu .menu-top {padding-block:var(--space-1)}
+}
+html[data-hub-keyboard] .page-bg :is(.mobile-dock.unified-dock,.hub-menu-bubble):not(:focus-within) {visibility:hidden;pointer-events:none}
+html[data-hub-keyboard] .hub-fullscreen-search {height:var(--hub-visual-height)}
+html[data-hub-keyboard] :is(.catalogue-filter-sheet,.vehicle-filter-sheet) {bottom:var(--hub-keyboard-inset);max-height:var(--hub-visual-height)}
+.hub-page-frame .guide-loading[data-layout=collection] .loading-panel {min-block-size:clamp(10rem,28vw,15rem)}
+.hub-page-frame .guide-loading[data-layout=dossier] .loading-panel {min-block-size:clamp(12rem,35vw,22rem)}
