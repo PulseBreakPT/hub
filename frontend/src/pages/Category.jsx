@@ -5,7 +5,7 @@ import { SiteSelectField } from '../components/SiteSelect';
 import { useSearchParams, Link } from 'react-router-dom';
 import { LayoutGrid, List, SlidersHorizontal, ArrowUpRight, X } from 'lucide-react';
 import { PageHeading, ContentNotice, EntryCard } from '../components/Directory';
-import { selectEntries, pathId } from '../lib/site';
+import { selectEntries, pathId, wildlifeStudyKey } from '../lib/site';
 import { useStore } from '../lib/store';
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '../components/ui/sheet';
 
@@ -19,7 +19,7 @@ export default function Category({ page, entries }) {
  const gear=page.kind==='weapons'||page.kind==='vehicles',tier=params.get('tier')||'All',purpose=purposes(page.kind).includes(params.get('purpose'))?params.get('purpose'):'Overall';
  const factionCatalogue=page.path==='/gangs';
  const challengeCatalogue=page.path==='/challenges';
- const kindOf=e=>page.divingCatalogue?e.diving_kind:page.readingCatalogue?e.reading_set:page.wainkCatalogue?e.waink_set:page.stuntCatalogue?e.stunt_kind:page.racingCatalogue?e.racing_kind:page.minigameCatalogue?e.minigame_kind:e.sub_group;
+ const kindOf=e=>page.studyCatalogue?e.study_tab:page.divingCatalogue?e.diving_kind:page.readingCatalogue?e.reading_set:page.wainkCatalogue?e.waink_set:page.stuntCatalogue?e.stunt_kind:page.racingCatalogue?e.racing_kind:page.minigameCatalogue?e.minigame_kind:e.sub_group;
  const cardSets=page.cardSetsCatalogue?all.filter(e=>e.card_set_total):[];
  const completedSets=cardSets.filter(e=>st.checks[e.slug]||(e.card_members?.length===e.card_set_total&&e.card_members.every(slug=>st.checks[slug]))).length;
  const knownCards=cardSets.flatMap(e=>e.card_members||[]);
@@ -54,9 +54,10 @@ export default function Category({ page, entries }) {
  }):[];
 
  const fishingCatalogue=page.path==='/wildlife/fishing';
- const studySpecies=page.studyGuide?all.filter(e=>e.study_species):[];
+ const studySpecies=page.studyGuide?all.filter(e=>(e.study_species||page.studyCatalogue&&e.study_tab)&&(!e.spoiler||st.spoilers)):[];
  const studyGuide=page.studyGuide?entries.find(e=>e.slug===page.studyGuide&&e.published&&!e.retired):null;
- const studied=studySpecies.filter(e=>st.checks[e.slug]).length;
+ const studied=studySpecies.filter(e=>st.checks[wildlifeStudyKey(e)]).length;
+ const hiddenStudies=page.studyGuide?all.filter(e=>e.study_tab&&e.spoiler&&!st.spoilers).length:0;
  const fishSpecies=fishingCatalogue?all.filter(e=>e.fish_species):[];
  const fishCaught=fishSpecies.filter(e=>st.checks[e.slug]).length;
  const inGameChallenges=challengeCatalogue?all.filter(e=>e.source_dataset==='challenges'):[];
@@ -67,7 +68,7 @@ export default function Category({ page, entries }) {
  const partnerDone=gangGroups.reduce((n,e)=>n+(e.items||[]).filter(site=>st.checks[e.slug+':partner:'+site]).length,0);
  const gangDiscovered=gangGroups.reduce((n,e)=>n+(e.items||[]).filter((site,i)=>st.checks[e.slug+':discovered:'+site]||st.checks[e.slug+':partner:'+site]||st.checks[`${e.slug}:${i}`]).length,0);
  const characterCatalogue=page.path==='/characters'||all.some(e=>e.category==='personagens')&&all.every(e=>e.category==='personagens');
- const base=all.filter(e=>!(characterCatalogue||page.wainkCatalogue||page.readingCatalogue||page.meditationCatalogue||page.divingCatalogue)||st.spoilers||!e.spoiler);
+ const base=all.filter(e=>!(characterCatalogue||page.wainkCatalogue||page.readingCatalogue||page.meditationCatalogue||page.divingCatalogue||page.studyGuide)||st.spoilers||!e.spoiler);
  const groups=['All',...[...new Set(base.map(kindOf).filter(Boolean))].sort()];
  const regionValue=e=>e.diving_county||e.source_county||e.region;
  const regions=['All',...new Set(base.map(regionValue).filter(Boolean))];
@@ -149,9 +150,13 @@ export default function Category({ page, entries }) {
     <Link className="text-link-row" to="/activities/fishing">Fishing activity guide <ArrowUpRight size={16} aria-hidden="true"/></Link>
     <Link className="text-link-row" to="/guides/fishing-tackle-guide">Rods and lures <ArrowUpRight size={16} aria-hidden="true"/></Link>
    </section>}
+   {fishingCatalogue&&<Link className="text-link-row" to="/wildlife/study?group=Fish">Track fish studies separately <ArrowUpRight size={16} aria-hidden="true"/></Link>}
+   {page.path==='/wildlife'&&<Link className="text-link-row" to="/wildlife/study">Open the animal study checklist <ArrowUpRight size={16} aria-hidden="true"/></Link>}
    {studySpecies.length>0&&<section className="dossier-factcard" aria-label="Local wildlife checklist" data-testid="wildlife-study-progress">
-    <div className="entry-topline"><span>WILDLIFE STUDIES</span><strong aria-live="polite">{studied} / {studySpecies.length} species marked</strong></div>
-    <p className="muted">Mark an entry after studying it in GTA VI. This checklist is saved on this device and does not read your game save.</p>
+    <div className="entry-topline"><span>WILDLIFE STUDIES</span><strong aria-live="polite">{studied} / {studySpecies.length} visible studies marked</strong></div>
+    {page.studyCatalogue&&<p><strong>{Math.min(studied,100)} / 100 for game completion</strong>. The Hub lists 232 of 255 game entries across seven tabs.</p>}
+    {hiddenStudies>0&&<p className="muted">{hiddenStudies} entries are hidden by your spoiler setting.</p>}
+    <p className="muted">Mark an entry after studying it in GTA VI. Fishing catches and Bret’s requests do not add another study. Progress stays on this device.</p>
     {studyGuide&&<Link className="text-link-row" to={studyGuide.path}>{studyGuide.title} <ArrowUpRight size={16} aria-hidden="true"/></Link>}
    </section>}
    {stunts.length>0&&<section className="dossier-factcard" aria-label="Local stunt checklist" data-testid="stunt-progress">
@@ -193,7 +198,7 @@ export default function Category({ page, entries }) {
    <div className="catalogue-layout"><aside className="catalogue-filters catalogue-desktop-filters" data-testid="catalogue-filters" aria-label="Catalogue filters"><h2><SlidersHorizontal size={15}/> Filters</h2>{filterFields('catalogue')}</aside>
    <section className="catalogue-results" aria-busy={deferredQuery!==q}><div className="result-heading"><span data-testid="catalogue-count" role="status">{shown.length} of {base.length} records{characterCatalogue&&!st.spoilers&&all.length>base.length?` · ${all.length-base.length} story characters hidden`:''}</span>{compare}{gear&&<Link className="hub-rank-link" to={'/tier-lists/'+page.kind}>Tier rankings</Link>}</div>
     {chips.length>0&&<ul className="catalogue-active-filters" aria-label="Active filters">{chips.map(([key,label,value])=><li key={key}><button type="button" onClick={()=>update(key,'All')} aria-label={`Remove ${label} filter`}>{label}: {value.replace(/-/g,' ')} <X size={14}/></button></li>)}</ul>}
-    {shown.length?<div className={`entry-collection sss-grid sss-cols-${profile.columns||3} ${view==='list'?'list-view':''} ${page.kind==='vehicles'&&view!=='list'?'vehicle-grid':''} ${characterCatalogue&&view!=='list'?'character-grid':''}`}>{shown.slice(0,visibleLimit).map(e=><EntryCard e={e} key={e.slug} list={view==='list'} checkable={checkable&&!page.meditationCatalogue&&(!page.minigameCatalogue||miniGoals.some(([k])=>k===e.minigame_kind))&&(!page.racingCatalogue||e.racing_kind!=='Venue and access')&&(!page.stuntCatalogue||e.stunt_counted)&&(e.category!=='gangues'||Number.isInteger(e.gang_standard_operations))} compact showAttributes rankPurpose={purpose} textOnly={view==='list'&&profile.locked}/>)}</div>:<div className="empty-directory" data-testid="catalogue-empty"><h2>{base.length?'No records match these filters.':'What the checked sources establish'}</h2><p>{base.length?'Try another term or reset your filters.':'Detailed records are not available in the material checked for this section. We do not replace missing evidence with invented entries. Read the methodology and explore related source-backed pages above.'}</p><button onClick={()=>setParams({})} data-testid="catalogue-empty-reset" className="btn btn-ghost">Reset filters</button>{page.path==='/style/outfits'?<Link to="/style/create" className="btn btn-peach">Create your own outfit</Link>:<Link to="/methodology" data-testid="catalogue-methodology" className="btn btn-peach">Read our source policy</Link>}</div>}
+    {shown.length?<div className={`entry-collection sss-grid sss-cols-${profile.columns||3} ${view==='list'?'list-view':''} ${page.kind==='vehicles'&&view!=='list'?'vehicle-grid':''} ${characterCatalogue&&view!=='list'?'character-grid':''}`}>{shown.slice(0,visibleLimit).map(e=><EntryCard e={e} key={e.slug} list={view==='list'} checkable={checkable&&!page.meditationCatalogue&&(!page.minigameCatalogue||miniGoals.some(([k])=>k===e.minigame_kind))&&(!page.racingCatalogue||e.racing_kind!=='Venue and access')&&(!page.stuntCatalogue||e.stunt_counted)&&(e.category!=='gangues'||Number.isInteger(e.gang_standard_operations))} checkKey={page.studyGuide?wildlifeStudyKey(e):undefined} compact showAttributes rankPurpose={purpose} textOnly={view==='list'&&profile.locked}/>)}</div>:<div className="empty-directory" data-testid="catalogue-empty"><h2>{base.length?'No records match these filters.':'What the checked sources establish'}</h2><p>{base.length?'Try another term or reset your filters.':'Detailed records are not available in the material checked for this section. We do not replace missing evidence with invented entries. Read the methodology and explore related source-backed pages above.'}</p><button onClick={()=>setParams({})} data-testid="catalogue-empty-reset" className="btn btn-ghost">Reset filters</button>{page.path==='/style/outfits'?<Link to="/style/create" className="btn btn-peach">Create your own outfit</Link>:<Link to="/methodology" data-testid="catalogue-methodology" className="btn btn-peach">Read our source policy</Link>}</div>}
    {shown.length>visibleLimit&&<button type="button" className="btn btn-ghost sss-more" onClick={showMore}>Show more · {Math.min(visibleLimit,shown.length)} / {shown.length}</button>}
    </section></div>{base.some(e=>e.vehicle_source||e.character_source)&&<p className="catalogue-attribution">Data: <a href="https://gtatown.com/" target="_blank" rel="noreferrer">GTA Town</a></p>}<ContentNotice/>
   </div>
