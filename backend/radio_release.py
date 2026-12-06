@@ -7,8 +7,27 @@ CREDITS = "https://www.rockstargames.com/VI/credits"
 ARTICLE = "vice-city-dreamin-circoloco"
 RADIO = "circoloco-records-radio"
 
+OFFICIAL_STATIONS = {
+    'afrobank-fm': ('afrobank', 'AfroBank FM', 'Burna and Palmsy', 'Amapiano, 3-step and African music across several eras.'),
+    'back-country-radio': ('back-country-radio', 'Back Country Radio', 'MW and Delta Dawne', 'Outlaw and renegade country.'),
+    'cocoteo-fm': ('cocoteo-fm', 'Cocoteo FM', 'El Martillo and La Gata', 'Contemporary Latin music.'),
+    'dirty-south-classics': ('dirty-south-classics', 'Dirty South Classics', 'Trick and Trina', 'Southern rap and hip-hop classics.'),
+    'flash-fm': ('flash-fm', 'Flash FM', 'Robyn and Alex', 'Pop music.'),
+    'radio-the-chamber-106-6': ('the-chamber', 'The Chamber 106.6', 'DJ Kerry and DJ Tom', 'Metal.'),
+}
+
 def enrich_radio_release(entries,record):
     rows = {e["slug"]:e for e in entries if e.get("published") and not e.get("retired") and not e.get("spoiler")}
+    # These are publisher-identified marks, not representative station artwork.
+    for slug, (key, title, hosts, focus) in OFFICIAL_STATIONS.items():
+        row = rows[slug]
+        assert row["category"] == "radio" and row["title"] == title and row["radio_tracks"]
+        row["dossier_subject_still"] = key + "-publisher-logo"
+        add_evidence(row, facts=[
+            ("Rockstar station hosts", hosts),
+            ("Rockstar station focus", focus),
+        ], sources=["https://www.rockstargames.com/VI/music/" + key])
+
     station = rows[RADIO]
     assert len(station["radio_tracks"]) == 27 and any(t["title"]=="Addicted" and t["artist"]=="Larry Latenight" for t in station["radio_tracks"])
     path = "/news/" + ARTICLE

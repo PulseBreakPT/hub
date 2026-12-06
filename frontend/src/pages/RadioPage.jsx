@@ -20,7 +20,7 @@ function Credits({entry}){return <a className="radio-credit" href={entry.radio_s
 function StationMark({entry,icon}) {
  const [failed,setFailed]=useState(false);
  const subject=officialSubject(entry,'112px');
- return subject&&!failed?<a href={subject.source} target="_blank" rel="noreferrer" className="radio-publisher-mark" aria-label="Official station page" title="Station mark: Rockstar Games">
+ return subject&&!failed?<a href={subject.source} target="_blank" rel="noreferrer" className="radio-publisher-mark" data-logo-backplate={subject.logoBackplate} aria-label={`Rockstar station page for ${entry.title}`} title="Station mark: Rockstar Games">
   <img {...subject.props} alt={subject.alt} loading="lazy" decoding="async" onError={()=>setFailed(true)}/>
  </a>:<span className="radio-mark">{icon}</span>;
 }

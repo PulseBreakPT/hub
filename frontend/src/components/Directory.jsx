@@ -100,7 +100,7 @@ export function EntryCard({ e, list = false, checkable = false, compact = false,
  const map=hidden?null:markerUrl(e);
  const place=[e.source_area,e.source_county].filter(Boolean).join(' · ');
  const officialClass=character?'character-photo':vehicle?'vehicle-photo':e.kind==='weapons'?'wd-weapon-img':undefined;
- const image=exactOfficial?<img key={exactOfficial.props.src} {...exactOfficial.props} className={officialClass} alt={exactOfficial.alt}
+ const image=exactOfficial?<img key={exactOfficial.props.src} {...exactOfficial.props} className={exactOfficial.stationLogo?'catalogue-station-logo':officialClass} data-logo-backplate={exactOfficial.logoBackplate} alt={exactOfficial.alt}
   data-official-subject={e.dossier_subject_still} loading="lazy" decoding="async"
   referrerPolicy="strict-origin-when-cross-origin" onError={()=>setFailedOfficial(exactOfficial.props.src)}/>:media==='initials'&&!hidden?<div className="faction-monogram" aria-hidden="true">{e.title.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('')}</div>:vehicle?<VehiclePhoto e={e} hidden={hidden}/>:!hidden&&e.kind==='weapons'?<WeaponPhoto e={e} compact/>:character?<CharacterPhoto e={e} hidden={hidden}/>:hidden?<div className="sss-hidden-art" aria-label="Spoiler-protected image"><Eye size={26}/></div>:<img {...stillProps(recordStill(e),catalogueSizes)} alt="" loading="lazy"/>;
  return <article className={`directory-card ${compact?'sss-card':''} ${!art&&list?'sss-text-row':''} ${!art?'directory-card-no-art':''} ${list?'is-list':''} ${vehicle?'vehicle-directory-card':character?'character-directory-card':''}`} data-testid={`entry-card-${e.slug}`} data-record-action={action}>

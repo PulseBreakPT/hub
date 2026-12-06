@@ -28,15 +28,26 @@ check(src);
 console.log(values.length+' official GTA VI editorial images, with no remaining generated-cover host.');
 
 const {OFFICIAL_SUBJECTS}=await import('../src/data/officialSubjects.mjs');
+const stationMarks = {
+ 'circoloco-radio-logo':['circoloco','circoloco','svg','circoloco-records-radio'],
+ 'afrobank-publisher-logo':['afrobank','afrobank','png','afrobank-fm'],
+ 'back-country-radio-publisher-logo':['back-country-radio','country','png','back-country-radio'],
+ 'cocoteo-fm-publisher-logo':['cocoteo-fm','cocoteo','png','cocoteo-fm'],
+ 'dirty-south-classics-publisher-logo':['dirty-south-classics','dirty-south','png','dirty-south-classics'],
+ 'flash-fm-publisher-logo':['flash-fm','flash','png','flash-fm'],
+ 'the-chamber-publisher-logo':['the-chamber','chamber','png','radio-the-chamber-106-6'],
+};
 for(const [id,subject] of Object.entries(OFFICIAL_SUBJECTS)){
  const forms=[subject.file,subject.logo,subject.newswire].filter(Boolean);
  assert.equal(forms.length,1,`Single reviewed artwork source required for ${id}`);
  assert.ok(subject.alt,`Missing artwork description for ${id}`);
  if(subject.file)assert.match(subject.file,/^\/VI\/_next\/static\/media\/[\w.~-]+\.jpg$/,'Unreviewed named screenshot');
  if(subject.logo){
-  assert.equal(id,'circoloco-radio-logo','Only the visually verified official station mark is registered');
-  assert.match(subject.logo,/^\/VI\/_next\/static\/media\/circoloco-logo\.[\w.~-]+\.svg$/);
-  assert.equal(subject.source,'https://www.rockstargames.com/VI/music/circoloco');
+  assert.ok(Object.hasOwn(stationMarks,id),'Only visually reviewed station marks are registered');
+  const [key,prefix,ext]=stationMarks[id];
+  assert.match(subject.logo,/^\/VI\/_next\/static\/media\/[\w.~-]+\.(png|svg)$/);
+  assert(subject.logo.startsWith('/VI/_next/static/media/'+prefix+'-logo.')&&subject.logo.endsWith('.'+ext),id);
+  assert.equal(subject.source,'https://www.rockstargames.com/VI/music/'+key);
  }
  if(subject.newswire){
   assert.equal(id,'vice-city-dreamin-official','Only the named Newswire release artwork is registered');
@@ -66,6 +77,16 @@ assert.equal(logo.props.srcSet,undefined,'Vector logos do not need raster preset
 const exported=new URL('../public/entries.json',import.meta.url);
 if(existsSync(exported)){
  const entries=JSON.parse(readFileSync(exported,'utf8'));
+ if(entries.some(entry=>entry.dossier_subject_still==='circoloco-radio-logo')){
+  for(const [id,[key,prefix,ext,slug]] of Object.entries(stationMarks)){
+   const row=entries.find(e=>e.slug===slug&&e.category==='radio');
+   assert.equal(row?.dossier_subject_still,id,slug);
+   const card=officialSubject(row,'112px'),detail=officialSubject(row,'100vw');
+   assert.equal(card.props.src,detail.props.src);
+   assert.equal(card.stationLogo,true);
+   if(ext==='png')assert.equal(new URL(card.props.src).searchParams.get('imwidth'),'360');
+  }
+ }
  if(entries.some(entry=>entry.dossier_cover)){
   assert(entries.every(entry=>Object.hasOwn(OFFICIAL_STILLS,entry.dossier_cover)),'A published dossier is missing an artwork assignment');
   assert(entries.filter(entry=>entry.dossier_subject_still).every(entry=>Object.hasOwn(OFFICIAL_STILLS,entry.dossier_subject_still)||Object.hasOwn(OFFICIAL_SUBJECTS,entry.dossier_subject_still)),'A subject references an unknown screenshot');
