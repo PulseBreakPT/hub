@@ -28,13 +28,14 @@ export default function Category({ page, entries }) {
  const vehicleServiceGuide=page.vehicleServiceCatalogue?entries.find(e=>e.slug==='vehicle-services-guide'&&e.published&&!e.retired):null;
  const evGuide=page.evChargingCatalogue?entries.find(e=>e.slug==='electric-vehicle-charging-guide'&&e.published&&!e.retired):null;
  const parkingGuide=page.parkingRentalCatalogue?entries.find(e=>e.slug==='parking-and-vehicle-rental-guide'&&e.published&&!e.retired):null;
+ const waterfrontGuide=page.waterfrontCatalogue?entries.find(e=>e.slug==='waterfront-map-guide'&&e.published&&!e.retired):null;
  const aviationGuide=page.aviationCatalogue?entries.find(e=>e.slug==='aviation-map-guide'&&e.published&&!e.retired):null;
  const unmatchedStores=supplyGuide?.convenience_reference_only||diningGuide?.dining_reference_only||transportGuide?.transport_reference_only||vehicleServiceGuide?.vehicle_service_reference_only||parkingGuide?.parking_rental_references||[];
  const shownUnmatched=status==='All'||status==='community'?unmatchedStores.filter(({name,county,kind,line,note})=>(!kind||group==='All'||kind===group)&&(region==='All'||county===region)&&`${name} ${county} ${line||''} ${note||''}`.toLowerCase().includes(deferredQuery.toLowerCase())):[];
  const challengeCatalogue=page.path==='/challenges';
  const missionIndex=isMissionIndex(page.path);
  const regionalOverview=page.path==='/locations';
- const kindOf=e=>page.aviationCatalogue?e.aviation_kind:page.parkingRentalCatalogue?e.parking_rental_kind:page.styleStoreCatalogue?e.facts?.find(([key])=>key==='Store type')?.[1]||'Other style stores':page.vehicleServiceCatalogue?e.vehicle_service_kind:page.transportCatalogue?e.transport_kind:page.diningCatalogue?e.dining_kind:page.robberyCatalogue?e.robbery_set||'Guides':page.weaponProgress==='standard'?e.weapon_progress_tab:missionIndex?missionChapter(e):page.flamingoCatalogue?e.flamingo_group:page.styleDiscovery?e.discovered_style:page.playlistDiscovery?e.playlist_scan:page.studyCatalogue?e.study_tab:page.divingCatalogue?e.diving_kind:page.readingCatalogue?e.reading_set:page.wainkCatalogue?e.waink_set:page.stuntCatalogue?e.stunt_kind:page.racingCatalogue?e.racing_kind:page.minigameCatalogue?e.minigame_kind:e.sub_group;
+ const kindOf=e=>page.waterfrontCatalogue?e.waterfront_kind:page.aviationCatalogue?e.aviation_kind:page.parkingRentalCatalogue?e.parking_rental_kind:page.styleStoreCatalogue?e.facts?.find(([key])=>key==='Store type')?.[1]||'Other style stores':page.vehicleServiceCatalogue?e.vehicle_service_kind:page.transportCatalogue?e.transport_kind:page.diningCatalogue?e.dining_kind:page.robberyCatalogue?e.robbery_set||'Guides':page.weaponProgress==='standard'?e.weapon_progress_tab:missionIndex?missionChapter(e):page.flamingoCatalogue?e.flamingo_group:page.styleDiscovery?e.discovered_style:page.playlistDiscovery?e.playlist_scan:page.studyCatalogue?e.study_tab:page.divingCatalogue?e.diving_kind:page.readingCatalogue?e.reading_set:page.wainkCatalogue?e.waink_set:page.stuntCatalogue?e.stunt_kind:page.racingCatalogue?e.racing_kind:page.minigameCatalogue?e.minigame_kind:e.sub_group;
  const cardSets=page.cardSetsCatalogue?all.filter(e=>e.card_set_total):[];
  const completedSets=cardSets.filter(e=>fullCardSetMarked(e,st.checks)).length;
  const knownCards=cardSets.flatMap(e=>e.card_members||[]);
@@ -131,7 +132,8 @@ export default function Category({ page, entries }) {
  const compare=buildCatalogueCompare(gear?page.kind:null,gear?base.filter(e=>!e.spoiler||st.spoilers):[],params,setParams);
  const checkable=page.robberyCatalogue||page.vehicleScans||page.minigameCatalogue||page.racingCatalogue||profile.format==='checklist'||['trofeus','gangues','side-missions','challenges','collectibles','wildlife','secrets'].some(c=>page.categories?.includes(c))||page.layout==='checklist';
  const shownWindow=shown.slice(0,visibleLimit);
- const sectionRows=aviationGuide&&group==='All'&&sort==='Featured'?aviationGuide.aviation_coverage.map(({kind})=>({label:kind,rows:shownWindow.filter(e=>e.aviation_kind===kind),mode:'list'})):
+ const sectionRows=waterfrontGuide&&group==='All'&&sort==='Featured'?waterfrontGuide.waterfront_coverage.map(({kind})=>({label:kind,rows:shownWindow.filter(e=>e.waterfront_kind===kind),mode:'list'})):
+ aviationGuide&&group==='All'&&sort==='Featured'?aviationGuide.aviation_coverage.map(({kind})=>({label:kind,rows:shownWindow.filter(e=>e.aviation_kind===kind),mode:'list'})):
  parkingGuide&&group==='All'&&sort==='Featured'?parkingGuide.parking_rental_totals.map(({kind})=>({label:kind,rows:shownWindow.filter(e=>e.parking_rental_kind===kind),mode:'list'})):
  evGuide&&region==='All'&&sort==='Featured'?evGuide.ev_charging_counties.map(({county})=>({label:county,rows:shownWindow.filter(e=>e.source_county===county),mode:'list'})):
  page.vehicleServiceCatalogue&&group==='All'&&sort==='Featured'?(vehicleServiceGuide?.vehicle_service_coverage||[]).map(({kind})=>({label:kind,rows:shownWindow.filter(e=>e.vehicle_service_kind===kind),mode:'list'})):
@@ -186,6 +188,13 @@ missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({l
    {page.path==='/shops'&&<><Link className="text-link-row" to="/style/stores">Browse clothing chains and stores <ArrowUpRight size={16} aria-hidden="true"/></Link><Link className="text-link-row" to="/shops/convenience">Find convenience stores and supplies <ArrowUpRight size={16} aria-hidden="true"/></Link><Link className="text-link-row" to="/shops/dining">Find fast food, cafés and takeout <ArrowUpRight size={16} aria-hidden="true"/></Link><Link className="text-link-row" to="/shops/vehicle-services">Find mod shops, Pay ’n’ Sprays and car washes <ArrowUpRight size={16} aria-hidden="true"/></Link></>}
    {page.path==='/locations'&&<Link className="text-link-row" to="/locations/transport">Find trains, ferries and bus stops <ArrowUpRight size={16} aria-hidden="true"/></Link>}
    {page.busStopCatalogue&&<Link className="text-link-row" to="/locations/transport">Back to trains and ferries <ArrowUpRight size={16} aria-hidden="true"/></Link>}
+   {waterfrontGuide&&<section className="dossier-factcard" aria-label="Waterfront map coverage" data-testid="waterfront-coverage">
+    <div className="entry-topline"><span>GTA VI STORY MODE</span><strong>{all.length} existing Hub waterfront pins</strong></div>
+    <dl>{waterfrontGuide.waterfront_coverage.map(({kind,mapped})=><div key={kind}><dt>{kind}</dt><dd>{mapped} mapped</dd></div>)}</dl>
+    <p>These are community-mapped landmarks. A pin does not guarantee a boat spawn, rental or storage.</p>
+    <Link className="text-link-row" to={waterfrontGuide.path}>What each waterfront map layer covers <ArrowUpRight size={16} aria-hidden="true"/></Link>
+    <Link className="text-link-row" to="/locations/transport?group=Ferry%20terminals">Find ferry routes and fares <ArrowUpRight size={16} aria-hidden="true"/></Link>
+   </section>}
    {aviationGuide&&<section className="dossier-factcard" aria-label="Aviation map coverage" data-testid="aviation-coverage">
     <div className="entry-topline"><span>GTA VI STORY MODE</span><strong>{all.length} existing Hub aviation pins</strong></div>
     <dl>{aviationGuide.aviation_coverage.map(({kind,mapped})=><div key={kind}><dt>{kind}</dt><dd>{mapped} mapped</dd></div>)}</dl>
@@ -221,6 +230,7 @@ missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({l
     <Link className="text-link-row" to="/locations/transport/bus-stops">Browse existing bus stop markers <ArrowUpRight size={16} aria-hidden="true"/></Link>
     <Link className="text-link-row" to="/locations/transport/parking-rentals">Browse parking and rentals <ArrowUpRight size={16} aria-hidden="true"/></Link>
     <Link className="text-link-row" to="/locations/transport/aviation">Find airfields and helipads <ArrowUpRight size={16} aria-hidden="true"/></Link>
+    <Link className="text-link-row" to="/locations/transport/waterfront">Find marinas, piers and boat ramps <ArrowUpRight size={16} aria-hidden="true"/></Link>
    </section>}
    {diningGuide&&<section className="dossier-factcard" aria-label="Dining directory coverage" data-testid="dining-coverage">
     <div className="entry-topline"><span>FOOD &amp; DRINK</span><strong>{all.length+unmatchedStores.length} named dining references</strong></div>
@@ -362,7 +372,7 @@ missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({l
     </div>
    </div>
    <div className="catalogue-layout"><aside className="catalogue-filters catalogue-desktop-filters" data-testid="catalogue-filters" aria-label="Catalogue filters"><h2><SlidersHorizontal size={15}/> Filters</h2>{filterFields('catalogue')}</aside>
-   <section className="catalogue-results" aria-busy={deferredQuery!==q}><div className="result-heading"><span data-testid="catalogue-count" role="status">{shown.length} of {base.length} {page.convenienceCatalogue||page.diningCatalogue||page.transportCatalogue||page.vehicleServiceCatalogue||page.evChargingCatalogue||page.parkingRentalCatalogue||page.aviationCatalogue?'map matches':'records'}{characterCatalogue&&!st.spoilers&&all.length>base.length?` · ${all.length-base.length} story characters hidden`:''}</span>{compare.button}{gear&&<Link className="hub-rank-link" to={'/tier-lists/'+page.kind}>Tier rankings</Link>}</div>
+   <section className="catalogue-results" aria-busy={deferredQuery!==q}><div className="result-heading"><span data-testid="catalogue-count" role="status">{shown.length} of {base.length} {page.convenienceCatalogue||page.diningCatalogue||page.transportCatalogue||page.vehicleServiceCatalogue||page.evChargingCatalogue||page.parkingRentalCatalogue||page.aviationCatalogue||page.waterfrontCatalogue?'map matches':'records'}{characterCatalogue&&!st.spoilers&&all.length>base.length?` · ${all.length-base.length} story characters hidden`:''}</span>{compare.button}{gear&&<Link className="hub-rank-link" to={'/tier-lists/'+page.kind}>Tier rankings</Link>}</div>
     {compare.tray}
     {chips.length>0&&<ul className="catalogue-active-filters" aria-label="Active filters">{chips.map(([key,label,value])=><li key={key}><button type="button" onClick={()=>update(key,'All')} aria-label={`Remove ${label} filter`}>{label}: {value.replace(/-/g,' ')} <X size={14}/></button></li>)}</ul>}
    {shownUnmatched.length>0&&<details className="dossier-factcard" key={deferredQuery?'searched':'all'} open={deferredQuery?true:undefined} data-testid={parkingGuide?'parking-rental-reference-only':vehicleServiceGuide?'vehicle-service-reference-only':transportGuide?'transport-reference-only':diningGuide?'dining-reference-only':'convenience-reference-only'}>

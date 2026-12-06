@@ -254,4 +254,5 @@ def build_entries():
     from parking_rentals import enrich_parking_rentals
     from aviation_catalogue import enrich_aviation
     transport_sites = enrich_parking_rentals(enrich_ev_charging(services, record), record)
-    return assign_dossier_artwork(enrich_aviation(transport_sites, record))
+    from waterfront_catalogue import enrich_waterfront
+    return assign_dossier_artwork(enrich_waterfront(enrich_aviation(transport_sites, record), record))
