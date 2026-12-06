@@ -24,7 +24,7 @@ const catalogue = [
  ['/properties','Properties','Homes, businesses and garages to add to your research shortlist.','Explore','property',['propriedades','style-stores']],
  ['/shops','Shops','Explore business records. Prices and shop inventories remain unverified.','Explore','shops',['propriedades','style-stores'],{groups:['Style stores']}],
  ['/shops/convenience','Convenience stores','Find GTA VI convenience stores by county, with verified branch references and a practical supply guide.','Explore','shops',['locations'],{convenienceCatalogue:true}],
- ['/shops/vehicle-services','Vehicle services','Compare GTA VI workshops, repair and repaint branches, and drive-through car washes by county.','Explore','car',['locations'],{vehicleServiceCatalogue:true}],
+ ['/shops/vehicle-services','Vehicle services','Compare GTA VI workshops, repair and repaint branches, car washes and fuel stations by county.','Explore','car',['locations'],{vehicleServiceCatalogue:true}],
  ['/shops/dining','Fast food, cafés & takeout','Find GTA VI restaurant branches, separate map discovery counters and see which cafés are extras.','Explore','shops',['locations'],{diningCatalogue:true}],
  ['/locations/transport','Trains & ferries','Find GTA VI rail stations, both ferry terminals and the separate community bus stop map.','Explore','map',['locations'],{transportCatalogue:true}],
  ['/locations/transport/bus-stops','Bus stops','Browse community map markers by street or county. Routes and timetables are not confirmed.','Explore','map',['locations'],{busStopCatalogue:true}],

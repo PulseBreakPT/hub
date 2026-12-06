@@ -1,4 +1,6 @@
 """Reviewed Story Mode service branches; preserve all existing map identities."""
+import json
+from pathlib import Path
 from mission_guides import add_evidence
 
 MARIANA = "Mariana County"
@@ -70,6 +72,19 @@ DIRECTORY = {
     ),
 }
 
+FUEL_SOURCE = "https://www.powerpyx.com/gta-6-all-gas-stations-locations/"
+FUEL_INDEX = "https://www.gtabase.com/gta-6/map/?feature=gas-station"
+with (Path(__file__).parent / "data/fuel_references.json").open(encoding="utf-8") as file:
+    FUEL_POINTS = json.load(file)
+assert len(FUEL_POINTS) == 57
+assert sum(bool(slug) for _, _, slug in FUEL_POINTS) == 39
+DIRECTORY["Gas stations"] = (
+    FUEL_SOURCE,
+    "Refill vehicle fuel in GTA VI. Station prices and fuel types are not confirmed in the sources used here.",
+    "Blue fuel icon → Gas Stations",
+    [(name, county, slug, "") for county, name, slug in FUEL_POINTS],
+)
+
 
 def enrich_vehicle_services(entries, record):
     active = {e["slug"]: e for e in entries if e.get("published") and not e.get("retired")}
@@ -93,12 +108,14 @@ def enrich_vehicle_services(entries, record):
             elif specialty:
                 facts.append(("Workshop specialty", specialty))
             sources = [source]
+            if kind == "Gas stations":
+                sources.append(FUEL_INDEX)
             if kind == "Pay ’n’ Spray":
                 sources.append(DIRECTORY["Car washes"][0])
             add_evidence(row, facts=facts, sources=sources)
-    assert len(mapped) == 37 and len(unresolved) == 2
+    assert len(mapped) == 76 and len(unresolved) == 20
     guide = record("guias", GUIDE, "Vehicle service guide",
-                   "Choose where to upgrade, repair, repaint or clean your vehicle in GTA VI Story Mode.",
+                   "Choose where to upgrade, repair, repaint, wash or refuel in GTA VI Story Mode.",
                    "shops", "Shopping guides", "community", path="/guides/" + GUIDE,
                    order=1392, published=True, spoiler=False,
                    vehicle_service_coverage=coverage, vehicle_service_reference_only=unresolved)
@@ -106,8 +123,9 @@ def enrich_vehicle_services(entries, record):
         ("Upgrade or customise", "Compare each mod shop’s specialty before visiting. Vehicle and cosmetic options vary by workshop."),
         ("Repair and repaint", "Use a Pay ’n’ Spray for damage or a basic colour change. Repair also cleans the car."),
         ("Wash only", "Use a drive-through car wash for cosmetic dirt. Washing is not required for normal driving."),
+        ("Refuel", "Fuel stations have their own map filter. Use the fuel indicator on the GTA VI HUD to see when your vehicle is running low. Prices are not listed here."),
         ("Edition availability", "Rideout Customs and One-Eyed Willie’s Auto Shop are listed as Ultimate Edition workshops."),
-        ("Story Mode directory", "14 mod shops, 19 Pay ’n’ Sprays and 6 car washes. 37 points match existing Hub pins, and 2 have named references without coordinates."),
+        ("Story Mode directory", "14 mod shops, 19 Pay ’n’ Sprays, 6 car washes and 57 fuel stations. 76 points match existing Hub pins; 20 named branches have no confirmed Hub pin."),
         ("How to find them", "Open the Vehicles category on GTA VI’s map and pick the relevant filter. Markers appear as the game map is uncovered."),
-    ], sources=[data[0] for data in DIRECTORY.values()])
+    ], sources=[*(data[0] for data in DIRECTORY.values()), FUEL_INDEX])
     return [*entries, guide]
