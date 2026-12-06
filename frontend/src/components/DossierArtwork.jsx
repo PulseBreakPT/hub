@@ -3,27 +3,12 @@ import { MapPin } from 'lucide-react';
 import { dossierMapPlan, MAP_CREDITS, MAP_LICENSE, MAP_ORIGINAL } from '../lib/dossierMapArt.mjs';
 import { still, stillProps } from '../lib/images';
 import { OFFICIAL_STILLS, ROCKSTAR_SCREENSHOTS } from '../data/officialStills.mjs';
-import { OFFICIAL_SUBJECTS } from '../data/officialSubjects.mjs';
+import { officialSubject } from '../lib/officialSubject.mjs';
 
-const ROCKSTAR='https://www.rockstargames.com';
 const sizes='(max-width: 760px) 100vw, 42vw';
 const safeUrl=url=>{
  try{const parsed=new URL(url);return parsed.protocol==='https:'?parsed.href:null;}catch{return null;}
 };
-function rockstarUrl(path,width) {
- return ROCKSTAR+path+`?akim=1&imdensity=1&imwidth=${width}`;
-}
-function namedStill(e) {
- const key=e.dossier_subject_still;
- if(Object.hasOwn(OFFICIAL_SUBJECTS,key)){
-  const source=OFFICIAL_SUBJECTS[key];
-  return {props:{src:rockstarUrl(source.file,640),srcSet:[360,640,1280].map(w=>rockstarUrl(source.file,w)+' '+w+'w').join(', '),sizes},
-   alt:source.alt,source:source.source||ROCKSTAR_SCREENSHOTS,credit:'Rockstar Games',mode:'official-subject'};
- }
- if(Object.hasOwn(OFFICIAL_STILLS,key))return {props:stillProps(key,sizes),alt:still(key).alt,
-  source:ROCKSTAR_SCREENSHOTS,credit:'Rockstar Games',mode:'official-subject'};
- return null;
-}
 function characterImages(e) {
  const alternatives=(e.character_photo_candidates||[]).map(x=>typeof x==='string'?x:x?.url);
  return [...new Set([e.character_photo,...alternatives].filter(Boolean))].flatMap(url=>{
@@ -67,7 +52,7 @@ export function DossierArtwork({entry:e}) {
  const [mapFailed,setMapFailed]=useState(false);
  const key=Object.hasOwn(OFFICIAL_STILLS,e.dossier_cover)?e.dossier_cover:'guide';
  const fallback={props:stillProps(key,sizes),alt:still(key).alt,credit:'Rockstar Games',source:ROCKSTAR_SCREENSHOTS,mode:'context'};
- const candidates=[namedStill(e),...characterImages(e),itemPhoto(e),factionPhoto(e)].filter(Boolean);
+ const candidates=[officialSubject(e,sizes),...characterImages(e),itemPhoto(e),factionPhoto(e)].filter(Boolean);
  const subject=candidates.find(x=>!failed.includes(x.props.src));
  const plan=!subject&&!mapFailed?dossierMapPlan(e.source_map):null;
  if(plan)return <MapArtwork plan={plan} title={e.title} onFail={()=>setMapFailed(true)}/>;
@@ -78,7 +63,7 @@ export function DossierArtwork({entry:e}) {
   {chosen&&<img key={chosen.props.src} {...chosen.props} alt={chosen.alt} className={`dossier-cover-art dossier-cover-${mode}`}
     referrerPolicy="strict-origin-when-cross-origin" loading="eager" fetchPriority="high" decoding="async"
     onError={()=>setFailed(previous=>[...previous,chosen.props.src])}/>}
-  <figcaption data-testid="dossier-art-caption" data-image-scope={mode}>
+  <figcaption data-testid="dossier-art-caption" data-image-scope={mode} data-official-subject={mode==='official-subject'?e.dossier_subject_still:undefined}>
    {label}{chosen&&<> · {chosen.source?<a href={chosen.source} target="_blank" rel="noreferrer">{chosen.credit}</a>:chosen.credit}</>}
   </figcaption>
  </>;

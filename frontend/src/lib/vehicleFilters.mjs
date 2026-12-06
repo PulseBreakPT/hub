@@ -1,3 +1,4 @@
+import { hasOfficialSubject } from './officialSubject.mjs';
 const collator=new Intl.Collator('en',{sensitivity:'base',numeric:true});
 export const publicText=value=>String(value??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const validText=value=>typeof value==='string'&&value.trim()&&!/^(?:not documented|unknown|unclassified|n\/?a)$/i.test(value.trim());
@@ -50,7 +51,7 @@ export function filterVehicleRows(rows,filters,query,sort,favorites=[]) {
      f.seats!=='All'&&seats(e)!==f.seats||f.region!=='All'&&e.region!==f.region)return false;
   if(f.status!=='All'&&(f.status==='Saved'?!saved.has(e.slug):e.verified!==f.status))return false;
   if(f.variant==='standout'&&!variants(e))return false;
-  if(f.photo!=='All'&&Boolean(e.vehicle_photo?.path)!==(f.photo==='with'))return false;
+  if(f.photo!=='All'&&Boolean(e.vehicle_photo?.path||hasOfficialSubject(e))!==(f.photo==='with'))return false;
   if(f.acquisition==='map'&&!maps(e)||f.acquisition==='documented'&&!locations(e)||f.acquisition==='missing'&&locations(e))return false;
   if(f.speedMin!=='All'&&(metric(e,'Speed')===null||metric(e,'Speed')<Number(f.speedMin)))return false;
   if(f.registration!=='All'){

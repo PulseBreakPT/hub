@@ -10,6 +10,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useCatalogueWindow, useRouteViewState } from '../hooks/useFrontendPolicy';
 import { FRONTEND_POLICY } from '../lib/frontendPolicy.mjs';
 import { ArrowUpRight, Eye, Info, Check, ChevronDown, MapPin } from 'lucide-react';
+import { officialSubject } from '../lib/officialSubject.mjs';
 import { recordStill, still, stillProps } from '../lib/images';
 import { VehiclePhoto, VehicleStats } from './VehicleMedia';
 import { WeaponPhoto } from './WeaponMedia';
@@ -69,11 +70,6 @@ function CardAttributes({e, gear, spoilers}) {
  </dl>;
 }
 
-const namedCatalogueStill = {
- 'green-iguana':'wild',
- 'stock-305':'shops',
- 'jasons-safehouse':'property',
-};
 export function EntryCard({ e, list = false, checkable = false, compact = false, textOnly = false, showAttributes = false, rankPurpose = 'Overall', checkKey, checkLabels = ['Mark done','Done'], surface, extraActions }) {
  const st=useStore();
  const hidden=e.spoiler&&!st.spoilers;
@@ -84,19 +80,26 @@ export function EntryCard({ e, list = false, checkable = false, compact = false,
  const action=surface?.action||'detail';
  const media=surface?.media||(textOnly?'none':'context');
  const canOpen=action==='detail';
- const namedStill=Object.hasOwn(namedCatalogueStill,e.slug)?namedCatalogueStill[e.slug]:undefined;
- const exact=namedStill|| (vehicle?!!e.vehicle_photo?.path:character?!!(e.character_photo||e.character_photo_candidates?.length):e.kind==='weapons'?!!(e.weapon_photo?.path||e.weapon_photo):false);
+ const [failedOfficial,setFailedOfficial]=useState(null);
+ const catalogueSizes="(max-width: 700px) 52vw, 34vw";
+ const subject=!hidden&&media!=='none'?officialSubject(e,catalogueSizes):null;
+ const exactOfficial=subject&&subject.props.src!==failedOfficial?subject:null;
+ const exact=exactOfficial||(vehicle?!!e.vehicle_photo?.path:character?!!(e.character_photo||e.character_photo_candidates?.length):e.kind==='weapons'?!!e.weapon_photo?.path:false);
  const art=media==='initials'||media==='context'||media==='verified'&&exact;
  const factRows=action==='inline'&&!hidden?inlineFacts(e):[];
  const map=hidden?null:markerUrl(e);
  const place=[e.source_area,e.source_county].filter(Boolean).join(' · ');
- const image=media==='initials'&&!hidden?<div className="faction-monogram" aria-hidden="true">{e.title.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('')}</div>:vehicle?<VehiclePhoto e={e} hidden={hidden}/>:!hidden&&e.kind==='weapons'?<WeaponPhoto e={e} compact/>:character?<CharacterPhoto e={e} hidden={hidden}/>:hidden?<div className="sss-hidden-art" aria-label="Spoiler-protected image"><Eye size={26}/></div>:<img {...stillProps(namedStill||recordStill(e),"(max-width: 700px) 52vw, 34vw")} alt="" loading="lazy"/>;
+ const officialClass=character?'character-photo':vehicle?'vehicle-photo':e.kind==='weapons'?'wd-weapon-img':undefined;
+ const image=exactOfficial?<img key={exactOfficial.props.src} {...exactOfficial.props} className={officialClass} alt={exactOfficial.alt}
+  data-official-subject={e.dossier_subject_still} loading="lazy" decoding="async"
+  referrerPolicy="strict-origin-when-cross-origin" onError={()=>setFailedOfficial(exactOfficial.props.src)}/>:media==='initials'&&!hidden?<div className="faction-monogram" aria-hidden="true">{e.title.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('')}</div>:vehicle?<VehiclePhoto e={e} hidden={hidden}/>:!hidden&&e.kind==='weapons'?<WeaponPhoto e={e} compact/>:character?<CharacterPhoto e={e} hidden={hidden}/>:hidden?<div className="sss-hidden-art" aria-label="Spoiler-protected image"><Eye size={26}/></div>:<img {...stillProps(recordStill(e),catalogueSizes)} alt="" loading="lazy"/>;
  return <article className={`directory-card ${compact?'sss-card':''} ${!art&&list?'sss-text-row':''} ${!art?'directory-card-no-art':''} ${list?'is-list':''} ${vehicle?'vehicle-directory-card':character?'character-directory-card':''}`} data-testid={`entry-card-${e.slug}`} data-record-action={action}>
   {art&&(canOpen?<Link to={entryPath(e)} aria-label={hidden?"Open hidden story entry":e.title} className="directory-card-image rb-card-art" data-testid={`entry-image-${e.slug}`}>{image}<span className="round-arrow"><ArrowUpRight size={19}/></span></Link>:<div className="directory-card-image rb-card-art" data-testid={`entry-image-${e.slug}`}>{image}</div>)}
   <div className="directory-card-copy">
    <div className="entry-topline"><span>{hidden?'Spoiler-protected':e.subtitle || LABELS[e.category]}{!hidden&&vehicle&&e.manufacturer?` · ${e.manufacturer}`:""}</span><FavButton slug={e.slug} size={15}/></div>
    {canOpen?<Link to={entryPath(e)} className="entry-title" data-testid={`entry-link-${e.slug}`}><SafeTitle e={e}/></Link>:<h3 className="entry-title entry-title-static" data-testid={`entry-title-${e.slug}`}><SafeTitle e={e}/></h3>}
-   {!hidden&&media==='context'&&e.category==='propriedades'&&!namedStill&&<small className="muted">Contextual GTA VI artwork</small>}
+   {art&&exactOfficial&&<a href={exactOfficial.source} target="_blank" rel="noreferrer" className="vehicle-data-link">Image: {exactOfficial.credit}</a>}
+   {!hidden&&media==='context'&&e.category==='propriedades'&&!exactOfficial&&<small className="muted">Contextual GTA VI artwork</small>}
    {!hidden&&<TierBadge e={e} purpose={rankPurpose}/>}
    {attributes&&gear?<><CardAttributes e={e} gear spoilers={st.spoilers}/>{e.vehicle_source&&<a className="vehicle-data-link" href={e.vehicle_source} target="_blank" rel="noreferrer">Data: GTA Town</a>}</>:compact&&!hidden&&vehicle?<p className="sss-card-meta">{[e.sub_group, factValue(e,'Purchase price')||factValue(e,'Price')].filter(Boolean).join(' · ')}</p>:vehicle&&!hidden?<><VehicleStats e={e} compact/>{e.vehicle_source&&<a className="vehicle-data-link" href={e.vehicle_source} target="_blank" rel="noreferrer">Data: GTA Town</a>}</>:(!compact||list||!art)&&<p data-testid={`entry-summary-${e.slug}`}>{hidden?'Story details stay hidden until spoilers are enabled.':e.summary}</p>}
    {attributes&&!gear&&<CardAttributes e={e} gear={false} spoilers={st.spoilers}/>}
