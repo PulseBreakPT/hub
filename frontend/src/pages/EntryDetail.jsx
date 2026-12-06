@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Component, useState } from 'react';
-import { RadioTracklist } from './RadioPage';
+import RadioStory from './RadioStory';
 import VehicleDossier from './VehicleDossier';
 import WeaponDossier from './WeaponDossier';
 import { ArrowUpRight, MapPin, FilePenLine, Check, Copy } from 'lucide-react';
@@ -166,7 +166,6 @@ function Dossier({ e, entries }) {
     <span className="dossier-index-label">On this page</span>
     <a href="#dossier-overview">{character?'Biography':'Overview'}</a>
     {connections&&<a href="#dossier-connections">Connections</a>}
-    {e.radio_source&&<a href="#dossier-tracklist">Tracklist</a>}
     {e.range_medals&&<a href="#range-medals">Gold medals</a>}
     {cardMembers.length>0&&<a href="#dossier-card-members">Cards in this set</a>}
     {(e.completion_links?.length>0||e.completion_goal)&&<a href="#dossier-game-progress">100% progress</a>}
@@ -188,7 +187,6 @@ function Dossier({ e, entries }) {
      <Link className="text-link-row" to={entryPath(station)}>CircoLoco Records Radio and its credited tracks <ArrowUpRight size={16} aria-hidden="true"/></Link>
      <Link className="text-link-row" to={entryPath(station)+'?song=Addicted&artist=Larry+Latenight#dossier-tracklist'}>Find the Addicted credit <ArrowUpRight size={16} aria-hidden="true"/></Link>
     </div>)}
-    {e.radio_source&&<RadioTracklist entry={e}/>}
     {branches.length>0&&<section className="dossier-section" id="dossier-branches" tabIndex={-1} data-testid="dossier-store-branches">
      <h2>Store locations</h2><p>{branches.length} named {branches.length===1?'branch':'branches'} with a source map pin.</p>
      {branches.map(branch=><a className="text-link-row" href={markerUrl(branch)} key={branch.slug} target="_blank" rel="noreferrer">
@@ -308,7 +306,7 @@ function Dossier({ e, entries }) {
     {e.kind==='vehicles'&&e.vehicle_source&&<VehicleDetails e={e}/>}
     {brandVehicles.length>0&&<section className="dossier-section" id="dossier-brand-models" tabIndex={-1}><h2>Vehicles by this manufacturer</h2>{brandVehicles.map(x=><Link className="text-link-row" key={x.slug} to={entryPath(x)}>{x.title}<ArrowUpRight size={16}/></Link>)}</section>}<div id="dossier-sources" tabIndex={-1} className="sss-dossier-sources">{dataSource&&<p className="catalogue-attribution" data-testid="record-attribution">Data: {character ? <span>GTA Town</span> : <a href={dataSource} target="_blank" rel="noreferrer">GTA Town</a>}{e.vehicle_photo||e.character_photo?' · Game images © respective owners':''}{e.character_photo_candidates?.length>0&&<span> · Image references: {[...new Map(e.character_photo_candidates.map(p=>[p.source,p])).values()].map((p,i)=><span key={p.source}>{i>0?' / ':''}{p.source.startsWith('https://gtatown.com/')?'Rockstar Games':<a href={p.source} target="_blank" rel="noreferrer">{p.credit}</a>}</span>)}</span>}{e.vehicle_photo?.reference_type==='licensed'&&e.vehicle_photo.license?` · ${e.vehicle_photo.credit} (${e.vehicle_photo.license})`:''}</p>}
     {otherSources.length>0?<Sources list={otherSources}/>:!dataSource&&<p className="source-date" data-testid="editorial-attribution">Original Leonida Companion guidance about the tools on this website. Not an official game guide.</p>}</div>
-    {(e.range_medals||e.radio_source||cardMembers.length>0)&&<a href="#dossier-sections" className="text-link-row dossier-index-return">Back to page sections</a>}
+    {(e.range_medals||cardMembers.length>0)&&<a href="#dossier-sections" className="text-link-row dossier-index-return">Back to page sections</a>}
     <div className="chapter-pagination">{previous&&<Link data-testid="previous-chapter" to={entryPath(previous)}>← Chapter {previous.chapter}</Link>}{next&&<Link data-testid="next-chapter" to={entryPath(next)}>Chapter {next.chapter} →</Link>}</div>
    </div><aside className="dossier-aside" id="dossier-facts" tabIndex={-1}><div className="dossier-factcard"><div className="entry-topline"><span>THE DOSSIER</span><FavButton slug={e.slug}/></div><dl>{[['Category',CAT_LABEL[e.category]||e.category],...(characterFacts||[])].map(([k,v],i)=><div key={i}><dt>{k}</dt><dd data-testid={`detail-fact-${i}`}>{v}</dd></div>)}</dl>{e.total>0&&<Counter slug={e.slug} total={e.total} required={e.required}/>}{!e.total&&<button className={`btn ${st.checks[e.slug]?'btn-lime':'btn-ghost'} w-full mt-5`} data-testid="detail-complete" aria-pressed={!!st.checks[e.slug]} onClick={()=>st.toggleCheck(e.slug)}><Check size={16}/>{e.card_set_total?(st.checks[e.slug]?'Full set confirmed':'Confirm full set in game'):(st.checks[e.slug]?'Marked complete':'Mark complete')}</button>}</div>
     {brand&&<Link className="aside-action" to={entryPath(brand)}>{brand.title}<ArrowUpRight size={16}/></Link>}{region&&<Link className="aside-action" to={`/locations/${region.slug}`} data-testid="detail-region"><MapPin size={16}/>{region.title}</Link>}
@@ -339,7 +337,7 @@ class DossierBoundary extends Component {
  }
 }
 export default function EntryDetail({ entry, entries }) {
- const detail=entry.kind==='vehicles'&&!entry.retired?<VehicleDossier key={entry.slug} e={entry} entries={entries}/>:entry.kind==='weapons'&&!entry.retired?<WeaponDossier key={entry.slug} e={entry} entries={entries}/>:<Dossier e={entry} entries={entries}/>;
+ const detail=entry.kind==='vehicles'&&!entry.retired?<VehicleDossier key={entry.slug} e={entry} entries={entries}/>:entry.kind==='weapons'&&!entry.retired?<WeaponDossier key={entry.slug} e={entry} entries={entries}/>:entry.category==='radio'&&entry.radio_source&&!entry.retired?<RadioStory key={entry.slug} entry={entry} entries={entries}/>:<Dossier e={entry} entries={entries}/>;
  const protectedDetail=<DossierBoundary key={entry.slug} entry={entry}>{detail}</DossierBoundary>;
  return entry.spoiler?<div className="directory-body"><SpoilerGate>{protectedDetail}</SpoilerGate></div>:protectedDetail;
 }
