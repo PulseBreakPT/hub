@@ -9,8 +9,8 @@ import { Separator } from '../components/ui/separator';
 import { AutosizeTextarea } from '../components/premium/AutosizeTextarea';
 import { SiteSelectField, SiteSelect } from '../components/SiteSelect';
 import { useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { Check, Plus, Pencil, Trash2, ArrowUpRight, Download, Copy } from 'lucide-react';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { ArrowLeft, Check, Plus, Pencil, Trash2, ArrowUpRight, Download, Copy } from 'lucide-react';
 import { toast } from 'sonner';
 import { useStore } from '../lib/store';
 import { entryPath } from '../lib/api';
@@ -54,13 +54,14 @@ export function RecordsWorkspace({ type, entries }) {
 
 export function CompareTool({ entries }) {
  const [params,setParams]=useSearchParams(); const kind=params.get('kind')==='weapons'?'weapons':'vehicles';
- const pool=entries.filter(e=>e.kind===kind); const max=kind==='weapons'?2:4;
+ const st=useStore(),location=useLocation(),navigate=useNavigate();
+ const pool=entries.filter(e=>e.kind===kind&&(!e.spoiler||st.spoilers)); const max=kind==='weapons'?2:4;
  const ids=[...new Set((params.get('ids')||'').split(',').filter(id=>pool.some(e=>e.slug===id)))].slice(0,max);
  const selected=ids.map(id=>pool.find(e=>e.slug===id));
- const update=(newIds,newKind=kind)=>setParams({kind:newKind,...(newIds.length?{ids:newIds.join(',')}: {})});
+ const update=(newIds,newKind=kind)=>setParams({kind:newKind,...(newIds.length?{ids:newIds.join(',')}: {})},{replace:!!location.state?.fromCatalogueSelection,state:location.state});
  const [pick,setPick]=useState(''); const statKeys=[...new Set(selected.flatMap(e=>Object.keys(e.stats||{})))];
  const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);toast.success('Comparison link copied');}catch{toast.error('Copy the URL from your address bar.');}};
- return <section data-testid="compare-tool"><div className="tool-toolbar"><div className="seg">{['vehicles','weapons'].map(k=><button key={k} data-testid={`compare-kind-${k}`} data-active={kind===k} onClick={()=>{update([],k);setPick('');}}>{k}</button>)}</div><button className="btn btn-ghost" onClick={copy} data-testid="compare-share"><Copy size={15}/>Share comparison</button></div>
+ return <section data-testid="compare-tool">{location.state?.fromCatalogueSelection===true&&<button type="button" className="btn btn-ghost" data-testid="compare-back-to-catalogue" onClick={()=>navigate(-1)}><ArrowLeft size={16} aria-hidden="true"/>Back to filtered catalogue</button>}<div className="tool-toolbar"><div className="seg">{['vehicles','weapons'].map(k=><button key={k} data-testid={`compare-kind-${k}`} data-active={kind===k} onClick={()=>{update([],k);setPick('');}}>{k}</button>)}</div><button className="btn btn-ghost" onClick={copy} data-testid="compare-share"><Copy size={15}/>Share comparison</button></div>
   <div className="compare-picker"><SiteSelectField searchable label={`Add a ${kind==='vehicles'?'vehicle':'weapon'} (${selected.length}/${max})`} testId="compare-select" value={pick} onValueChange={setPick} disabled={ids.length===max} options={[{value:'',label:'Choose a record'},...pool.filter(e=>!ids.includes(e.slug)).map(e=>({value:e.slug,label:e.title}))]}/><button className="btn btn-peach" disabled={!pick||ids.length===max} data-testid="compare-add" onClick={()=>{update([...ids,pick]);setPick('');}}><Plus size={16}/>Add to comparison</button></div>
   {!selected.length?<div className="empty-directory" data-testid="compare-empty"><h2>Find your perfect match.</h2><p>Choose your first record above. Compare source-reported specifications without filling gaps with guesses.</p></div>:<div className="comparison-scroll"><Table className="comparison-table" data-testid="comparison-table"><TableHeader><TableRow><TableHead>THE DETAILS</TableHead>{selected.map(e=><TableHead key={e.slug}>{e.kind==='vehicles'?<VehiclePhoto e={e} compact/>:<img src={img(e.image)} alt=""/>}<Link to={entryPath(e)} data-testid={`compare-detail-${e.slug}`}>{e.title}</Link><TierBadge e={e}/><button data-testid={`compare-remove-${e.slug}`} onClick={()=>update(ids.filter(id=>id!==e.slug))}>Remove</button></TableHead>)}</TableRow></TableHeader><TableBody>{['Category','Manufacturer',...statKeys,'Evidence'].map(field=><TableRow key={field}><TableHead>{field}</TableHead>{selected.map(e=><TableCell key={e.slug} data-testid={`compare-value-${e.slug}-${field.toLowerCase().replace(/[^a-z0-9]+/g,'-')}`}>{field==='Category'?e.sub_group:field==='Manufacturer'?e.manufacturer||'Not documented':field==='Evidence'?e.verified==='official'?'Official source':'Community database':e.stats?.[field]??'Not documented'}</TableCell>)}</TableRow>)}</TableBody></Table></div>}<ContentNotice text="Ratings are attributed to the linked community databases. They are not measured speeds, damage values or independent testing by this companion."/>
  </section>;

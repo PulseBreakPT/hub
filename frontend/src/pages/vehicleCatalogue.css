@@ -24,3 +24,9 @@
 .vehicle-filter-overlay{z-index:100;background:var(--ui-scrim);backdrop-filter:blur(4px)}
 @media(min-width:851px){.vehicle-desktop-filters{position:sticky;top:94px;max-height:calc(100dvh - 112px);overflow:auto;overscroll-behavior:contain;scrollbar-color:var(--ui-muted) var(--ui-panel);padding:var(--space-4);}}
 @media(prefers-reduced-motion:reduce){.vehicle-filter-accordion [data-state]{animation:none!important}}
+
+.hub-page-frame .catalogue-compare-tray{margin-block:var(--space-3);min-width:0}
+.catalogue-compare-selected{display:flex;flex-wrap:wrap;gap:var(--space-2);padding:0;margin-block:var(--space-3);list-style:none}
+.catalogue-compare-selected>li{min-width:0;max-width:100%}
+.catalogue-compare-selected .btn,.catalogue-compare-pick{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+.catalogue-compare-pick[aria-pressed=true]{color:var(--ui-accent);border-color:var(--ui-accent)}
