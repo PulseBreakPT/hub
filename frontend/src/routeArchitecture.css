@@ -75,7 +75,7 @@
 @media(max-width:767px){.card-attributes{font-size:10px;gap:var(--space-1);margin:var(--space-3) 0;}.card-attribute{gap:3px 4px}.card-attribute:not(.card-attribute-rating){grid-template-columns:minmax(0,1fr)}.card-attribute:not(.card-attribute-rating) dd{text-align:left}}
 
 /* Shared catalogue responsive controls. Do not change any artwork or route-specific layouts. */
-.generic-catalogue .catalogue-actions{display:flex;align-items:center;gap:var(--space-2);min-width:0}
+.generic-catalogue .catalogue-actions{display:none;align-items:center;gap:var(--space-2);min-width:0}
 .generic-catalogue .catalogue-filter-trigger{display:none}
 .generic-catalogue .catalogue-results{min-width:0}
 .generic-catalogue .catalogue-filter-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4);min-width:0}
@@ -101,6 +101,7 @@
 @media(max-width:850px){
  .generic-catalogue .catalogue-layout{display:block}
  .generic-catalogue .catalogue-desktop-filters{display:none}
+ .generic-catalogue .catalogue-actions{display:flex}
  .generic-catalogue .catalogue-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:var(--space-3);margin-bottom:var(--space-4)}
  .generic-catalogue .catalogue-toolbar .search-field{grid-column:1/-1}
  .generic-catalogue .catalogue-toolbar .catalogue-sort-field{min-width:0;max-width:100%}
@@ -124,7 +125,12 @@
 @media(max-width:360px){.generic-catalogue .catalogue-filter-trigger{padding:0 7px}.generic-catalogue .view-switch button{width:30px}.generic-catalogue .catalogue-actions{gap:4px}.generic-catalogue .catalogue-toolbar .field{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.catalogue-filter-sheet,.catalogue-filter-overlay{animation:none!important;transition:none!important}}
 
-/* Verified venue photos use wide phone crops without covering titles. */
+/* Verified list thumbnails must stay inside their track and not overlap title links. */
+.catalogue-v2 .sss-card.is-list .directory-card-image {width:100%; min-width:0; aspect-ratio:auto}
+@media(max-width:600px){
+ .catalogue-v2 .sss-card.is-list .directory-card-image {min-height:0; align-self:start; aspect-ratio:4/3}
+}
+/* Venue directories retain their wider storefront picture on a phone. */
 .catalogue-v2:is([data-testid="category-page-style-appearance-shops"],[data-testid="category-page-shops-street-food-and-drinks"]) .sss-card.is-list .directory-card-image{
  width:100%; min-width:0; aspect-ratio:auto;
 }

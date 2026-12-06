@@ -13,9 +13,10 @@ assert(rows.every(row=>row.source_fields?.slug===row.id&&row.source===row.source
 async function prepare() {
  if (process.env.REACT_APP_STATIC_CATALOGUE !== 'true') return;
  const {ALIASES,CANONICAL_PAGES}=await import('../src/lib/site.js');
+ const {REDIRECTS}=await import('../src/lib/routeProfiles.mjs');
  const build=path.resolve(__dirname,'../build');
  const entries=JSON.parse(fs.readFileSync(path.join(build,'entries.json'),'utf8'));
- const routes=new Set([...CANONICAL_PAGES.map(page=>page.path),...entries.map(row=>row.path),...Object.keys(ALIASES)]);
+ const routes=new Set([...CANONICAL_PAGES.map(page=>page.path),...entries.map(row=>row.path),...Object.keys(ALIASES),...Object.keys(REDIRECTS)]);
  for(const route of routes){
   if(route==='/')continue;
   assert(/^\/(?:[a-z0-9][a-z0-9_-]*)(?:\/[a-z0-9][a-z0-9_-]*)*$/.test(route),`Unexpected public guide route: ${route}`);

@@ -21,7 +21,7 @@ export function ChaptersPage({ entries }) {
 }
 export function AnswersPage({ entries }) {
  const [q,setQ]=useRouteViewState('answers:q','');const answers=entries.filter(e=>e.category==='answers'&&e.title.toLowerCase().includes(q.toLowerCase()));
- return <section className="answers-panel"><label className="field">Find an answer<input data-testid="answers-search" value={q} onChange={e=>setQ(e.target.value)} placeholder="Progress, map, sources…"/></label>{answers.map(e=><details className="editorial-accordion" key={e.slug} data-testid={`answer-${e.slug}`}><summary data-testid={`answer-toggle-${e.slug}`}>{e.title}<ChevronDown size={18}/></summary><div><p>{e.summary}</p><Link to={entryPath(e)} data-testid={`answer-detail-${e.slug}`}>Open answer <ArrowUpRight size={14}/></Link></div></details>)}{!answers.length&&<p data-testid="answers-empty" className="empty-directory">No answer matches. Try another term.</p>}</section>;
+ return <section className="answers-panel"><label className="field">Find an answer<input data-testid="answers-search" value={q} onChange={e=>setQ(e.target.value)} placeholder="Progress, map, sources…"/></label>{answers.map(e=><details className="editorial-accordion" key={e.slug} data-testid={`answer-${e.slug}`}><summary data-testid={`answer-toggle-${e.slug}`}>{e.title}<ChevronDown size={18}/></summary><div><p>{e.summary}</p>{(e.items?.length>0||e.facts?.length>0)&&<Link to={entryPath(e)} data-testid={`answer-detail-${e.slug}`}>Read the full guide <ArrowUpRight size={14}/></Link>}</div></details>)}{!answers.length&&<p data-testid="answers-empty" className="empty-directory">No answer matches. Try another term.</p>}</section>;
 }
 
 const INFO={

@@ -93,7 +93,8 @@ export function EntryCard({ e, list = false, checkable = false, compact = false,
  const exactOfficial=subject&&subject.props.src!==failedOfficial?subject:null;
  const exact=exactOfficial||(vehicle?!!e.vehicle_photo?.path:character?!!(e.character_photo||e.character_photo_candidates?.length):e.kind==='weapons'?!!e.weapon_photo?.path:false);
  const art=media==='initials'||media==='context'||media==='verified'&&exact;
- const factRows=action==='inline'&&!hidden?inlineFacts(e):[];
+ const inline=action==='inline'||surface?.inlineDetails;
+ const factRows=inline&&!hidden?inlineFacts(e):[];
  const map=hidden?null:markerUrl(e);
  const place=[e.source_area,e.source_county].filter(Boolean).join(' · ');
  const officialClass=character?'character-photo':vehicle?'vehicle-photo':e.kind==='weapons'?'wd-weapon-img':undefined;
@@ -113,7 +114,7 @@ export function EntryCard({ e, list = false, checkable = false, compact = false,
    {!hidden&&e.category==='propriedades'&&<dl className="card-attributes" aria-label="Property highlights">
     {(e.facts||[]).filter(([k])=>['Location','Vehicle registration slots','GTA Base reported price'].includes(k)).map(([k,v])=><div className="card-attribute" key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
    </dl>}
-   {action==='inline'&&!hidden&&(factRows.length>0||e.items?.length>0)&&<details className="catalogue-row-disclosure" data-testid={`entry-inline-${e.slug}`}>
+   {inline&&!hidden&&(factRows.length>0||e.items?.length>0)&&<details className="catalogue-row-disclosure" data-testid={`entry-inline-${e.slug}`}>
     <summary>Show details <ChevronDown size={16} aria-hidden="true"/></summary>
     {factRows.length>0&&<dl>{factRows.map(([k,v],i)=><div key={k+i}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
     {e.items?.length>0&&<ul>{e.items.slice(0,5).map((x,i)=><li key={i}>{x}</li>)}</ul>}

@@ -23,9 +23,9 @@ export function routeProfile(page) {
  if(HUB_DESTINATIONS[path]&&page.type==='hub')return {format:'hub',compact:path==='/workspace'||path==='/tools'};
  if(page.type==='catalogue'){
   const surface=catalogueView(path);
-  if(surface)return {format:surface.format,view:surface.view,locked:surface.lock,compact:true,columns:1};
-  if(EDITORIAL.has(path))return {format:'editorial',view:'grid',locked:false,compact:true,columns:3};
-  return {format:'grid',view:'grid',locked:false,compact:true,columns:DENSE.has(path)?5:GEAR.has(path)?4:3};
+  if(surface)return {format:surface.format,view:surface.view,locked:true,compact:true,columns:1};
+  if(EDITORIAL.has(path))return {format:'editorial',view:'grid',locked:true,compact:true,columns:3};
+  return {format:'grid',view:'grid',locked:true,compact:true,columns:DENSE.has(path)?5:GEAR.has(path)?4:3};
  }
  const formats={hub:'hub',dashboard:'dashboard',cast:'list',chapter:'dossier',chapters:'list',map:'map',progress:'dashboard','game-completion':'checklist',checklist:'checklist',favorites:'grid',notes:'workspace',pins:'list',search:'list',sitemap:'list',compare:'table',builds:'workspace',loadout:'workspace',wardrobe:'checklist',outfits:'workspace','style-challenge':'editorial',tiers:'ranking','car-finder':'workspace',money:'calculator',answers:'accordion',editions:'table',status:'dashboard',media:'gallery',info:'document',contact:'form',cheats:'list'};
  return {format:formats[page.type]||'document',compact:!['hub','media'].includes(page.type)};
