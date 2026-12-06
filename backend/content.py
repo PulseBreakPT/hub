@@ -236,4 +236,5 @@ def build_entries():
     from discovered_styles import enrich_discovered_styles
     scanned = enrich_vehicle_scan_index(enrich_wildlife_index(enrich_cards(diving, record, slugify), record, slugify), record)
     from flamingo_collection import enrich_flamingos
-    return enrich_flamingos(enrich_discovered_styles(scanned, record, slugify), record, slugify)
+    from completion_index import enrich_completion_index
+    return enrich_completion_index(enrich_flamingos(enrich_discovered_styles(scanned, record, slugify), record, slugify), record)

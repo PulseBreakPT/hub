@@ -96,6 +96,7 @@ for(let n=1;n<=5;n++) {
 add('/map','Leonida, unfolded.','Browse an approximate region grid and place your own pins. The official screenshot is a backdrop, not a map.','Explore','map','map');
 add('/map/3d','A different perspective.','Tilt and rotate the atlas grid. This is a perspective view, not reconstructed game terrain.','Explore','map','map',{perspective:true});
 add('/progress','Every discovery counts.','Your personal completion dashboard. Not the official in-game percentage.','Progress','progress','hero');
+add('/progress/100-percent','GTA VI 100% checklist','Follow the 35 Story Mode milestones, with dedicated checklist links and local progress.','Progress','game-completion','hero');
 add('/checklist','The master checklist.','Filter your objectives, check them off and pick up where you left off.','Progress','checklist','hero');
 add('/favorites','Worth coming back to.','Your saved dossiers, grouped by category and stored in this browser.','You','favorites','duo');
 add('/notes','Field notes.','Your ideas, your observations, your next move. Private on this device.','You','notes','guide');
@@ -235,8 +236,7 @@ export function canonicalPath(path) {
  return prefix ? ALIASES[prefix]+path.slice(prefix.length) : path;
 }
 export const pathId = path => path.replace(/^\//,'').replace(/\//g,'-') || 'home';
-export const vehicleScanKey = entry => 'vehicle-scan:'+entry.slug;
-export const wildlifeStudyKey = entry => entry.fish_species || entry.study_tab==='Hunting' ? 'study:'+entry.slug : entry.slug;
+export { vehicleScanKey, wildlifeStudyKey } from './completionProgress.mjs';
 export function selectEntries(entries, page) {
  return uniqueRecords(entries).filter(e=>(!page.flamingoCatalogue||e.flamingo_slot)&&(!page.styleDiscovery||e.discovered_style)&&(!page.playlistDiscovery||e.playlist_scan)&&(!page.vehicleScans||e.scan_status==='base')&&(!page.studyCatalogue||e.study_tab)&&(!page.studyTab||e.study_tab===page.studyTab)&&(!page.cardSetsCatalogue||e.card_set_total)&&(!page.divingCatalogue||e.diving_kind)&&(!page.readingCatalogue||e.reading_set)&&(!page.meditationCatalogue||e.meditation_slots?.length)&&(!page.wainkCatalogue||e.waink_set)&&(!page.wainkOther||e.waink_other===page.wainkOther)&&(!page.minigameCatalogue||e.minigame_kind)&&(!page.racingCatalogue||e.racing_kind)&&(!page.freeOnly||documentedFree(e))&&(!page.recordFilter||page.recordFilter==='easter-eggs'&&(e.category==='easter-eggs'||e.sub_group==='Easter eggs'||e.source_type==='Easter egg'))&&(!page.categories||page.categories.includes(e.category))&&(!page.regionFilter||e.region===page.regionFilter)&&(!page.countyFilter||e.source_county===page.countyFilter||e.category==='districts'&&(page.countyFilter==='Vice-Dale County'?e.region==='vice-city':e.region==='leonida-keys'))&&(!page.sourceCategory||e.source_category===page.sourceCategory||e.category==='secrets')&&(!page.kind||e.kind===page.kind)&&(!page.groups||page.groups.includes(e.sub_group))&&(!page.excludeGroups||!page.excludeGroups.includes(e.sub_group))&&(!page.slugs||page.slugs.includes(e.slug))&&(!page.status||e.verified===page.status));
 }

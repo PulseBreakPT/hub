@@ -209,6 +209,12 @@ function Dossier({ e, entries }) {
      {e.stunt_links&&<Link className="text-link-row" to="/collectibles/stunts">Open the stunt checklist<ArrowUpRight size={16} aria-hidden="true"/></Link>}
      {stuntReferences.map(record=><Link className="text-link-row" key={record.slug} to={entryPath(record)}>{record.title}<ArrowUpRight size={16} aria-hidden="true"/></Link>)}
     </section>}
+    {(e.completion_links?.length>0||e.completion_goal)&&<section className="dossier-section" data-testid="game-completion-reference">
+     <h2>On the 100% checklist</h2>
+     <Link className="text-link-row" to="/progress/100-percent">Open all 35 game milestones <ArrowUpRight size={16} aria-hidden="true"/></Link>
+     {e.completion_goal&&<Link className="text-link-row" to={e.completion_goal.route}>Open the related Hub page <ArrowUpRight size={16} aria-hidden="true"/></Link>}
+     {!e.completion_goal&&e.completion_links.length<4&&e.completion_links.map(id=>resolveReferences(['completion-goal-'+id]).map(goal=><Link className="text-link-row" key={goal.slug} to={entryPath(goal)}>{goal.title}<ArrowUpRight size={16} aria-hidden="true"/></Link>))}
+    </section>}
     {e.flamingo_group&&e.category==='guias'&&<Link className="text-link-row" to={'/collectibles/flamingos'+(e.flamingo_group==='All'?'':'?group='+encodeURIComponent(e.flamingo_group))}>Open the figurine checklist <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {flamingoReferences.length>0&&<section className="dossier-section" data-testid="flamingo-cross-references">
      <h2>Flamingo collection</h2>

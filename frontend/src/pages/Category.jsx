@@ -7,6 +7,7 @@ import { LayoutGrid, List, SlidersHorizontal, ArrowUpRight, X } from 'lucide-rea
 import { PageHeading, ContentNotice, EntryCard } from '../components/Directory';
 import { selectEntries, pathId, vehicleScanKey, wildlifeStudyKey } from '../lib/site';
 import { useStore } from '../lib/store';
+import { fullCardSetMarked, gangOperationsMarked, meditationKey } from '../lib/completionProgress.mjs';
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '../components/ui/sheet';
 
 export default function Category({ page, entries }) {
@@ -21,7 +22,7 @@ export default function Category({ page, entries }) {
  const challengeCatalogue=page.path==='/challenges';
  const kindOf=e=>page.flamingoCatalogue?e.flamingo_group:page.styleDiscovery?e.discovered_style:page.playlistDiscovery?e.playlist_scan:page.studyCatalogue?e.study_tab:page.divingCatalogue?e.diving_kind:page.readingCatalogue?e.reading_set:page.wainkCatalogue?e.waink_set:page.stuntCatalogue?e.stunt_kind:page.racingCatalogue?e.racing_kind:page.minigameCatalogue?e.minigame_kind:e.sub_group;
  const cardSets=page.cardSetsCatalogue?all.filter(e=>e.card_set_total):[];
- const completedSets=cardSets.filter(e=>st.checks[e.slug]||(e.card_members?.length===e.card_set_total&&e.card_members.every(slug=>st.checks[slug]))).length;
+ const completedSets=cardSets.filter(e=>fullCardSetMarked(e,st.checks)).length;
  const knownCards=cardSets.flatMap(e=>e.card_members||[]);
  const cardsFound=knownCards.filter(slug=>st.checks[slug]).length;
  const diveGroups=page.divingCatalogue?['Underwater discoveries','Kenton sets','Kenton treasures'].map(kind=>{
@@ -31,7 +32,6 @@ export default function Category({ page, entries }) {
  const readable=page.readingCatalogue?all.filter(e=>e.reading_set&&(!e.spoiler||st.spoilers)):[];
  const readingsDone=readable.filter(e=>st.checks[e.slug]).length;
  const meditations=page.meditationCatalogue?all.filter(e=>e.meditation_slots?.length&&(!e.spoiler||st.spoilers)):[];
- const meditationKey=(e,slot)=>`meditation:${e.slug}:${slot.toLowerCase()}`;
  const medDone=meditations.reduce((n,e)=>n+e.meditation_slots.filter(slot=>st.checks[meditationKey(e,slot)]).length,0);
  const scanSets=[['Landmarks',31],['Curiosities',35],['Sculptures',23],['Peewees Billboards',4],['No Flusher Tags',15]];
  const scans=page.wainkCatalogue?all.filter(e=>e.waink_set&&(!e.spoiler||st.spoilers)):[];
@@ -82,7 +82,7 @@ export default function Category({ page, entries }) {
  const challengesDone=inGameChallenges.filter(e=>st.checks[e.slug]).length;
  const gangGroups=factionCatalogue?all.filter(e=>Number.isInteger(e.gang_standard_operations)):[];
  const gangTotal=gangGroups.reduce((n,e)=>n+e.gang_standard_operations,0);
- const gangDone=gangGroups.reduce((n,e)=>n+(e.items||[]).filter((_,i)=>st.checks[`${e.slug}:${i}`]).length,0);
+ const gangDone=gangGroups.reduce((n,e)=>n+gangOperationsMarked(e,st.checks),0);
  const partnerDone=gangGroups.reduce((n,e)=>n+(e.items||[]).filter(site=>st.checks[e.slug+':partner:'+site]).length,0);
  const gangDiscovered=gangGroups.reduce((n,e)=>n+(e.items||[]).filter((site,i)=>st.checks[e.slug+':discovered:'+site]||st.checks[e.slug+':partner:'+site]||st.checks[`${e.slug}:${i}`]).length,0);
  const characterCatalogue=page.path==='/characters'||all.some(e=>e.category==='personagens')&&all.every(e=>e.category==='personagens');

@@ -29,7 +29,7 @@ export function routeProfile(page) {
   if(EDITORIAL.has(path))return {format:'editorial',view:'grid',locked:false,compact:true,columns:3};
   return {format:'grid',view:'grid',locked:false,compact:true,columns:DENSE.has(path)?5:GEAR.has(path)?4:3};
  }
- const formats={hub:'hub',dashboard:'dashboard',cast:'list',chapter:'dossier',chapters:'list',map:'map',progress:'dashboard',checklist:'checklist',favorites:'grid',notes:'workspace',pins:'list',search:'list',sitemap:'list',compare:'table',builds:'workspace',loadout:'workspace',wardrobe:'checklist',outfits:'workspace','style-challenge':'editorial',tiers:'ranking','car-finder':'workspace',money:'calculator',answers:'accordion',editions:'table',status:'dashboard',media:'gallery',info:'document',contact:'form',cheats:'list'};
+ const formats={hub:'hub',dashboard:'dashboard',cast:'list',chapter:'dossier',chapters:'list',map:'map',progress:'dashboard','game-completion':'checklist',checklist:'checklist',favorites:'grid',notes:'workspace',pins:'list',search:'list',sitemap:'list',compare:'table',builds:'workspace',loadout:'workspace',wardrobe:'checklist',outfits:'workspace','style-challenge':'editorial',tiers:'ranking','car-finder':'workspace',money:'calculator',answers:'accordion',editions:'table',status:'dashboard',media:'gallery',info:'document',contact:'form',cheats:'list'};
  return {format:formats[page.type]||'document',compact:!['hub','media'].includes(page.type)};
 }
 export const uniqueRecords = rows => [...new Map(rows.filter(e=>e.slug).map(e=>[e.slug,e])).values()];
