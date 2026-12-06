@@ -11,9 +11,8 @@ GUIDE = "vehicle-scan-roadmap"
 METHOD = ("Hold D-pad Up to open WAiNK, aim at a nearby vehicle and scan with R1 (PS5) or RB (Xbox). "
           "The vehicle guide also reports that driving a model once adds it to the Progress Database; check the in-game entry before marking it here.")
 RECENT = {
-    "declasse-impaler-20": "The Progress walkthrough labels its sedan slot ’29 Declasse Impaler; this fiche says ’20. The Hub has not merged those identities.",
-    "interstate-benson-97": "The truck slot is reported as ’95 Interstate Benson; this fiche says ’97. The Hub has not merged those identities.",
-    "dinka-verus": "The bike roster spells this possible match Dinka Versus. The spelling discrepancy is still unresolved.",
+    "reynolds-kit-car": "This build is a candidate for the missing Sports Cars slot, but no matching numbered entry was verified. The existing fiche stays separate.",
+    "vapid-riata-70": "The named ’70 Riata has not been matched to the last SUV slot. The Vapid Riata already matched in Pickups is a separate fiche.",
     "pegassi-tempesti": "The base supercar roster lists Pegassi Tempesta separately and does not list Tempesti. This fiche is not a second base scan.",
     "inflatable-flamingo": "This catalogue entry is not matched to a named Progress base slot and is outside the Hub scan counter.",
 }
@@ -25,6 +24,20 @@ WATERCRAFT_EVIDENCE = {
     "bombora-s23-ccs": ("The recorded menu labels slot 20 Bombora S23 CCS. Some guides transpose the last two letters.",
                         "https://mygta.gg/vehicles/bombora-s23-ccs/"),
 }
+SERVICE_ROSTER = "https://www.gamerguides.com/grand-theft-auto-vi/database/all-vehicles/service"
+SEDAN = "https://mygta.gg/vehicles/20-declasse-impaler/"
+BIKE = "https://gta6db.io/vehicles/dinka-verus"
+SLOT_CORRECTIONS = {
+    "interstate-benson-97": ("Gamer Guides labels Trucks slot 1 as the ’97 Benson. An earlier walkthrough transcribes the year as ’95.", SERVICE_ROSTER),
+    "vapid-golfer-32": ("Utility slot 4 is this vintage-style golf cart, separate from the two Maibatsu Caddy entries.", SERVICE_ROSTER),
+    "interstate-ambulance": ("Emergency slot 2 is the Interstate Ambulance. The Declasse Ambulance is the separate slot 1.", SERVICE_ROSTER),
+    "hauners-ridgway": ("Gamer Guides identifies the fictional Ridgway at Military slot 7, left blank in the earlier checklist.", SERVICE_ROSTER),
+    "buckingham-valkyrie": ("Gamer Guides lists the Valkyrie at Military slot 8, not in the civilian Aircraft list.", SERVICE_ROSTER),
+    "whiffler-airport-bus": ("Transport slot 1 is the Airport Bus, not the regular Whiffler Bus or the Dashound.", SERVICE_ROSTER),
+    "declasse-impaler-20": ("The menu recording shows ’20 Declasse Impaler at Sedan slot 12. An older walkthrough lists a different year.", SEDAN),
+    "dinka-verus": ("The PS5 menu recording labels the quad Dinka Verus in Bikes slot 29; an earlier guide spells it Versus.", BIKE),
+}
+SERVICE_GROUPS = ("Trucks", "Utility Vehicles", "Emergency Vehicles", "Military Vehicles", "Industrial Vehicles", "Transport Vehicles")
 CRETACEAN = "https://gtatown.com/garage/vehicles/rugger-cretacean"
 APPROACH = {
     "Coupes": "Check urban traffic.",
@@ -55,6 +68,7 @@ def enrich_vehicle_scan_index(entries, record):
     total = sum(g["total"] for g in groups.values())
     missing_by_group = {}
     seen = set()
+    slot_evidence = {**WATERCRAFT_EVIDENCE, **SLOT_CORRECTIONS}
     for group, info in groups.items():
         matched = info["matches"]
         assert len(set(matched.values())) == len(matched)
@@ -66,8 +80,8 @@ def enrich_vehicle_scan_index(entries, record):
             add_evidence(row, facts=[("Progress Database", "Base model — eligible for the goal of 200 distinct vehicles."),
                                      ("In-game slot", f"{group} · {slot} of {info['total']}"),
                                      ("Where to start scanning", APPROACH[group])], sources=[info["source"], SCANS])
-            if slug in WATERCRAFT_EVIDENCE:
-                evidence, source = WATERCRAFT_EVIDENCE[slug]
+            if slug in slot_evidence:
+                evidence, source = slot_evidence[slug]
                 add_evidence(row, facts=[("Slot verification", evidence)], sources=[source])
             if slug == "rugger-cretacean":
                 row["vehicle_locations"].append({"description": "Reported mooring at the Watson Bay jetty; the boat need not be present on every visit.", "source": CRETACEAN})
@@ -98,17 +112,18 @@ def enrich_vehicle_scan_index(entries, record):
                                      ("Verification note", explanation)],
                          sources=[groups.get(group, {}).get("source", ROSTER)])
 
-    assert total == 277 and len(seen) == 267 and variant_total == 281 and unresolved == 12
+    assert all(len(groups[group]["matches"]) == groups[group]["total"] for group in SERVICE_GROUPS)
+    assert total == 277 and len(seen) == 275 and variant_total == 281 and unresolved == 4
     source_rows = (
         (GUIDE, "GTA VI vehicle scan roadmap",
-         "Track 267 individually matched base models towards the 200-vehicle goal. Standouts are separate.",
+         "Track 275 individually matched base models towards the 200-vehicle goal. Standouts are separate.",
          [("100% requirement", "Register any 200 of 277 distinct base models. The 200 target is not the total number of vehicles."),
           ("Controls", METHOD),
           ("Where to check", "Open Progress → Vehicles. Cars, bikes, watercraft, aircraft and service vehicles each have a tab."),
-          ("Tracked here", "267 named base models across 18 classes. Ten slots are still unnamed in the walkthrough or do not match the Hub catalogue closely enough."),
+          ("Tracked here", "275 named base models across 18 classes. The final Sports Cars and SUVs slots are not matched with enough evidence."),
           ("Outstanding slots", "; ".join(f"{n} {g}" for g, n in missing_by_group.items())),
           ("Standout count difference", "The published gameplay roster reports 280. The Hub has 281 catalogue fichas tagged Standout, including 17 Street Racer versus 16 listed in the Progress roster. None adds a base scan."),
-          ("Local tracking", "Scanning, your collected vehicles and favourites are separate. The Hub does not read or modify your game save.")], [ROSTER, SCANS, COMPLETE, *(source for _, source in WATERCRAFT_EVIDENCE.values())]),
+          ("Local tracking", "Scanning, your collected vehicles and favourites are separate. The Hub does not read or modify your game save.")], [ROSTER, SCANS, COMPLETE, SERVICE_ROSTER, SEDAN, BIKE, *(source for _, source in WATERCRAFT_EVIDENCE.values())]),
         ("vehicle-scans-water-and-air", "Scan boats and aircraft",
          "Use the Watercraft and Aircraft tabs when road traffic is no longer giving you new models.",
          [("Eligible classes", "The game roster lists 28 base watercraft and 16 base aircraft. The Hub matches all 28 watercraft and all 16 aircraft to their roster slots."),
@@ -117,10 +132,10 @@ def enrich_vehicle_scan_index(entries, record):
          [groups["Watercraft"]["source"], groups["Aircraft"]["source"], SCANS, *(source for _, source in WATERCRAFT_EVIDENCE.values())]),
         ("vehicle-scans-service", "Scan service vehicles",
          "Truck, Utility, Emergency, Military, Industrial and Transport entries count separately.",
-         [("Coverage", "The game lists 47 service positions. The Hub has 41 individually matched fichas across six classes."),
+         [("Coverage", "All 47 service slots in the Hub now match existing dossiers: 11 Trucks, 9 Utility, 7 Emergency, 8 Military, 6 Industrial and 6 Transport."),
           ("Starting points", "Check construction sites, service areas and industrial districts for vehicles that rarely appear in ordinary car traffic."),
           ("Avoid double counting", "A themed Standout or an alternative spelling does not add a new base slot. Check the exact label under Progress → Vehicles → Service.")],
-         [ROSTER, COMPLETE]),
+         [SERVICE_ROSTER, ROSTER, COMPLETE]),
         ("vehicle-scans-standouts", "Standout vehicles versus base models",
          "Collect themed cars for their own categories without inflating the 200 base-model goal.",
          [("Base models only", "Standouts are a separate part of the Progress Database. Their collection does not count towards the 200."),

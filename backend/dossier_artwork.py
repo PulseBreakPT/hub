@@ -1,4 +1,18 @@
 """Assign a credited GTA VI cover, never equating editorial context with exact subject evidence."""
+from mission_guides import add_evidence
+
+GALLERY = "https://www.rockstargames.com/VI/media/screenshots"
+REVIEWED_STILLS = {
+    "starlet-motel": ("starlet-motel-rockstar", "Rockstar's Port Gellhorn capture shows the motel exterior and its readable Starlet Motel sign."),
+    "starlet-motel-sign": ("starlet-motel-rockstar", "The left side of the official capture shows this exact illuminated sign."),
+    "starlet-motel-safehouse": ("starlet-motel-rockstar", "The exterior is visible in the official Port Gellhorn gallery. The image does not identify a room or disclose a story event."),
+    "delights": ("delights-exterior-rockstar", "The official Port Gellhorn capture shows the building exterior and the Delights Cabaret sign. It is not a portrait or a collectible card."),
+    "safehouse-key-lento-osafehouse001": ("safehouse-vehicles-rockstar", "Rockstar's named Safehouse Vehicles overview also shows the exterior of this house."),
+    "boobie-ike": ("boobie-ike-rockstar", "The named gameplay capture shows Boobie Ike seated at his desk."),
+    "dre-quan-priest": ("dre-quan-rockstar", "The first named Dre'Quan capture shows him in the centre with Real Dimez."),
+    "raul-bautista": ("raul-bautista-rockstar", "The named gameplay capture shows Raul Bautista speaking on a phone."),
+}
+
 REGION_ART = {
     "vice-city":"vice-city","port-gellhorn":"west-coast","leonida-keys":"map",
     "grassrivers":"grassrivers","ambrosia":"ambrosia","mount-kalaga":"mount-kalaga",
@@ -79,4 +93,8 @@ def assign_dossier_artwork(entries):
             key = REGION_ART.get(e["slug"])
         if key:
             e["dossier_subject_still"] = key
+        if e["slug"] in REVIEWED_STILLS:
+            image_key, reason = REVIEWED_STILLS[e["slug"]]
+            e["dossier_subject_still"] = image_key
+            add_evidence(e, facts=[("Official image reference", reason)], sources=[GALLERY])
     return entries

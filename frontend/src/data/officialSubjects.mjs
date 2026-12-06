@@ -1,5 +1,10 @@
 // Links to the exact named Rockstar capture, not reused on another person/model.
 export const OFFICIAL_SUBJECTS={
+ 'starlet-motel-rockstar':{file:'/VI/_next/static/media/Port_Gellhorn_01.0fmisvza-5-cq.jpg',alt:'The Starlet Motel exterior and illuminated roadside sign at dusk'},
+ 'delights-exterior-rockstar':{file:'/VI/_next/static/media/Port_Gellhorn_04.0hd-7kzfi51q..jpg',alt:'Exterior of Delights Cabaret and its illuminated roadside sign in Port Gellhorn'},
+ 'boobie-ike-rockstar':{file:'/VI/_next/static/media/Boobie_Ike_01.0-wji2pg5anfs.jpg',alt:'Boobie Ike seated at a desk wearing glasses and a gold-patterned jacket'},
+ 'dre-quan-rockstar':{file:'/VI/_next/static/media/DreQuan_Priest_01.0_0~wi-ipdj35.jpg',alt:'Dre’Quan Priest at centre between the Real Dimez performers'},
+ 'raul-bautista-rockstar':{file:'/VI/_next/static/media/Raul_Bautista_01.0md1ii-yrn96r.jpg',alt:'Raul Bautista in glasses holding a phone to his ear'},
  'safehouse-vehicles-rockstar':{file:'/VI/_next/static/media/ULTIMATE_EDITION_SAFEHOUSE_VEHICLES_01.0wv6pw3t-mky3.jpg',alt:'The Enduro and Crest Kayak beside Jason’s stilt house in the Ultimate Edition overview'},
  'dinka-enduro-rockstar':{file:'/VI/_next/static/media/ULTIMATE_EDITION_SAFEHOUSE_VEHICLES_02.0-2n5rm9n8.rq.jpg',alt:'The army-green Dinka Enduro motorcycle shown as a safehouse bonus'},
  'crest-kayak-rockstar':{file:'/VI/_next/static/media/ULTIMATE_EDITION_SAFEHOUSE_VEHICLES_03.0c9.qtpdi.tf..jpg',alt:'Jason paddling the orange Crest-branded kayak in GTA VI'},
