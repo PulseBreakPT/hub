@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readdirSync,readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { CANONICAL_PAGES,groupLinks,PAGE_BY_PATH } from '../src/lib/site.js';
-import { COLLECTION_FAMILIES, markerUrl, missionChapter, recordSurface } from '../src/lib/catalogueSurfaces.mjs';
+import { COLLECTION_FAMILIES, featuredSections, markerUrl, missionChapter, recordSurface } from '../src/lib/catalogueSurfaces.mjs';
 const source=new URL('../src/',import.meta.url);
 function scan(folder){for(const item of readdirSync(folder,{withFileTypes:true})){const path=resolve(folder,item.name);if(item.isDirectory())scan(path);else if(/\.(jsx?|mjs|css)$/.test(item.name)){const text=readFileSync(path,'utf8');assert.ok(!/\bSectionNav\b|section-ribbon|data-testid="section-navigation"/.test(text),path+' still renders the removed horizontal section menu');}}}
 scan(decodeURIComponent(source.pathname));
@@ -14,8 +14,8 @@ console.log('Shared horizontal menus removed; routes remain accessible; original
 
 const gangs=PAGE_BY_PATH['/gangs'];
 assert.equal(gangs.presentation.view,'grid','Faction overview is a visual directory; its operations remain compact.');
-for(const path of ['/vehicles','/weapons','/characters','/properties','/activities','/collectibles/cards/sets','/style/clothes','/guides'])assert.equal(PAGE_BY_PATH[path].presentation.view,'grid',path);
-for(const path of ['/missions/all','/side-missions','/encounters','/trophies','/challenges','/collectibles/flamingos','/collectibles/playlists','/activities/racing','/vehicles/scans','/wildlife/study','/shops','/patches','/fixes'])assert.equal(PAGE_BY_PATH[path].presentation.view,'list',path);
+for(const path of ['/vehicles','/weapons','/characters','/activities','/collectibles/cards/sets','/style/clothes','/guides'])assert.equal(PAGE_BY_PATH[path].presentation.view,'grid',path);
+for(const path of ['/missions/all','/side-missions','/encounters','/trophies','/challenges','/collectibles/flamingos','/collectibles/playlists','/activities/racing','/vehicles/scans','/wildlife/study','/shops','/properties','/style/stores','/patches','/fixes'])assert.equal(PAGE_BY_PATH[path].presentation.view,'list',path);
 const mission={category:'story-missions',chapter:2};
 assert.deepEqual(recordSurface('/missions/all',mission,'list'),{media:'none',action:'static'});
 assert.equal(missionChapter(mission),'Chapter 2');
@@ -27,6 +27,16 @@ assert.equal(recordSurface('/locations',{category:'locations'},'list').action,'m
 assert.equal(recordSurface('/locations',{category:'mapa'},'grid').action,'detail');
 assert.equal(markerUrl({source_id:'example',source_map:{url:'https://gtatown.com/locations/example',x:'24000',y:'39000'}}),'https://gtatown.com/map?m=example');
 assert.equal(markerUrl({source_id:'example',source_map:{url:'https://example.com/locations/example',x:1,y:2}}),null);
+assert.equal(recordSurface('/encounters',{category:'encounters'},'list').action,'inline');
+assert.equal(recordSurface('/side-missions',{category:'side-missions'},'list').action,'static');
+assert.equal(recordSurface('/properties',{category:'propriedades'},'list').mapShortcut,true);
+assert.equal(recordSurface('/brands',{category:'brands',sub_group:'Fashion'},'list').action,'static');
+assert.equal(recordSurface('/brands',{category:'brands',sub_group:'Automotive'},'list').action,'detail');
+assert.deepEqual(featuredSections('/characters',[{sub_group:'Minor characters'},{sub_group:'Protagonists'},{sub_group:'Main cast'}],'grid').map(x=>x.label),['Protagonists','Main cast','Minor characters']);
+assert.equal(featuredSections('/gangs',[{sub_group:'Street gang',gang_standard_operations:3}],'grid')[0].label,'Gangs with tracked operations');
+const pin='https://gtatown.com/locations/shop-one';
+assert.equal(markerUrl({source_map:{url:pin,x:1000,y:500},sources:[pin]}),'https://gtatown.com/map?m=shop-one');
+assert.equal(markerUrl({source_map:{url:pin,x:1000,y:500},sources:[]}),null);
 assert.ok(COLLECTION_FAMILIES.every(path=>PAGE_BY_PATH[path]));
 console.log('Catalogue surface contracts verified: visual browse, compact checklists, no mission or trophy click-through.');
 

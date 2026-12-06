@@ -23,7 +23,7 @@ function TrackRows({rows,showStation=false}){
 export function RadioTracklist({entry}){
  const [q,setQ]=useRouteViewState('radio-track:q',''),[limit,setLimit]=useRouteViewState('radio-track:limit',60);
  const rows=(entry.radio_tracks||[]).filter(t=>matches(q,t.title,t.artist,t.mix));
- return <section className="dossier-section radio-detail" data-testid="radio-tracklist">
+ return <section className="dossier-section radio-detail" id="dossier-tracklist" data-testid="radio-tracklist">
   <h2>Tracklist {entry.radio_tracks?.length>0&&<small> · {entry.radio_tracks.length}</small>}</h2>
   {entry.radio_tracks?.length>0?<><label className="field">Find a song<input type="search" value={q} onChange={e=>{setQ(e.target.value);setLimit(60);}} placeholder="Title or artist"/></label><TrackRows rows={rows.slice(0,limit)}/>{!rows.length&&<p>No tracks match your search.</p>}{rows.length>limit&&<button className="btn btn-ghost sss-more" onClick={()=>setLimit(n=>n+60)}>Show more</button>}<p className="muted">Titles and performers: <a href={CREDITS} target="_blank" rel="noopener">Rockstar Games credits</a>. Credited order is not a broadcast sequence.</p></>:<p className="muted">A local tracklist has not been independently compiled for this entry. Open the source for further details.</p>}
   <div className="radio-links"><a className="btn btn-peach" href={entry.radio_source} target="_blank" rel="noopener">Source tracklist <ArrowUpRight size={16}/></a><a className="btn btn-ghost" href={SPOTIFY} target="_blank" rel="noopener">Official Spotify hub <ArrowUpRight size={16}/></a></div><Credits entry={entry}/>

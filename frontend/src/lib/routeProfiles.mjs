@@ -1,14 +1,14 @@
 import { catalogueView } from './catalogueSurfaces.mjs';
 // Presentation contracts, independent of catalogue data and saved progress.
 export const REDIRECTS = Object.freeze({
- '/world':'/explore','/walkthrough':'/missions','/style/stores':'/shops',
+ '/world':'/explore','/walkthrough':'/missions',
  ...Object.fromEntries(Array.from({length:5},(_,i)=>[`/walkthrough/chapter-${i+1}`,`/missions/chapter-${i+1}`])),
 });
 export const HUB_DESTINATIONS = {
  '/explore':['/map','/locations','/properties','/shops','/activities','/wildlife','/secrets','/easter-eggs'],
  '/garage':['/vehicles','/vehicles/scans','/shops/vehicle-services','/weapons','/weapons/standard-issue','/weapons/verified-variants','/garage/compare','/garage/free-cars','/garage/collections','/garage/best-car-for','/garage/builds','/weapons/loadout'],
  '/story':['/missions','/characters','/side-missions','/strangers-and-freaks','/encounters','/robberies','/gangs','/cast','/radio','/brands'],
- '/style':['/collectibles/discovered-styles','/style/clothes','/style/outfits','/shops','/style/hair-and-beauty','/style/brands','/style/wardrobe','/style/create','/style/challenges'],
+ '/style':['/collectibles/discovered-styles','/style/clothes','/style/outfits','/style/stores','/style/hair-and-beauty','/style/brands','/style/wardrobe','/style/create','/style/challenges'],
  '/style/hair-and-beauty':['/collectibles/discovered-styles','/style/hairstyles','/style/tattoos'],
  '/tier-lists':['/tier-lists/vehicles','/tier-lists/weapons','/tier-lists/characters'],
  '/tools':['/garage/compare','/weapons/loadout','/money','/tier-lists','/notes','/pins','/cheats','/guides','/answers'],
