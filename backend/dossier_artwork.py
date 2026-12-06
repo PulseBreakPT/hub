@@ -3,6 +3,8 @@ from mission_guides import add_evidence
 
 GALLERY = "https://www.rockstargames.com/VI/media/screenshots"
 REVIEWED_STILLS = {
+    "american-alligator": ("american-alligator-rockstar", "Rockstar's Grassrivers 01 capture clearly shows a regular dark broad-snouted gator in the foreground. This is not the tracked albino or a named unique animal."),
+    "red-lionfish": ("red-lionfish-rockstar", "Rockstar's Leonida Keys 07 underwater capture shows the distinctive striped and fan-finned lionfish represented by this named in-game entry. It does not identify a fishing hotspot."),
     "activity-gym-working-out": ("jason-strength-training-rockstar", "Rockstar’s named Jason Duval gameplay capture shows him strength training with a barbell. It does not identify a particular gym address."),
     "gym-memberships-and-training-guide": ("lucia-training-rockstar", "Rockstar’s Lucia Caminos 09 capture shows Lucia wearing training gear at a workout bench. It illustrates the activity and does not identify any one gym in this directory."),
     "lucia-caminos": ("lucia-training-rockstar", "Rockstar’s named Lucia Caminos 09 capture gives a centred portrait of Lucia in training gear. The earlier boxing image remains a portrait reference."),
