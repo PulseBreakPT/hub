@@ -208,6 +208,7 @@ function Dossier({ e, entries }) {
      {stuntReferences.map(record=><Link className="text-link-row" key={record.slug} to={entryPath(record)}>{record.title}<ArrowUpRight size={16} aria-hidden="true"/></Link>)}
     </section>}
     {(e.convenience_store||e.convenience_reference_only)&&<Link className="text-link-row" to="/shops/convenience">Browse convenience stores by county <ArrowUpRight size={16} aria-hidden="true"/></Link>}
+    {(e.vehicle_service_kind||e.vehicle_service_coverage)&&<Link className="text-link-row" to="/shops/vehicle-services">Browse vehicle services by county <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {(e.dining_kind||e.dining_coverage)&&<Link className="text-link-row" to="/shops/dining">Browse fast food, cafés and takeout <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {(e.transport_kind||e.transport_guide||e.transport_coverage)&&<Link className="text-link-row" to="/locations/transport">Browse the train and ferry directory <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {e.transport_peer&&resolveReferences([e.transport_peer]).map(peer=><Link className="text-link-row" key={peer.slug} to={entryPath(peer)}>Other terminal: {peer.transport_label} <ArrowUpRight size={16} aria-hidden="true"/></Link>)}
