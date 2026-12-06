@@ -60,7 +60,7 @@ export function DossierArtwork({entry:e}) {
  const mode=chosen?.mode||'missing';
  const label={context:'Context image, not the exact subject','official-subject':'Image of this subject',portrait:'Image of this character',item:'Image of this item',faction:'In-game faction reference',missing:'Image unavailable'}[mode];
  return <>
-  {chosen&&<img key={chosen.props.src} {...chosen.props} alt={chosen.alt} className={`dossier-cover-art dossier-cover-${mode}`}
+  {chosen&&<img key={chosen.props.src} {...chosen.props} alt={chosen.alt} className={`dossier-cover-art dossier-cover-${mode}${e.dossier_subject_still==='circoloco-radio-logo'?' dossier-station-logo':''}`}
     referrerPolicy="strict-origin-when-cross-origin" loading="eager" fetchPriority="high" decoding="async"
     onError={()=>setFailed(previous=>[...previous,chosen.props.src])}/>}
   <figcaption data-testid="dossier-art-caption" data-image-scope={mode} data-official-subject={mode==='official-subject'?e.dossier_subject_still:undefined}>

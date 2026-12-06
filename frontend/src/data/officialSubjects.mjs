@@ -1,5 +1,7 @@
 // Links to the exact named Rockstar capture, not reused on another person/model.
 export const OFFICIAL_SUBJECTS={
+ 'vice-city-dreamin-official':{newswire:'/tina-uploads/posts/o3953831k8932o/6dda740680d818e4e66f5cf06d2e7cf964d1b2a2.jpg',alt:'Official Vice City Dreamin’ announcement artwork with the CircoLoco name and a palm-lined sunset',source:'https://www.rockstargames.com/newswire/article/o3953831k8932o/circoloco-records-presents-vice-city-dreamin'},
+ 'circoloco-radio-logo':{logo:'/VI/_next/static/media/circoloco-logo.0q9buq04b~df0.svg',alt:'Official CircoLoco Records Radio station logo',source:'https://www.rockstargames.com/VI/music/circoloco'},
  'american-alligator-rockstar':{file:'/VI/_next/static/media/Grassrivers_01.1096rw4lbjur_.jpg',alt:'Broad-snouted alligator in the foreground of Rockstar’s Grassrivers screenshot'},
  'red-lionfish-rockstar':{file:'/VI/_next/static/media/Leonida_Keys_07.0z9tb69ssp4rq.jpg',alt:'Striped lionfish beside a diver in Rockstar’s Leonida Keys screenshot'},
  'jason-strength-training-rockstar':{file:'/VI/_next/static/media/Jason_Duval_15.0oze53sounjp2.jpg',alt:'Jason Duval doing strength training with a barbell in GTA VI'},

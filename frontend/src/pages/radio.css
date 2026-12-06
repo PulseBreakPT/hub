@@ -21,3 +21,13 @@
  .radio-tabs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .radio-match-preview {padding:var(--space-4)}
 }
+
+.radio-publisher-mark {
+ display: inline-flex; align-items: center; justify-content: center;
+ min-height: var(--control-touch); max-width: 7rem; width: 100%;
+ padding: var(--space-2); background: var(--navy); border-radius: var(--radius-control);
+}
+.radio-publisher-mark img { width: 100%; height: auto; object-fit: contain; }
+.guide-heading-media .dossier-station-logo {
+ object-fit: contain; padding: var(--space-7); background: var(--navy);
+}

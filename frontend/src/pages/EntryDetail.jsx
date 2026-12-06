@@ -182,6 +182,12 @@ function Dossier({ e, entries }) {
     {character&&<h2>Biography</h2>}
     <p className="dossier-summary" data-testid="entry-summary">{e.summary}</p>
     {connections&&<CharacterConnections entry={e} characterLink={characterLink} internalLink={internalLink}/>}
+    {e.radio_release_path&&<Link className="text-link-row" to={e.radio_release_path}>Read the Vice City Dreamin’ announcement <ArrowUpRight size={16} aria-hidden="true"/></Link>}
+    {e.radio_release_station&&resolveReferences([e.radio_release_station]).map(station=><div key={station.slug} className="dossier-section">
+     <h2>Listen to the in-game station</h2>
+     <Link className="text-link-row" to={entryPath(station)}>CircoLoco Records Radio and its credited tracks <ArrowUpRight size={16} aria-hidden="true"/></Link>
+     <Link className="text-link-row" to={entryPath(station)+'?song=Addicted&artist=Larry+Latenight#dossier-tracklist'}>Find the Addicted credit <ArrowUpRight size={16} aria-hidden="true"/></Link>
+    </div>)}
     {e.radio_source&&<RadioTracklist entry={e}/>}
     {branches.length>0&&<section className="dossier-section" id="dossier-branches" tabIndex={-1} data-testid="dossier-store-branches">
      <h2>Store locations</h2><p>{branches.length} named {branches.length===1?'branch':'branches'} with a source map pin.</p>
