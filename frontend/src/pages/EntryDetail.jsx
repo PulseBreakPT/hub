@@ -159,6 +159,10 @@ function Dossier({ e, entries }) {
     {e.retired&&<ContentNotice text="This earlier record has been withdrawn from public listings because its claims were not verified. Your bookmark is preserved; it is not a published game fact."/>}
     <p className="dossier-summary" data-testid="entry-summary">{e.summary}</p>
     {e.radio_source&&<RadioTracklist entry={e}/>}
+    {(e.study_tab==='Fish'||e.study_tab==='Hunting')&&<section className="dossier-section" data-testid="animal-study-flag">
+     <h2>Study this species</h2><p className="muted">The study log is separate from catches and Bret’s targets.</p>
+     <button type="button" className="check-pill" aria-pressed={!!st.checks['study:'+e.slug]} onClick={()=>st.toggleCheck('study:'+e.slug)}>{st.checks['study:'+e.slug]?'Study marked':'Mark study'}</button>
+    </section>}
     {Array.isArray(e.card_refs)&&<section className="dossier-section" data-testid="card-cross-references">
      <h2>Card collection</h2>
      <Link className="text-link-row" to="/collectibles/cards/sets">Open the set checklist<ArrowUpRight size={16} aria-hidden="true"/></Link>
