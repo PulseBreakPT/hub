@@ -466,3 +466,11 @@
 @media (prefers-reduced-motion: reduce) {
   :is(.glass-tooltip,.glass-sheet) { animation: none; transition: none; }
 }
+
+/* Keep the verified text surfaces opaque when the cinematic layer and the
+   material pass are both present. The underlying chrome retains its frost. */
+.hub-fullscreen-menu.full-menu,
+.hub-fullscreen-search[role="dialog"] {
+ background-color: var(--glass-overlay-solid);
+ background-image: none;
+}
