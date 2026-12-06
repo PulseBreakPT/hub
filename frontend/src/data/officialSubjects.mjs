@@ -1,5 +1,8 @@
 // Links to the exact named Rockstar capture, not reused on another person/model.
 export const OFFICIAL_SUBJECTS={
+ 'jason-strength-training-rockstar':{file:'/VI/_next/static/media/Jason_Duval_15.0oze53sounjp2.jpg',alt:'Jason Duval doing strength training with a barbell in GTA VI'},
+ 'lucia-training-rockstar':{file:'/VI/_next/static/media/Lucia_Caminos_09.0pd.ppokmi8-n.jpg',alt:'Lucia Caminos wearing training gloves and headphones at a workout bench'},
+
  'ocean-view-hotel-rockstar':{file:'/VI/_next/static/media/VINTAGE_VICE_CITY_PACK_01.05zaof7o1uz.3.jpg',alt:'Neon Ocean View Hotel lettering above Jason and Lucia in GTA VI',source:'https://www.rockstargames.com/VI/add-ons/vintage-vice-city'},
  'vice-city-sign-rockstar':{file:'/VI/_next/static/media/Vice_City_01.135x56yoeu.6t.jpg',alt:'The large Vice City airport sign at sunset below a passenger jet'},
  'jason-portrait-rockstar':{file:'/VI/_next/static/media/Jason_Duval_02.1486~7_v40cn..jpg',alt:'Close-up of Jason Duval seated inside a car and looking out the window'},

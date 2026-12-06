@@ -234,6 +234,8 @@ function Dossier({ e, entries }) {
     {(e.convenience_store||e.convenience_reference_only)&&<Link className="text-link-row" to="/shops/convenience">Browse convenience stores by county <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {e.safehouse_vehicle_refs&&resolveReferences(e.safehouse_vehicle_refs).map(ref=><Link className="text-link-row" key={ref.slug} to={entryPath(ref)}>{ref.title} <ArrowUpRight size={16} aria-hidden="true"/></Link>)}
     {e.parking_rental_peer&&resolveReferences([e.parking_rental_peer]).map(peer=><Link className="text-link-row" key={peer.slug} to={entryPath(peer)}>{peer.ev_charger?'Charger by this car park':'Car park by this charger'} <ArrowUpRight size={16} aria-hidden="true"/></Link>)}
+    {e.fitness_parent_path&&<Link className="text-link-row" to={e.fitness_parent_path}>See the named Muscle Sands venue <ArrowUpRight size={16} aria-hidden="true"/></Link>}
+    {(e.fitness_venue||e.fitness_coverage||e.fitness_crosslink||e.fitness_challenge_kind)&&<Link className="text-link-row" to="/activities/fitness">Browse gyms and memberships <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {e.accessory_chain_path&&<Link className="text-link-row" to={e.accessory_chain_path}>See the retailer and other branches <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {(e.accessory_shop||e.accessory_coverage||e.accessory_chain_catalogue)&&<Link className="text-link-row" to="/style/accessory-shops">Browse footwear and electronics shops <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {(e.appearance_venue||e.appearance_coverage)&&<Link className="text-link-row" to="/style/appearance-shops">Browse salons and tattoo studios <ArrowUpRight size={16} aria-hidden="true"/></Link>}
