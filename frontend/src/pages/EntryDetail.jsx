@@ -234,6 +234,7 @@ function Dossier({ e, entries }) {
     {(e.convenience_store||e.convenience_reference_only)&&<Link className="text-link-row" to="/shops/convenience">Browse convenience stores by county <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {e.safehouse_vehicle_refs&&resolveReferences(e.safehouse_vehicle_refs).map(ref=><Link className="text-link-row" key={ref.slug} to={entryPath(ref)}>{ref.title} <ArrowUpRight size={16} aria-hidden="true"/></Link>)}
     {e.parking_rental_peer&&resolveReferences([e.parking_rental_peer]).map(peer=><Link className="text-link-row" key={peer.slug} to={entryPath(peer)}>{peer.ev_charger?'Charger by this car park':'Car park by this charger'} <ArrowUpRight size={16} aria-hidden="true"/></Link>)}
+    {(e.appearance_venue||e.appearance_coverage)&&<Link className="text-link-row" to="/style/appearance-shops">Browse salons and tattoo studios <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {(e.crossing_kind||e.crossing_coverage)&&<Link className="text-link-row" to="/locations/transport/bridges-tunnels">Browse bridges and tunnels <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {(e.waterfront_kind||e.waterfront_coverage)&&<Link className="text-link-row" to="/locations/transport/waterfront">Browse marinas, piers and boat ramps <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {(e.aviation_kind||e.aviation_coverage)&&<Link className="text-link-row" to="/locations/transport/aviation">Browse airfields and helipads <ArrowUpRight size={16} aria-hidden="true"/></Link>}

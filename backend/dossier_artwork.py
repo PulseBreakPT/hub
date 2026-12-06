@@ -3,6 +3,7 @@ from mission_guides import add_evidence
 
 GALLERY = "https://www.rockstargames.com/VI/media/screenshots"
 REVIEWED_STILLS = {
+    "electric-fang-tattoo": ("electric-fang-exterior", "Rockstar’s first named studio capture shows the entrance and its Electric Fang Tattoo neon signage."),
     "the-rusty-anchor": ("rusty-anchor-rockstar", "Rockstar’s Leonida Keys capture shows the building and readable Rusty Anchor sign at this named venue."),
     "starlet-motel": ("starlet-motel-rockstar", "Rockstar's Port Gellhorn capture shows the motel exterior and its readable Starlet Motel sign."),
     "starlet-motel-sign": ("starlet-motel-rockstar", "The left side of the official capture shows this exact illuminated sign."),

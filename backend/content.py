@@ -257,4 +257,5 @@ def build_entries():
     from waterfront_catalogue import enrich_waterfront
     from crossing_catalogue import enrich_crossings
     waterfront = enrich_waterfront(enrich_aviation(transport_sites, record), record)
-    return assign_dossier_artwork(enrich_crossings(waterfront, record))
+    from appearance_venues import enrich_appearance_venues
+    return assign_dossier_artwork(enrich_appearance_venues(enrich_crossings(waterfront, record), record))
