@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { MapPin } from 'lucide-react';
+import { dossierMapPlan, MAP_CREDITS, MAP_LICENSE, MAP_ORIGINAL } from '../lib/dossierMapArt.mjs';
 import { still, stillProps } from '../lib/images';
 import { OFFICIAL_STILLS, ROCKSTAR_SCREENSHOTS } from '../data/officialStills.mjs';
 import { OFFICIAL_SUBJECTS } from '../data/officialSubjects.mjs';
@@ -46,12 +48,30 @@ function factionPhoto(e) {
  return src?{props:{src},alt:e.title+' in the GTA VI Progress menu',source:safeUrl(ref.source)||src,
   credit:ref.credit||'Attributed gameplay capture',mode:'faction'}:null;
 }
+function MapArtwork({plan,title,onFail}) {
+ const [loaded,setLoaded]=useState(0);
+ const ready=loaded===plan.tiles.length;
+ return <>
+  <div className="dossier-map-preview" role="img" aria-label={ready?'Community map pin for '+title:'Loading the community map for '+title} data-testid="dossier-direct-map" data-map-ready={ready}>
+   {plan.tiles.map(tile=><img key={tile.src} src={tile.src} alt="" draggable={false} aria-hidden="true" loading="eager" decoding="async" referrerPolicy="no-referrer"
+       style={{left:tile.left+'%',top:tile.top+'%'}} onLoad={()=>setLoaded(n=>n+1)} onError={onFail}/>)}
+   {ready?<span className="dossier-map-pin" aria-hidden="true"><MapPin size={28}/></span>:<span className="dossier-map-placeholder" aria-hidden="true">Loading location map…</span>}
+  </div>
+  <figcaption data-testid="dossier-art-caption" data-image-scope="map">
+   Reported game location · <a href={plan.map} target="_blank" rel="noreferrer">Open this pin</a> · <a href={MAP_ORIGINAL} target="_blank" rel="noreferrer">Map: GTA VI Mapping Community</a>, via <a href={MAP_CREDITS} target="_blank" rel="noreferrer">GTA Town</a> (<a href={MAP_LICENSE} target="_blank" rel="noreferrer">CC BY 4.0</a>; cropped and marked)
+  </figcaption>
+ </>;
+}
 export function DossierArtwork({entry:e}) {
  const [failed,setFailed]=useState([]);
+ const [mapFailed,setMapFailed]=useState(false);
  const key=Object.hasOwn(OFFICIAL_STILLS,e.dossier_cover)?e.dossier_cover:'guide';
  const fallback={props:stillProps(key,sizes),alt:still(key).alt,credit:'Rockstar Games',source:ROCKSTAR_SCREENSHOTS,mode:'context'};
- const candidates=[namedStill(e),...characterImages(e),itemPhoto(e),factionPhoto(e),fallback].filter(Boolean);
- const chosen=candidates.find(x=>!failed.includes(x.props.src));
+ const candidates=[namedStill(e),...characterImages(e),itemPhoto(e),factionPhoto(e)].filter(Boolean);
+ const subject=candidates.find(x=>!failed.includes(x.props.src));
+ const plan=!subject&&!mapFailed?dossierMapPlan(e.source_map):null;
+ if(plan)return <MapArtwork plan={plan} title={e.title} onFail={()=>setMapFailed(true)}/>;
+ const chosen=subject||(!failed.includes(fallback.props.src)?fallback:null);
  const mode=chosen?.mode||'missing';
  const label={context:'Context image, not the exact subject','official-subject':'Image of this subject',portrait:'Image of this character',item:'Image of this item',faction:'In-game faction reference',missing:'Image unavailable'}[mode];
  return <>

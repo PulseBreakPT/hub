@@ -40,3 +40,16 @@ if(existsSync(exported)){
   console.log(entries.length+' public dossiers have valid contextual artwork assignments.');
  }
 }
+
+
+const {dossierMapPlan,MAP_TILES}=await import('../src/lib/dossierMapArt.mjs');
+const example={x:"16818",y:"33764",coordinate_system:"GTA Town native map coordinates",url:"https://gtatown.com/locations/cocaine-flamingo-lighthouse"};
+const map=dossierMapPlan(example);
+assert(map?.tiles.some(tile=>tile.src===MAP_TILES+"/detailed/7/65/32.webp"));
+assert(map.tiles.length<=4&&map.tiles.every(tile=>Number.isFinite(tile.left)&&Number.isFinite(tile.top)));
+assert(map.map.endsWith("?m=cocaine-flamingo-lighthouse"));
+for(const record of [{...example,x:""},{...example,x:"70000"},{...example,coordinate_system:"GPS"},{...example,url:"https://example.net/locations/no"}])assert.equal(dossierMapPlan(record),null);
+if(existsSync(exported)){
+ const entries=JSON.parse(readFileSync(exported,'utf8'));
+ console.log(entries.filter(e=>dossierMapPlan(e.source_map)).length+' public records support a licensed, source-position map preview.');
+}
