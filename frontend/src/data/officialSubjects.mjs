@@ -1,5 +1,8 @@
 // Links to the exact named Rockstar capture, not reused on another person/model.
 export const OFFICIAL_SUBJECTS={
+ 'safehouse-vehicles-rockstar':{file:'/VI/_next/static/media/ULTIMATE_EDITION_SAFEHOUSE_VEHICLES_01.0wv6pw3t-mky3.jpg',alt:'The Enduro and Crest Kayak beside Jason’s stilt house in the Ultimate Edition overview'},
+ 'dinka-enduro-rockstar':{file:'/VI/_next/static/media/ULTIMATE_EDITION_SAFEHOUSE_VEHICLES_02.0-2n5rm9n8.rq.jpg',alt:'The army-green Dinka Enduro motorcycle shown as a safehouse bonus'},
+ 'crest-kayak-rockstar':{file:'/VI/_next/static/media/ULTIMATE_EDITION_SAFEHOUSE_VEHICLES_03.0c9.qtpdi.tf..jpg',alt:'Jason paddling the orange Crest-branded kayak in GTA VI'},
  'brian-heder-rockstar':{file:'/VI/_next/static/media/Brian_Heder_03.10ntuqh2h6upf.jpg',alt:'Brian Heder in an open white floral shirt talking by a vehicle'},
  'cal-hampton-rockstar':{file:'/VI/_next/static/media/Cal_Hampton_01.0xlil231_osh4.jpg',alt:'Cal Hampton in a green shirt and bucket hat holding a mini-golf putter'},
  'real-dimez':{file:'/VI/_next/static/media/Real_Dimez_04.0wa3vo07lz4e2.jpg',alt:'Roxy Rashad and Bae-Luxe recording together in GTA VI'},

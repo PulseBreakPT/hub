@@ -51,6 +51,35 @@ def enrich_edition_artwork(entries, record):
                      spoiler=False, dossier_subject_still=still, edition_bonus="ultimate")
         add_evidence(row, facts=facts, sources=[EDITION, GALLERY])
         entries.append(row)
+    # The named gallery images distinguish the specific pickup from similarly titled pins away from Key Lento.
+    for model_slug, pin_slug, still, note in (
+        ("crest-kayak", "collectibles-crest-kayak", "crest-kayak-rockstar",
+         "The named Rockstar screenshot shows the orange Crest-branded single-seat kayak."),
+        ("dinka-enduro-72", "dinka-enduro-1972", "dinka-enduro-rockstar",
+         "The named Rockstar screenshot shows the army-green Enduro offered as a safehouse bonus, not every livery of the base model."),
+    ):
+        model, pin = active[model_slug], active[pin_slug]
+        assert model["kind"] == "vehicles" and pin["source_category"] == "Free cars" and pin["source_area"] == "Key Lento"
+        assert not model.get("spoiler") and not pin.get("spoiler")
+        model["dossier_subject_still"] = pin["dossier_subject_still"] = still
+        pin["related_equipment_path"] = model["path"]
+        pin["related_equipment_spoiler"] = False
+        for row in (model, pin):
+            add_evidence(row, facts=[
+                ("Official image reference", note),
+                ("Ultimate Edition pickup", "Rockstar groups this vehicle under Jason’s Safehouse Vehicles. The community marker places this pickup by the Key Lento safehouse."),
+                ("Image scope", "The image identifies the pictured vehicle, not its exact parking position. This reference does not guarantee availability outside the edition bonus."),
+            ], sources=[EDITION, SUPPORT, GALLERY, pin["source_map"]["url"]])
+        old_locations = model["vehicle_locations"]
+        model["vehicle_locations"] = [
+            {"description": "Reported Ultimate Edition pickup at Jason’s safehouse, Key Lento.", "guide": pin["path"],
+             "source": pin["source_map"]["url"], "spoiler": False},
+            *[place for place in old_locations if place.get("source") != pin["source_map"]["url"] and place.get("description") != "Ultimate Edition bonus"],
+        ]
+    safehouse = active["jasons-safehouse"]
+    safehouse["safehouse_vehicle_refs"] = ["ultimate-safehouse-vehicles-guide"]
+    add_evidence(safehouse, facts=[("Ultimate bonus at this property", "The edition guide separates the Crest Kayak and Dinka Enduro from Jason’s standard pickup and the separate Ganado cosmetic kit.")],
+                 sources=[EDITION, GALLERY])
     stanier = active["vapid-stanier-55"]
     assert stanier.get("kind") == "vehicles"
     stanier["dossier_subject_still"] = "vintage-stanier-rockstar"
@@ -75,8 +104,8 @@ def enrich_edition_artwork(entries, record):
          [("Edition", "Ultimate Edition Upgrade."), ("Not the pre-order looks", "Rockstar lists Vice City Style under Ultimate Edition and the Vintage outfits and hairstyles under the separate pre-order pack."), ("Availability", "Individual item names and exact chapter unlocks are not stated in the edition breakdown.")]),
         ("ultimate-personalized-variants-guide", "Ultimate Edition personalised variants", "Rockstar’s cosmetic preview for the personalised GTA VI weapon variants.", "weapons", "ultimate",
          [("Edition", "Ultimate Edition Upgrade."), ("Separate items", "The publisher lists personalised variants separately from the Hawk & Little Morgan revolvers."), ("What is confirmed", "This preview does not establish weapon stats or map pick-up locations.")]),
-        ("ultimate-safehouse-vehicles-guide", "Jason’s Safehouse Vehicles", "The vehicle bonus associated with Jason’s safehouse, as named in Rockstar’s Ultimate Edition material.", "property", "ultimate",
-         [("Edition", "Ultimate Edition Upgrade."), ("Official image", "The gallery shows vehicles around Jason’s safehouse. It does not identify every pictured vehicle as an individually claimable model."), ("Scope", "This is a bonus overview, not a separate property garage, parking marker or guarantee of availability at the start of the story.")]),
+        ("ultimate-safehouse-vehicles-guide", "Jason’s Safehouse Vehicles", "The vehicle bonus associated with Jason’s safehouse, as named in Rockstar’s Ultimate Edition material.", "safehouse-vehicles-rockstar", "ultimate",
+         [("Edition", "Ultimate Edition Upgrade."), ("Named bonus vehicles", "The military-green Dinka Enduro motorcycle and the orange Crest Kayak each have a named Rockstar screenshot and a matching Key Lento reference."), ("Not the Ganado kit", "The pickup is also in the overview image, but Rockstar lists Ganado Retro Build separately. It is not a third vehicle in this pair."), ("Finding them", "Use the two linked records beside Jason’s Key Lento safehouse; the marker and capture show different kinds of evidence.")]),
         ("ultimate-classic-car-collection-guide", "Ultimate Edition Classic Car Collection", "The classic-car bonus shown with Wyman in Rockstar’s official gallery.", "wyman-rockstar", "ultimate",
          [("Edition", "Ultimate Edition Upgrade."), ("Official image", "The first collection capture shows Wyman. It is not a portrait of a specific car."), ("Availability", "Rockstar lists the collection as a bonus; the edition breakdown does not give a complete part-by-part location list.")]),
     ]
@@ -85,6 +114,8 @@ def enrich_edition_artwork(entries, record):
         item = record("guias", slug, title, summary, "guide", "Edition guides", "official",
                       path="/guides/" + slug, published=True, order=1391, spoiler=False,
                       dossier_subject_still=still, edition_bonus=bundle)
+        if slug == "ultimate-safehouse-vehicles-guide":
+            item["safehouse_vehicle_refs"] = ["dinka-enduro-72", "crest-kayak", "jasons-safehouse"]
         add_evidence(item, facts=facts, sources=[SUPPORT, GALLERY, *([EDITION] if bundle == "ultimate" else [])])
         entries.append(item)
     return entries
