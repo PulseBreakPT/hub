@@ -47,7 +47,7 @@ export default function CompletionPage({page,entries}) {
     const group=goals.filter(e=>e.completion_goal.section===label);
     return <section className="dossier-section" key={key} id={'completion-'+key} aria-labelledby={'completion-heading-'+key}>
      <h2 id={'completion-heading-'+key}>{label} <small> · {group.length}</small></h2>
-     <div className="entry-collection sss-grid sss-cols-3">
+     <div className="entry-collection list-view">
       {group.map(e=><CompletionGoal key={e.slug} entry={e} value={value(e.completion_goal)} setValue={n=>st.setCount(manualKey(e.completion_goal.id),n)}/>)}
      </div>
     </section>;

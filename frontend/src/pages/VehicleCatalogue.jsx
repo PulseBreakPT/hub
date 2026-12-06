@@ -4,6 +4,7 @@ import { useCatalogueWindow } from '../hooks/useFrontendPolicy';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, LayoutGrid, List, Search, SlidersHorizontal, X } from 'lucide-react';
 import { ContentNotice, EntryCard, PageHeading } from '../components/Directory';
+import { recordSurface } from '../lib/catalogueSurfaces.mjs';
 import { SiteSelectField } from '../components/SiteSelect';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
@@ -95,7 +96,7 @@ export default function VehicleCatalogue({ page, entries }) {
       {!!query.trim()&&<li><button type="button" onClick={()=>update('q','')} aria-label="Remove search filter">Search: {query}<X aria-hidden="true" size={14}/></button></li>}
       {tier!=='All'&&<li><button type="button" onClick={()=>update('tier','All')}>Tier: {tier}<X size={14}/></button></li>}{purpose!=='Overall'&&<li><button type="button" onClick={()=>update('purpose','Overall')}>Purpose: {purpose}<X size={14}/></button></li>}{chips.map(([key,value])=><li key={key}><button type="button" onClick={()=>update(key,'All')} aria-label={`Remove ${LABELS[key]} filter`}>{LABELS[key]}: {facets[key].find(option=>option.value===value)?.label}<X aria-hidden="true" size={14}/></button></li>)}
      </ul>}
-     {shown.length>0?<div className={`entry-collection sss-grid sss-cols-4 ${view==='list'?'list-view':'vehicle-grid'}`}>{shown.slice(0,limit).map(e=><EntryCard key={e.slug} e={e} list={view==='list'} compact showAttributes rankPurpose={purpose} textOnly={page.presentation?.locked&&view==='list'} checkable={page.layout==='checklist'}/>)}</div>:
+     {shown.length>0?<div className={`entry-collection sss-grid sss-cols-4 ${view==='list'?'list-view':'vehicle-grid'}`}>{shown.slice(0,limit).map(e=><EntryCard key={e.slug} e={e} list={view==='list'} compact showAttributes rankPurpose={purpose} surface={recordSurface(page.path,e,view)} checkable={page.layout==='checklist'}/>)}</div>:
       <div className="empty-directory" data-testid="catalogue-empty"><h2>No vehicles match these filters.</h2><p>Change a filter or clear them to see more vehicles.</p><Button type="button" className="btn btn-peach" onClick={reset}>Clear all filters</Button></div>}
     {shown.length>limit&&<button type="button" className="btn btn-ghost sss-more" onClick={showMore}>Show more · {limit} / {shown.length}</button>}
     </section>

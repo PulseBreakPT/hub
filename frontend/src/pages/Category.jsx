@@ -5,7 +5,9 @@ import { SiteSelectField } from '../components/SiteSelect';
 import { useSearchParams, Link } from 'react-router-dom';
 import { LayoutGrid, List, SlidersHorizontal, ArrowUpRight, X } from 'lucide-react';
 import { PageHeading, ContentNotice, EntryCard } from '../components/Directory';
-import { selectEntries, pathId, vehicleScanKey, wildlifeStudyKey } from '../lib/site';
+import { PAGE_BY_PATH, selectEntries, pathId, vehicleScanKey, wildlifeStudyKey } from '../lib/site';
+import { stillProps } from '../lib/images';
+import { COLLECTION_FAMILIES, isMissionIndex, missionChapter, recordSurface } from '../lib/catalogueSurfaces.mjs';
 import { useStore } from '../lib/store';
 import { fullCardSetMarked, gangOperationsMarked, meditationKey } from '../lib/completionProgress.mjs';
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '../components/ui/sheet';
@@ -20,7 +22,9 @@ export default function Category({ page, entries }) {
  const gear=!page.vehicleScans&&(page.kind==='weapons'||page.kind==='vehicles'),tier=params.get('tier')||'All',purpose=purposes(page.kind).includes(params.get('purpose'))?params.get('purpose'):'Overall';
  const factionCatalogue=page.path==='/gangs';
  const challengeCatalogue=page.path==='/challenges';
- const kindOf=e=>page.flamingoCatalogue?e.flamingo_group:page.styleDiscovery?e.discovered_style:page.playlistDiscovery?e.playlist_scan:page.studyCatalogue?e.study_tab:page.divingCatalogue?e.diving_kind:page.readingCatalogue?e.reading_set:page.wainkCatalogue?e.waink_set:page.stuntCatalogue?e.stunt_kind:page.racingCatalogue?e.racing_kind:page.minigameCatalogue?e.minigame_kind:e.sub_group;
+ const missionIndex=isMissionIndex(page.path);
+ const regionalOverview=page.path==='/locations';
+ const kindOf=e=>missionIndex?missionChapter(e):page.flamingoCatalogue?e.flamingo_group:page.styleDiscovery?e.discovered_style:page.playlistDiscovery?e.playlist_scan:page.studyCatalogue?e.study_tab:page.divingCatalogue?e.diving_kind:page.readingCatalogue?e.reading_set:page.wainkCatalogue?e.waink_set:page.stuntCatalogue?e.stunt_kind:page.racingCatalogue?e.racing_kind:page.minigameCatalogue?e.minigame_kind:e.sub_group;
  const cardSets=page.cardSetsCatalogue?all.filter(e=>e.card_set_total):[];
  const completedSets=cardSets.filter(e=>fullCardSetMarked(e,st.checks)).length;
  const knownCards=cardSets.flatMap(e=>e.card_members||[]);
@@ -92,7 +96,7 @@ export default function Category({ page, entries }) {
  const regions=['All',...new Set(base.map(regionValue).filter(Boolean))];
  let shown=base.filter(e=>(group==='All'||kindOf(e)===group)&&(region==='All'||regionValue(e)===region)&&(status==='All'||(status==='Saved'?st.favorites.includes(e.slug):e.verified===status))&&`${e.spoiler&&!st.spoilers?'':e.title+' '+e.summary+' '+(e.subtitle||'')+' '+[e.source_area,e.source_county,e.source_set,e.source_type,e.source_category].filter(Boolean).join(' ')+' '+((e.flamingo_slot||e.discovered_style||e.playlist_scan||e.source_dataset||e.waink_set||e.reading_set||e.meditation_slots||e.diving_kind)?(e.facts||[]).flat().join(' '):'')+(factionCatalogue?' '+(e.facts||[]).flat().join(' ')+' '+(e.items||[]).join(' ')+(st.spoilers?' '+(e.gang_story||[]).flat().join(' '):''):'')}`.toLowerCase().includes(deferredQuery.toLowerCase()));
  if(gear&&tier!=='All')shown=shown.filter(e=>rankGear(e,purpose).tier===tier);
- shown=[...shown].sort((a,b)=>gear&&sort==='Score'?compareRanks(a,b,purpose):sort==='A–Z'?a.title.localeCompare(b.title):sort==='Z–A'?b.title.localeCompare(a.title):sort==='Newest'?(b.date||'').localeCompare(a.date||''):sort==='Speed'?(b.stats?.['Speed rating / 10']??-1)-(a.stats?.['Speed rating / 10']??-1):sort==='Acceleration'?(b.stats?.['Acceleration rating / 10']??-1)-(a.stats?.['Acceleration rating / 10']??-1):page.flamingoCatalogue?a.flamingo_slot-b.flamingo_slot:a.order-b.order);
+ shown=[...shown].sort((a,b)=>regionalOverview&&sort==='Featured'&&(a.category==='mapa')!==(b.category==='mapa')?(a.category==='mapa'?-1:1):gear&&sort==='Score'?compareRanks(a,b,purpose):sort==='A–Z'?a.title.localeCompare(b.title):sort==='Z–A'?b.title.localeCompare(a.title):sort==='Newest'?(b.date||'').localeCompare(a.date||''):sort==='Speed'?(b.stats?.['Speed rating / 10']??-1)-(a.stats?.['Speed rating / 10']??-1):sort==='Acceleration'?(b.stats?.['Acceleration rating / 10']??-1)-(a.stats?.['Acceleration rating / 10']??-1):page.flamingoCatalogue?a.flamingo_slot-b.flamingo_slot:a.order-b.order);
  const chips=[['group','Category',group],['status','Source',status],['region','Region',region],...(gear?[['tier','Tier',tier],['purpose','Purpose',purpose==='Overall'?'All':purpose]]:[])].filter(([, ,value])=>value!=='All');
  const resetFilters=()=>{resetWindow();setParams(previous=>{const next=new URLSearchParams(previous);for(const key of ['group','status','region','tier','purpose'])next.delete(key);return next;},{replace:true});};
  const filterFields=prefix=><div className="catalogue-filter-fields">
@@ -104,12 +108,32 @@ export default function Category({ page, entries }) {
  </div>;
  const compare=!page.vehicleScans&&(page.kind==='vehicles'||page.kind==='weapons')&&<Link to={`/garage/compare?kind=${page.kind}`} className="btn btn-ghost" data-testid="catalogue-compare">Compare <ArrowUpRight size={14}/></Link>;
  const checkable=page.vehicleScans||page.minigameCatalogue||page.racingCatalogue||profile.format==='checklist'||['trofeus','gangues','side-missions','challenges','collectibles','wildlife','secrets'].some(c=>page.categories?.includes(c))||page.layout==='checklist';
+ const shownWindow=shown.slice(0,visibleLimit);
+ const sectionRows=missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({label,rows:shownWindow.filter(e=>missionChapter(e)===label),mode:'list'})):
+ regionalOverview?[{label:'Regions',rows:shownWindow.filter(e=>e.category==='mapa'),mode:'grid'},{label:'Districts & map points',rows:shownWindow.filter(e=>e.category!=='mapa'),mode:'list'}]:
+ [{label:null,rows:shownWindow,mode:view}];
+ const renderEntries=({label,rows,mode})=>{
+  const list=mode==='list';
+  const inner=<div className={`entry-collection sss-grid sss-cols-${regionalOverview&&!list?3:profile.columns||3} ${list?'list-view':''} ${characterCatalogue&&!list?'character-grid':''}`} data-view={mode}>
+   {rows.map(e=><EntryCard e={e} key={e.slug} list={list} surface={recordSurface(page.path,e,mode)}
+    checkable={checkable&&!page.meditationCatalogue&&(!page.minigameCatalogue||miniGoals.some(([k])=>k===e.minigame_kind))&&(!page.racingCatalogue||e.racing_kind!=='Venue and access')&&(!page.stuntCatalogue||e.stunt_counted)&&(e.category!=='gangues'||Number.isInteger(e.gang_standard_operations))}
+    checkKey={page.vehicleScans?vehicleScanKey(e):page.studyGuide?wildlifeStudyKey(e):undefined}
+    checkLabels={page.flamingoCatalogue?['Mark found','Found']:page.vehicleScans||page.playlistDiscovery?['Mark scanned','Scanned']:page.styleDiscovery?['Mark discovered','Discovered']:undefined} compact showAttributes rankPurpose={purpose}/>)}
+  </div>;
+  return !rows.length?null:label?<section key={label} className="catalogue-group"><h2>{label}</h2>{inner}</section>:inner;
+ };
  return <div className={`catalogue-v2 generic-catalogue sss-catalogue sss-format-${profile.format} ${page.layout==='editorial'?'editorial-catalogue':''} ${page.kind==='vehicles'?'vehicle-catalogue':''} ${characterCatalogue?'character-catalogue':''}`} data-testid={`category-page-${pathId(page.path)}`}>
   <PageHeading page={page} compact={profile.compact}/>
   <div className="directory-body">
-   {page.path==='/collectibles'&&<><Link className="text-link-row" to="/collectibles/discovered-styles">Track Discovered Styles <ArrowUpRight size={16} aria-hidden="true"/></Link><Link className="text-link-row" to="/collectibles/playlists">Track Unique Playlists <ArrowUpRight size={16} aria-hidden="true"/></Link></>}
+   {page.path==='/collectibles'&&!q&&group==='All'&&region==='All'&&status==='All'&&<section className="catalogue-group" data-testid="collectible-family-grid">
+    <h2>Browse collections</h2><div className="entry-collection sss-grid sss-cols-3 collection-family-grid">
+    {COLLECTION_FAMILIES.map(path=>PAGE_BY_PATH[path]).filter(Boolean).map(family=><Link key={family.path} to={family.path}>
+     <img {...stillProps(family.image,"(max-width: 700px) 48vw, 28vw")} alt="" loading="lazy"/><span>{family.title}<ArrowUpRight size={15} aria-hidden="true"/></span>
+    </Link>)}
+    </div>
+   </section>}
+
    {['/style/hairstyles','/style/tattoos'].includes(page.path)&&<Link className="text-link-row" to="/collectibles/discovered-styles">See the in-game magazine and watch checklist <ArrowUpRight size={16} aria-hidden="true"/></Link>}
-   {page.path==='/collectibles'&&<Link className="text-link-row" to="/collectibles/flamingos">Track Story Mode flamingos <ArrowUpRight size={16} aria-hidden="true"/></Link>}
    {page.flamingoCatalogue&&<section className="dossier-factcard" aria-label="Local Flamingo progress" data-testid="flamingo-progress">
     <div className="entry-topline"><span>FLAMINGO FIGURINES</span><strong aria-live="polite">{Math.min(flamingosDone,100)} / 100 for game completion</strong></div>
     <p>{flamingosDone} / {flamingos.length} documented figurines marked. Cards, decorative birds and map references without a confirmed match do not count.</p>
@@ -247,7 +271,7 @@ export default function Category({ page, entries }) {
    <div className="catalogue-layout"><aside className="catalogue-filters catalogue-desktop-filters" data-testid="catalogue-filters" aria-label="Catalogue filters"><h2><SlidersHorizontal size={15}/> Filters</h2>{filterFields('catalogue')}</aside>
    <section className="catalogue-results" aria-busy={deferredQuery!==q}><div className="result-heading"><span data-testid="catalogue-count" role="status">{shown.length} of {base.length} records{characterCatalogue&&!st.spoilers&&all.length>base.length?` · ${all.length-base.length} story characters hidden`:''}</span>{compare}{gear&&<Link className="hub-rank-link" to={'/tier-lists/'+page.kind}>Tier rankings</Link>}</div>
     {chips.length>0&&<ul className="catalogue-active-filters" aria-label="Active filters">{chips.map(([key,label,value])=><li key={key}><button type="button" onClick={()=>update(key,'All')} aria-label={`Remove ${label} filter`}>{label}: {value.replace(/-/g,' ')} <X size={14}/></button></li>)}</ul>}
-    {shown.length?<div className={`entry-collection sss-grid sss-cols-${profile.columns||3} ${view==='list'?'list-view':''} ${page.kind==='vehicles'&&view!=='list'?'vehicle-grid':''} ${characterCatalogue&&view!=='list'?'character-grid':''}`}>{shown.slice(0,visibleLimit).map(e=><EntryCard e={e} key={e.slug} list={view==='list'} checkable={checkable&&!page.meditationCatalogue&&(!page.minigameCatalogue||miniGoals.some(([k])=>k===e.minigame_kind))&&(!page.racingCatalogue||e.racing_kind!=='Venue and access')&&(!page.stuntCatalogue||e.stunt_counted)&&(e.category!=='gangues'||Number.isInteger(e.gang_standard_operations))} checkKey={page.vehicleScans?vehicleScanKey(e):page.studyGuide?wildlifeStudyKey(e):undefined} checkLabels={page.flamingoCatalogue?['Mark found','Found']:page.vehicleScans||page.playlistDiscovery?['Mark scanned','Scanned']:page.styleDiscovery?['Mark discovered','Discovered']:undefined} compact showAttributes rankPurpose={purpose} textOnly={view==='list'&&profile.locked}/>)}</div>:<div className="empty-directory" data-testid="catalogue-empty"><h2>{base.length?'No records match these filters.':'What the checked sources establish'}</h2><p>{base.length?'Try another term or reset your filters.':'Detailed records are not available in the material checked for this section. We do not replace missing evidence with invented entries. Read the methodology and explore related source-backed pages above.'}</p><button onClick={()=>setParams({})} data-testid="catalogue-empty-reset" className="btn btn-ghost">Reset filters</button>{page.path==='/style/outfits'?<Link to="/style/create" className="btn btn-peach">Create your own outfit</Link>:<Link to="/methodology" data-testid="catalogue-methodology" className="btn btn-peach">Read our source policy</Link>}</div>}
+    {shown.length?sectionRows.map(renderEntries):<div className="empty-directory" data-testid="catalogue-empty"><h2>{base.length?'No records match these filters.':'What the checked sources establish'}</h2><p>{base.length?'Try another term or reset your filters.':'Detailed records are not available in the material checked for this section. We do not replace missing evidence with invented entries. Read the methodology and explore related source-backed pages above.'}</p><button onClick={()=>setParams({})} data-testid="catalogue-empty-reset" className="btn btn-ghost">Reset filters</button>{page.path==='/style/outfits'?<Link to="/style/create" className="btn btn-peach">Create your own outfit</Link>:<Link to="/methodology" data-testid="catalogue-methodology" className="btn btn-peach">Read our source policy</Link>}</div>}
    {shown.length>visibleLimit&&<button type="button" className="btn btn-ghost sss-more" onClick={showMore}>Show more · {Math.min(visibleLimit,shown.length)} / {shown.length}</button>}
    </section></div>{base.some(e=>e.vehicle_source||e.character_source)&&<p className="catalogue-attribution">Data: <a href="https://gtatown.com/" target="_blank" rel="noreferrer">GTA Town</a></p>}<ContentNotice/>
   </div>

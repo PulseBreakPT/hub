@@ -99,17 +99,38 @@ export function EditionsPage() {
 }
 
 
+const OFFICIAL_VIDEOS=[
+ {id:'rz1B4B2yBZY',title:'Launch Trailer',art:'duo',duration:'Official trailer',url:'https://www.rockstargames.com/VI/launch-trailer'},
+ {id:'tJbzMqJGH4k',title:'An Extended Look',art:'vice-city',duration:'26:48'},
+ {id:'VQRLujxTm3c',title:'Trailer 2',art:'guide',duration:'2:47'},
+ {id:'QdBZY2fkU-0',title:'Trailer 1',art:'hero',duration:'1:31'},
+];
+function OfficialVideos() {
+ const [selected,setSelected]=useState(null);
+ return <>
+  <div className="still-gallery-sources"><p>Videos from Rockstar Games. Covers are official GTA VI artwork. The player loads only when you choose a video.</p>
+   <Ext href={ROCKSTAR_VIDEOS} id="media-official-rockstar">Rockstar’s official media</Ext><Ext href={PS} id="media-official-playstation">PlayStation media</Ext>
+  </div>
+  <div className="media-gallery" data-testid="official-video-grid">{OFFICIAL_VIDEOS.map(video=><button type="button" key={video.id} aria-label={'Play '+video.title} onClick={()=>setSelected(video)}>
+   <img {...stillProps(video.art,"(max-width: 700px) 48vw, 29vw")} alt="" loading="lazy"/><span>{video.title} · {video.duration}<ArrowUpRight size={17} aria-hidden="true"/></span>
+  </button>)}</div>
+  <Dialog open={selected!==null} onOpenChange={open=>!open&&setSelected(null)}>
+   <DialogContent className="companion-dialog media-lightbox" data-testid="official-video-player">
+    {selected&&<><DialogTitle>{selected.title}</DialogTitle><DialogDescription>Official Rockstar Games video, delivered by YouTube.</DialogDescription>
+     <iframe className="media-video-frame" title={selected.title} src={'https://www.youtube-nocookie.com/embed/'+selected.id} allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>
+     <Ext href={selected.url||'https://www.youtube.com/watch?v='+selected.id} id="official-video-fallback">Watch at the official source</Ext></>}
+   </DialogContent>
+  </Dialog>
+ </>;
+}
+
 export function MediaPage({ page }) {
  const tab=page.mediaTab||'artwork';
  const keys=tab==='artwork'?FEATURED_STILLS:Object.keys(OFFICIAL_STILLS);
  const [active,setActive]=useState(null);
  const activeKey=active===null?null:keys[active];
  return <section data-testid="media-page">
-  {tab==='videos'?<div className="official-media-panel">
-   <img {...stillProps('duo')} alt={still('duo').alt}/>
-   <div><span>OFFICIAL SOURCE DESK</span><h2>Watch at the source.</h2><p>Open Rockstar Games for official GTA VI trailers and videos.</p>
-    <Ext href={ROCKSTAR_VIDEOS} id="media-official-rockstar">Open Rockstar’s media</Ext><Ext href={PS} id="media-official-playstation">Open PlayStation’s media</Ext></div>
-  </div>:<>
+  {tab==='videos'?<OfficialVideos/>:<>
    <div className="still-gallery-sources"><p>Official Grand Theft Auto VI promotional screenshots. Images © Rockstar Games.</p>
     <Ext href={ROCKSTAR_SCREENSHOTS} id="media-official-rockstar">Rockstar screenshot gallery</Ext>
     <Ext href={ROCKSTAR_ARTWORK} id="media-official-artwork">Official artwork downloads</Ext>

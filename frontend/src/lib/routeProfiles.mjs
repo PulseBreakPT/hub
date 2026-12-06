@@ -1,3 +1,4 @@
+import { catalogueView } from './catalogueSurfaces.mjs';
 // Presentation contracts, independent of catalogue data and saved progress.
 export const REDIRECTS = Object.freeze({
  '/world':'/explore','/walkthrough':'/missions','/style/stores':'/shops',
@@ -13,8 +14,6 @@ export const HUB_DESTINATIONS = {
  '/tools':['/garage/compare','/weapons/loadout','/money','/tier-lists','/notes','/pins','/cheats','/guides','/answers'],
  '/workspace':['/favorites','/notes','/pins','/garage/builds','/style/creators','/progress','/checklist','/search'],
 };
-const LIST = new Set(['/locations','/locations/vice-dale','/locations/mariana','/collectibles','/collectibles/cards','/missions/all','/gangs','/cast','/side-missions','/encounters','/collectibles/stashes','/patches','/fixes','/news/guides','/news/industry','/news/rumours']);
-const CHECK = new Set(['/collectibles/flamingos','/collectibles/discovered-styles','/collectibles/playlists','/vehicles/scans','/trophies','/challenges','/wildlife/target-decks','/garage/collections']);
 const EDITORIAL = new Set(['/news','/reviews','/news/community','/guides']);
 const DENSE = new Set(['/style/clothes','/style/hairstyles','/style/tattoos']);
 const GEAR = new Set(['/characters','/vehicles','/weapons']);
@@ -23,9 +22,8 @@ export function routeProfile(page) {
  if(REDIRECTS[path])return {format:'redirect',target:REDIRECTS[path]};
  if(HUB_DESTINATIONS[path]&&page.type==='hub')return {format:'hub',compact:path==='/workspace'||path==='/tools'};
  if(page.type==='catalogue'){
-  if(CHECK.has(path))return {format:'checklist',view:'list',locked:true,compact:true,columns:1};
-  if(LIST.has(path))return {format:path==='/patches'?'timeline':'list',view:'list',locked:true,compact:true,columns:1};
-  if(path==='/garage/free-cars')return {format:'list',view:'list',locked:true,compact:true,columns:1};
+  const surface=catalogueView(path);
+  if(surface)return {format:surface.format,view:surface.view,locked:surface.lock,compact:true,columns:1};
   if(EDITORIAL.has(path))return {format:'editorial',view:'grid',locked:false,compact:true,columns:3};
   return {format:'grid',view:'grid',locked:false,compact:true,columns:DENSE.has(path)?5:GEAR.has(path)?4:3};
  }
