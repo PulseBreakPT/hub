@@ -14,5 +14,9 @@ export const OFFICIAL_SUBJECTS={
  "cheetah-95-rockstar":{file:"/VI/_next/static/media/ULTIMATE_EDITION_GROTTI_CHEETAH_01.0a.wy3s_ogjey.jpg",alt:"White 1995 Grotti Cheetah shown by Rockstar",source:"https://www.rockstargames.com/VI/add-ons/ultimate-edition"},
  "goodtime-gear-rockstar":{file:"/VI/_next/static/media/ULTIMATE_EDITION_GOODTIME_GEAR_01.0t7de8dow381q.jpg",alt:"Jason and Lucia in matching Goodtime Gear",source:"https://www.rockstargames.com/VI/add-ons/ultimate-edition"},
  "ganado-retro-rockstar":{file:"/VI/_next/static/media/ULTIMATE_EDITION_VAPID_GANADO_RETRO_BUILD_01.062dgvkwdynw5.jpg",alt:"Jason’s yellow and red Ganado Retro Build",source:"https://www.rockstargames.com/VI/add-ons/ultimate-edition"},
+ 'vintage-stanier-rockstar':{file:'/VI/_next/static/media/VINTAGE_VICE_CITY_PACK_VAPID_STANIER_01.004m_8d1~qngy.jpg',alt:'The Vintage Vice City Pack’s 1955 Vapid Stanier sedan'},
+ 'vintage-looks-rockstar':{file:'/VI/_next/static/media/VINTAGE_VICE_CITY_PACK_EXCLUSIVE_LOOKS_01.15zo0h-xdm91b.jpg',alt:'Jason and Lucia wearing Vintage Vice City Pack looks'},
+ 'vintage-pattern-rockstar':{file:'/VI/_next/static/media/VINTAGE_VICE_CITY_WEAPON_PATTERN_01.0gybtumgwdcoi.jpg',alt:'Rockstar’s official image of the Vintage Vice City cosmetic pattern'},
+ 'ultimate-vice-style-rockstar':{file:'/VI/_next/static/media/ULTIMATE_EDITION_VICE_CITY_STYLE_01.0.u1gt~99yzks.jpg',alt:'Rockstar’s Ultimate Edition Vice City Style clothing preview',source:'https://www.rockstargames.com/VI/add-ons/ultimate-edition'},
  'morgan-pair-rockstar':{file:'/VI/_next/static/media/ULTIMATE_EDITION_HAWK_AND_LITTLE_MORGAN_REVOLVERS_02.04e_9jco7lluf.jpg',alt:'The two Ultimate Edition Morgan variants pictured together',source:'https://www.rockstargames.com/VI/add-ons/ultimate-edition'},
 };
