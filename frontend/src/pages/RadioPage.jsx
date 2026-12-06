@@ -35,7 +35,7 @@ export function RadioTracklist({entry}){
   setLimit(60);
  };
  const rows=(entry.radio_tracks||[]).filter(t=>song?radioExactTrack(t,song,artist,mix):radioMatch(q,t.title,t.artist,t.mix));
- return <section className="dossier-section radio-detail" id="dossier-tracklist" data-testid="radio-tracklist">
+ return <section className="dossier-section radio-detail" id="dossier-tracklist" tabIndex={-1} data-testid="radio-tracklist">
   <h2>Tracklist {entry.radio_tracks?.length>0&&<small> · {entry.radio_tracks.length}</small>}</h2>
   {entry.radio_tracks?.length>0?<><label className="field">Find a song<input type="search" maxLength={200} value={q} onChange={e=>setQuery(e.target.value)} placeholder="Title or artist" data-testid="station-track-query"/></label>
    {song&&<div className="radio-match-caption"><p role="status">{rows.length?`Matched track · ${rows.length} ${rows.length===1?'credit':'credits'}`:'That exact credit is not in this tracklist.'}</p><button className="btn btn-ghost" onClick={()=>setQuery('')}>Show full tracklist</button></div>}

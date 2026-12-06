@@ -11,7 +11,7 @@ export function RangeMedals({sections,resolveReferences}) {
   ...venue,
   done:venue.courses.reduce((n,course)=>n+course.difficulties.filter(d=>checks[key(course.id,d)]).length,0),
  }));
- return <section className="dossier-section range-medals" id="range-medals" aria-labelledby="range-medals-title" data-testid="range-medals">
+ return <section className="dossier-section range-medals" id="range-medals" tabIndex={-1} aria-labelledby="range-medals-title" data-testid="range-medals">
   <h2 id="range-medals-title">Story Mode gold medal checklist</h2>
   <div className="range-medals-progress" role="status">{totals.reduce((n,x)=>n+x.done,0)} / 42 gold medals marked</div>
   <p>Mark each difficulty after the game awards gold. These marks stay on this device; they do not read your GTA VI save or change your existing manual 100% total.</p>

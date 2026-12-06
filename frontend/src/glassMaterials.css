@@ -281,3 +281,11 @@
 @media (forced-colors: active) {
  :root { --glass-edge: CanvasText; --glass-chrome-solid: Canvas; --glass-overlay-solid: Canvas; --glass-content-solid: Canvas; }
 }
+
+/* Keep the verified text surfaces opaque when the cinematic layer and the
+   material pass are both present. The underlying chrome retains its frost. */
+.hub-fullscreen-menu.full-menu,
+.hub-fullscreen-search[role="dialog"] {
+ background-color: var(--glass-overlay-solid);
+ background-image: none;
+}
