@@ -25,6 +25,7 @@ export default function Category({ page, entries }) {
  const all=useMemo(()=>selectEntries(entries,page),[entries,page]);
  const gear=!page.vehicleScans&&page.weaponProgress!=='standard'&&(page.kind==='weapons'||page.kind==='vehicles'),tier=params.get('tier')||'All',purpose=purposes(page.kind).includes(params.get('purpose'))?params.get('purpose'):'Overall';
  const factionCatalogue=page.path==='/gangs';
+ const atmGuide=page.atmCatalogue?entries.find(e=>e.slug==='buckme-atm-map-guide'&&e.published&&!e.retired):null;
  const supplyGuide=page.convenienceCatalogue?entries.find(e=>e.slug==='convenience-store-supplies'&&e.published&&!e.retired):null;
  const foodDrinkGuide=page.foodDrinkCatalogue?entries.find(e=>e.slug==='street-food-and-drinks-map-guide'&&e.published&&!e.retired):null;
  const diningGuide=page.diningCatalogue?entries.find(e=>e.slug==='dining-map-and-food-guide'&&e.published&&!e.retired):null;
@@ -141,7 +142,7 @@ export default function Category({ page, entries }) {
    <button type="button" className="reset-filters" data-testid={prefix+'-reset'} disabled={!chips.length} onClick={resetFilters}>Reset filters</button>
  </div>;
  const compare=buildCatalogueCompare(gear?page.kind:null,gear?base.filter(e=>!e.spoiler||st.spoilers):[],params,setParams);
- const checkable=page.robberyCatalogue||page.vehicleScans||page.minigameCatalogue||page.racingCatalogue||profile.format==='checklist'||['trofeus','gangues','side-missions','challenges','collectibles','wildlife','secrets'].some(c=>page.categories?.includes(c))||page.layout==='checklist';
+ const checkable=!page.atmCatalogue&&(page.robberyCatalogue||page.vehicleScans||page.minigameCatalogue||page.racingCatalogue||profile.format==='checklist'||['trofeus','gangues','side-missions','challenges','collectibles','wildlife','secrets'].some(c=>page.categories?.includes(c))||page.layout==='checklist');
  const shownWindow=shown.slice(0,visibleLimit);
  const sectionRows=clothingGuide&&group==='All'&&sort==='Featured'?clothingGuide.clothing_coverage.map(({kind})=>({label:kind,rows:shownWindow.filter(e=>e.clothing_branch===kind),mode:'list'})):
  fitnessGuide&&group==='All'&&sort==='Featured'?fitnessGuide.fitness_coverage.map(({kind})=>({label:kind,rows:shownWindow.filter(e=>e.fitness_venue===kind),mode:'list'})):
@@ -201,6 +202,12 @@ missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({l
    {page.busStopCatalogue&&<Link className="text-link-row" to="/locations/transport">Back to trains and ferries <ArrowUpRight size={16} aria-hidden="true"/></Link>}
    {page.styleStoreCatalogue&&<Link className="text-link-row" to="/style/accessory-shops">Find footwear and electronics branches <ArrowUpRight size={16} aria-hidden="true"/></Link>}
    {page.styleStoreCatalogue&&<Link className="text-link-row" to="/style/clothing-branches">Find individual clothing shops on the map <ArrowUpRight size={16} aria-hidden="true"/></Link>}
+   {atmGuide&&<section className="dossier-factcard" aria-label="ATM map coverage" data-testid="atm-coverage">
+    <div className="entry-topline"><span>GTA VI STORY MODE</span><strong>{all.length} existing map references</strong></div>
+    <dl>{atmGuide.atm_counties.map(({county,count})=><div key={county}><dt><Link to={'?region='+encodeURIComponent(county)}>{county}</Link></dt><dd>{count} {count===1?'pin':'pins'}</dd></div>)}</dl>
+    <p>These are Hub map markers, not the game's deposit counter. Bank venues and their objectives are separate.</p>
+    <Link className="text-link-row" to={atmGuide.path}>Using the BuckMe finder and deposit limits <ArrowUpRight size={16} aria-hidden="true"/></Link>
+   </section>}
    {clothingGuide&&<section className="dossier-factcard" aria-label="Clothing branch coverage" data-testid="clothing-coverage">
     <div className="entry-topline"><span>GTA VI STORY MODE</span><strong>67 listings · {all.length} matched map pins</strong></div>
     <dl>{clothingGuide.clothing_coverage.map(({kind,total,mapped})=><div key={kind}><dt><Link to={'?group='+encodeURIComponent(kind)}>{kind}</Link></dt><dd>{mapped} of {total} mapped</dd></div>)}</dl>
@@ -428,7 +435,7 @@ missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({l
    </div>
    {!q&&group==='All'&&region==='All'&&status==='All'&&<RouteDirectory path={page.path} entries={entries} spoilers={st.spoilers}/>}
    <div className="catalogue-layout"><aside className="catalogue-filters catalogue-desktop-filters" data-testid="catalogue-filters" aria-label="Catalogue filters"><h2><SlidersHorizontal size={15}/> Filters</h2>{filterFields('catalogue')}</aside>
-   <section className="catalogue-results" aria-busy={deferredQuery!==q}><div className="result-heading"><span data-testid="catalogue-count" role="status">{shown.length} of {base.length} {page.convenienceCatalogue||page.diningCatalogue||page.transportCatalogue||page.vehicleServiceCatalogue||page.evChargingCatalogue||page.parkingRentalCatalogue||page.aviationCatalogue||page.waterfrontCatalogue||page.crossingCatalogue||page.appearanceCatalogue||page.foodDrinkCatalogue||page.accessoryCatalogue||page.fitnessCatalogue||page.clothingCatalogue?'map matches':'records'}{characterCatalogue&&!st.spoilers&&all.length>base.length?` · ${all.length-base.length} story characters hidden`:''}</span>{compare.button}{gear&&<Link className="hub-rank-link" to={'/tier-lists/'+page.kind}>Tier rankings</Link>}</div>
+   <section className="catalogue-results" aria-busy={deferredQuery!==q}><div className="result-heading"><span data-testid="catalogue-count" role="status">{shown.length} of {base.length} {page.convenienceCatalogue||page.diningCatalogue||page.transportCatalogue||page.vehicleServiceCatalogue||page.evChargingCatalogue||page.parkingRentalCatalogue||page.aviationCatalogue||page.waterfrontCatalogue||page.crossingCatalogue||page.appearanceCatalogue||page.foodDrinkCatalogue||page.accessoryCatalogue||page.fitnessCatalogue||page.clothingCatalogue||page.atmCatalogue?'map matches':'records'}{characterCatalogue&&!st.spoilers&&all.length>base.length?` · ${all.length-base.length} story characters hidden`:''}</span>{compare.button}{gear&&<Link className="hub-rank-link" to={'/tier-lists/'+page.kind}>Tier rankings</Link>}</div>
     {compare.tray}
     {chips.length>0&&<ul className="catalogue-active-filters" aria-label="Active filters">{chips.map(([key,label,value])=><li key={key}><button type="button" onClick={()=>update(key,'All')} aria-label={`Remove ${label} filter`}>{label}: {value.replace(/-/g,' ')} <X size={14}/></button></li>)}</ul>}
    {shownUnmatched.length>0&&<details className="dossier-factcard" key={deferredQuery?'searched':'all'} open={deferredQuery?true:undefined} data-testid={clothingGuide?'clothing-reference-only':accessoryGuide?'accessory-reference-only':appearanceGuide?'appearance-reference-only':parkingGuide?'parking-rental-reference-only':vehicleServiceGuide?'vehicle-service-reference-only':transportGuide?'transport-reference-only':diningGuide?'dining-reference-only':'convenience-reference-only'}>
