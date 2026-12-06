@@ -20,6 +20,9 @@ export default function Category({ page, entries }) {
  const factionCatalogue=page.path==='/gangs';
  const challengeCatalogue=page.path==='/challenges';
  const fishingCatalogue=page.path==='/wildlife/fishing';
+ const studySpecies=page.studyGuide?all.filter(e=>e.study_species):[];
+ const studyGuide=page.studyGuide?entries.find(e=>e.slug===page.studyGuide&&e.published&&!e.retired):null;
+ const studied=studySpecies.filter(e=>st.checks[e.slug]).length;
  const fishSpecies=fishingCatalogue?all.filter(e=>e.fish_species):[];
  const fishCaught=fishSpecies.filter(e=>st.checks[e.slug]).length;
  const inGameChallenges=challengeCatalogue?all.filter(e=>e.source_dataset==='challenges'):[];
@@ -63,6 +66,11 @@ export default function Category({ page, entries }) {
     <p className="muted">Mark a species after landing it. This checklist is saved on this device and does not read your GTA VI save.</p>
     <Link className="text-link-row" to="/activities/fishing">Fishing activity guide <ArrowUpRight size={16} aria-hidden="true"/></Link>
     <Link className="text-link-row" to="/guides/fishing-tackle-guide">Rods and lures <ArrowUpRight size={16} aria-hidden="true"/></Link>
+   </section>}
+   {studySpecies.length>0&&<section className="dossier-factcard" aria-label="Local wildlife checklist" data-testid="wildlife-study-progress">
+    <div className="entry-topline"><span>WILDLIFE STUDIES</span><strong aria-live="polite">{studied} / {studySpecies.length} species marked</strong></div>
+    <p className="muted">Mark an entry after studying it in GTA VI. This checklist is saved on this device and does not read your game save.</p>
+    {studyGuide&&<Link className="text-link-row" to={studyGuide.path}>{studyGuide.title} <ArrowUpRight size={16} aria-hidden="true"/></Link>}
    </section>}
    <div className="catalogue-toolbar">
     <label className="field search-field">Search this collection<input data-testid="catalogue-search" value={q} onChange={e=>update('q',e.target.value)} placeholder="Find a name, category or detail…"/></label>
