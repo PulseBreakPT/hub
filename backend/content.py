@@ -221,4 +221,6 @@ def build_entries():
     from wildlife_compendium import enrich_compendium
     fishing = enrich_fishing(enrich_challenge_guides(mission_guides, record), record, slugify)
     from stunt_catalogue import enrich_stunts
-    return enrich_stunts(enrich_compendium(fishing, record, slugify), record)
+    from racing_catalogue import enrich_racing
+    stunts = enrich_stunts(enrich_compendium(fishing, record, slugify), record)
+    return enrich_racing(stunts, record, slugify)
