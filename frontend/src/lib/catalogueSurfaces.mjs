@@ -53,9 +53,9 @@ export function recordSurface(path,e,view) {
  }
  if(['/shops/convenience','/shops/dining','/shops/vehicle-services','/locations/transport','/locations/transport/bus-stops'].includes(path))return {media:'none',action:'map'};
  if(thumbnailLists.has(path)){
-  if(path==='/properties')return {media:'verified',action:'detail',mapShortcut:true};
+  if(path==='/properties')return {media:'none',action:'detail',mapShortcut:true};
   if(e.category==='brands')return {media:'none',action:e.sub_group==='Automotive'||e.facts?.some(([k])=>k==='Named Hub map pins')?'detail':'static'};
-  if(path==='/shops'||path==='/style/stores')return {media:'verified',action:['style-stores','propriedades','brands'].includes(e.category)?'detail':'map'};
+  if(path==='/shops'||path==='/style/stores')return {media:'none',action:['style-stores','propriedades','brands'].includes(e.category)?'detail':'map'};
   if(path==='/secrets'||path==='/easter-eggs')return {media:'verified',action:e.items?.length||e.facts?.some(([k])=>/trigger|how to|steps|unlock/i.test(k))?'detail':'inline'};
   return {media:'verified',action:'detail'};
  }
