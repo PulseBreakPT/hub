@@ -1,5 +1,5 @@
 // Presentation only. Direct URLs, saved IDs, underlying scope and record data do not change.
-const missionPaths=new Set(['/missions/all','/side-missions','/strangers-and-freaks','/encounters']);
+const missionPaths=new Set(['/missions/all','/side-missions','/strangers-and-freaks']);
 const missionCategories=new Set(['story-missions','side-missions','strangers-and-freaks','encounters']);
 export const isMissionIndex=path=>missionPaths.has(path);
 export const missionChapter=e=>{
@@ -12,17 +12,37 @@ const collectionLists=new Set([
  '/collectibles','/collectibles/cards','/collectibles/stashes','/collectibles/waink','/collectibles/stunts','/collectibles/reading',
  '/collectibles/flamingos','/collectibles/meditation','/collectibles/diving','/collectibles/discovered-styles','/collectibles/playlists','/collectibles/ahol','/collectibles/murals',
 ]);
+const groupedCatalogues=new Set(['/characters','/gangs','/properties','/activities','/wildlife','/brands','/style/brands','/style/stores','/shops']);
+const characterOrder=['Protagonists','Main cast','Supporting cast','Minor characters','Full cast'];
+const factionOrder=['Gangs with tracked operations','Law enforcement','Government agencies','Emergency services','Story crews'];
+const propertyOrder=['Purchasable garages','Unlockable garages','Safehouses','Bonus garages'];
+const activityOrder=['Overview','Sports','Racing','Video games','Water','Air','Wildlife'];
+const shopOrder=['Style stores','Physical branches'];
+export function featuredSections(path,rows,view) {
+ if(!groupedCatalogues.has(path))return null;
+ const priority=path==='/characters'?characterOrder:path==='/gangs'?factionOrder:path==='/properties'?propertyOrder:path==='/activities'?activityOrder:path==='/shops'?shopOrder:[];
+ const groups=new Map();
+ for(const e of rows){
+  const subtype=e.facts?.find(([k])=>k==='Store type')?.[1];
+  const label=path==='/gangs'&&Number.isInteger(e.gang_standard_operations)?factionOrder[0]:path==='/style/stores'?subtype||'Other style stores':path==='/shops'?(e.category==='locations'?shopOrder[1]:shopOrder[0]):e.sub_group||'Other records';
+  if(!groups.has(label))groups.set(label,[]);
+  groups.get(label).push(e);
+ }
+ const rank=label=>priority.includes(label)?priority.indexOf(label):priority.length;
+ return [...groups].sort(([a],[b])=>rank(a)-rank(b)||a.localeCompare(b)).map(([label,rows])=>({label,rows,mode:view}));
+}
 const fieldLists=new Set(['/activities/racing','/activities/minigames','/robberies']);
 const studyLists=new Set(['/wildlife/study','/wildlife/fishing','/wildlife/hunting','/wildlife/target-decks']);
 const referenceLists=new Set(['/patches','/fixes','/sales','/news/rumours','/news/industry']);
-const thumbnailLists=new Set(['/shops','/style/stores','/style/brands','/brands','/secrets','/easter-eggs','/garage/free-cars']);
+const thumbnailLists=new Set(['/shops','/style/stores','/style/brands','/brands','/properties','/secrets','/easter-eggs','/garage/free-cars']);
 const locationLists=new Set(['/locations','/locations/vice-dale','/locations/mariana']);
 export function catalogueView(path) {
- if(isMissionIndex(path)||collectionLists.has(path)||fieldLists.has(path)||studyLists.has(path)||['/vehicles/scans','/weapons/standard-issue','/trophies','/challenges','/garage/collections'].includes(path))return {view:'list',lock:true,format:'checklist'};
+ if(isMissionIndex(path)||path==='/encounters'||collectionLists.has(path)||fieldLists.has(path)||studyLists.has(path)||['/vehicles/scans','/weapons/standard-issue','/trophies','/challenges','/garage/collections'].includes(path))return {view:'list',lock:true,format:'checklist'};
  if(['/shops/convenience','/shops/dining','/shops/vehicle-services','/locations/transport','/locations/transport/bus-stops'].includes(path)||referenceLists.has(path)||thumbnailLists.has(path)||locationLists.has(path))return {view:'list',lock:true,format:path==='/patches'?'timeline':'list'};
  return null;
 }
 export function recordSurface(path,e,view) {
+ if(path==='/encounters'||e.category==='encounters')return {media:'none',action:'inline'};
  if(isMissionIndex(path)||missionCategories.has(e.category))return {media:'none',action:'static'};
  if(e.category==='trofeus'||path==='/trophies')return {media:'none',action:'inline'};
  if(e.category==='challenges'||path==='/challenges')return {media:'none',action:'guide'};
@@ -33,9 +53,15 @@ export function recordSurface(path,e,view) {
  }
  if(['/shops/convenience','/shops/dining','/shops/vehicle-services','/locations/transport','/locations/transport/bus-stops'].includes(path))return {media:'none',action:'map'};
  if(thumbnailLists.has(path)){
-  if(path==='/shops'||path==='/style/stores')return {media:'verified',action:e.category==='style-stores'||e.category==='propriedades'?'detail':'map'};
+  if(path==='/properties')return {media:'none',action:'detail',mapShortcut:true};
+  if(e.category==='brands')return {media:'none',action:e.sub_group==='Automotive'||e.facts?.some(([k])=>k==='Named Hub map pins')?'detail':'static'};
+  if(path==='/shops'||path==='/style/stores')return {media:'none',action:['style-stores','propriedades','brands'].includes(e.category)?'detail':'map'};
   if(path==='/secrets'||path==='/easter-eggs')return {media:'verified',action:e.items?.length||e.facts?.some(([k])=>/trigger|how to|steps|unlock/i.test(k))?'detail':'inline'};
   return {media:'verified',action:'detail'};
+ }
+ if(path==='/activities'){
+  const guide=e.sub_group==='Overview'||e.racing_kind==='Venue and access'||e.minigame_kind==='Video games'||e.items?.length;
+  return {media:'none',action:guide?'detail':e.source_map?'map':'inline'};
  }
  if(fieldLists.has(path)){
   const guide=e.category==='robberies'&&!e.robbery_set||e.category==='activities'&&(e.racing_kind==='Venue and access'||e.minigame_kind==='Video games'||!e.racing_kind&&!e.minigame_kind);
@@ -62,15 +88,17 @@ export function markerUrl(e) {
   try{const u=new URL(e.gang_reference_map);if(u.protocol==='https:'&&trustedMapHosts.has(u.hostname)&&/\/map\/?$/.test(u.pathname))return u.href;}catch{}
  }
  const record=e.source_map;
- if(!record?.url||!e.source_id||!Number.isFinite(Number(record.x))||!Number.isFinite(Number(record.y))||record.x===''||record.y==='')return null;
+ if(!record?.url||!Number.isFinite(Number(record.x))||!Number.isFinite(Number(record.y))||record.x===''||record.y==='')return null;
  try{
   const source=new URL(record.url);
-  if(source.protocol==='https:'&&['gtatown.com','www.gtatown.com'].includes(source.hostname)&&source.pathname===`/locations/${e.source_id}`)return 'https://gtatown.com/map?m='+encodeURIComponent(e.source_id);
+  const pin=source.pathname.match(/^\/locations\/([a-z0-9][a-z0-9-]*)$/)?.[1];
+  if(source.protocol==='https:'&&['gtatown.com','www.gtatown.com'].includes(source.hostname)&&pin
+       &&(e.source_id===pin||(!e.source_id&&e.sources?.includes(record.url))))return 'https://gtatown.com/map?m='+encodeURIComponent(pin);
   if(source.protocol==='https:'&&['gtabase.com','www.gtabase.com'].includes(source.hostname)&&/\/map\/?$/.test(source.pathname))return source.href;
  }catch{}
  return null;
 }
 export function inlineFacts(e) {
- const allow=/^(how to|unlock|finding|where|local landmark|game target|100%|setting|area in walkthrough|scan$|location|region|area$|county$|chapter$|platform|gamerscore|grade|missable|hidden|console|what it unlocks|use after discovery|required|medal|target|reward|venue|game|playlist|guide slot|reference slot|map scope|separate vault)/i;
+ const allow=/^(how to|unlock|finding|where|local landmark|game target|reported price|purchase price|vehicle registration slots|property type|stock family|100%|setting|area in walkthrough|scan$|location|region|area$|county$|chapter$|platform|gamerscore|grade|missable|hidden|console|what it unlocks|use after discovery|required|medal|target|reward|venue|game|playlist|guide slot|reference slot|map scope|separate vault)/i;
  return (e.facts||[]).filter(row=>Array.isArray(row)&&typeof row[0]==='string'&&allow.test(row[0])&&typeof row[1]==='string').slice(0,8);
 }

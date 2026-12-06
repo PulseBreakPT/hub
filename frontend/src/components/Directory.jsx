@@ -100,13 +100,16 @@ export function EntryCard({ e, list = false, checkable = false, compact = false,
    {!hidden&&<TierBadge e={e} purpose={rankPurpose}/>}
    {attributes&&gear?<><CardAttributes e={e} gear spoilers={st.spoilers}/>{e.vehicle_source&&<a className="vehicle-data-link" href={e.vehicle_source} target="_blank" rel="noreferrer">Data: GTA Town</a>}</>:compact&&!hidden&&vehicle?<p className="sss-card-meta">{[e.sub_group, factValue(e,'Purchase price')||factValue(e,'Price')].filter(Boolean).join(' · ')}</p>:vehicle&&!hidden?<><VehicleStats e={e} compact/>{e.vehicle_source&&<a className="vehicle-data-link" href={e.vehicle_source} target="_blank" rel="noreferrer">Data: GTA Town</a>}</>:(!compact||list||!art)&&<p data-testid={`entry-summary-${e.slug}`}>{hidden?'Story details stay hidden until spoilers are enabled.':e.summary}</p>}
    {attributes&&!gear&&<CardAttributes e={e} gear={false} spoilers={st.spoilers}/>}
+   {!hidden&&e.category==='propriedades'&&<dl className="card-attributes" aria-label="Property highlights">
+    {(e.facts||[]).filter(([k])=>['Location','Vehicle registration slots','GTA Base reported price'].includes(k)).map(([k,v])=><div className="card-attribute" key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+   </dl>}
    {action==='inline'&&!hidden&&(factRows.length>0||e.items?.length>0)&&<details className="catalogue-row-disclosure" data-testid={`entry-inline-${e.slug}`}>
     <summary>Show details <ChevronDown size={16} aria-hidden="true"/></summary>
     {factRows.length>0&&<dl>{factRows.map(([k,v],i)=><div key={k+i}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
     {e.items?.length>0&&<ul>{e.items.slice(0,5).map((x,i)=><li key={i}>{x}</li>)}</ul>}
    </details>}
    {action==='guide'&&!hidden&&<Link className="text-link-row" to={entryPath(e)} data-testid={`entry-guide-${e.slug}`}>Open challenge guide <ArrowUpRight size={14} aria-hidden="true"/></Link>}
-   {(action==='map'||action==='inline')&&!hidden&&(map?<a href={map} target="_blank" rel="noreferrer" className="text-link-row" data-testid={`entry-map-${e.slug}`}>Open on source map <MapPin size={15} aria-hidden="true"/></a>:place&&<p className="catalogue-row-location">{place}</p>)}
+   {(action==='map'||action==='inline'||surface?.mapShortcut)&&!hidden&&(map?<a href={map} target="_blank" rel="noreferrer" className="text-link-row" data-testid={`entry-map-${e.slug}`}>Open on source map <MapPin size={15} aria-hidden="true"/></a>:place&&<p className="catalogue-row-location">{place}</p>)}
    <div className="entry-bottom"><VerifiedTag v={e.verified} testid={`entry-status-${e.slug}`}/>{checkable&&<button className={`check-pill ${st.checks[checkKey||e.slug]?'checked':''}`} aria-pressed={!!st.checks[checkKey||e.slug]} onClick={()=>st.toggleCheck(checkKey||e.slug)} data-testid={`entry-check-${e.slug}`}><Check size={14}/>{checkLabels[st.checks[checkKey||e.slug]?1:0]}</button>}{!hidden&&extraActions}</div>
    {e.total>0&&<div className="entry-counter"><Counter slug={e.slug} total={e.total} required={e.required}/></div>}
   </div>

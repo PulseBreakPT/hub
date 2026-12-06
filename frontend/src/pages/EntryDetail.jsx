@@ -13,7 +13,7 @@ import { VehicleStats } from '../components/VehicleMedia';
 import GuideHeading from '../components/GuideHeading';
 import { Counter, FavButton, Sources, VerifiedTag } from '../components/kit';
 import { ContentNotice, EntryCard, SpoilerGate, SafeTitle } from '../components/Directory';
-import { recordSurface } from '../lib/catalogueSurfaces.mjs';
+import { markerUrl, recordSurface } from '../lib/catalogueSurfaces.mjs';
 
 function VehicleAcquisition({ places }) {
  return <div className="vehicle-location-list">{places.map((place,i)=><div key={i}>
@@ -53,7 +53,7 @@ function RelationRows({ rows, resolve, icon: Icon }) {
 function CharacterConnections({ entry, characterLink, internalLink }) {
  const { character_relationships: relationships = [], character_locations: locations = [], character_missions: missions = [] } = entry;
  const missionRows=<RelationRows rows={missions} resolve={row=>internalLink(row,['missoes','story-missions','side-missions'])} icon={ArrowUpRight}/>;
- return <section className="dossier-section">
+ return <section id="dossier-connections" className="dossier-section" aria-label="Character appearances and connections">
   {relationships.length>0&&<><h2>Character connections</h2><RelationRows rows={relationships} resolve={characterLink} icon={ArrowUpRight}/></>}
   {locations.length>0&&<><h2>Where to find</h2><RelationRows rows={locations} resolve={row=>internalLink(row,['mapa','locations'])} icon={MapPin}/></>}
   {missions.length>0&&<><h2>Mission appearances</h2>{entry.spoiler?missionRows:<SpoilerGate label="Mission titles may contain spoilers.">{missionRows}</SpoilerGate>}</>}
@@ -118,14 +118,20 @@ function GangDetails({ entry, entries }) {
 
 function Dossier({ e, entries }) {
  const st=useStore();
- const peers=entries.filter(x=>x.category===e.category&&x.kind===e.kind&&(!x.spoiler||st.spoilers));
- const related=peers.filter(x=>x.slug!==e.slug).slice(0,3);
+ const visible=x=>x.published&&!x.retired&&(!x.spoiler||st.spoilers);
+ const peers=entries.filter(x=>visible(x)&&x.category===e.category&&x.kind===e.kind);
+ const relatedScore=x=>Number(!!e.source_county&&x.source_county===e.source_county)*3+Number(!!e.source_area&&x.source_area===e.source_area)*5+Number(!!e.sub_group&&x.sub_group===e.sub_group)*4+Number(!!e.region&&x.region===e.region);
+ const related=peers.filter(x=>x.slug!==e.slug).sort((a,b)=>relatedScore(b)-relatedScore(a)).slice(0,3);
  const peerIndex=peers.findIndex(x=>x.slug===e.slug);
  const brand=e.manufacturer&&entries.find(x=>x.category==='brands'&&x.title.toLowerCase()===e.manufacturer.toLowerCase()&&(!x.spoiler||st.spoilers));
  const brandVehicles=e.category==='brands'?entries.filter(x=>x.manufacturer?.toLowerCase()===e.title.toLowerCase()&&(!x.spoiler||st.spoilers)):[];
  const characterLink=r=>entries.find(x=>x.character_source===r.url&&(!x.spoiler||st.spoilers));
  const internalLink=(r,categories)=>entries.find(x=>categories.includes(x.category)&&(!x.spoiler||st.spoilers)&&x.title.trim().toLowerCase()===r.name.trim().toLowerCase());
  const character=e.category==='personagens';
+ const styleStore=e.category==='style-stores'||e.category==='brands'&&e.facts?.some(([key])=>key==='Named Hub map pins');
+ const exactSources=new Set(styleStore?e.sources||[]:[]);
+ const branches=styleStore?entries.filter(x=>visible(x)&&x.category==='locations'&&x.source_map?.url&&exactSources.has(x.source_map.url)&&markerUrl(x)):[];
+ const connections=character&&[e.character_relationships,e.character_locations,e.character_missions].some(rows=>rows?.length);
  const dataSource=e.gtatown_source||e.vehicle_source||e.character_source;
  const isGtaTown=url=>{try{return ['gtatown.com','www.gtatown.com'].includes(new URL(url).hostname)}catch{return false}};
  const otherSources=(e.sources||[]).filter(s=>character ? !isGtaTown(s) : !dataSource||!isGtaTown(s));
@@ -155,10 +161,28 @@ function Dossier({ e, entries }) {
     media={<DossierArtwork entry={e}/>}>
   </GuideHeading>
   <div className="dossier-content">
-   <nav className="sss-dossier-nav" aria-label="Dossier sections"><a href="#dossier-overview">Overview</a><a href="#dossier-facts">Details</a>{(e.kind==='vehicles'&&e.vehicle_source)&&<a href="#dossier-performance">Performance & acquisition</a>}{related.length>0&&<a href="#dossier-related">Related</a>}<a href="#dossier-sources">Sources</a></nav><div className="dossier-columns" id="dossier-overview"><div className="dossier-main">
+   <nav className="sss-dossier-nav" aria-label="Dossier sections">
+    <a href="#dossier-overview">{character?'Biography':'Overview'}</a>
+    {connections&&<a href="#dossier-connections">Connections</a>}
+    {e.radio_source&&<a href="#dossier-tracklist">Tracklist</a>}
+    {e.kind==='vehicles'&&e.vehicle_source&&<a href="#dossier-performance">Performance &amp; acquisition</a>}
+    {branches.length>0&&<a href="#dossier-branches">Store locations</a>}
+    {!!e.source_map&&<a href="#dossier-location">Map location</a>}
+    <a href="#dossier-facts">Details</a>
+    {related.length>0&&<a href="#dossier-related">Related</a>}<a href="#dossier-sources">Sources</a>
+   </nav><div className="dossier-columns" id="dossier-overview"><div className="dossier-main">
     {e.retired&&<ContentNotice text="This earlier record has been withdrawn from public listings because its claims were not verified. Your bookmark is preserved; it is not a published game fact."/>}
+    {character&&<h2>Biography</h2>}
     <p className="dossier-summary" data-testid="entry-summary">{e.summary}</p>
+    {connections&&<CharacterConnections entry={e} characterLink={characterLink} internalLink={internalLink}/>}
     {e.radio_source&&<RadioTracklist entry={e}/>}
+    {branches.length>0&&<section className="dossier-section" id="dossier-branches" data-testid="dossier-store-branches">
+     <h2>Store locations</h2><p>{branches.length} named {branches.length===1?'branch':'branches'} with a source map pin.</p>
+     {branches.map(branch=><a className="text-link-row" href={markerUrl(branch)} key={branch.slug} target="_blank" rel="noreferrer">
+      {[branch.source_area,branch.source_county].filter(Boolean).join(' · ')||branch.title}<MapPin size={16} aria-hidden="true"/>
+     </a>)}
+    </section>}
+    {e.source_map&&<section className="dossier-section" id="dossier-location" data-testid="source-map-record"><h2>Reported map location</h2><p>{[e.source_area,e.source_county].filter(Boolean).join(' · ')}</p><p className="muted">Source map coordinates: {e.source_map.x}, {e.source_map.y}. These are native GTA Town map units, not GPS or Hub atlas percentages.</p><a className="text-link-row" href={markerUrl(e)||e.source_map.url} target="_blank" rel="noreferrer">Open source location <MapPin size={16}/></a>{e.related_equipment_path&&(!e.related_equipment_spoiler||st.spoilers)&&<Link className="text-link-row" to={e.related_equipment_path}>View equipment dossier <ArrowUpRight size={16}/></Link>}</section>}
     {(e.study_tab==='Fish'||e.study_tab==='Hunting')&&<section className="dossier-section" data-testid="animal-study-flag">
      <h2>Study this species</h2><p className="muted">The study log is separate from catches and Bret’s targets.</p>
      <button type="button" className="check-pill" aria-pressed={!!st.checks['study:'+e.slug]} onClick={()=>st.toggleCheck('study:'+e.slug)}>{st.checks['study:'+e.slug]?'Study marked':'Mark study'}</button>
@@ -249,10 +273,8 @@ function Dossier({ e, entries }) {
     {e.code&&<section className="dossier-section"><h2>Source-reported input</h2><div className="cheat-sequence" data-testid="cheat-sequence">{e.code.map((key,i)=><kbd key={i}>{({U:'↑',D:'↓',L:'←',R:'→'})[key]}</kbd>)}</div><p className="muted">Read the source and platform instructions. These codes have not been independently tested by this companion.</p></section>}
     {e.items?.length>0&&<section className="dossier-section"><h2>{e.category==='guias'?'Step by step':'Notes & objectives'}</h2><ol className="objective-list">{e.items.map((item,i)=><li key={i}><span>{String(i+1).padStart(2,'0')}</span><p>{item}</p><button data-testid={`objective-check-${i}`} aria-pressed={!!st.checks[`${e.slug}:${i}`]} aria-label={`Mark objective ${i+1} complete`} onClick={()=>st.toggleCheck(`${e.slug}:${i}`)} className={`check-pill ${st.checks[`${e.slug}:${i}`]?'checked':''}`}><Check size={17}/></button></li>)}</ol></section>}
     {e.category==='missoes'&&<section className="dossier-section" data-testid="chapter-mission-list"><h2>Mission checklist</h2><div className="entry-collection list-view">{entries.filter(x=>x.category==='story-missions'&&x.chapter===e.chapter).map(x=><EntryCard key={x.slug} e={x} list compact checkable surface={recordSurface('/missions/all',x,'list')}/>)}</div></section>}
-    {e.source_map&&<section className="dossier-section" data-testid="source-map-record"><h2>Reported map location</h2><p>{[e.source_area,e.source_county].filter(Boolean).join(' · ')}</p><p className="muted">Source map coordinates: {e.source_map.x}, {e.source_map.y}. These are native GTA Town map units, not GPS or Hub atlas percentages.</p><a className="text-link-row" href={e.source_map.url} target="_blank" rel="noreferrer">Open source location <MapPin size={16}/></a>{e.related_equipment_path&&(!e.related_equipment_spoiler||st.spoilers)&&<Link className="text-link-row" to={e.related_equipment_path}>View equipment dossier <ArrowUpRight size={16}/></Link>}</section>}
     {e.category==='mapa'&&<section className="dossier-section"><h2>Explore this region</h2><Link className="btn btn-lime" to={`/map?region=${e.slug}`} data-testid="region-map-link">Open the illustrated map <MapPin size={16}/></Link><div className="linked-records">{entries.filter(x=>x.region===e.slug&&x.slug!==e.slug&&x.category!=='missoes'&&(!x.spoiler||st.spoilers)).slice(0,8).map(x=><Link to={entryPath(x)} key={x.slug} data-testid={`location-record-${x.slug}`}>{x.title}<ArrowUpRight size={15}/></Link>)}</div></section>}
     {e.kind==='vehicles'&&e.vehicle_source&&<VehicleDetails e={e}/>}
-    {character&&(e.character_relationships?.length>0||e.character_locations?.length>0||e.character_missions?.length>0)&&<CharacterConnections entry={e} characterLink={characterLink} internalLink={internalLink}/>}
     {brandVehicles.length>0&&<section className="dossier-section"><h2>Vehicles by this manufacturer</h2>{brandVehicles.map(x=><Link className="text-link-row" key={x.slug} to={entryPath(x)}>{x.title}<ArrowUpRight size={16}/></Link>)}</section>}<div id="dossier-sources" className="sss-dossier-sources">{dataSource&&<p className="catalogue-attribution" data-testid="record-attribution">Data: {character ? <span>GTA Town</span> : <a href={dataSource} target="_blank" rel="noreferrer">GTA Town</a>}{e.vehicle_photo||e.character_photo?' · Game images © respective owners':''}{e.character_photo_candidates?.length>0&&<span> · Image references: {[...new Map(e.character_photo_candidates.map(p=>[p.source,p])).values()].map((p,i)=><span key={p.source}>{i>0?' / ':''}{p.source.startsWith('https://gtatown.com/')?'Rockstar Games':<a href={p.source} target="_blank" rel="noreferrer">{p.credit}</a>}</span>)}</span>}{e.vehicle_photo?.reference_type==='licensed'&&e.vehicle_photo.license?` · ${e.vehicle_photo.credit} (${e.vehicle_photo.license})`:''}</p>}
     {otherSources.length>0?<Sources list={otherSources}/>:!dataSource&&<p className="source-date" data-testid="editorial-attribution">Original Leonida Companion guidance about the tools on this website. Not an official game guide.</p>}</div>
     <div className="chapter-pagination">{previous&&<Link data-testid="previous-chapter" to={entryPath(previous)}>← Chapter {previous.chapter}</Link>}{next&&<Link data-testid="next-chapter" to={entryPath(next)}>Chapter {next.chapter} →</Link>}</div>

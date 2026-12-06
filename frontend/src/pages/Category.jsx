@@ -7,7 +7,7 @@ import { LayoutGrid, List, SlidersHorizontal, ArrowUpRight, X } from 'lucide-rea
 import { PageHeading, ContentNotice, EntryCard } from '../components/Directory';
 import { PAGE_BY_PATH, selectEntries, pathId, vehicleScanKey, wildlifeStudyKey } from '../lib/site';
 import { stillProps } from '../lib/images';
-import { COLLECTION_FAMILIES, isMissionIndex, missionChapter, recordSurface } from '../lib/catalogueSurfaces.mjs';
+import { COLLECTION_FAMILIES, featuredSections, isMissionIndex, missionChapter, recordSurface } from '../lib/catalogueSurfaces.mjs';
 import { useStore } from '../lib/store';
 import { fullCardSetMarked, gangOperationsMarked, meditationKey, standardIssueKey, vaultMarked, vaultProgressKey } from '../lib/completionProgress.mjs';
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '../components/ui/sheet';
@@ -30,7 +30,7 @@ export default function Category({ page, entries }) {
  const challengeCatalogue=page.path==='/challenges';
  const missionIndex=isMissionIndex(page.path);
  const regionalOverview=page.path==='/locations';
- const kindOf=e=>page.vehicleServiceCatalogue?e.vehicle_service_kind:page.transportCatalogue?e.transport_kind:page.diningCatalogue?e.dining_kind:page.robberyCatalogue?e.robbery_set||'Guides':page.weaponProgress==='standard'?e.weapon_progress_tab:missionIndex?missionChapter(e):page.flamingoCatalogue?e.flamingo_group:page.styleDiscovery?e.discovered_style:page.playlistDiscovery?e.playlist_scan:page.studyCatalogue?e.study_tab:page.divingCatalogue?e.diving_kind:page.readingCatalogue?e.reading_set:page.wainkCatalogue?e.waink_set:page.stuntCatalogue?e.stunt_kind:page.racingCatalogue?e.racing_kind:page.minigameCatalogue?e.minigame_kind:e.sub_group;
+ const kindOf=e=>page.styleStoreCatalogue?e.facts?.find(([key])=>key==='Store type')?.[1]||'Other style stores':page.vehicleServiceCatalogue?e.vehicle_service_kind:page.transportCatalogue?e.transport_kind:page.diningCatalogue?e.dining_kind:page.robberyCatalogue?e.robbery_set||'Guides':page.weaponProgress==='standard'?e.weapon_progress_tab:missionIndex?missionChapter(e):page.flamingoCatalogue?e.flamingo_group:page.styleDiscovery?e.discovered_style:page.playlistDiscovery?e.playlist_scan:page.studyCatalogue?e.study_tab:page.divingCatalogue?e.diving_kind:page.readingCatalogue?e.reading_set:page.wainkCatalogue?e.waink_set:page.stuntCatalogue?e.stunt_kind:page.racingCatalogue?e.racing_kind:page.minigameCatalogue?e.minigame_kind:e.sub_group;
  const cardSets=page.cardSetsCatalogue?all.filter(e=>e.card_set_total):[];
  const completedSets=cardSets.filter(e=>fullCardSetMarked(e,st.checks)).length;
  const knownCards=cardSets.flatMap(e=>e.card_members||[]);
@@ -132,7 +132,7 @@ export default function Category({ page, entries }) {
  page.diningCatalogue&&group==='All'&&sort==='Featured'?(diningGuide?.dining_coverage||[]).map(({kind})=>({label:kind,rows:shownWindow.filter(e=>e.dining_kind===kind),mode:'list'})):
 missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({label,rows:shownWindow.filter(e=>missionChapter(e)===label),mode:'list'})):
  regionalOverview?[{label:'Regions',rows:shownWindow.filter(e=>e.category==='mapa'),mode:'grid'},{label:'Districts & map points',rows:shownWindow.filter(e=>e.category!=='mapa'),mode:'list'}]:
- [{label:null,rows:shownWindow,mode:view}];
+ (group==='All'&&sort==='Featured'?featuredSections(page.path,shownWindow,view):null)||[{label:null,rows:shownWindow,mode:view}];
  const renderEntries=({label,rows,mode})=>{
   const list=mode==='list';
   const inner=<div className={`entry-collection sss-grid sss-cols-${regionalOverview&&!list?3:profile.columns||3} ${list?'list-view':''} ${characterCatalogue&&!list?'character-grid':''}`} data-view={mode}>
@@ -176,7 +176,7 @@ missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({l
     <Link className="text-link-row" to="/guides/unique-playlists-roadmap">How to play the unlocked music <ArrowUpRight size={16} aria-hidden="true"/></Link>
    </section>}
    {page.path==='/weapons'&&<><Link className="text-link-row" to="/weapons/standard-issue">Standard Issue checklist for 100% <ArrowUpRight size={16} aria-hidden="true"/></Link><Link className="text-link-row" to="/weapons/verified-variants">Browse verified Variants <ArrowUpRight size={16} aria-hidden="true"/></Link></>}
-   {page.path==='/shops'&&<><Link className="text-link-row" to="/shops/convenience">Find convenience stores and supplies <ArrowUpRight size={16} aria-hidden="true"/></Link><Link className="text-link-row" to="/shops/dining">Find fast food, cafés and takeout <ArrowUpRight size={16} aria-hidden="true"/></Link><Link className="text-link-row" to="/shops/vehicle-services">Find mod shops, Pay ’n’ Sprays and car washes <ArrowUpRight size={16} aria-hidden="true"/></Link></>}
+   {page.path==='/shops'&&<><Link className="text-link-row" to="/style/stores">Browse clothing chains and stores <ArrowUpRight size={16} aria-hidden="true"/></Link><Link className="text-link-row" to="/shops/convenience">Find convenience stores and supplies <ArrowUpRight size={16} aria-hidden="true"/></Link><Link className="text-link-row" to="/shops/dining">Find fast food, cafés and takeout <ArrowUpRight size={16} aria-hidden="true"/></Link><Link className="text-link-row" to="/shops/vehicle-services">Find mod shops, Pay ’n’ Sprays and car washes <ArrowUpRight size={16} aria-hidden="true"/></Link></>}
    {page.path==='/locations'&&<Link className="text-link-row" to="/locations/transport">Find trains, ferries and bus stops <ArrowUpRight size={16} aria-hidden="true"/></Link>}
    {page.busStopCatalogue&&<Link className="text-link-row" to="/locations/transport">Back to trains and ferries <ArrowUpRight size={16} aria-hidden="true"/></Link>}
    {vehicleServiceGuide&&<section className="dossier-factcard" aria-label="Vehicle service coverage" data-testid="vehicle-service-coverage">
