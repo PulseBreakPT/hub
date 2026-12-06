@@ -139,6 +139,7 @@ function Dossier({ e, entries }) {
  const minigameReferences=resolveReferences(e.minigame_references);
  const wainkReferences=resolveReferences(e.waink_links);
  const explorationReferences=resolveReferences(e.exploration_refs);
+ const divingReferences=resolveReferences(e.diving_refs);
  const references=resolveReferences(e.challenge_references);
  const fishingReferences=resolveReferences(e.fishing_references);
  const editorial=['noticias','guias','patches','fixes','reviews','sales','answers'].includes(e.category);
@@ -156,6 +157,11 @@ function Dossier({ e, entries }) {
     {e.retired&&<ContentNotice text="This earlier record has been withdrawn from public listings because its claims were not verified. Your bookmark is preserved; it is not a published game fact."/>}
     <p className="dossier-summary" data-testid="entry-summary">{e.summary}</p>
     {e.radio_source&&<RadioTracklist entry={e}/>}
+    {Array.isArray(e.diving_refs)&&<section className="dossier-section" data-testid="diving-cross-references">
+     <h2>Diving links</h2>
+     <Link className="text-link-row" to="/collectibles/diving">Open the diving checklist<ArrowUpRight size={16} aria-hidden="true"/></Link>
+     {divingReferences.map(record=><Link className="text-link-row" key={record.slug} to={entryPath(record)}>{record.title}<ArrowUpRight size={16} aria-hidden="true"/></Link>)}
+    </section>}
     {e.exploration_guide&&<section className="dossier-section" data-testid="exploration-cross-references">
      <h2>Exploration links</h2>
      <Link className="text-link-row" to={e.exploration_guide==='meditation-roadmap'?'/collectibles/meditation':'/collectibles/reading'}>Open the checklist<ArrowUpRight size={16} aria-hidden="true"/></Link>
