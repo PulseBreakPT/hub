@@ -1,3 +1,7 @@
+export const vaultProgressKey = entry => 'vault-progress:'+entry.slug;
+export const vaultMarked = (entry,checks) => !!entry.robbery_vault&&(!!checks[entry.slug]||!!checks[vaultProgressKey(entry)]);
+const venueMilestones = new Map([['Bank jobs','banks'],['Payday Loan jobs','payday'],['Smash ’n’ Grabs','smash']]);
+export const robberyMilestone = group => venueMilestones.get(group);
 export const standardIssueKey = entry => 'standard-issue:'+entry.slug;
 export const vehicleScanKey = entry => 'vehicle-scan:'+entry.slug;
 export const wildlifeStudyKey = entry => entry.fish_species || entry.study_tab==='Hunting' ? 'study:'+entry.slug : entry.slug;
@@ -15,6 +19,9 @@ export function linkedCompletionCounts(entries, checks, spoilers) {
  const add=(id,n=1)=>{result[id]=(result[id]||0)+n;};
  for (const e of entries) {
   if(e.published===false||e.retired||(e.spoiler&&!spoilers))continue;
+  if(vaultMarked(e,checks))add('vaults');
+  const venue=e.robbery_set&&robberyMilestone(e.robbery_set);
+  if(venue&&checks[e.slug])add(venue);
   if(e.category==='gangues'&&Number.isInteger(e.gang_standard_operations))add('gangs',gangOperationsMarked(e,checks));
   if(e.card_set_total&&fullCardSetMarked(e,checks))add('card-sets');
   if(e.meditation_slots?.length)add('meditation',e.meditation_slots.filter(slot=>checks[meditationKey(e,slot)]).length);

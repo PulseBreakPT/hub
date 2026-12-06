@@ -74,7 +74,7 @@ const namedCatalogueStill = {
  'stock-305':'shops',
  'jasons-safehouse':'property',
 };
-export function EntryCard({ e, list = false, checkable = false, compact = false, textOnly = false, showAttributes = false, rankPurpose = 'Overall', checkKey, checkLabels = ['Mark done','Done'], surface }) {
+export function EntryCard({ e, list = false, checkable = false, compact = false, textOnly = false, showAttributes = false, rankPurpose = 'Overall', checkKey, checkLabels = ['Mark done','Done'], surface, extraActions }) {
  const st=useStore();
  const hidden=e.spoiler&&!st.spoilers;
  const vehicle=e.kind==='vehicles';
@@ -107,7 +107,7 @@ export function EntryCard({ e, list = false, checkable = false, compact = false,
    </details>}
    {action==='guide'&&!hidden&&<Link className="text-link-row" to={entryPath(e)} data-testid={`entry-guide-${e.slug}`}>Open challenge guide <ArrowUpRight size={14} aria-hidden="true"/></Link>}
    {(action==='map'||action==='inline')&&!hidden&&(map?<a href={map} target="_blank" rel="noreferrer" className="text-link-row" data-testid={`entry-map-${e.slug}`}>Open on source map <MapPin size={15} aria-hidden="true"/></a>:place&&<p className="catalogue-row-location">{place}</p>)}
-   <div className="entry-bottom"><VerifiedTag v={e.verified} testid={`entry-status-${e.slug}`}/>{checkable&&<button className={`check-pill ${st.checks[checkKey||e.slug]?'checked':''}`} aria-pressed={!!st.checks[checkKey||e.slug]} onClick={()=>st.toggleCheck(checkKey||e.slug)} data-testid={`entry-check-${e.slug}`}><Check size={14}/>{checkLabels[st.checks[checkKey||e.slug]?1:0]}</button>}</div>
+   <div className="entry-bottom"><VerifiedTag v={e.verified} testid={`entry-status-${e.slug}`}/>{checkable&&<button className={`check-pill ${st.checks[checkKey||e.slug]?'checked':''}`} aria-pressed={!!st.checks[checkKey||e.slug]} onClick={()=>st.toggleCheck(checkKey||e.slug)} data-testid={`entry-check-${e.slug}`}><Check size={14}/>{checkLabels[st.checks[checkKey||e.slug]?1:0]}</button>}{!hidden&&extraActions}</div>
    {e.total>0&&<div className="entry-counter"><Counter slug={e.slug} total={e.total} required={e.required}/></div>}
   </div>
  </article>;
