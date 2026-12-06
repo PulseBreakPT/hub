@@ -262,5 +262,6 @@ def build_entries():
     appearance = enrich_appearance_venues(enrich_crossings(waterfront, record), record)
     from accessories_catalogue import enrich_accessory_shops
     from fitness_catalogue import enrich_fitness
+    from clothing_branches import enrich_clothing_branches
     retail = enrich_accessory_shops(enrich_food_drink_map(appearance, record), record)
-    return assign_dossier_artwork(enrich_fitness(retail, record))
+    return assign_dossier_artwork(enrich_fitness(enrich_clothing_branches(retail, record), record))

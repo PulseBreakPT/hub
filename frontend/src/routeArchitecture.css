@@ -131,14 +131,14 @@
  .catalogue-v2 .sss-card.is-list .directory-card-image {min-height:0; align-self:start; aspect-ratio:4/3}
 }
 /* Venue directories retain their wider storefront picture on a phone. */
-.catalogue-v2:is([data-testid="category-page-style-appearance-shops"],[data-testid="category-page-shops-street-food-and-drinks"]) .sss-card.is-list .directory-card-image{
+.catalogue-v2:is([data-testid="category-page-style-appearance-shops"],[data-testid="category-page-style-clothing-branches"],[data-testid="category-page-shops-street-food-and-drinks"]) .sss-card.is-list .directory-card-image{
  width:100%; min-width:0; aspect-ratio:auto;
 }
 @media(max-width:600px){
- .catalogue-v2:is([data-testid="category-page-style-appearance-shops"],[data-testid="category-page-shops-street-food-and-drinks"]) .sss-card.is-list:has(.directory-card-image){
+ .catalogue-v2:is([data-testid="category-page-style-appearance-shops"],[data-testid="category-page-style-clothing-branches"],[data-testid="category-page-shops-street-food-and-drinks"]) .sss-card.is-list:has(.directory-card-image){
   grid-template-columns:minmax(0,1fr);
  }
- .catalogue-v2:is([data-testid="category-page-style-appearance-shops"],[data-testid="category-page-shops-street-food-and-drinks"]) .sss-card.is-list .directory-card-image{
+ .catalogue-v2:is([data-testid="category-page-style-appearance-shops"],[data-testid="category-page-style-clothing-branches"],[data-testid="category-page-shops-street-food-and-drinks"]) .sss-card.is-list .directory-card-image{
   min-height:0; aspect-ratio:16/9;
  }
 }

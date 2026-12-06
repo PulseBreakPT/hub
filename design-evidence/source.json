@@ -1,0 +1,1328 @@
+{
+  "schema": 1,
+  "cssFiles": 21,
+  "tokenCount": 122,
+  "ruleCount": 30,
+  "findings": [
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #cfc9df; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #ccc2f5; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #b5b5fb; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #fff; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #fff9fa; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #d0c8da; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #f1d4d9; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #fff; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #211d2d; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #f4a3c4; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #201e33; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #252036; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #e1cbb7; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #292235; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #222136; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #c6bdd8; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #222138; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #c8bed7; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #252136; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #c4b9d3; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #d8cbdc; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #d2bbdf; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #c5aecf; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #d4badf; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #272236; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #d8bbdf; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal border-color: #29233833; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #ffb3b3; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #242235; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #c7b9d4; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal border-color: #322638; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #252239; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #e8daf1; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #2b2233; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal border-color: #fff5e7; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #2a2231; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/App.css",
+      "detail": "Literal color: #ead5e7; review approved palette/exception"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 18px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 26px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 18px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 13px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 25px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm padding: 42px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 25px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 17px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 17px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm padding: 30px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 14px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 5px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 19px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 18px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 3px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm padding: 26px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 22px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm padding: 22px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm padding: 22px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 5px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 5px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm padding: 11px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 9px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 15px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm padding: 18px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 14px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm padding: 15px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 13px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 15px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm padding: 15px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 70px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm padding: 45px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 45px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm padding: 35px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 25px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 9px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 25px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm padding: 22px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm padding: 25px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm padding: 30px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 70px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm padding: 35px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 22px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 25px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm padding: 55px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 14px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm margin: 5px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm padding: 23px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm padding: 25px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm padding: 22px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 15px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm padding: 18px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 15px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 35px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm padding: 35px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm padding: 25px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 30px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 15px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm padding: 15px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 35px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm padding: 25px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 13px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm padding: 22px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 5px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm padding: 30px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 15px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm padding: 25px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 15px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 18px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm padding: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm padding: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 5px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 18px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm gap: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/App.css",
+      "detail": "Non-rhythm padding: 10px"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/cinematicHeader.css",
+      "detail": "Literal color: #e4dae4; review approved palette/exception"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/cinematicHeader.css",
+      "detail": "Non-rhythm gap: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/cinematicHeader.css",
+      "detail": "Non-rhythm gap: 5px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/cinematicHeader.css",
+      "detail": "Non-rhythm gap: 14px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/cinematicHeader.css",
+      "detail": "Non-rhythm gap: 5px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/cinematicHeader.css",
+      "detail": "Non-rhythm gap: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/cinematicHeader.css",
+      "detail": "Non-rhythm gap: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/cinematicHeader.css",
+      "detail": "Non-rhythm padding: 14px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/cinematicHeader.css",
+      "detail": "Non-rhythm gap: 3px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/cinematicHeader.css",
+      "detail": "Non-rhythm padding: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/cinematicHeader.css",
+      "detail": "Non-rhythm gap: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/cinematicHeader.css",
+      "detail": "Non-rhythm gap: 3px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/cinematicHeader.css",
+      "detail": "Non-rhythm gap: 9px"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/components/fullscreenMenu.css",
+      "detail": "Literal color: #FFFFFF; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/components/fullscreenMenu.css",
+      "detail": "Literal color: #FFFFFF; review approved palette/exception"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/components/fullscreenMenu.css",
+      "detail": "Non-rhythm gap: 14px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/components/fullscreenMenu.css",
+      "detail": "Non-rhythm gap: 3px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/components/fullscreenMenu.css",
+      "detail": "Non-rhythm gap: 7px"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/components/fullscreenSearch.css",
+      "detail": "Literal color: #FFFFFF; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/components/fullscreenSearch.css",
+      "detail": "Literal color: #FFFFFF; review approved palette/exception"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/components/fullscreenSearch.css",
+      "detail": "Non-rhythm gap: 14px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/components/fullscreenSearch.css",
+      "detail": "Non-rhythm gap: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/components/fullscreenSearch.css",
+      "detail": "Non-rhythm gap: 2px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/components/fullscreenSearch.css",
+      "detail": "Non-rhythm gap: 2px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/components/fullscreenSearch.css",
+      "detail": "Non-rhythm gap: 9px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/components/fullscreenSearch.css",
+      "detail": "Non-rhythm gap: 9px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/components/unifiedNavigation.css",
+      "detail": "Non-rhythm gap: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/components/unifiedNavigation.css",
+      "detail": "Non-rhythm gap: 5px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/components/unifiedNavigation.css",
+      "detail": "Non-rhythm gap: 5px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/components/unifiedNavigation.css",
+      "detail": "Non-rhythm gap: 15px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/components/unifiedNavigation.css",
+      "detail": "Non-rhythm gap: 5px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/components/unifiedNavigation.css",
+      "detail": "Non-rhythm gap: 7px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/components/unifiedNavigation.css",
+      "detail": "Non-rhythm gap: 5px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/guideSystem.css",
+      "detail": "Non-rhythm gap: 7px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/guideSystem.css",
+      "detail": "Non-rhythm gap: 7px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/guideSystem.css",
+      "detail": "Non-rhythm gap: 2px"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/index.css",
+      "detail": "Literal color: #1c1b33; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/index.css",
+      "detail": "Literal color: #1c1b33; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/index.css",
+      "detail": "Literal color: #1c1b33; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/index.css",
+      "detail": "Literal color: #fff; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/index.css",
+      "detail": "Literal color: #fff; review approved palette/exception"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/index.css",
+      "detail": "Non-rhythm gap: 2px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/pages/radio.css",
+      "detail": "Non-rhythm gap: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/pages/radio.css",
+      "detail": "Non-rhythm gap: 7px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/pages/radio.css",
+      "detail": "Non-rhythm gap: 5px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/pages/radio.css",
+      "detail": "Non-rhythm gap: 5px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/pages/vehicleDossier.css",
+      "detail": "Non-rhythm gap: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/pages/vehicleDossier.css",
+      "detail": "Non-rhythm gap: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/pages/vehicleDossier.css",
+      "detail": "Non-rhythm gap: 14px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/pages/vehicleDossier.css",
+      "detail": "Non-rhythm gap: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/pages/vehicleDossier.css",
+      "detail": "Non-rhythm gap: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/pages/vehicleDossier.css",
+      "detail": "Non-rhythm padding: 7px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/pages/vehicleDossier.css",
+      "detail": "Non-rhythm gap: 3px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/pages/vehicleDossier.css",
+      "detail": "Non-rhythm padding: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/pages/vehicleDossier.css",
+      "detail": "Non-rhythm gap: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/pages/vehicleDossier.css",
+      "detail": "Non-rhythm padding: 15px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/pages/vehicleDossier.css",
+      "detail": "Non-rhythm gap: 5px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/pages/vehicleDossier.css",
+      "detail": "Non-rhythm gap: 5px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/pages/weaponDossier.css",
+      "detail": "Non-rhythm gap: 9px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/pages/weaponDossier.css",
+      "detail": "Non-rhythm gap: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/pages/weaponDossier.css",
+      "detail": "Non-rhythm gap: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/pages/weaponDossier.css",
+      "detail": "Non-rhythm gap: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/pages/weaponDossier.css",
+      "detail": "Non-rhythm gap: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/pages/weaponDossier.css",
+      "detail": "Non-rhythm gap: 5px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/routeArchitecture.css",
+      "detail": "Non-rhythm gap: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/routeArchitecture.css",
+      "detail": "Non-rhythm gap: 5px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/routeArchitecture.css",
+      "detail": "Non-rhythm padding: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/routeArchitecture.css",
+      "detail": "Non-rhythm gap: 10px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/routeArchitecture.css",
+      "detail": "Non-rhythm padding: 15px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/routeArchitecture.css",
+      "detail": "Non-rhythm gap: 5px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/routeArchitecture.css",
+      "detail": "Non-rhythm gap: 2px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/routeArchitecture.css",
+      "detail": "Non-rhythm padding: 3px"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/vi.css",
+      "detail": "Literal color: #453252; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/vi.css",
+      "detail": "Literal color: #453252; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/vi.css",
+      "detail": "Literal color: #ffe6ee; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/vi.css",
+      "detail": "Literal color: #fff; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/vi.css",
+      "detail": "Literal color: #ffbfd0; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/vi.css",
+      "detail": "Literal border-color: #3c5488; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/vi.css",
+      "detail": "Literal color: #d9cdf6; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/vi.css",
+      "detail": "Literal border-color: #3c5488; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/vi.css",
+      "detail": "Literal color: #fff; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/vi.css",
+      "detail": "Literal color: #f1dff0; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/vi.css",
+      "detail": "Literal color: #ffbfd0; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/vi.css",
+      "detail": "Literal color: #ffbfd0; review approved palette/exception"
+    },
+    {
+      "severity": "Warning",
+      "rule": "05",
+      "file": "frontend/src/vi.css",
+      "detail": "Literal color: #fff; review approved palette/exception"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/vi.css",
+      "detail": "Non-rhythm gap: 38px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/vi.css",
+      "detail": "Non-rhythm gap: 26px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/vi.css",
+      "detail": "Non-rhythm gap: 90px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/vi.css",
+      "detail": "Non-rhythm gap: 26px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/vi.css",
+      "detail": "Non-rhythm gap: 26px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/vi.css",
+      "detail": "Non-rhythm gap: 18px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/vi.css",
+      "detail": "Non-rhythm gap: 50px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/vi.css",
+      "detail": "Non-rhythm gap: 18px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/vi.css",
+      "detail": "Non-rhythm gap: 34px"
+    },
+    {
+      "severity": "Suggestion",
+      "rule": "03",
+      "file": "frontend/src/vi.css",
+      "detail": "Non-rhythm gap: 18px"
+    },
+    {
+      "severity": "Warning",
+      "rule": "17",
+      "file": "frontend/src/designRules.css",
+      "detail": "Unresolved static token --hub-visual-height; may be supplied by runtime or vendor"
+    },
+    {
+      "severity": "Warning",
+      "rule": "17",
+      "file": "frontend/src/designRules.css",
+      "detail": "Unresolved static token --hub-keyboard-inset; may be supplied by runtime or vendor"
+    },
+    {
+      "severity": "Warning",
+      "rule": "17",
+      "file": "frontend/src/guideSystem.css",
+      "detail": "Unresolved static token --type-display; may be supplied by runtime or vendor"
+    }
+  ]
+}
