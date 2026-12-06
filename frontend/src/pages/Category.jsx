@@ -19,7 +19,7 @@ export default function Category({ page, entries }) {
  const gear=!page.vehicleScans&&(page.kind==='weapons'||page.kind==='vehicles'),tier=params.get('tier')||'All',purpose=purposes(page.kind).includes(params.get('purpose'))?params.get('purpose'):'Overall';
  const factionCatalogue=page.path==='/gangs';
  const challengeCatalogue=page.path==='/challenges';
- const kindOf=e=>page.studyCatalogue?e.study_tab:page.divingCatalogue?e.diving_kind:page.readingCatalogue?e.reading_set:page.wainkCatalogue?e.waink_set:page.stuntCatalogue?e.stunt_kind:page.racingCatalogue?e.racing_kind:page.minigameCatalogue?e.minigame_kind:e.sub_group;
+ const kindOf=e=>page.styleDiscovery?e.discovered_style:page.playlistDiscovery?e.playlist_scan:page.studyCatalogue?e.study_tab:page.divingCatalogue?e.diving_kind:page.readingCatalogue?e.reading_set:page.wainkCatalogue?e.waink_set:page.stuntCatalogue?e.stunt_kind:page.racingCatalogue?e.racing_kind:page.minigameCatalogue?e.minigame_kind:e.sub_group;
  const cardSets=page.cardSetsCatalogue?all.filter(e=>e.card_set_total):[];
  const completedSets=cardSets.filter(e=>st.checks[e.slug]||(e.card_members?.length===e.card_set_total&&e.card_members.every(slug=>st.checks[slug]))).length;
  const knownCards=cardSets.flatMap(e=>e.card_members||[]);
@@ -54,6 +54,16 @@ export default function Category({ page, entries }) {
  }):[];
 
  const fishingCatalogue=page.path==='/wildlife/fishing';
+ const stylesVisible=page.styleDiscovery?all.filter(e=>!e.spoiler||st.spoilers):[];
+ const stylesDone=stylesVisible.filter(e=>st.checks[e.slug]).length;
+ const knownStyles=page.styleDiscovery?[['Jason styles',13],['Lucia styles',15],['Magazine tattoos',17],['Luxury watches',34]].map(([label,goal])=>{
+   const known=all.filter(e=>e.discovered_style===label);
+   return {label,goal,known:known.length,done:stylesVisible.filter(e=>e.discovered_style===label&&st.checks[e.slug]).length};
+ }):[];
+ const playlistSets=page.playlistDiscovery?['The Sniper of La Perle','The Vault Radio'].map(label=>{
+   const posters=all.filter(e=>e.playlist_scan===label&&(!e.spoiler||st.spoilers));
+   return {label,total:posters.length,done:posters.filter(e=>st.checks[e.slug]).length};
+ }):[];
  const baseScans=page.vehicleScans?all.filter(e=>!e.spoiler||st.spoilers):[];
  const baseScanned=baseScans.filter(e=>st.checks[vehicleScanKey(e)]).length;
  const studySpecies=page.studyGuide?all.filter(e=>(e.study_species||page.studyCatalogue&&e.study_tab)&&(!e.spoiler||st.spoilers)):[];
@@ -70,11 +80,11 @@ export default function Category({ page, entries }) {
  const partnerDone=gangGroups.reduce((n,e)=>n+(e.items||[]).filter(site=>st.checks[e.slug+':partner:'+site]).length,0);
  const gangDiscovered=gangGroups.reduce((n,e)=>n+(e.items||[]).filter((site,i)=>st.checks[e.slug+':discovered:'+site]||st.checks[e.slug+':partner:'+site]||st.checks[`${e.slug}:${i}`]).length,0);
  const characterCatalogue=page.path==='/characters'||all.some(e=>e.category==='personagens')&&all.every(e=>e.category==='personagens');
- const base=all.filter(e=>!(characterCatalogue||page.wainkCatalogue||page.readingCatalogue||page.meditationCatalogue||page.divingCatalogue||page.studyGuide||page.vehicleScans)||st.spoilers||!e.spoiler);
+ const base=all.filter(e=>!(characterCatalogue||page.wainkCatalogue||page.readingCatalogue||page.meditationCatalogue||page.divingCatalogue||page.studyGuide||page.vehicleScans||page.styleDiscovery||page.playlistDiscovery)||st.spoilers||!e.spoiler);
  const groups=['All',...[...new Set(base.map(kindOf).filter(Boolean))].sort()];
  const regionValue=e=>e.diving_county||e.source_county||e.region;
  const regions=['All',...new Set(base.map(regionValue).filter(Boolean))];
- let shown=base.filter(e=>(group==='All'||kindOf(e)===group)&&(region==='All'||regionValue(e)===region)&&(status==='All'||(status==='Saved'?st.favorites.includes(e.slug):e.verified===status))&&`${e.spoiler&&!st.spoilers?'':e.title+' '+e.summary+' '+(e.subtitle||'')+' '+[e.source_area,e.source_county,e.source_set,e.source_type,e.source_category].filter(Boolean).join(' ')+' '+((e.source_dataset||e.waink_set||e.reading_set||e.meditation_slots||e.diving_kind)?(e.facts||[]).flat().join(' '):'')+(factionCatalogue?' '+(e.facts||[]).flat().join(' ')+' '+(e.items||[]).join(' ')+(st.spoilers?' '+(e.gang_story||[]).flat().join(' '):''):'')}`.toLowerCase().includes(deferredQuery.toLowerCase()));
+ let shown=base.filter(e=>(group==='All'||kindOf(e)===group)&&(region==='All'||regionValue(e)===region)&&(status==='All'||(status==='Saved'?st.favorites.includes(e.slug):e.verified===status))&&`${e.spoiler&&!st.spoilers?'':e.title+' '+e.summary+' '+(e.subtitle||'')+' '+[e.source_area,e.source_county,e.source_set,e.source_type,e.source_category].filter(Boolean).join(' ')+' '+((e.discovered_style||e.playlist_scan||e.source_dataset||e.waink_set||e.reading_set||e.meditation_slots||e.diving_kind)?(e.facts||[]).flat().join(' '):'')+(factionCatalogue?' '+(e.facts||[]).flat().join(' ')+' '+(e.items||[]).join(' ')+(st.spoilers?' '+(e.gang_story||[]).flat().join(' '):''):'')}`.toLowerCase().includes(deferredQuery.toLowerCase()));
  if(gear&&tier!=='All')shown=shown.filter(e=>rankGear(e,purpose).tier===tier);
  shown=[...shown].sort((a,b)=>gear&&sort==='Score'?compareRanks(a,b,purpose):sort==='A–Z'?a.title.localeCompare(b.title):sort==='Z–A'?b.title.localeCompare(a.title):sort==='Newest'?(b.date||'').localeCompare(a.date||''):sort==='Speed'?(b.stats?.['Speed rating / 10']??-1)-(a.stats?.['Speed rating / 10']??-1):sort==='Acceleration'?(b.stats?.['Acceleration rating / 10']??-1)-(a.stats?.['Acceleration rating / 10']??-1):a.order-b.order);
  const chips=[['group','Category',group],['status','Source',status],['region','Region',region],...(gear?[['tier','Tier',tier],['purpose','Purpose',purpose==='Overall'?'All':purpose]]:[])].filter(([, ,value])=>value!=='All');
@@ -91,6 +101,21 @@ export default function Category({ page, entries }) {
  return <div className={`catalogue-v2 generic-catalogue sss-catalogue sss-format-${profile.format} ${page.layout==='editorial'?'editorial-catalogue':''} ${page.kind==='vehicles'?'vehicle-catalogue':''} ${characterCatalogue?'character-catalogue':''}`} data-testid={`category-page-${pathId(page.path)}`}>
   <PageHeading page={page} compact={profile.compact}/>
   <div className="directory-body">
+   {page.path==='/collectibles'&&<><Link className="text-link-row" to="/collectibles/discovered-styles">Track Discovered Styles <ArrowUpRight size={16} aria-hidden="true"/></Link><Link className="text-link-row" to="/collectibles/playlists">Track Unique Playlists <ArrowUpRight size={16} aria-hidden="true"/></Link></>}
+   {['/style/hairstyles','/style/tattoos'].includes(page.path)&&<Link className="text-link-row" to="/collectibles/discovered-styles">See the in-game magazine and watch checklist <ArrowUpRight size={16} aria-hidden="true"/></Link>}
+   {page.styleDiscovery&&<section className="dossier-factcard" aria-label="Local Discovered Styles progress" data-testid="discovered-styles-progress">
+    <div className="entry-topline"><span>DISCOVERED STYLES</span><strong aria-live="polite">{Math.min(stylesDone,70)} / 70 for game completion</strong></div>
+    <dl>{knownStyles.map(({label,goal,known,done})=><div key={label}><dt>{label}</dt><dd>{done} / {known} documented{known<goal?' · '+goal+' in-game':''}</dd></div>)}</dl>
+    <p>{all.length} of 79 entries individually documented. Five watch slots are not verified here; extra pins do not count as extra unlocks.</p>
+    {stylesVisible.length<all.length&&<p className="muted">{all.length-stylesVisible.length} entry hidden by your spoiler setting.</p>}
+    <Link className="text-link-row" to="/guides/discovered-styles-roadmap">Where to use your unlocks <ArrowUpRight size={16} aria-hidden="true"/></Link>
+   </section>}
+   {page.playlistDiscovery&&<section className="dossier-factcard" aria-label="Local Unique Playlists progress" data-testid="unique-playlists-progress">
+    <div className="entry-topline"><span>UNIQUE PLAYLISTS</span><strong aria-live="polite">{playlistSets.filter(x=>x.total>0&&x.total===x.done).length} / 2 unlocked</strong></div>
+    <dl>{playlistSets.map(({label,total,done})=><div key={label}><dt>{label}</dt><dd>{done} / {total} posters</dd></div>)}</dl>
+    <p>Mark each confirmed WAiNK scan. Both unlocks count towards 100%; local marks do not sync with the game.</p>
+    <Link className="text-link-row" to="/guides/unique-playlists-roadmap">How to play the unlocked music <ArrowUpRight size={16} aria-hidden="true"/></Link>
+   </section>}
    {page.vehicleScans&&<section className="dossier-factcard" aria-label="Local base vehicle progress" data-testid="vehicle-scan-progress">
     <div className="entry-topline"><span>BASE-MODEL SCANS</span><strong aria-live="polite">{Math.min(baseScanned,200)} / 200 for game completion</strong></div>
     <p>{baseScanned} of {baseScans.length} visible base models marked. The Hub has matched {all.length} of 277 Progress slots; Standouts and unresolved identities do not count here.</p>
@@ -208,7 +233,7 @@ export default function Category({ page, entries }) {
    <div className="catalogue-layout"><aside className="catalogue-filters catalogue-desktop-filters" data-testid="catalogue-filters" aria-label="Catalogue filters"><h2><SlidersHorizontal size={15}/> Filters</h2>{filterFields('catalogue')}</aside>
    <section className="catalogue-results" aria-busy={deferredQuery!==q}><div className="result-heading"><span data-testid="catalogue-count" role="status">{shown.length} of {base.length} records{characterCatalogue&&!st.spoilers&&all.length>base.length?` · ${all.length-base.length} story characters hidden`:''}</span>{compare}{gear&&<Link className="hub-rank-link" to={'/tier-lists/'+page.kind}>Tier rankings</Link>}</div>
     {chips.length>0&&<ul className="catalogue-active-filters" aria-label="Active filters">{chips.map(([key,label,value])=><li key={key}><button type="button" onClick={()=>update(key,'All')} aria-label={`Remove ${label} filter`}>{label}: {value.replace(/-/g,' ')} <X size={14}/></button></li>)}</ul>}
-    {shown.length?<div className={`entry-collection sss-grid sss-cols-${profile.columns||3} ${view==='list'?'list-view':''} ${page.kind==='vehicles'&&view!=='list'?'vehicle-grid':''} ${characterCatalogue&&view!=='list'?'character-grid':''}`}>{shown.slice(0,visibleLimit).map(e=><EntryCard e={e} key={e.slug} list={view==='list'} checkable={checkable&&!page.meditationCatalogue&&(!page.minigameCatalogue||miniGoals.some(([k])=>k===e.minigame_kind))&&(!page.racingCatalogue||e.racing_kind!=='Venue and access')&&(!page.stuntCatalogue||e.stunt_counted)&&(e.category!=='gangues'||Number.isInteger(e.gang_standard_operations))} checkKey={page.vehicleScans?vehicleScanKey(e):page.studyGuide?wildlifeStudyKey(e):undefined} checkLabels={page.vehicleScans?['Mark scanned','Scanned']:undefined} compact showAttributes rankPurpose={purpose} textOnly={view==='list'&&profile.locked}/>)}</div>:<div className="empty-directory" data-testid="catalogue-empty"><h2>{base.length?'No records match these filters.':'What the checked sources establish'}</h2><p>{base.length?'Try another term or reset your filters.':'Detailed records are not available in the material checked for this section. We do not replace missing evidence with invented entries. Read the methodology and explore related source-backed pages above.'}</p><button onClick={()=>setParams({})} data-testid="catalogue-empty-reset" className="btn btn-ghost">Reset filters</button>{page.path==='/style/outfits'?<Link to="/style/create" className="btn btn-peach">Create your own outfit</Link>:<Link to="/methodology" data-testid="catalogue-methodology" className="btn btn-peach">Read our source policy</Link>}</div>}
+    {shown.length?<div className={`entry-collection sss-grid sss-cols-${profile.columns||3} ${view==='list'?'list-view':''} ${page.kind==='vehicles'&&view!=='list'?'vehicle-grid':''} ${characterCatalogue&&view!=='list'?'character-grid':''}`}>{shown.slice(0,visibleLimit).map(e=><EntryCard e={e} key={e.slug} list={view==='list'} checkable={checkable&&!page.meditationCatalogue&&(!page.minigameCatalogue||miniGoals.some(([k])=>k===e.minigame_kind))&&(!page.racingCatalogue||e.racing_kind!=='Venue and access')&&(!page.stuntCatalogue||e.stunt_counted)&&(e.category!=='gangues'||Number.isInteger(e.gang_standard_operations))} checkKey={page.vehicleScans?vehicleScanKey(e):page.studyGuide?wildlifeStudyKey(e):undefined} checkLabels={page.vehicleScans||page.playlistDiscovery?['Mark scanned','Scanned']:page.styleDiscovery?['Mark discovered','Discovered']:undefined} compact showAttributes rankPurpose={purpose} textOnly={view==='list'&&profile.locked}/>)}</div>:<div className="empty-directory" data-testid="catalogue-empty"><h2>{base.length?'No records match these filters.':'What the checked sources establish'}</h2><p>{base.length?'Try another term or reset your filters.':'Detailed records are not available in the material checked for this section. We do not replace missing evidence with invented entries. Read the methodology and explore related source-backed pages above.'}</p><button onClick={()=>setParams({})} data-testid="catalogue-empty-reset" className="btn btn-ghost">Reset filters</button>{page.path==='/style/outfits'?<Link to="/style/create" className="btn btn-peach">Create your own outfit</Link>:<Link to="/methodology" data-testid="catalogue-methodology" className="btn btn-peach">Read our source policy</Link>}</div>}
    {shown.length>visibleLimit&&<button type="button" className="btn btn-ghost sss-more" onClick={showMore}>Show more · {Math.min(visibleLimit,shown.length)} / {shown.length}</button>}
    </section></div>{base.some(e=>e.vehicle_source||e.character_source)&&<p className="catalogue-attribution">Data: <a href="https://gtatown.com/" target="_blank" rel="noreferrer">GTA Town</a></p>}<ContentNotice/>
   </div>

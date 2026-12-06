@@ -133,6 +133,7 @@ function Dossier({ e, entries }) {
  const chapters=entries.filter(x=>x.category==='missoes');
  const previous=e.category==='missoes'?chapters.find(x=>x.chapter===e.chapter-1):null, next=e.category==='missoes'?chapters.find(x=>x.chapter===e.chapter+1):null;
  const resolveReferences=keys=>keys?.length ? keys.map(slug=>entries.find(record=>record.slug===slug&&record.published&&!record.retired)).filter(record=>record&&(!record.spoiler||st.spoilers)) : [];
+ const styleMusicReferences=resolveReferences(e.style_music_refs);
  const wildlifeReferences=resolveReferences(e.wildlife_references);
  const stuntReferences=resolveReferences(e.stunt_references);
  const racingReferences=resolveReferences(e.racing_references);
@@ -206,6 +207,11 @@ function Dossier({ e, entries }) {
      <h2>Stunt links</h2>
      {e.stunt_links&&<Link className="text-link-row" to="/collectibles/stunts">Open the stunt checklist<ArrowUpRight size={16} aria-hidden="true"/></Link>}
      {stuntReferences.map(record=><Link className="text-link-row" key={record.slug} to={entryPath(record)}>{record.title}<ArrowUpRight size={16} aria-hidden="true"/></Link>)}
+    </section>}
+    {e.style_music_link&&<Link className="text-link-row" to={e.style_music_link==='styles'?'/collectibles/discovered-styles':'/collectibles/playlists'}>Open the checklist <ArrowUpRight size={16} aria-hidden="true"/></Link>}
+    {styleMusicReferences.length>0&&<section className="dossier-section" data-testid="style-music-cross-references">
+     <h2>Unlocks & progress</h2>
+     {styleMusicReferences.map(record=><Link className="text-link-row" key={record.slug} to={entryPath(record)}>{record.title}<ArrowUpRight size={16} aria-hidden="true"/></Link>)}
     </section>}
     {e.vehicle_scan_link&&<Link className="text-link-row" to="/vehicles/scans">Open the base-model scan checklist <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {wildlifeReferences.length>0&&<section className="dossier-section" data-testid="wildlife-cross-references">
