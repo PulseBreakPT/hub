@@ -8,6 +8,7 @@ import "@/guideSystem.css";
 import "@/components/unifiedNavigation.css";
 import "@/visualContrast.css";
 import "@/designRules.css";
+import "@/glassMaterials.css";
 
 const queryClient = new QueryClient({
   defaultOptions: {

@@ -16,3 +16,11 @@ Use the existing compact spacing scale and 44px touch targets; retain route-spec
 
 ## Verification
 Run affected source contracts and Chromium smoke tests; use Impeccable for source audit, then inspect representative rendered mobile and desktop states. Source findings are not a substitute for rendered validation.
+
+## Variação de material: Leonida Glass
+
+Um material partilhado no frontend distingue navegação e controlos flutuantes das superfícies de leitura. As listas, fichas, números e fotografias ficam nítidos: usam uma base sólida com reflexo suave, não um filtro em cada cartão. As barras flutuantes recebem transparência sobre uma tinta escura; o raio desce de 10 px para 6 px em toque, e o mapa mantém controlos opacos em mobile. Menu e pesquisa de ecrã inteiro não desfocam toda a página.
+
+A base opaca funciona sem `backdrop-filter`. A preferência por menos transparência, mais contraste ou cores forçadas retira reflexos e desfoque. Não se anima o desfoque, nem se muda o foco, o comportamento da navegação ou a fonte das imagens.
+
+Referências: [materiais e hierarquia da Apple](https://developer.apple.com/design/human-interface-guidelines/materials), [MDN: backdrop-filter](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter), [MDN: transparência reduzida](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-transparency) e [WCAG 2.2: contraste](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum).
