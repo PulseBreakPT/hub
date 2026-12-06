@@ -30,10 +30,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         return super().do_GET()
 
 
-def check_contrast(page, selector, minimum=4.5):
-    """Measure computed colors, compositing transparent ancestors in sRGB.
-    Image/gradient backgrounds are not guessed; require a solid backplate for checked targets."""
-    rows = page.locator(selector).evaluate_all("""nodes => {
+def check_contrast(page, selector, minimum=4.5, glass_surface=None):
+    """Composite in sRGB. For glass, test the lightest possible content behind the surface."""
+    rows = page.locator(selector).evaluate_all("""(nodes, glassSurface) => {
       const canvas=document.createElement('canvas');canvas.width=canvas.height=1;
       const ctx=canvas.getContext('2d',{willReadFrequently:true});
       const parse=color=>{ctx.clearRect(0,0,1,1);ctx.fillStyle='rgba(0,0,0,0)';ctx.fillStyle=color;ctx.fillRect(0,0,1,1);return Array.from(ctx.getImageData(0,0,1,1).data).map(x=>x/255)};
@@ -43,17 +42,39 @@ def check_contrast(page, selector, minimum=4.5):
         let bg=[0,0,0,0],opacity=1,complex=false;
         for(let p=n;p;p=p.parentElement){const s=getComputedStyle(p);opacity*=Number(s.opacity);
           if(bg[3]<.999){if(s.backgroundImage!=='none')complex=true;bg=over(bg,parse(s.backgroundColor));}
+          if(glassSurface && p.matches(glassSurface)){bg=over(bg,[1,1,1,1]);break;}
         }
         const fg=parse(getComputedStyle(n).color);fg[3]*=opacity;
         const actual=over(fg,bg),a=lum(actual),b=lum(bg);
         return {text:n.textContent.trim().slice(0,70),ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05),complex,opacity};
       });
-    }""")
+    }""", glass_surface)
     assert rows, selector
     for row in rows:
         assert not row["complex"], (selector, "unresolved background", row)
         assert row["ratio"] >= minimum, (selector, minimum, row)
     print("CONTRAST", selector, round(min(row["ratio"] for row in rows), 2))
+
+
+def check_glass_preferences(page):
+    dock = page.locator(".unified-dock > div")
+    material = """el => {
+        const style = getComputedStyle(el);
+        const ctx = document.createElement('canvas').getContext('2d');
+        ctx.fillStyle = style.backgroundColor;
+        ctx.fillRect(0, 0, 1, 1);
+        return [style.backdropFilter, ctx.getImageData(0, 0, 1, 1).data[3]];
+    }"""
+    blur, alpha = dock.evaluate(material)
+    assert "blur(" in blur and 0 < alpha < 255, (blur, alpha)
+    session = page.context.new_cdp_session(page)
+    try:
+        for name, value in [("prefers-reduced-transparency", "reduce"), ("prefers-contrast", "more")]:
+            session.send("Emulation.setEmulatedMedia", {"features": [{"name": name, "value": value}]})
+            assert dock.evaluate(material) == ["none", 255], name
+    finally:
+        session.send("Emulation.setEmulatedMedia", {"features": []})
+        session.detach()
 
 with tempfile.TemporaryDirectory() as directory:
     pathlib.Path(directory, prefix.lstrip("/")).symlink_to(build, target_is_directory=True)
@@ -115,18 +136,20 @@ with tempfile.TemporaryDirectory() as directory:
                 assert page.get_by_test_id("header-profile").is_visible()
                 if path == "/":
                     page.get_by_test_id("home-hero").wait_for(state="visible", timeout=20000)
-                    check_contrast(page, ".unified-dock .dock-label")
+                    check_contrast(page, ".unified-dock .dock-label", glass_surface=".unified-dock > div")
+                    if width == 393:
+                        check_glass_preferences(page)
                     page.get_by_test_id("menu-open-btn").click()
                     page.get_by_test_id("menu-close-btn").wait_for(state="visible")
                     page.wait_for_timeout(500)
-                    check_contrast(page, ".hub-fullscreen-menu .menu-label")
+                    check_contrast(page, ".hub-fullscreen-menu .menu-label", glass_surface=".hub-fullscreen-menu")
                     page.get_by_test_id("menu-close-btn").click()
                     page.get_by_test_id("menu-close-btn").wait_for(state="hidden")
                     page.get_by_test_id("search-open-btn").click()
                     page.get_by_test_id("search-input").wait_for(state="visible")
                     page.wait_for_timeout(500)
-                    check_contrast(page, ".hub-fullscreen-search .fs-search-count", 7)
-                    check_contrast(page, ".hub-fullscreen-search .fs-search-copy strong", 7)
+                    check_contrast(page, ".hub-fullscreen-search .fs-search-count", 7, ".hub-fullscreen-search")
+                    check_contrast(page, ".hub-fullscreen-search .fs-search-copy strong", 7, ".hub-fullscreen-search")
                     page.get_by_test_id("search-overlay-close").click()
                     page.get_by_test_id("search-overlay-close").wait_for(state="hidden")
                     page.evaluate("window.scrollTo({top:300,behavior:'instant'})")

@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "cssFiles": 21,
-  "tokenCount": 122,
+  "cssFiles": 24,
+  "tokenCount": 133,
   "ruleCount": 30,
   "findings": [
     {
@@ -717,24 +717,6 @@
       "rule": "03",
       "file": "frontend/src/App.css",
       "detail": "Non-rhythm gap: 10px"
-    },
-    {
-      "severity": "Suggestion",
-      "rule": "03",
-      "file": "frontend/src/App.css",
-      "detail": "Non-rhythm gap: 18px"
-    },
-    {
-      "severity": "Suggestion",
-      "rule": "03",
-      "file": "frontend/src/App.css",
-      "detail": "Non-rhythm gap: 10px"
-    },
-    {
-      "severity": "Suggestion",
-      "rule": "03",
-      "file": "frontend/src/App.css",
-      "detail": "Non-rhythm padding: 10px"
     },
     {
       "severity": "Warning",

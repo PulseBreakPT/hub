@@ -1,0 +1,185 @@
+/* The atlas lighting sits behind the content, including long catalogues. */
+#conteudo {
+  background-image: var(--glass-atmosphere);
+  background-size: 100% 100rem;
+  background-repeat: no-repeat;
+}
+
+.hub-page-frame :is(.vehicle-dossier, .weapon-dossier) { background: transparent; }
+
+.site-header.unified-header,
+.mobile-dock.unified-dock > div,
+.hub-menu-bubble,
+.home-opening .hub-film-chapters,
+.atlas-viewport .atlas-controls {
+  background: var(--glass-float);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  box-shadow: var(--glass-shadow);
+}
+
+.site-header.unified-header,
+.mobile-dock.unified-dock > div { border-color: var(--glass-edge); }
+
+.site-header.unified-header { box-shadow: var(--glass-rim); }
+
+.mobile-dock.unified-dock a.active,
+.mobile-dock.unified-dock .hub-dock-indicator {
+  background-color: var(--glass-selection);
+}
+
+/* The shutter rail lets the scene show through below the regional title. */
+.home-opening .hub-film-hero {
+  border: var(--border-width) solid var(--glass-edge);
+}
+
+.home-opening .hub-film-shade {
+  background:
+    linear-gradient(0deg, var(--navy), transparent 44%),
+    linear-gradient(62deg, color-mix(in srgb, var(--navy) 94%, transparent) 5%, transparent 76%);
+}
+
+.home-opening .hub-film-chapters {
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: var(--border-width) solid var(--glass-edge);
+  border-radius: var(--radius-panel);
+}
+
+.home-opening .hub-film-chapters button {
+  padding-inline: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-control);
+  color: var(--ui-text);
+}
+
+.home-opening .hub-film-chapters button[aria-pressed=true] {
+  background-color: var(--glass-selection);
+  box-shadow: inset 0 -2px 0 var(--ui-accent);
+}
+
+.home-opening .field-index,
+.hub-page-frame .home-feed-columns > section,
+.hub-page-frame .dossier-main {
+  padding: var(--space-5);
+  border: var(--border-width) solid var(--glass-edge);
+  border-radius: var(--radius-panel);
+}
+
+.home-opening .field-index-links a:last-child { border-bottom-color: transparent; }
+
+/* In-flow surfaces catch the same light without adding a blur layer per card. */
+.home-opening .field-index,
+.home-editorial .home-progress-panel,
+.hub-page-frame .home-feed-columns > section,
+.hub-page-frame :is(.catalogue-desktop-filters, .vehicle-desktop-filters, .atlas-sidebar,
+  .directory-card:not(.is-list), .saved-record, .workspace-editor, .dossier-factcard,
+  .spoiler-gate, .empty-directory, .data-error, .compare-picker, .backup-panel,
+  .progress-track, .money-result, .radio-card, .radio-banner, .cheat-start, .cheat-row,
+  .search-result-section, .chapter-record, .media-card, .hub-rank-panel, .official-media-panel,
+  .source-reference-list, .status-callout, .style-prompt, .archived-saves, .dossier-main,
+  .edition-choice:not(.selected), .editorial-accordion:not([open])),
+.hub-page-frame .collection-family-grid > a,
+.hub-page-frame .sitemap-group > div > a,
+.hub-page-frame .route-directory-links > li > a,
+.hub-page-frame .contact-layout > form {
+  background: var(--glass-sheen) var(--glass-panel);
+  border-color: var(--glass-edge);
+  box-shadow: var(--glass-rim);
+}
+
+.hub-page-frame .guide-heading,
+.page-bg [data-testid="site-footer"] {
+  background: var(--glass-sheen) var(--glass-panel);
+  border-color: var(--glass-edge);
+}
+
+.hub-page-frame .guide-heading-media,
+.hub-page-frame :is(.home-editorial-tile, .hub-destination) {
+  border: var(--border-width) solid var(--glass-edge);
+}
+
+.hub-page-frame .home-tile-label,
+.hub-page-frame .hub-destination > div {
+  background: var(--glass-sheen) var(--glass-float);
+  border-top: var(--border-width) solid var(--glass-edge);
+}
+
+.hub-page-frame .entry-collection.list-view {
+  padding-inline: var(--space-4);
+  border: var(--border-width) solid var(--glass-edge);
+  border-radius: var(--radius-panel);
+  background: var(--glass-sheen) var(--glass-panel);
+}
+.hub-page-frame .entry-collection.list-view > .directory-card:last-child {
+  border-bottom-color: transparent;
+}
+
+.hub-page-frame :is(.vd-map-card, .wd-garage-switch, .vd-mini-meta, .wd-more-panel),
+.hub-page-frame :is(.sss-dossier-nav, .vd-jumps) a {
+  background: var(--glass-sheen) var(--glass-panel);
+  border-color: var(--glass-edge);
+}
+
+/* Inputs keep their functional border. The inner input of an input group stays clear. */
+.page-bg :is(.hub-select-trigger, .hub-ui-input-group, .vehicle-search > span),
+.hub-page-frame .search-workspace .search-workspace-form,
+.hub-page-frame .field > :is(input:not([type=range]), textarea),
+.hub-fullscreen-search .fs-search-form {
+  background: var(--glass-sheen) var(--glass-panel);
+  border-color: var(--ui-control-border);
+}
+
+.hub-fullscreen-search .fs-search-form:focus-within { border-color: var(--ui-accent); }
+
+/* Full-screen dialogs share a single frosted backdrop, including portalled search. */
+.menu-backdrop,
+.fs-search-backdrop {
+  background: var(--glass-atmosphere) var(--glass-scrim);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+}
+
+.full-menu.hub-fullscreen-menu,
+.hub-fullscreen-search[role="dialog"] { background: var(--glass-veil); }
+
+.hub-fullscreen-menu .menu-bottom { background: transparent; }
+.hub-fullscreen-menu .menu-profile {
+  background: var(--glass-sheen) var(--glass-panel);
+  border-color: var(--glass-edge);
+  box-shadow: var(--glass-rim);
+}
+
+.hub-select-menu:is([role=listbox], [role=dialog]),
+.toaster [data-sonner-toast][data-styled=true],
+[role=dialog]:is(.vehicle-filter-sheet, .catalogue-filter-sheet, .catalogue-map-sheet, .companion-dialog) {
+  background: var(--glass-sheen) var(--glass-float);
+  border-color: var(--glass-edge);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+}
+
+@media (hover: hover) {
+  .home-opening .field-index-links a:hover,
+  .hub-page-frame .route-directory-links a:hover,
+  .home-opening .hub-film-chapters button:not([aria-pressed=true]):hover {
+    background-color: var(--ui-hover);
+  }
+  .hub-page-frame .directory-card:not(.is-list):focus-within,
+  .hub-page-frame .route-directory-links a:hover { border-color: var(--ui-control-border); }
+}
+
+@media (max-width: 700px) {
+  .home-opening .hub-film-chapters button { padding-inline: var(--space-1); }
+  .home-opening .field-index,
+  .hub-page-frame .home-feed-columns > section,
+  .hub-page-frame .dossier-main { padding: var(--space-4); }
+}
+
+@media (forced-colors: active) {
+  .home-opening .hub-film-chapters button[aria-pressed=true] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+}

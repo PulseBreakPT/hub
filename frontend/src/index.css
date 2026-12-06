@@ -117,6 +117,17 @@
   --duration-ui: 160ms;
   --radius-sheet: 16px;
   /* Component tokens (responsive overrides stay close to their consumers). */
+  --glass-panel: var(--surface);
+  --glass-float: var(--surface-raised);
+  --glass-veil: var(--indigo);
+  --glass-scrim: var(--navy);
+  --glass-edge: var(--edge);
+  --glass-sheen: none;
+  --glass-atmosphere: none;
+  --glass-rim: none;
+  --glass-shadow: none;
+  --glass-filter: none;
+  --glass-selection: var(--plum);
 
  --hub-overlay-width:1100px;
  --hub-overlay-pad-x:clamp(20px,5.8vw,64px);
@@ -137,6 +148,49 @@
   --motion-scene: 360ms;
   --motion-ease: cubic-bezier(.22,.75,.25,1);
 --ui-contrast-primary:7;--ui-contrast-secondary:4.5;--ui-contrast-control:3;--ui-contrast-large:3
+}
+
+/* Static light on the page, frosted glass only where one surface floats above another. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) and (color: color-mix(in srgb, white, transparent)) {
+  @media not print {
+    :root {
+      --glass-panel: color-mix(in srgb, var(--surface-raised) 64%, transparent);
+      --glass-float: color-mix(in srgb, var(--surface) 84%, transparent);
+      --glass-veil: color-mix(in srgb, var(--indigo) 77%, transparent);
+      --glass-scrim: color-mix(in srgb, var(--navy) 38%, transparent);
+      --glass-edge: color-mix(in srgb, var(--lav) 24%, transparent);
+      --glass-sheen: linear-gradient(118deg,
+        color-mix(in srgb, var(--pink) 10%, transparent),
+        transparent 46%, color-mix(in srgb, var(--lav) 5%, transparent));
+      --glass-atmosphere:
+        radial-gradient(ellipse 58rem 39rem at 7% 0%, color-mix(in srgb, var(--pink) 19%, transparent), transparent 77%),
+        radial-gradient(ellipse 68rem 50rem at 98% 14rem, color-mix(in srgb, var(--lav) 20%, transparent), transparent 76%),
+        radial-gradient(ellipse 70rem 54rem at 2% 55rem, color-mix(in srgb, var(--violet) 65%, transparent), transparent 75%);
+      --glass-rim: inset 0 1px 0 color-mix(in srgb, var(--ui-on-image) 16%, transparent);
+      --glass-shadow: var(--glass-rim), 0 8px 24px color-mix(in srgb, var(--navy) 40%, transparent);
+      --glass-filter: blur(16px) saturate(125%);
+      --glass-selection: color-mix(in srgb, var(--plum) 78%, var(--pink));
+    }
+    @media (max-width: 700px) {
+      :root { --glass-filter: blur(10px) saturate(115%); }
+    }
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  :root {
+    --glass-panel: var(--surface);
+    --glass-float: var(--surface-raised);
+    --glass-veil: var(--indigo);
+    --glass-scrim: var(--navy);
+    --glass-edge: var(--ui-control-border);
+    --glass-sheen: none;
+    --glass-atmosphere: none;
+    --glass-rim: none;
+    --glass-shadow: none;
+    --glass-filter: none;
+    --glass-selection: var(--plum);
+  }
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 100px; }
