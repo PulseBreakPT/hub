@@ -17,7 +17,7 @@ const STATUS='https://support.rockstargames.com/servicestatus';
 const Ext=({href,children,id})=><a href={href} target="_blank" rel="noopener noreferrer" className="external-link" data-testid={id}>{children}<ExternalLink size={14}/></a>;
 
 export function ChaptersPage({ entries }) {
- return <div className="chapter-directory" data-testid="chapters-page"><aside><span className="eyebrow">THE STORY JOURNAL</span><strong>05</strong><p>Chapters in the source walkthrough. Your counters are saved on this device.</p><ContentNotice text="Chapter names and counts are attributed to GTA Town's walkthrough, reviewed December 3, 2026."/></aside><div className="chapter-records"><Link className="btn btn-ghost" to="/missions/all">Browse all missions and story tasks <ArrowUpRight size={16}/></Link>{entries.filter(e=>e.category==='missoes').sort((a,b)=>a.chapter-b.chapter).map(e=><article key={e.slug} className="chapter-record" data-testid={`chapter-${e.chapter}`}><div><span className="chapter-number">0{e.chapter}</span><Link to={`/missions/chapter-${e.chapter}`} data-testid={`chapter-open-${e.chapter}`}><SafeTitle e={e}/><ArrowUpRight size={20}/></Link><p>{e.total} source-listed missions</p></div><Counter slug={e.slug} total={e.total}/></article>)}</div></div>;
+ return <div className="chapter-directory" data-testid="chapters-page"><aside><span className="eyebrow">THE STORY JOURNAL</span><strong>05</strong><p>Chapters in the source walkthrough. Your counters are saved on this device.</p><ContentNotice text="Chapter names and counts are attributed to GTA Town's walkthrough, reviewed December 3, 2026."/></aside><div className="chapter-records glass-chapter-timeline"><Link className="btn btn-ghost" to="/missions/all">Browse all missions and story tasks <ArrowUpRight size={16}/></Link>{entries.filter(e=>e.category==='missoes').sort((a,b)=>a.chapter-b.chapter).map(e=><article key={e.slug} className="chapter-record" data-testid={`chapter-${e.chapter}`}><div><span className="chapter-number glass-chapter-step">0{e.chapter}</span><Link to={`/missions/chapter-${e.chapter}`} data-testid={`chapter-open-${e.chapter}`}><SafeTitle e={e}/><ArrowUpRight size={20}/></Link><p>{e.total} source-listed missions</p></div><Counter slug={e.slug} total={e.total}/></article>)}</div></div>;
 }
 export function AnswersPage({ entries }) {
  const [q,setQ]=useRouteViewState('answers:q','');const answers=entries.filter(e=>e.category==='answers'&&e.title.toLowerCase().includes(q.toLowerCase()));
@@ -120,7 +120,7 @@ function OfficialVideos() {
    <img {...stillProps(video.art,"(max-width: 700px) 48vw, 29vw")} alt="" loading="lazy"/><span>{video.title} · {video.duration}<ArrowUpRight size={17} aria-hidden="true"/></span>
   </button>)}</div>
   <Dialog open={selected!==null} onOpenChange={open=>!open&&setSelected(null)}>
-   <DialogContent className="companion-dialog media-lightbox" data-testid="official-video-player">
+   <DialogContent className="companion-dialog media-lightbox glass-lightbox" data-testid="official-video-player">
     {selected&&<><DialogTitle>{selected.title}</DialogTitle><DialogDescription>Official Rockstar Games video, delivered by YouTube.</DialogDescription>
      <iframe className="media-video-frame" title={selected.title} src={'https://www.youtube-nocookie.com/embed/'+selected.id} allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>
      <Ext href={selected.url||'https://www.youtube.com/watch?v='+selected.id} id="official-video-fallback">Watch at the official source</Ext></>}
@@ -147,7 +147,7 @@ export function MediaPage({ page }) {
    </button>)}</div>
   </>}
   <Dialog open={active!==null} onOpenChange={v=>!v&&setActive(null)}>
-   <DialogContent className="companion-dialog media-lightbox" data-testid="media-lightbox">
+   <DialogContent className="companion-dialog media-lightbox glass-lightbox" data-testid="media-lightbox">
     {activeKey&&<><DialogTitle>{still(activeKey).title}</DialogTitle><DialogDescription>Official GTA VI screenshot © Rockstar Games.</DialogDescription>
      <img {...stillProps(activeKey,"(max-width: 700px) 94vw, 820px")} alt={still(activeKey).alt}/>
     </>}

@@ -10,6 +10,7 @@ import "@/glassSurfaces.css";
 import "@/visualContrast.css";
 import "@/designRules.css";
 import "@/glassMaterials.css";
+import "@/glassComponents.css";
 
 const queryClient = new QueryClient({
   defaultOptions: {

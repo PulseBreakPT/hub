@@ -17,7 +17,7 @@ import { recordSurface } from '../lib/catalogueSurfaces.mjs';
 function Ring({ pct }) {
   const r = 88, c = 2 * Math.PI * r;
   return (
-    <div className="relative w-56 h-56 md:w-64 md:h-64">
+    <div className="glass-circular-progress relative w-56 h-56 md:w-64 md:h-64" role="progressbar" aria-label="Personal progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Number.isFinite(pct)?Math.max(0,Math.min(100,pct)):0}>
       <svg viewBox="0 0 200 200" className="w-full h-full -rotate-90">
         <defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stopColor="var(--cream)" /><stop offset="1" stopColor="#f4a3c4" /></linearGradient></defs>
         <circle cx="100" cy="100" r={r} stroke="rgba(255,255,255,.08)" strokeWidth="14" fill="none" />

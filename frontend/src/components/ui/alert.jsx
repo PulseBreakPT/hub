@@ -23,7 +23,7 @@ const Alert = React.forwardRef(({ className, variant, ...props }, ref) => (
   <div
     ref={ref}
     role="alert"
-    className={cn(alertVariants({ variant }), className)}
+    className={cn("glass-alert", alertVariants({ variant }), className)} data-glass-variant={variant || "default"}
     {...props} />
 ))
 Alert.displayName = "Alert"

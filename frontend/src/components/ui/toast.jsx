@@ -38,7 +38,7 @@ const Toast = React.forwardRef(({ className, variant, ...props }, ref) => {
   return (
     <ToastPrimitives.Root
       ref={ref}
-      className={cn(toastVariants({ variant }), className)}
+      className={cn("glass-toast", toastVariants({ variant }), className)}
       {...props} />
   );
 })
