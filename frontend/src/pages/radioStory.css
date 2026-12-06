@@ -1,0 +1,63 @@
+/* A music article, not the equipment dossier: one flowing reading column. */
+.radio-story .guide-heading-inner,.radio-story-body {
+ box-sizing: border-box;
+ max-inline-size: 58rem;
+ margin-inline: auto;
+ padding-inline: var(--page-gutter);
+}
+.radio-story .guide-heading-meta {
+ color: var(--pink); font-weight: 700; text-transform: uppercase; letter-spacing: .12em;
+ margin-block-start: var(--space-5);
+}
+.radio-story .guide-heading .guide-heading-copy h1 {
+ text-transform: none;
+ font-size: clamp(2.5rem,5.75vw,5.5rem);
+ line-height: .96;
+ text-wrap: balance;
+}
+.radio-story .guide-heading .guide-description {
+ font: 400 clamp(1.15rem,2.1vw,1.45rem)/1.4 Georgia,serif;
+ margin-block-start: var(--space-3);
+}
+.radio-story-byline {font-size: var(--type-meta); color: var(--ui-muted); margin-block-start: var(--space-4)}
+.radio-story-byline span {color: var(--ui-muted)}
+.radio-story-body {max-inline-size: 48rem; padding-block-end: var(--space-7)}
+.radio-story-links,.radio-story-footer,.radio-story-related {
+ display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-4);
+}
+.radio-story-links {border-block-end: var(--border-width) solid var(--ui-border); margin-block-end: var(--space-6)}
+.radio-story :is(.radio-story-links,.radio-story-footer,.radio-story-related) :is(a,button) {
+ min-block-size: var(--control-touch);
+ display: inline-flex; gap: var(--space-1); align-items: center;
+ color: var(--pink); font-size: var(--type-meta);
+}
+.radio-story-links button {margin-inline-start: auto; min-inline-size: var(--control-touch)}
+.radio-story-copy,.radio-story-section>p:not(.radio-story-byline) {
+ font: 400 clamp(1.08rem,1.8vw,1.22rem)/1.68 Georgia,serif; color: var(--ui-text);
+ overflow-wrap: anywhere;
+}
+.radio-story-copy strong {font-weight: 700; color: var(--cream)}
+.radio-story-copy>p+p {margin-block-start: var(--space-4)}
+.radio-story .radio-story-lede {font-size: 1.15em; line-height: 1.52}
+.radio-story-section,.radio-story .radio-detail {
+ margin-block: var(--space-6) 0;
+ padding-block-start: var(--space-5); border-block-start: var(--border-width) solid var(--ui-border);
+}
+.radio-story .radio-story-section h2,.radio-story .radio-detail h2 {
+ font: 700 var(--type-section)/1.12 var(--font-display);
+ margin-block: 0 var(--space-3);
+}
+.radio-story-section p+p {margin-block-start: var(--space-3)}
+.radio-story-section p a {color: var(--pink); text-decoration: underline; text-underline-offset: .15em}
+.radio-story .radio-detail .field {max-inline-size: 32rem}
+.radio-story .radio-detail .radio-tracks {margin-block: var(--space-3)}
+.radio-story .radio-tracks li {background: none}
+.radio-story-related {list-style: none; padding: 0; margin: 0}
+.radio-story-footer {border-block-start: var(--border-width) solid var(--ui-border); margin-block-start: var(--space-5); padding-block-start: var(--space-2)}
+.radio-story :is(a,button):focus-visible {outline: var(--ui-focus); outline-offset: 3px}
+.radio-story .radio-story-sources {scroll-margin-block-start: var(--safe-top)}
+@media (min-width: 760px) {
+ .radio-story .guide-heading.with-media .guide-heading-inner {
+  grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: var(--space-6);
+ }
+}

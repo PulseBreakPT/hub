@@ -31,9 +31,10 @@ function TrackRows({rows,showStation=false}){
   {t.artist&&<a href={`https://open.spotify.com/search/${encodeURIComponent(t.artist+' '+t.title)}`} target="_blank" rel="noopener" aria-label={`Search Spotify for ${t.title}`} title="Search Spotify"><ArrowUpRight size={17}/></a>}
  </li>)}</ol>;
 }
-export function RadioTracklist({entry}){
+export function RadioTracklist({entry,editorial=false}){
  const [params]=useSearchParams(), {pathname,hash}=useLocation(), navigate=useNavigate();
- const [limit,setLimit]=useRouteViewState('radio-track:limit',60);
+ const initialRows=editorial?12:60;
+ const [limit,setLimit]=useRouteViewState('radio-track:limit',initialRows);
  const tracklist=useRef(null);
  useEffect(()=>{if(hash==='#dossier-tracklist')tracklist.current?.focus({preventScroll:true});},[hash,entry.slug]);
  const song=trimmed(params.get('song')),artist=trimmed(params.get('artist')),mix=trimmed(params.get('mix'));
@@ -42,14 +43,14 @@ export function RadioTracklist({entry}){
   const next=new URLSearchParams();
   if(value)next.set('q',trimmed(value));
   navigate({pathname,search:next.toString(),hash},{replace:true});
-  setLimit(60);
+  setLimit(initialRows);
  };
  const rows=(entry.radio_tracks||[]).filter(t=>song?radioExactTrack(t,song,artist,mix):radioMatch(q,t.title,t.artist,t.mix));
  return <section ref={tracklist} className="dossier-section radio-detail" id="dossier-tracklist" tabIndex={-1} data-testid="radio-tracklist">
   <h2>Tracklist {entry.radio_tracks?.length>0&&<small> · {entry.radio_tracks.length}</small>}</h2>
   {entry.radio_tracks?.length>0?<><label className="field">Find a song<input type="search" maxLength={200} value={q} onChange={e=>setQuery(e.target.value)} placeholder="Title or artist" data-testid="station-track-query"/></label>
    {song&&<div className="radio-match-caption"><p role="status">{rows.length?`Matched track · ${rows.length} ${rows.length===1?'credit':'credits'}`:'That exact credit is not in this tracklist.'}</p><button className="btn btn-ghost" onClick={()=>setQuery('')}>Show full tracklist</button></div>}
-   <TrackRows rows={rows.slice(0,limit)}/>{!rows.length&&!song&&<p>No tracks match your search.</p>}{rows.length>limit&&<button className="btn btn-ghost sss-more" onClick={()=>setLimit(n=>n+60)}>Show more</button>}<p className="muted">Titles and performers: <a href={CREDITS} target="_blank" rel="noopener">Rockstar Games credits</a>. Credited order is not a broadcast sequence.</p></>:<p className="muted">A local tracklist has not been independently compiled for this entry. Open the source for further details.</p>}
+   <TrackRows rows={rows.slice(0,limit)}/>{!rows.length&&!song&&<p>No tracks match your search.</p>}{rows.length>limit&&<button className="btn btn-ghost sss-more" onClick={()=>setLimit(n=>n+initialRows)}>{editorial?"Show more credits":"Show more"}</button>}<p className="muted">Titles and performers: <a href={CREDITS} target="_blank" rel="noopener">Rockstar Games credits</a>. Credited order is not a broadcast sequence.</p></>:<p className="muted">A local tracklist has not been independently compiled for this entry. Open the source for further details.</p>}
   <div className="radio-links"><a className="btn btn-peach" href={entry.radio_source} target="_blank" rel="noopener">Source tracklist <ArrowUpRight size={16}/></a><a className="btn btn-ghost" href={SPOTIFY} target="_blank" rel="noopener">Official Spotify hub <ArrowUpRight size={16}/></a></div><Credits entry={entry}/>
  </section>;
 }

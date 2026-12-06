@@ -82,3 +82,5 @@ assert.match(searchOverlay,/Map as MapIcon/);
 assert.doesNotMatch(searchOverlay,/import\s*\{[^}]*\bMap\s*[,}][^\n]*from ['"]lucide-react/);
 assert.match(searchOverlay,/const groups=new Map\(\)/);
 console.log('Native Map constructor remains available to the global search overlay.');
+
+await import("./verify-radio-editorial.mjs");
