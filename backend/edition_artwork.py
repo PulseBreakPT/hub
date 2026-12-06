@@ -26,6 +26,17 @@ def enrich_edition_artwork(entries, record):
         row = active[slug]
         row["dossier_subject_still"] = key
         add_evidence(row, facts=[("Official image reference", explanation)], sources=[EDITION, GALLERY])
+    # Distinguish the two performers by the nameplate in the official capture.
+    for slug, key, description in (
+        ("bae-luxe", "bae-luxe-rockstar", "Rockstar’s first Real Dimez screenshot shows Bae-Luxe in the studio, with a BL pendant."),
+        ("roxy-rashad", "roxy-rashad-rockstar", "Roxy Rashad is in the foreground of Rockstar’s third Real Dimez capture, wearing a ROXY nameplate necklace."),
+        ("real-dimez", "real-dimez", "The fourth Real Dimez screenshot shows both members together at the microphones; the first screenshot is a solo capture of Bae-Luxe."),
+    ):
+        row = active[slug]
+        assert row["category"] == "personagens"
+        row["dossier_subject_still"] = key
+        add_evidence(row, facts=[("Official image reference", description)], sources=[GALLERY])
+
     guide_rows = [
         ("goodtime-gear-edition-guide", "Goodtime Gear", "The matching Macca the Gator clothing and accessories shown in Rockstar’s Ultimate Edition gallery.", "goodtime-gear-rockstar",
          [("Edition collection", "Ultimate Edition Upgrade: Goodtime Gear."), ("What is shown", "Jason and Lucia wearing the graphic hats and tops. This is the clothing collection, not a portrait of the Macca character."), ("Availability", "Rockstar lists the clothing pack under the upgrade. Exact in-game availability timing has not been independently confirmed here.")]),

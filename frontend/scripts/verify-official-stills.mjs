@@ -31,6 +31,15 @@ const {OFFICIAL_SUBJECTS}=await import('../src/data/officialSubjects.mjs');
 for(const subject of Object.values(OFFICIAL_SUBJECTS)){
  assert(/^\/VI\/_next\/static\/media\/[\w.~-]+\.jpg$/.test(subject.file)&&subject.alt,'Unreviewed named screenshot');
 }
+const { hasOfficialSubject, officialSubject }=await import('../src/lib/officialSubject.mjs');
+const portrait={dossier_subject_still:'bae-luxe-rockstar',dossier_cover:'duo'};
+const portraitCard=officialSubject(portrait,'52vw'), portraitDossier=officialSubject(portrait,'100vw');
+assert.equal(portraitCard.props.src,portraitDossier.props.src);
+assert.notEqual(portraitCard.props.sizes,portraitDossier.props.sizes);
+assert.equal(portraitCard.credit,'Rockstar Games');
+assert.equal(officialSubject({dossier_cover:'duo'},'100vw'),null,'Context does not become an exact match');
+assert.equal(hasOfficialSubject({dossier_subject_still:'does-not-exist'}),false);
+assert.match(officialSubject({dossier_subject_still:'mount-kalaga'},'52vw').props.src,/mount-kalaga-420\.webp$/);
 const exported=new URL('../public/entries.json',import.meta.url);
 if(existsSync(exported)){
  const entries=JSON.parse(readFileSync(exported,'utf8'));
