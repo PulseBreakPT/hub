@@ -188,3 +188,164 @@
   .glass-circular-progress,.glass-button[data-glass-variant=default] { background-image:none; }
   .glass-switch [data-state],.glass-slider [role=slider],.glass-progress,.glass-progress > div,.glass-badge { box-shadow:none; }
 }
+
+
+/* SSS reference boards — optical material refinement, not a second theme.
+   User-approved visual direction: rose/blue edge lighting, indigo glass,
+   warm selected-state highlights. Existing reading and functional colors
+   remain authoritative. Blue is a decorative light only, not a status color.
+   Repeated catalogue cards use painted reflections rather than live blur.
+   Review the full route matrix and visual diffs before merging. */
+:root {
+  --component-glass-light-blue: rgba(99, 185, 255, .29);
+  --component-glass-light-rose: rgba(255, 87, 181, .31);
+  --component-glass-light-warm: rgba(255, 180, 155, .22);
+  --component-glass-edge: color-mix(in srgb, var(--lav) 52%, var(--ui-border));
+  --component-glass-ink: color-mix(in srgb, var(--ui-panel) 78%, var(--navy));
+  --component-glass-raised: color-mix(in srgb, var(--ui-raised) 72%, var(--navy));
+  --component-glass-wash:
+    radial-gradient(ellipse at 9% 0%, var(--component-glass-light-blue), transparent 49%),
+    radial-gradient(ellipse at 100% 100%, var(--component-glass-light-rose), transparent 51%),
+    linear-gradient(145deg, rgba(255,255,255,.09), transparent 52%);
+  --component-glass-soft:
+    radial-gradient(ellipse at 7% 0%, rgba(99,185,255,.13), transparent 48%),
+    radial-gradient(ellipse at 100% 100%, rgba(255,87,181,.13), transparent 47%),
+    linear-gradient(155deg, rgba(255,255,255,.035), transparent 56%);
+  --component-glass-rim: inset 0 1px 0 rgba(255,255,255,.30), inset 1px 0 0 rgba(123,191,255,.13), inset -1px -1px 0 rgba(255,112,190,.19);
+  --component-glass-depth: 0 12px 32px rgba(11,13,26,.42), 0 0 15px rgba(158,112,238,.10);
+  --component-glass-selected: linear-gradient(145deg, var(--lav), var(--pink) 52%, var(--coral));
+  --component-glass-selected-shadow: inset 0 1px 1px rgba(255,255,255,.65), inset 0 -2px 0 rgba(255,255,255,.32), 0 0 14px rgba(255,107,139,.27);
+  --component-glass-radius: 12px;
+}
+@supports (background: linear-gradient(145deg in oklch, white, black)) {
+  :root { --component-glass-selected: linear-gradient(145deg in oklch, var(--lav), var(--pink) 52%, var(--coral)); }
+}
+/* 01–10: shared chrome, navigation, command palette and stepper. */
+.page-bg [data-testid=hub-page-frame] {
+  background-image: radial-gradient(ellipse at 0% 0%, rgba(255,87,181,.17), transparent 48%),
+    radial-gradient(ellipse at 100% 13%, rgba(99,185,255,.15), transparent 52%);
+}
+.page-bg .site-header.unified-header,
+.page-bg .mobile-dock.unified-dock > div,
+.page-bg .hub-menu-bubble,
+:is(.glass-navbar,.glass-floating-dock,.glass-navigation,.glass-sidebar,.glass-mega-menu,.glass-command,.glass-tabs,.glass-pagination,.glass-stepper),
+.hub-fullscreen-search .fs-search-form,
+.hub-fullscreen-menu :is(.menu-profile,.menu-settings,.menu-search-shortcut) {
+  background-image: var(--component-glass-wash);
+  border-color: var(--component-glass-edge);
+  box-shadow: var(--component-glass-rim),var(--component-glass-depth);
+}
+.page-bg .mobile-dock.unified-dock > div { border-radius: var(--radius-sheet); }
+.page-bg .mobile-dock.unified-dock a.active,
+.page-bg .mobile-dock.unified-dock .hub-dock-indicator {
+  background-image: var(--component-glass-soft);
+  box-shadow: var(--component-glass-rim);
+}
+.page-bg .mobile-dock.unified-dock a.active .dock-label { color:var(--ui-accent); }
+:is(.glass-tabs,.glass-pagination) :is([data-state=active],[aria-current=page]),
+.glass-stepper li[aria-current=step] .glass-stepper-number,
+.glass-filter-chip[aria-pressed=true],
+.home-opening .hub-film-chapters button[aria-pressed=true] {
+  background: var(--component-glass-selected);
+  color:var(--ui-on-accent);
+  box-shadow: var(--component-glass-selected-shadow);
+}
+[cmdk-item][data-selected=true] { background-image:var(--component-glass-wash); box-shadow:var(--component-glass-rim); }
+/* 11–20: controls retain Radix/native state, focus and disabled semantics. */
+.glass-button[data-glass-variant=default],
+.page-bg .home-opening .hub-film-cta {
+  background-image: var(--component-glass-selected);
+  color:var(--ui-on-accent);
+  box-shadow: var(--component-glass-selected-shadow);
+}
+.glass-button[data-glass-variant=default]:disabled { box-shadow:none; }
+.glass-button:is([data-glass-variant=outline],[data-glass-variant=secondary]),
+.glass-icon-button,.glass-input,.glass-search,.glass-select,.glass-combobox,
+.page-bg :is(.hub-select-trigger,.hub-ui-input-group) {
+  background-image: var(--component-glass-soft);
+  box-shadow:var(--component-glass-rim);
+}
+.glass-icon-button,.glass-button[data-glass-size=icon] { border-radius:50%; }
+:is(.glass-input,.glass-search,.glass-select,.glass-combobox,.hub-select-trigger,.hub-ui-input-group):focus-within {
+  box-shadow:var(--component-glass-rim),0 0 0 2px var(--ui-focus-ring);
+}
+:is(.glass-checkbox,.glass-radio,.glass-switch)[data-state=checked] {
+  background-image:var(--component-glass-selected);
+  color:var(--ui-on-accent);
+  box-shadow:var(--component-glass-selected-shadow);
+}
+.glass-switch [data-state] { background-color:var(--ui-text); }
+.glass-slider > span > span { background-image:var(--component-glass-selected); }
+.glass-slider [role=slider] { background-color:var(--ui-text); border-color:var(--ui-accent); }
+/* 21–30: cinematic image framing and static, layered content materials. */
+.page-bg .hub-page-frame :is(.glass-card,.glass-feature-card,.glass-stat-card,.glass-profile-card,.glass-media-card,.directory-card:not(.is-list),.sss-catalogue .sss-card,.saved-record,.progress-track,.vehicle-stat,.home-progress-panel,.field-index),
+:is(.glass-card,.glass-feature-card,.glass-stat-card,.glass-profile-card,.glass-media-card,.glass-list,.glass-data-table,.glass-accordion,.glass-empty-state) {
+  background-image:var(--component-glass-soft);
+  border-color:var(--component-glass-edge);
+  box-shadow:var(--component-glass-rim);
+  border-radius:var(--component-glass-radius);
+}
+.page-bg .home-opening :is(.hub-film-hero,.field-index),
+:is(.glass-feature-card,.glass-stat-card,.glass-profile-card,.glass-media-card) {
+  box-shadow:var(--component-glass-rim),var(--component-glass-depth);
+}
+.page-bg .home-opening .field-index { background-image:var(--component-glass-wash); }
+.page-bg .home-opening .hub-film-hero { border-radius:var(--component-glass-radius); }
+.page-bg .home-opening .hub-film-chapters { background-image:var(--component-glass-wash); box-shadow:var(--component-glass-rim); }
+.page-bg .home-opening .field-index-links a { border-bottom-color:var(--component-glass-edge); }
+.page-bg .home-opening .field-index-links a:last-child { border-bottom-color:transparent; }
+.glass-data-table tbody tr:is(:hover,[data-state=selected]) { background-image:var(--component-glass-soft); }
+.glass-accordion [data-state=open] { border-color:var(--component-glass-edge); }
+.glass-badge { background-image:var(--component-glass-soft); }
+/* 31–40: popups use an opaque ink backing for legibility over arbitrary artwork. */
+:is(.glass-dialog,.glass-alert-dialog,.glass-drawer,.glass-sheet,.glass-popover,.glass-dropdown,.glass-context-menu,.glass-hover-card,.glass-lightbox,.media-lightbox,.glass-tooltip,.glass-toast),
+.toaster [data-sonner-toast][data-styled=true],
+.page-bg .hub-select-menu.hub-select-menu,
+:is(.catalogue-filter-sheet,.vehicle-filter-sheet)[role=dialog] {
+  background-color:var(--glass-overlay-solid);
+  background-image:var(--component-glass-wash);
+  border-color:var(--component-glass-edge);
+  box-shadow:var(--component-glass-rim),var(--component-glass-depth);
+}
+:is(.glass-dropdown,.glass-context-menu,.glass-popover) [data-highlighted] { background-image:var(--component-glass-soft); }
+.glass-hover-card { border-radius:var(--component-glass-radius); }
+/* 41–50: feedback and data. Preserve custom progress tones and status colors. */
+.glass-progress > div { background-image:linear-gradient(90deg, transparent, rgba(255,255,255,.33)); }
+.glass-circular-progress { background-image:var(--component-glass-soft); }
+.glass-circular-progress svg { filter:drop-shadow(0 0 5px rgba(255,107,139,.25)); }
+.glass-skeleton,.glass-empty-state,.glass-alert,.glass-chart,.glass-date-picker,.glass-calendar,.glass-filter-chip,.glass-timeline li {
+  background-image:var(--component-glass-soft);
+  box-shadow:var(--component-glass-rim);
+}
+.glass-filter-chip[aria-pressed=true] { background-image:var(--component-glass-selected); box-shadow:var(--component-glass-selected-shadow); }
+.glass-timeline li::before { box-shadow:0 0 8px rgba(255,107,139,.36); }
+@media (hover:hover) {
+  :is(.glass-feature-card,.glass-media-card,.glass-profile-card):hover { border-color:var(--ui-accent); }
+  .glass-button[data-glass-variant=default]:not(:disabled):hover { box-shadow:var(--component-glass-selected-shadow),0 0 18px rgba(255,107,139,.24); }
+}
+@media (max-width:700px),(pointer:coarse) {
+  :root { --component-glass-depth:0 6px 16px rgba(11,13,26,.34); }
+}
+@media (prefers-reduced-motion:reduce) {
+  :is(.glass-button,.glass-switch,.glass-slider,.glass-filter-chip,.glass-skeleton,.glass-spinner) { transition:none; animation:none; }
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active),print {
+  :root {
+    --component-glass-wash:none;
+    --component-glass-soft:none;
+    --component-glass-rim:none;
+    --component-glass-depth:none;
+    --component-glass-selected:var(--ui-accent);
+    --component-glass-selected-shadow:none;
+    --component-glass-edge:var(--ui-control-border);
+  }
+  .page-bg [data-testid=hub-page-frame],.glass-progress > div { background-image:none; }
+  .glass-circular-progress svg { filter:none; }
+  .glass-timeline li::before { box-shadow:none; }
+  .glass-button[data-glass-variant=default]:not(:disabled):hover { box-shadow:none; }
+}
+@media (forced-colors:active) {
+  :root { --component-glass-edge:CanvasText; --component-glass-selected:Highlight; }
+  :is(.glass-tabs,.glass-pagination) :is([data-state=active],[aria-current=page]),
+  .glass-filter-chip[aria-pressed=true],.home-opening .hub-film-chapters button[aria-pressed=true] { color:HighlightText; outline:1px solid Highlight; }
+}
