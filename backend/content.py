@@ -251,4 +251,5 @@ def build_entries():
     transit = enrich_transit(enrich_dining(shops, record), record)
     from ev_charging import enrich_ev_charging
     services = enrich_vehicle_services(enrich_edition_artwork(transit, record), record)
-    return assign_dossier_artwork(enrich_ev_charging(services, record))
+    from parking_rentals import enrich_parking_rentals
+    return assign_dossier_artwork(enrich_parking_rentals(enrich_ev_charging(services, record), record))
