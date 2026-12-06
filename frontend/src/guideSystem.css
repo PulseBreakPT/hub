@@ -211,3 +211,13 @@
 .guide-heading-media .dossier-cover-item,.guide-heading-media .dossier-cover-faction {object-fit:contain;background:var(--navy)}
 .guide-heading-media .dossier-cover-portrait {object-position:center 25%}
 .guide-heading-media [data-image-scope] a {text-decoration:underline;text-underline-offset:.18em}
+
+.guide-heading-media .dossier-map-preview {position:relative;overflow:hidden;isolation:isolate;width:100%;aspect-ratio:16/9;background:var(--navy)}
+.guide-heading-media .dossier-map-preview img {position:absolute;width:100%;max-width:none;height:auto;aspect-ratio:1;object-fit:fill;display:block}
+.dossier-map-preview[data-map-ready="false"] img {visibility:hidden}
+.dossier-map-pin,.dossier-map-placeholder {position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);z-index:1}
+.dossier-map-pin {display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--ui-on-image);background:var(--ui-image-backplate);color:var(--pink)}
+.dossier-map-placeholder {color:var(--ui-muted);white-space:nowrap}
+.guide-heading-media [data-image-scope="map"] {line-height:1.55;white-space:normal;overflow-wrap:anywhere}
+/* Keep the projected tile geometry square at mobile and desktop widths. */
+.guide-heading-media:has(>.dossier-map-preview) {height:auto;max-height:none;aspect-ratio:16/9}
