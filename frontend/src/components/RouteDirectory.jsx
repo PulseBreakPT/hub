@@ -9,6 +9,7 @@ const SHOPS=[
  ['/style/clothing-branches',Shirt,'Clothing branches','Find a specific shop by neighbourhood.'],
  ['/style/accessory-shops',ShoppingBasket,'Footwear & electronics','Browse shoe shops, headphones and accessories.'],
  ['/style/appearance-shops',Scissors,'Salons & tattoo studios','Find hair, beauty and body art services.'],
+ ['/shops/atms',MapPin,'ATMs & BuckMe','Find bank machines and in-game account guidance.'],
  ['/shops/convenience',Store,'Convenience stores','Find supplies and named branches.'],
  ['/shops/dining',Coffee,'Cafés & takeout','Find cafés, fast food and restaurant branches.'],
  ['/shops/street-food-and-drinks',CupSoda,'Street food & drinks','Find food stands, bars and liquor shop markers.'],

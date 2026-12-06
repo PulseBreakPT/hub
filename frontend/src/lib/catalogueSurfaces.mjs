@@ -39,7 +39,7 @@ const thumbnailLists=new Set(['/shops','/style/stores','/style/brands','/brands'
 const locationLists=new Set(['/locations','/locations/vice-dale','/locations/mariana']);
 export function catalogueView(path) {
  if(isMissionIndex(path)||path==='/encounters'||collectionLists.has(path)||fieldLists.has(path)||studyLists.has(path)||['/vehicles/scans','/weapons/standard-issue','/trophies','/challenges','/garage/collections'].includes(path))return {view:'list',lock:true,format:'checklist'};
- if(['/activities/fitness','/style/tattoos','/style/clothing-branches','/style/accessory-shops','/shops/street-food-and-drinks','/style/appearance-shops','/shops/convenience','/shops/dining','/shops/vehicle-services','/shops/ev-chargers','/locations/transport','/locations/transport/bus-stops','/locations/transport/parking-rentals','/locations/transport/aviation','/locations/transport/waterfront','/locations/transport/bridges-tunnels'].includes(path)||referenceLists.has(path)||thumbnailLists.has(path)||locationLists.has(path))return {view:'list',lock:true,format:path==='/patches'?'timeline':'list'};
+ if(['/activities/fitness','/style/tattoos','/style/clothing-branches','/shops/atms','/style/accessory-shops','/shops/street-food-and-drinks','/style/appearance-shops','/shops/convenience','/shops/dining','/shops/vehicle-services','/shops/ev-chargers','/locations/transport','/locations/transport/bus-stops','/locations/transport/parking-rentals','/locations/transport/aviation','/locations/transport/waterfront','/locations/transport/bridges-tunnels'].includes(path)||referenceLists.has(path)||thumbnailLists.has(path)||locationLists.has(path))return {view:'list',lock:true,format:path==='/patches'?'timeline':'list'};
  return null;
 }
 export const activityHasGuide=e=>!!(e.fitness_crosslink||e.sub_group==='Overview'||e.racing_kind==='Venue and access'||e.minigame_kind==='Video games'||e.items?.length);
@@ -52,6 +52,7 @@ export function recordSurface(path,e,view) {
  if(path==='/gangs')return {media:'initials',action:'detail'};
  if(path==='/activities/fitness')return {media:'none',action:'map',inlineDetails:true};
  if(path==='/style/clothing-branches')return e.dossier_subject_still?{media:'verified',action:'detail',mapShortcut:true}:{media:'none',action:'map'};
+ if(path==='/shops/atms')return {media:'none',action:'map'};
  if(path==='/style/accessory-shops')return {media:'none',action:'map'};
  if(path==='/style/appearance-shops')return e.appearance_ultimate?{media:'verified',action:'detail',mapShortcut:true}:{media:'none',action:'map'};
  if(path==='/shops/street-food-and-drinks')return e.dossier_subject_still?{media:'verified',action:'detail',mapShortcut:true}:{media:'none',action:'map'};

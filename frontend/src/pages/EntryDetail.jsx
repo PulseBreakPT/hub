@@ -253,6 +253,7 @@ function Dossier({ e, entries }) {
     {(e.transport_kind||e.transport_guide||e.transport_coverage)&&<Link className="text-link-row" to="/locations/transport">Browse the train and ferry directory <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {e.transport_peer&&resolveReferences([e.transport_peer]).map(peer=><Link className="text-link-row" key={peer.slug} to={entryPath(peer)}>Other terminal: {peer.transport_label} <ArrowUpRight size={16} aria-hidden="true"/></Link>)}
     {e.story_venue_link&&<Link className="text-link-row" to={e.story_venue_link}>Open the fictional Story Mode venue checklist <ArrowUpRight size={16} aria-hidden="true"/></Link>}
+    {(e.atm_marker||e.atm_counties)&&<Link className="text-link-row" to="/shops/atms">Find ATM map references by county <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {e.range_medals&&<RangeMedals sections={e.range_medals} resolveReferences={resolveReferences}/>}
     {e.range_crosslink&&<Link className="text-link-row" to="/activities/shooting-range#range-medals">See the 42 Story Mode gold medals <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {e.weapon_progress_link&&<Link className="text-link-row" to={e.weapon_progress_link}>Open the weapon discovery catalogue <ArrowUpRight size={16} aria-hidden="true"/></Link>}
