@@ -237,6 +237,7 @@ function Dossier({ e, entries }) {
     {e.fitness_parent_path&&<Link className="text-link-row" to={e.fitness_parent_path}>See the named Muscle Sands venue <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {(e.fitness_venue||e.fitness_coverage||e.fitness_crosslink||e.fitness_challenge_kind)&&<Link className="text-link-row" to="/activities/fitness">Browse gyms and memberships <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {e.accessory_chain_path&&<Link className="text-link-row" to={e.accessory_chain_path}>See the retailer and other branches <ArrowUpRight size={16} aria-hidden="true"/></Link>}
+    {(e.clothing_branch||e.clothing_coverage||e.clothing_chain_crosslink)&&<Link className="text-link-row" to="/style/clothing-branches">Find individual clothing shops <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {(e.accessory_shop||e.accessory_coverage||e.accessory_chain_catalogue)&&<Link className="text-link-row" to="/style/accessory-shops">Browse footwear and electronics shops <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {(e.appearance_venue||e.appearance_coverage)&&<Link className="text-link-row" to="/style/appearance-shops">Browse salons and tattoo studios <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {(e.crossing_kind||e.crossing_coverage)&&<Link className="text-link-row" to="/locations/transport/bridges-tunnels">Browse bridges and tunnels <ArrowUpRight size={16} aria-hidden="true"/></Link>}

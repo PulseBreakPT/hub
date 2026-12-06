@@ -13,6 +13,8 @@ REVIEWED_STILLS = {
 
     "electric-fang-tattoo": ("electric-fang-exterior", "Rockstar’s first named studio capture shows the entrance and its Electric Fang Tattoo neon signage."),
     "ricardo-s-tires": ("ricardos-tires-rockstar", "Rockstar’s Vice City 22 capture shows the distinctive Ricardo Tires wheel sign above the red GAS sign."),
+    "clothing-key-lento-oclothing044": ("wonder-whale-rockstar", "Rockstar’s Leonida Keys 02 identifies the Wonder Whale landmark and roadside sign, not the shop interior or stock."),
+    "the-wonder-whale": ("wonder-whale-rockstar", "The roadside Wonder Whale and named sign identify this Key Lento storefront landmark. The photo does not show the shop inventory."),
     "wonder-whale": ("wonder-whale-rockstar", "Rockstar’s Leonida Keys 02 shows the painted roadside whale and the Wonder Whale sign. It does not show the marked picnic-area bar."),
     "the-wonder-whale-key-lento": ("wonder-whale-rockstar", "The painted whale visible beside the road in Rockstar’s Leonida Keys capture is the sculpture, not a scan of the shop or the picnic-area bar."),
     "hotel-valetta": ("hotel-valetta-rockstar", "Rockstar’s Vice City 03 capture shows the building and readable Hotel Valetta name. It does not establish access to a particular bar."),
