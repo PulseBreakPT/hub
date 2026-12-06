@@ -19,7 +19,11 @@ export default function Category({ page, entries }) {
  const gear=page.kind==='weapons'||page.kind==='vehicles',tier=params.get('tier')||'All',purpose=purposes(page.kind).includes(params.get('purpose'))?params.get('purpose'):'Overall';
  const factionCatalogue=page.path==='/gangs';
  const challengeCatalogue=page.path==='/challenges';
- const kindOf=e=>page.readingCatalogue?e.reading_set:page.wainkCatalogue?e.waink_set:page.stuntCatalogue?e.stunt_kind:page.racingCatalogue?e.racing_kind:page.minigameCatalogue?e.minigame_kind:e.sub_group;
+ const kindOf=e=>page.divingCatalogue?e.diving_kind:page.readingCatalogue?e.reading_set:page.wainkCatalogue?e.waink_set:page.stuntCatalogue?e.stunt_kind:page.racingCatalogue?e.racing_kind:page.minigameCatalogue?e.minigame_kind:e.sub_group;
+ const diveGroups=page.divingCatalogue?['Underwater discoveries','Kenton sets','Kenton treasures'].map(kind=>{
+   const members=all.filter(e=>e.diving_kind===kind&&(!e.spoiler||st.spoilers));
+   return {kind,total:members.length,done:members.filter(e=>st.checks[e.slug]).length};
+ }):[];
  const readable=page.readingCatalogue?all.filter(e=>e.reading_set&&(!e.spoiler||st.spoilers)):[];
  const readingsDone=readable.filter(e=>st.checks[e.slug]).length;
  const meditations=page.meditationCatalogue?all.filter(e=>e.meditation_slots?.length&&(!e.spoiler||st.spoilers)):[];
@@ -59,11 +63,11 @@ export default function Category({ page, entries }) {
  const partnerDone=gangGroups.reduce((n,e)=>n+(e.items||[]).filter(site=>st.checks[e.slug+':partner:'+site]).length,0);
  const gangDiscovered=gangGroups.reduce((n,e)=>n+(e.items||[]).filter((site,i)=>st.checks[e.slug+':discovered:'+site]||st.checks[e.slug+':partner:'+site]||st.checks[`${e.slug}:${i}`]).length,0);
  const characterCatalogue=page.path==='/characters'||all.some(e=>e.category==='personagens')&&all.every(e=>e.category==='personagens');
- const base=all.filter(e=>!(characterCatalogue||page.wainkCatalogue||page.readingCatalogue||page.meditationCatalogue)||st.spoilers||!e.spoiler);
+ const base=all.filter(e=>!(characterCatalogue||page.wainkCatalogue||page.readingCatalogue||page.meditationCatalogue||page.divingCatalogue)||st.spoilers||!e.spoiler);
  const groups=['All',...[...new Set(base.map(kindOf).filter(Boolean))].sort()];
- const regionValue=e=>e.source_county||e.region;
+ const regionValue=e=>e.diving_county||e.source_county||e.region;
  const regions=['All',...new Set(base.map(regionValue).filter(Boolean))];
- let shown=base.filter(e=>(group==='All'||kindOf(e)===group)&&(region==='All'||regionValue(e)===region)&&(status==='All'||(status==='Saved'?st.favorites.includes(e.slug):e.verified===status))&&`${e.spoiler&&!st.spoilers?'':e.title+' '+e.summary+' '+(e.subtitle||'')+' '+[e.source_area,e.source_county,e.source_set,e.source_type,e.source_category].filter(Boolean).join(' ')+' '+((e.source_dataset||e.waink_set||e.reading_set||e.meditation_slots)?(e.facts||[]).flat().join(' '):'')+(factionCatalogue?' '+(e.facts||[]).flat().join(' ')+' '+(e.items||[]).join(' ')+(st.spoilers?' '+(e.gang_story||[]).flat().join(' '):''):'')}`.toLowerCase().includes(deferredQuery.toLowerCase()));
+ let shown=base.filter(e=>(group==='All'||kindOf(e)===group)&&(region==='All'||regionValue(e)===region)&&(status==='All'||(status==='Saved'?st.favorites.includes(e.slug):e.verified===status))&&`${e.spoiler&&!st.spoilers?'':e.title+' '+e.summary+' '+(e.subtitle||'')+' '+[e.source_area,e.source_county,e.source_set,e.source_type,e.source_category].filter(Boolean).join(' ')+' '+((e.source_dataset||e.waink_set||e.reading_set||e.meditation_slots||e.diving_kind)?(e.facts||[]).flat().join(' '):'')+(factionCatalogue?' '+(e.facts||[]).flat().join(' ')+' '+(e.items||[]).join(' ')+(st.spoilers?' '+(e.gang_story||[]).flat().join(' '):''):'')}`.toLowerCase().includes(deferredQuery.toLowerCase()));
  if(gear&&tier!=='All')shown=shown.filter(e=>rankGear(e,purpose).tier===tier);
  shown=[...shown].sort((a,b)=>gear&&sort==='Score'?compareRanks(a,b,purpose):sort==='A–Z'?a.title.localeCompare(b.title):sort==='Z–A'?b.title.localeCompare(a.title):sort==='Newest'?(b.date||'').localeCompare(a.date||''):sort==='Speed'?(b.stats?.['Speed rating / 10']??-1)-(a.stats?.['Speed rating / 10']??-1):sort==='Acceleration'?(b.stats?.['Acceleration rating / 10']??-1)-(a.stats?.['Acceleration rating / 10']??-1):a.order-b.order);
  const chips=[['group','Category',group],['status','Source',status],['region','Region',region],...(gear?[['tier','Tier',tier],['purpose','Purpose',purpose==='Overall'?'All':purpose]]:[])].filter(([, ,value])=>value!=='All');
@@ -80,6 +84,12 @@ export default function Category({ page, entries }) {
  return <div className={`catalogue-v2 generic-catalogue sss-catalogue sss-format-${profile.format} ${page.layout==='editorial'?'editorial-catalogue':''} ${page.kind==='vehicles'?'vehicle-catalogue':''} ${characterCatalogue?'character-catalogue':''}`} data-testid={`category-page-${pathId(page.path)}`}>
   <PageHeading page={page} compact={profile.compact}/>
   <div className="directory-body">
+   {page.divingCatalogue&&<section className="dossier-factcard" aria-label="Local diving checklist" data-testid="diving-progress">
+    <div className="entry-topline"><span>DIVING CHECKLIST</span><strong>Visits, set clears and finds</strong></div>
+    <dl>{diveGroups.map(({kind,total,done})=><div key={kind}><dt>{kind}</dt><dd aria-live="polite">{done} / {total}{kind==='Kenton sets'?' · 5 for 100%':''}</dd></div>)}</dl>
+    <p className="muted">Mark a discovery after visiting it, a set after clearing it, and treasure after recovery. Visits and single finds do not clear a set. Progress stays on this device.</p>
+    <Link className="text-link-row" to="/guides/diving-roadmap">View the underwater roadmap <ArrowUpRight size={16} aria-hidden="true"/></Link>
+   </section>}
    {page.readingCatalogue&&<section className="dossier-factcard" aria-label="Local reading checklist" data-testid="reading-progress">
     <div className="entry-topline"><span>READING CHECKLIST</span><strong aria-live="polite">{Math.min(readingsDone,30)} / 30 for 100% completion</strong></div>
     <dl>{['Magazines, Books & Comics','Book Swaps'].map(group=>{

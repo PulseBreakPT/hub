@@ -228,4 +228,5 @@ def build_entries():
     from waink_catalogue import enrich_waink
     from exploration_catalogue import enrich_exploration
     waink = enrich_waink(enrich_minigames(racing, record, slugify), record, slugify)
-    return enrich_exploration(waink, record, slugify)
+    from diving_catalogue import enrich_diving
+    return enrich_diving(enrich_exploration(waink, record, slugify), record, slugify)
