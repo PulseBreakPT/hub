@@ -2,7 +2,7 @@ import { TIERS, purposes, rankGear, compareRanks } from '../lib/tierRanking.mjs'
 import { useDeferredValue, useMemo, useState } from 'react';
 import { useCatalogueWindow } from '../hooks/useFrontendPolicy';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowUpRight, LayoutGrid, List, Search, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowUpRight, Search, SlidersHorizontal, X } from 'lucide-react';
 import { buildCatalogueCompare } from '../components/CatalogueCompare';
 import { ContentNotice, EntryCard, PageHeading } from '../components/Directory';
 import { recordSurface } from '../lib/catalogueSurfaces.mjs';
@@ -46,13 +46,12 @@ export default function VehicleCatalogue({ page, entries }) {
  const deferredQuery=useDeferredValue(query);
  const sort=[...SORTS,'Score'].includes(params.get('sort'))?params.get('sort'):'Featured';
  const tier=params.get('tier')||'All',purpose=purposes('vehicles').includes(params.get('purpose'))?params.get('purpose'):'Overall';
- const preferred=page.presentation?.view||'grid';
- const view=page.presentation?.locked?preferred:['list','grid'].includes(params.get('view'))?params.get('view'):preferred;
+ const view=page.presentation.view;
  const matched=filterVehicleRows(rows,filters,deferredQuery,sort==='Score'?'Featured':sort,st.favorites).filter(e=>tier==='All'||rankGear(e,purpose).tier===tier);
  const shown=sort==='Score'?[...matched].sort((a,b)=>compareRanks(a,b,purpose)):matched;
  const update=(key,value)=>{resetWindow();setParams(previous=>{
   const current=new URLSearchParams(previous);
-  if(!value||value==='All'||key==='sort'&&value==='Featured'||key==='view'&&value===preferred)current.delete(key);
+  if(!value||value==='All'||key==='sort'&&value==='Featured')current.delete(key);
   else current.set(key,value);
   return current;
  },{replace:true});};
@@ -72,10 +71,6 @@ export default function VehicleCatalogue({ page, entries }) {
     </label>
     <SiteSelectField label="Sort by" options={[...SORTS,'Score']} value={sort} onValueChange={value=>update('sort',value)} testId="catalogue-sort"/>
     <div className="vehicle-layout-actions">
-     {!page.presentation?.locked&&<div className="view-switch" aria-label="Display mode">
-      <button type="button" data-testid="catalogue-grid" aria-label="Grid view" aria-pressed={view==='grid'} onClick={()=>update('view','grid')}><LayoutGrid size={18}/></button>
-      <button type="button" data-testid="catalogue-list" aria-label="List view" aria-pressed={view==='list'} onClick={()=>update('view','list')}><List size={18}/></button>
-     </div>}
      <Sheet open={filtersOpen} onOpenChange={setFiltersOpen}>
       <SheetTrigger asChild><Button type="button" variant="outline" className="vehicle-mobile-trigger" data-testid="vehicle-open-filters"><SlidersHorizontal size={17}/> Filters{active>0&&<span>{active}</span>}</Button></SheetTrigger>
       <SheetContent side="bottom" className="vehicle-filter-sheet" overlayClassName="vehicle-filter-overlay">
@@ -98,7 +93,7 @@ export default function VehicleCatalogue({ page, entries }) {
       {tier!=='All'&&<li><button type="button" onClick={()=>update('tier','All')}>Tier: {tier}<X size={14}/></button></li>}{purpose!=='Overall'&&<li><button type="button" onClick={()=>update('purpose','Overall')}>Purpose: {purpose}<X size={14}/></button></li>}{chips.map(([key,value])=><li key={key}><button type="button" onClick={()=>update(key,'All')} aria-label={`Remove ${LABELS[key]} filter`}>{LABELS[key]}: {facets[key].find(option=>option.value===value)?.label}<X aria-hidden="true" size={14}/></button></li>)}
      </ul>}
      {compare.tray}
-     {shown.length>0?<div className={`entry-collection sss-grid sss-cols-4 ${view==='list'?'list-view':'vehicle-grid'}`}>{shown.slice(0,limit).map(e=><EntryCard key={e.slug} e={e} list={view==='list'} compact showAttributes rankPurpose={purpose} surface={recordSurface(page.path,e,view)} extraActions={compare.action(e)} checkable={page.layout==='checklist'}/>)}</div>:
+     {shown.length>0?<div className={`entry-collection sss-grid sss-cols-4 ${view==='list'?'list-view':'vehicle-grid'}`} data-view={view}>{shown.slice(0,limit).map(e=><EntryCard key={e.slug} e={e} list={view==='list'} compact showAttributes rankPurpose={purpose} surface={recordSurface(page.path,e,view)} extraActions={compare.action(e)} checkable={page.layout==='checklist'}/>)}</div>:
       <div className="empty-directory" data-testid="catalogue-empty"><h2>No vehicles match these filters.</h2><p>Change a filter or clear them to see more vehicles.</p><Button type="button" className="btn btn-peach" onClick={reset}>Clear all filters</Button></div>}
     {shown.length>limit&&<button type="button" className="btn btn-ghost sss-more" onClick={showMore}>Show more · {limit} / {shown.length}</button>}
     </section>

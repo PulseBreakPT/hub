@@ -4,11 +4,10 @@ import { useCatalogueWindow } from '../hooks/useFrontendPolicy';
 import { buildCatalogueCompare } from '../components/CatalogueCompare';
 import { SiteSelectField } from '../components/SiteSelect';
 import { useSearchParams, Link } from 'react-router-dom';
-import { LayoutGrid, List, SlidersHorizontal, ArrowUpRight, X } from 'lucide-react';
+import { SlidersHorizontal, ArrowUpRight, X } from 'lucide-react';
 import { PageHeading, ContentNotice, EntryCard } from '../components/Directory';
 import { PAGE_BY_PATH, selectEntries, pathId, vehicleScanKey, wildlifeStudyKey } from '../lib/site';
-import { stillProps } from '../lib/images';
-import { COLLECTION_FAMILIES, featuredSections, isMissionIndex, missionChapter, recordSurface } from '../lib/catalogueSurfaces.mjs';
+import { COLLECTION_FAMILIES, activityHasGuide, featuredSections, isMissionIndex, missionChapter, recordSurface } from '../lib/catalogueSurfaces.mjs';
 import { useStore } from '../lib/store';
 import { fullCardSetMarked, gangOperationsMarked, meditationKey, standardIssueKey, vaultMarked, vaultProgressKey } from '../lib/completionProgress.mjs';
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '../components/ui/sheet';
@@ -16,7 +15,7 @@ import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTi
 export default function Category({ page, entries }) {
  const [params,setParams]=useSearchParams(); const st=useStore();
  const profile=page.presentation; const [visibleLimit,showMore,resetWindow]=useCatalogueWindow('collection'); const [filtersOpen,setFiltersOpen]=useState(false);
- const q=params.get('q')||'', group=params.get('group')||'All', status=params.get('status')||'All', region=params.get('region')||'All', sort=params.get('sort')||(['timeline','editorial'].includes(profile.format)?'Newest':'Featured'), view=profile.locked?profile.view:['list','grid'].includes(params.get('view'))?params.get('view'):profile.view;
+ const q=params.get('q')||'', group=params.get('group')||'All', status=params.get('status')||'All', region=params.get('region')||'All', sort=params.get('sort')||(['timeline','editorial'].includes(profile.format)?'Newest':'Featured'), view=profile.view;
  const deferredQuery=useDeferredValue(q);
  const update=(k,v)=>{resetWindow();setParams(p=>{const n=new URLSearchParams(p);v&&v!=='All'?n.set(k,v):n.delete(k);return n;},{replace:true});};
  const all=useMemo(()=>selectEntries(entries,page),[entries,page]);
@@ -39,6 +38,8 @@ export default function Category({ page, entries }) {
  const challengeCatalogue=page.path==='/challenges';
  const missionIndex=isMissionIndex(page.path);
  const regionalOverview=page.path==='/locations';
+ const countyDirectory=['/locations/vice-dale','/locations/mariana'].includes(page.path);
+ const activityOverview=page.path==='/activities';
  const kindOf=e=>page.accessoryCatalogue?e.accessory_shop:page.foodDrinkCatalogue?e.food_drink_kind:page.appearanceCatalogue?e.appearance_venue:page.crossingCatalogue?e.crossing_kind:page.waterfrontCatalogue?e.waterfront_kind:page.aviationCatalogue?e.aviation_kind:page.parkingRentalCatalogue?e.parking_rental_kind:page.styleStoreCatalogue?e.facts?.find(([key])=>key==='Store type')?.[1]||'Other style stores':page.vehicleServiceCatalogue?e.vehicle_service_kind:page.transportCatalogue?e.transport_kind:page.diningCatalogue?e.dining_kind:page.robberyCatalogue?e.robbery_set||'Guides':page.weaponProgress==='standard'?e.weapon_progress_tab:missionIndex?missionChapter(e):page.flamingoCatalogue?e.flamingo_group:page.styleDiscovery?e.discovered_style:page.playlistDiscovery?e.playlist_scan:page.studyCatalogue?e.study_tab:page.divingCatalogue?e.diving_kind:page.readingCatalogue?e.reading_set:page.wainkCatalogue?e.waink_set:page.stuntCatalogue?e.stunt_kind:page.racingCatalogue?e.racing_kind:page.minigameCatalogue?e.minigame_kind:e.sub_group;
  const cardSets=page.cardSetsCatalogue?all.filter(e=>e.card_set_total):[];
  const completedSets=cardSets.filter(e=>fullCardSetMarked(e,st.checks)).length;
@@ -123,7 +124,7 @@ export default function Category({ page, entries }) {
  const regions=['All',...new Set(base.map(regionValue).filter(Boolean))];
  let shown=base.filter(e=>(group==='All'||kindOf(e)===group)&&(region==='All'||regionValue(e)===region)&&(status==='All'||(status==='Saved'?st.favorites.includes(e.slug):e.verified===status))&&`${e.spoiler&&!st.spoilers?'':e.title+' '+e.summary+' '+(e.subtitle||'')+' '+[e.source_area,e.source_county,e.source_set,e.source_type,e.source_category].filter(Boolean).join(' ')+' '+((e.accessory_shop||e.food_drink_kind||e.appearance_venue||e.robbery_set||e.flamingo_slot||e.discovered_style||e.playlist_scan||e.source_dataset||e.waink_set||e.reading_set||e.meditation_slots||e.diving_kind)?(e.facts||[]).flat().join(' '):'')+(factionCatalogue?' '+(e.facts||[]).flat().join(' ')+' '+(e.items||[]).join(' ')+(st.spoilers?' '+(e.gang_story||[]).flat().join(' '):''):'')}`.toLowerCase().includes(deferredQuery.toLowerCase()));
  if(gear&&tier!=='All')shown=shown.filter(e=>rankGear(e,purpose).tier===tier);
- shown=[...shown].sort((a,b)=>regionalOverview&&sort==='Featured'&&(a.category==='mapa')!==(b.category==='mapa')?(a.category==='mapa'?-1:1):gear&&sort==='Score'?compareRanks(a,b,purpose):sort==='A–Z'?a.title.localeCompare(b.title):sort==='Z–A'?b.title.localeCompare(a.title):sort==='Newest'?(b.date||'').localeCompare(a.date||''):sort==='Speed'?(b.stats?.['Speed rating / 10']??-1)-(a.stats?.['Speed rating / 10']??-1):sort==='Acceleration'?(b.stats?.['Acceleration rating / 10']??-1)-(a.stats?.['Acceleration rating / 10']??-1):page.robberyCatalogue?(a.robbery_order??999)-(b.robbery_order??999):page.weaponProgress==='standard'?a.weapon_progress_order-b.weapon_progress_order:page.flamingoCatalogue?a.flamingo_slot-b.flamingo_slot:a.order-b.order);
+ shown=[...shown].sort((a,b)=>countyDirectory&&sort==='Featured'&&(a.category==='districts')!==(b.category==='districts')?(a.category==='districts'?-1:1):regionalOverview&&sort==='Featured'&&(a.category==='mapa')!==(b.category==='mapa')?(a.category==='mapa'?-1:1):gear&&sort==='Score'?compareRanks(a,b,purpose):sort==='A–Z'?a.title.localeCompare(b.title):sort==='Z–A'?b.title.localeCompare(a.title):sort==='Newest'?(b.date||'').localeCompare(a.date||''):sort==='Speed'?(b.stats?.['Speed rating / 10']??-1)-(a.stats?.['Speed rating / 10']??-1):sort==='Acceleration'?(b.stats?.['Acceleration rating / 10']??-1)-(a.stats?.['Acceleration rating / 10']??-1):page.robberyCatalogue?(a.robbery_order??999)-(b.robbery_order??999):page.weaponProgress==='standard'?a.weapon_progress_order-b.weapon_progress_order:page.flamingoCatalogue?a.flamingo_slot-b.flamingo_slot:a.order-b.order);
  const chips=[['group','Category',group],['status','Source',status],['region','Region',region],...(gear?[['tier','Tier',tier],['purpose','Purpose',purpose==='Overall'?'All':purpose]]:[])].filter(([, ,value])=>value!=='All');
  const resetFilters=()=>{resetWindow();setParams(previous=>{const next=new URLSearchParams(previous);for(const key of ['group','status','region','tier','purpose'])next.delete(key);return next;},{replace:true});};
  const filterFields=prefix=><div className="catalogue-filter-fields">
@@ -149,6 +150,8 @@ export default function Category({ page, entries }) {
  page.diningCatalogue&&group==='All'&&sort==='Featured'?(diningGuide?.dining_coverage||[]).map(({kind})=>({label:kind,rows:shownWindow.filter(e=>e.dining_kind===kind),mode:'list'})):
 missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({label,rows:shownWindow.filter(e=>missionChapter(e)===label),mode:'list'})):
  regionalOverview?[{label:'Regions',rows:shownWindow.filter(e=>e.category==='mapa'),mode:'grid'},{label:'Districts & map points',rows:shownWindow.filter(e=>e.category!=='mapa'),mode:'list'}]:
+ countyDirectory?[{label:'Districts',rows:shownWindow.filter(e=>e.category==='districts'),mode:'grid'},{label:'Map points',rows:shownWindow.filter(e=>e.category!=='districts'),mode:'list'}]:
+ activityOverview?[{label:'Activity guides',rows:shownWindow.filter(activityHasGuide),mode:'grid'},{label:'Places and activities',rows:shownWindow.filter(e=>!activityHasGuide(e)),mode:'list'}]:
  (group==='All'&&sort==='Featured'?featuredSections(page.path,shownWindow,view):null)||[{label:null,rows:shownWindow,mode:view}];
  const renderEntries=({label,rows,mode})=>{
   const list=mode==='list';
@@ -166,7 +169,7 @@ missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({l
    {page.path==='/collectibles'&&!q&&group==='All'&&region==='All'&&status==='All'&&<section className="catalogue-group" data-testid="collectible-family-grid">
     <h2>Browse collections</h2><div className="entry-collection sss-grid sss-cols-3 collection-family-grid">
     {COLLECTION_FAMILIES.map(path=>PAGE_BY_PATH[path]).filter(Boolean).map(family=><Link key={family.path} to={family.path}>
-     <img {...stillProps(family.image,"(max-width: 700px) 48vw, 28vw")} alt="" loading="lazy"/><span>{family.title}<ArrowUpRight size={15} aria-hidden="true"/></span>
+     <span>{family.title}<ArrowUpRight size={15} aria-hidden="true"/></span>
     </Link>)}
     </div>
    </section>}
@@ -399,7 +402,7 @@ missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({l
    <div className="catalogue-toolbar">
     <label className="field search-field">Search this collection<input data-testid="catalogue-search" value={q} onChange={e=>update('q',e.target.value)} placeholder="Find a name, category or detail…"/></label>
     <SiteSelectField className="catalogue-sort-field" label="Sort by" testId="catalogue-sort" value={sort} onValueChange={v=>update('sort',v)} options={['Featured','A–Z','Z–A','Newest',...(gear?['Score']:[])]}/>
-    <div className="catalogue-actions">{!profile.locked&&<div className="view-switch" aria-label="Display mode"><button data-testid="catalogue-grid" aria-label="Grid view" aria-pressed={view==='grid'} onClick={()=>update('view','grid')}><LayoutGrid size={18}/></button><button data-testid="catalogue-list" aria-label="List view" aria-pressed={view==='list'} onClick={()=>update('view','list')}><List size={18}/></button></div>}
+    <div className="catalogue-actions">
      <Sheet open={filtersOpen} onOpenChange={setFiltersOpen}>
       <SheetTrigger asChild><button type="button" className="catalogue-filter-trigger" data-testid="catalogue-open-filters"><SlidersHorizontal size={16}/> <span>Filters</span>{chips.length>0&&<b>{chips.length}</b>}</button></SheetTrigger>
       <SheetContent side="bottom" className="catalogue-filter-sheet" overlayClassName="catalogue-filter-overlay">
