@@ -241,6 +241,8 @@ function Dossier({ e, entries }) {
     {(e.parking_rental_kind||e.parking_rental_totals)&&<Link className="text-link-row" to="/locations/transport/parking-rentals">Browse parking and rentals <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {(e.ev_charger||e.ev_charging_counties)&&<Link className="text-link-row" to="/shops/ev-chargers">Browse electric chargers by county <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {(e.vehicle_service_kind||e.vehicle_service_coverage)&&<Link className="text-link-row" to="/shops/vehicle-services">Browse vehicle services by county <ArrowUpRight size={16} aria-hidden="true"/></Link>}
+    {e.food_drink_parent&&<Link className="text-link-row" to={e.food_drink_parent.path}>See {e.food_drink_parent.label} <ArrowUpRight size={16} aria-hidden="true"/></Link>}
+    {(e.food_drink_kind||e.food_drink_coverage)&&<Link className="text-link-row" to="/shops/street-food-and-drinks">Browse street food, bars and drinks <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {(e.dining_kind||e.dining_coverage)&&<Link className="text-link-row" to="/shops/dining">Browse fast food, cafés and takeout <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {(e.transport_kind||e.transport_guide||e.transport_coverage)&&<Link className="text-link-row" to="/locations/transport">Browse the train and ferry directory <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {e.transport_peer&&resolveReferences([e.transport_peer]).map(peer=><Link className="text-link-row" key={peer.slug} to={entryPath(peer)}>Other terminal: {peer.transport_label} <ArrowUpRight size={16} aria-hidden="true"/></Link>)}
