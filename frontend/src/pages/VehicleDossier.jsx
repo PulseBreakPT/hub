@@ -71,6 +71,7 @@ export default function VehicleDossier({e,entries}) {
     {e.scan_status==='base'&&<button type="button" className={'btn '+(scanned?'btn-lime':'btn-ghost')} data-testid="vehicle-scan-toggle" aria-pressed={scanned} onClick={()=>st.toggleCheck(vehicleScanKey(e))}><Check size={17}/>{scanned?'Scanned':'Mark scanned'}</button>}
     {e.scan_status==='unmatched'&&fact(e,'Verification note')&&<p className="vd-muted">{fact(e,'Verification note')}</p>}
     <TextLink to="/vehicles/scans">View the base-model scan checklist</TextLink>
+    {e.flamingo_refs?.length>0&&<TextLink to="/guides/flamingo-collection-roadmap">Separate Story Mode figurine guide</TextLink>}
    </Block>}
    <Block id="vehicle-specifications" title="Specifications">
     {facts.length?<dl className="vd-facts">{facts.map(([k,v],i)=><div key={k+i}><dt>{k}</dt><dd data-testid={'detail-fact-'+i}>{k==='Manufacturer'&&brand?<Link to={entryPath(brand)}>{v}</Link>:v}</dd></div>)}</dl>:<p className="vd-muted">No detailed specifications documented.</p>}

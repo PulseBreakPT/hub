@@ -1,0 +1,637 @@
+{
+  "Mariana County": [
+    [
+      1,
+      "Riquezas Keys",
+      "Inside a building"
+    ],
+    [
+      2,
+      "Permit Keys",
+      "Shoreline"
+    ],
+    [
+      3,
+      "Mile Zero Air Station",
+      "Under or beside a bridge"
+    ],
+    [
+      4,
+      "Mile Zero Air Station",
+      "Under or beside a bridge"
+    ],
+    [
+      5,
+      "Abismo Key",
+      "Shoreline"
+    ],
+    [
+      6,
+      "Key Lento",
+      "Yard or garden"
+    ],
+    [
+      7,
+      "Key Lento",
+      "Shoreline"
+    ],
+    [
+      8,
+      "Key Lento",
+      "Yard or garden"
+    ],
+    [
+      9,
+      "Key Lento",
+      "Yard or garden"
+    ],
+    [
+      10,
+      "Key Lento",
+      "Roadside or storefront"
+    ],
+    [
+      11,
+      "Corsair Key",
+      "Water or marsh edge"
+    ],
+    [
+      12,
+      "Grassrivers",
+      "Local landmark"
+    ],
+    [
+      13,
+      "Grassrivers",
+      "Water or marsh edge"
+    ],
+    [
+      14,
+      "Grassrivers",
+      "Water or marsh edge"
+    ],
+    [
+      15,
+      "Watson Bay",
+      "Local landmark"
+    ],
+    [
+      16,
+      "Watson Bay",
+      "Local landmark"
+    ],
+    [
+      17,
+      "Watson Bay",
+      "Roadside or storefront"
+    ],
+    [
+      18,
+      "Watson Bay",
+      "Yard or garden"
+    ],
+    [
+      19,
+      "Watson Bay",
+      "Local landmark"
+    ],
+    [
+      20,
+      "Watson Bay",
+      "Roadside or storefront"
+    ],
+    [
+      21,
+      "Grassrivers",
+      "Local landmark"
+    ],
+    [
+      22,
+      "Capri",
+      "Yard or garden"
+    ],
+    [
+      23,
+      "Capri",
+      "Yard or garden"
+    ],
+    [
+      24,
+      "Capri",
+      "Yard or garden"
+    ],
+    [
+      25,
+      "Capri",
+      "Roadside or storefront"
+    ],
+    [
+      26,
+      "Capri",
+      "Under or beside a bridge"
+    ],
+    [
+      27,
+      "Capri",
+      "Local landmark"
+    ],
+    [
+      28,
+      "Belpoint",
+      "Shoreline"
+    ],
+    [
+      29,
+      "Belpoint",
+      "Local landmark"
+    ],
+    [
+      30,
+      "Belpoint",
+      "Yard or garden"
+    ],
+    [
+      31,
+      "Belpoint",
+      "Rooftop"
+    ],
+    [
+      32,
+      "Belpoint",
+      "Wreck or container"
+    ],
+    [
+      33,
+      "Belpoint",
+      "Wreck or container"
+    ],
+    [
+      34,
+      "Belpoint",
+      "Wreck or container"
+    ],
+    [
+      35,
+      "Belpoint",
+      "Rooftop"
+    ],
+    [
+      36,
+      "Belpoint",
+      "Shoreline"
+    ],
+    [
+      37,
+      "Belpoint",
+      "Shoreline"
+    ]
+  ],
+  "Vice-Dale County": [
+    [
+      38,
+      "South Vice-Dale County",
+      "Water or marsh edge"
+    ],
+    [
+      39,
+      "Hamlet",
+      "Local landmark"
+    ],
+    [
+      40,
+      "Hamlet",
+      "Yard or garden"
+    ],
+    [
+      41,
+      "Hamlet",
+      "Local landmark"
+    ],
+    [
+      42,
+      "Bluegrass",
+      "Wreck or container"
+    ],
+    [
+      43,
+      "Peacock Bay",
+      "Local landmark"
+    ],
+    [
+      44,
+      "Southside",
+      "Yard or garden"
+    ],
+    [
+      45,
+      "Southside",
+      "Roadside or storefront"
+    ],
+    [
+      46,
+      "Southside",
+      "Inside a building"
+    ],
+    [
+      47,
+      "Peacock Bay",
+      "Yard or garden"
+    ],
+    [
+      48,
+      "Catalan Key",
+      "Inside a building"
+    ],
+    [
+      49,
+      "Catalan Key",
+      "Inside a building"
+    ],
+    [
+      50,
+      "Gloriana Key",
+      "Shoreline"
+    ],
+    [
+      51,
+      "Tequesta",
+      "Local landmark"
+    ],
+    [
+      52,
+      "Salton",
+      "Local landmark"
+    ],
+    [
+      53,
+      "Salton",
+      "Water or marsh edge"
+    ],
+    [
+      54,
+      "West Vice-Dale County",
+      "Local landmark"
+    ],
+    [
+      55,
+      "West Vice-Dale County",
+      "Local landmark"
+    ],
+    [
+      56,
+      "Little Cuba",
+      "Yard or garden"
+    ],
+    [
+      57,
+      "Downtown",
+      "Local landmark"
+    ],
+    [
+      58,
+      "Balsero",
+      "Roadside or storefront"
+    ],
+    [
+      59,
+      "Balsero",
+      "Roadside or storefront"
+    ],
+    [
+      60,
+      "Balsero",
+      "Roadside or storefront"
+    ],
+    [
+      61,
+      "Balsero",
+      "Roadside or storefront"
+    ],
+    [
+      62,
+      "Rockridge",
+      "Water or marsh edge"
+    ],
+    [
+      63,
+      "Rockridge",
+      "Inside a building"
+    ],
+    [
+      64,
+      "Bayside",
+      "Local landmark"
+    ],
+    [
+      65,
+      "Crosstown",
+      "Local landmark"
+    ],
+    [
+      66,
+      "Crosstown",
+      "Local landmark"
+    ],
+    [
+      67,
+      "La Perle",
+      "Yard or garden"
+    ],
+    [
+      68,
+      "La Perle",
+      "Inside a building"
+    ],
+    [
+      69,
+      "Balsero",
+      "Under or beside a bridge"
+    ],
+    [
+      70,
+      "La Perle",
+      "Local landmark"
+    ],
+    [
+      71,
+      "Decor District",
+      "Rooftop"
+    ],
+    [
+      72,
+      "Ocean Beach",
+      "Shoreline"
+    ],
+    [
+      73,
+      "Ocean Beach",
+      "Shoreline"
+    ],
+    [
+      74,
+      "Ocean Beach",
+      "Shoreline"
+    ],
+    [
+      75,
+      "Rialto Islands",
+      "Shoreline"
+    ],
+    [
+      76,
+      "Washington Beach",
+      "Shoreline"
+    ]
+  ],
+  "Kelly County": [
+    [
+      77,
+      "Buckskin Swamp",
+      "Water or marsh edge"
+    ],
+    [
+      78,
+      "Buckskin Swamp",
+      "Water or marsh edge"
+    ],
+    [
+      79,
+      "Draper Island",
+      "Inside a building"
+    ],
+    [
+      80,
+      "Port Gellhorn",
+      "Roadside or storefront"
+    ],
+    [
+      81,
+      "Port Gellhorn",
+      "Yard or garden"
+    ],
+    [
+      82,
+      "Port Gellhorn",
+      "Local landmark"
+    ],
+    [
+      83,
+      "Port Gellhorn",
+      "Local landmark"
+    ],
+    [
+      84,
+      "Port Gellhorn",
+      "Roadside or storefront"
+    ],
+    [
+      85,
+      "Port Gellhorn",
+      "Under or beside a bridge"
+    ],
+    [
+      86,
+      "Port Gellhorn",
+      "Inside a building"
+    ],
+    [
+      87,
+      "Port Gellhorn",
+      "Roadside or storefront"
+    ],
+    [
+      88,
+      "Port Gellhorn",
+      "Rooftop"
+    ],
+    [
+      89,
+      "Port Gellhorn",
+      "Water or marsh edge"
+    ],
+    [
+      90,
+      "Ambrosia",
+      "Under or beside a bridge"
+    ],
+    [
+      91,
+      "Ambrosia",
+      "Yard or garden"
+    ],
+    [
+      92,
+      "Ambrosia",
+      "Inside a building"
+    ],
+    [
+      93,
+      "Ambrosia",
+      "Inside a building"
+    ],
+    [
+      94,
+      "Ambrosia",
+      "Rooftop"
+    ],
+    [
+      95,
+      "Ambrosia",
+      "Roadside or storefront"
+    ]
+  ],
+  "Leonard County": [
+    [
+      96,
+      "Belville",
+      "Local landmark"
+    ],
+    [
+      97,
+      "Belville",
+      "Inside a building"
+    ],
+    [
+      98,
+      "Waning Sands",
+      "Water or marsh edge"
+    ],
+    [
+      99,
+      "Waning Sands",
+      "Yard or garden"
+    ],
+    [
+      100,
+      "Waning Sands",
+      "Yard or garden"
+    ],
+    [
+      101,
+      "Waning Sands",
+      "Local landmark"
+    ],
+    [
+      102,
+      "Waning Sands",
+      "Inside a building"
+    ],
+    [
+      103,
+      "Waning Sands",
+      "Local landmark"
+    ],
+    [
+      104,
+      "North Leonard County",
+      "Wreck or container"
+    ],
+    [
+      105,
+      "Richard Barebone State Park",
+      "Wreck or container"
+    ],
+    [
+      106,
+      "Richard Barebone State Park",
+      "Wreck or container"
+    ],
+    [
+      107,
+      "Little Hardin Island",
+      "Inside a building"
+    ],
+    [
+      108,
+      "Little Hardin Island",
+      "Inside a building"
+    ]
+  ],
+  "Lummox County": [
+    [
+      109,
+      "Mount Kalaga National Park",
+      "Under or beside a bridge"
+    ],
+    [
+      110,
+      "Grayson",
+      "Yard or garden"
+    ],
+    [
+      111,
+      "Moreau",
+      "Water or marsh edge"
+    ],
+    [
+      112,
+      "Moreau",
+      "Water or marsh edge"
+    ],
+    [
+      113,
+      "Moreau",
+      "Shoreline"
+    ],
+    [
+      114,
+      "Saint Attaway Islands",
+      "Inside a building"
+    ],
+    [
+      115,
+      "Saint Attaway Islands",
+      "Local landmark"
+    ],
+    [
+      116,
+      "Bonanza",
+      "Shoreline"
+    ],
+    [
+      117,
+      "Bonanza",
+      "Local landmark"
+    ],
+    [
+      118,
+      "Featherstone Islands",
+      "Local landmark"
+    ],
+    [
+      119,
+      "Featherstone Islands",
+      "Rooftop"
+    ],
+    [
+      120,
+      "Featherstone Islands",
+      "Wreck or container"
+    ],
+    [
+      121,
+      "Featherstone Islands",
+      "Wreck or container"
+    ],
+    [
+      122,
+      "Featherstone Islands",
+      "Wreck or container"
+    ],
+    [
+      123,
+      "Featherstone Islands",
+      "Shoreline"
+    ],
+    [
+      124,
+      "Featherstone Islands",
+      "Shoreline"
+    ],
+    [
+      125,
+      "Featherstone Islands",
+      "Water or marsh edge"
+    ]
+  ]
+}

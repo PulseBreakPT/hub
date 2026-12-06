@@ -133,6 +133,7 @@ function Dossier({ e, entries }) {
  const chapters=entries.filter(x=>x.category==='missoes');
  const previous=e.category==='missoes'?chapters.find(x=>x.chapter===e.chapter-1):null, next=e.category==='missoes'?chapters.find(x=>x.chapter===e.chapter+1):null;
  const resolveReferences=keys=>keys?.length ? keys.map(slug=>entries.find(record=>record.slug===slug&&record.published&&!record.retired)).filter(record=>record&&(!record.spoiler||st.spoilers)) : [];
+ const flamingoReferences=resolveReferences(e.flamingo_refs);
  const styleMusicReferences=resolveReferences(e.style_music_refs);
  const wildlifeReferences=resolveReferences(e.wildlife_references);
  const stuntReferences=resolveReferences(e.stunt_references);
@@ -207,6 +208,11 @@ function Dossier({ e, entries }) {
      <h2>Stunt links</h2>
      {e.stunt_links&&<Link className="text-link-row" to="/collectibles/stunts">Open the stunt checklist<ArrowUpRight size={16} aria-hidden="true"/></Link>}
      {stuntReferences.map(record=><Link className="text-link-row" key={record.slug} to={entryPath(record)}>{record.title}<ArrowUpRight size={16} aria-hidden="true"/></Link>)}
+    </section>}
+    {e.flamingo_group&&e.category==='guias'&&<Link className="text-link-row" to={'/collectibles/flamingos'+(e.flamingo_group==='All'?'':'?group='+encodeURIComponent(e.flamingo_group))}>Open the figurine checklist <ArrowUpRight size={16} aria-hidden="true"/></Link>}
+    {flamingoReferences.length>0&&<section className="dossier-section" data-testid="flamingo-cross-references">
+     <h2>Flamingo collection</h2>
+     {flamingoReferences.map(record=><Link className="text-link-row" key={record.slug} to={entryPath(record)}>{record.title}<ArrowUpRight size={16} aria-hidden="true"/></Link>)}
     </section>}
     {e.style_music_link&&<Link className="text-link-row" to={e.style_music_link==='styles'?'/collectibles/discovered-styles':'/collectibles/playlists'}>Open the checklist <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {styleMusicReferences.length>0&&<section className="dossier-section" data-testid="style-music-cross-references">

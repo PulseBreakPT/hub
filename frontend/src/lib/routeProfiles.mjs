@@ -14,7 +14,7 @@ export const HUB_DESTINATIONS = {
  '/workspace':['/favorites','/notes','/pins','/garage/builds','/style/creators','/progress','/checklist','/search'],
 };
 const LIST = new Set(['/locations','/locations/vice-dale','/locations/mariana','/collectibles','/collectibles/cards','/missions/all','/gangs','/cast','/side-missions','/encounters','/collectibles/stashes','/patches','/fixes','/news/guides','/news/industry','/news/rumours']);
-const CHECK = new Set(['/collectibles/discovered-styles','/collectibles/playlists','/vehicles/scans','/trophies','/challenges','/wildlife/target-decks','/garage/collections']);
+const CHECK = new Set(['/collectibles/flamingos','/collectibles/discovered-styles','/collectibles/playlists','/vehicles/scans','/trophies','/challenges','/wildlife/target-decks','/garage/collections']);
 const EDITORIAL = new Set(['/news','/reviews','/news/community','/guides']);
 const DENSE = new Set(['/style/clothes','/style/hairstyles','/style/tattoos']);
 const GEAR = new Set(['/characters','/vehicles','/weapons']);
