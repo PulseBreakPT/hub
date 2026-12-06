@@ -238,4 +238,6 @@ def build_entries():
     from flamingo_collection import enrich_flamingos
     from completion_index import enrich_completion_index
     from dossier_artwork import assign_dossier_artwork
-    return assign_dossier_artwork(enrich_completion_index(enrich_flamingos(enrich_discovered_styles(scanned, record, slugify), record, slugify), record))
+    from weapon_progress import enrich_weapon_progress
+    milestones = enrich_completion_index(enrich_flamingos(enrich_discovered_styles(scanned, record, slugify), record, slugify), record)
+    return assign_dossier_artwork(enrich_weapon_progress(milestones, record))

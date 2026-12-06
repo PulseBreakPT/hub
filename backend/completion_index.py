@@ -43,7 +43,7 @@ GOALS = (
  ("challenges", EXPLORE, "Challenges", 70, 80, "linked", "/challenges", "Any 70 of the 80 game entries. The 50-challenge trophy and completing all 80 are separate milestones."),
  ("decks", EXPLORE, "Bret’s target decks", 15, 15, "linked", "/wildlife/target-decks", "Mark a completed deck, not each animal seen. The final decks stay hidden in the detailed catalogue until spoilers are revealed."),
  ("vehicles", DISCOVER, "Base vehicle scans", 200, 277, "linked", "/vehicles/scans", "Distinct base models count, including qualifying aircraft and boats. Standouts, collections and favourites are separate."),
- ("weapons", DISCOVER, "Standard-Issue weapons discovered", 50, 66, "manual", "/weapons", "Use the Standard-Issue count in GTA VI Progress. The Hub catalogue also lists themed variants so its full weapon count is not the game requirement."),
+ ("weapons", DISCOVER, "Standard-Issue weapons discovered", 50, 66, "hybrid", "/weapons/standard-issue", "Counts exact Standard Issue marks, not themed Variants. If you already entered a game total, the panel uses the larger value and never adds the two."),
  ("animals", DISCOVER, "Animal studies", 100, 255, "linked", "/wildlife/study", "Count successful studies, not fish catches, animal deliveries or hunting results. Breeds can have separate entries."),
 )
 # Preserve established URLs for guides, related activities, and the original trophy.
@@ -79,7 +79,7 @@ def enrich_completion_index(entries, record):
                      path=path,published=True,order=1300+i,spoiler=False,
                      completion_goal={"id":key,"section":section,"goal":goal,"total":total,"mode":mode,"route":route,"target":target,"dollars":dollars})
         add_evidence(row,facts=[("Game target",target),("Scope",section),
-                                ("Hub tracking","Reuses local marks from the dedicated checklist." if mode=="linked" else "Enter the figure from your Story Mode Progress screen.")],
+                                ("Hub tracking","Reuses local marks from the dedicated checklist." if mode=="linked" else "Uses the higher of your local marks and game-confirmed total." if mode=="hybrid" else "Enter the figure from your Story Mode Progress screen.")],
                      sources=[SOURCE,PUSH])
         entries.append(row)
         paths.add(path)

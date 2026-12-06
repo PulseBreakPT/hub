@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { Bookmark, Scale, Ellipsis, ChevronDown, ChevronRight, Crosshair, Check, Plus, Copy, MapPin, FilePenLine, ArrowUpRight } from 'lucide-react';
 import { toast } from 'sonner';
 import { useStore } from '../lib/store';
+import { standardIssueKey } from '../lib/completionProgress.mjs';
 import { entryPath } from '../lib/api';
 import GuideHeading from '../components/GuideHeading';
 import { DossierArtwork } from '../components/DossierArtwork';
@@ -43,6 +44,13 @@ export default function WeaponDossier({e,entries}){
    </div>
    {more&&<div className="wd-more-panel"><button onClick={togglePlan} aria-pressed={planned}><Plus size={16}/>{planned?'Remove from plan':'Add to plan'}</button><button onClick={()=>st.toggleCheck(e.slug)} data-testid="detail-complete" aria-pressed={owned}><Check size={16}/>{owned?'Owned':'Own it'}</button><button onClick={copy} data-testid="detail-copy-link"><Copy size={16}/>Share</button><Link to={'/notes?entry='+encodeURIComponent(e.slug)} data-testid="detail-note"><FilePenLine size={16}/>Write a note</Link></div>}
   </GuideHeading>
+  {e.weapon_progress_type&&<div className="wd-container"><section className="dossier-factcard" data-testid="weapon-progress-dossier">
+   <h2>GTA VI Progress Database</h2>
+   <p>{e.weapon_progress_type==='standard'?e.weapon_progress_tab+' · Standard Issue. Counts towards the goal of 50.':e.weapon_progress_type==='variant'?'Verified Variant. Does not count towards Standard Issue.':'No exact Progress slot confirmed. Not part of the Standard Issue checklist.'}</p>
+   {e.weapon_progress_type==='standard'&&<button type="button" className={'btn '+(st.checks[standardIssueKey(e)]?'btn-lime':'btn-ghost')} aria-pressed={!!st.checks[standardIssueKey(e)]} data-testid="standard-issue-toggle" onClick={()=>st.toggleCheck(standardIssueKey(e))}><Check size={16}/>{st.checks[standardIssueKey(e)]?'Discovered':'Mark discovered'}</button>}
+   <Link className="text-link-row" to="/weapons/standard-issue">Open the Standard Issue checklist <ArrowUpRight size={16} aria-hidden="true"/></Link>
+  </section></div>}
+
   <div className="wd-container">
    <TierPanel e={e} entries={entries}/>
    <details className="wd-garage-switch"><summary><span className="wd-garage-title"><Crosshair size={21}/><strong>Weapons</strong><span data-testid="weapon-count">{weapons.length}</span></span><span className="wd-garage-more">{garage.length} more in Garage <ChevronDown size={20}/></span></summary><nav aria-label="Garage sections"><Link to="/garage">Garage home <ChevronRight size={16}/></Link>{garage.map(path=>{const p=PAGE_BY_PATH[path];return <Link key={path} to={path}><span>{pageLabel(p)}{p.categories&&<small> {selectEntries(visible,p).length}</small>}</span><ChevronRight size={16}/></Link>;})}</nav></details>

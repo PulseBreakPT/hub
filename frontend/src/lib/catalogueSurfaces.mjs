@@ -18,7 +18,7 @@ const referenceLists=new Set(['/patches','/fixes','/sales','/news/rumours','/new
 const thumbnailLists=new Set(['/shops','/style/stores','/style/brands','/brands','/secrets','/easter-eggs','/garage/free-cars']);
 const locationLists=new Set(['/locations','/locations/vice-dale','/locations/mariana']);
 export function catalogueView(path) {
- if(isMissionIndex(path)||collectionLists.has(path)||fieldLists.has(path)||studyLists.has(path)||['/vehicles/scans','/trophies','/challenges','/garage/collections'].includes(path))return {view:'list',lock:true,format:'checklist'};
+ if(isMissionIndex(path)||collectionLists.has(path)||fieldLists.has(path)||studyLists.has(path)||['/vehicles/scans','/weapons/standard-issue','/trophies','/challenges','/garage/collections'].includes(path))return {view:'list',lock:true,format:'checklist'};
  if(referenceLists.has(path)||thumbnailLists.has(path)||locationLists.has(path))return {view:'list',lock:true,format:path==='/patches'?'timeline':'list'};
  return null;
 }
@@ -44,7 +44,7 @@ export function recordSurface(path,e,view) {
   const isSet=e.card_set_total||e.diving_kind==='Kenton sets';
   return {media:'none',action:isSet?'detail':'inline'};
  }
- if(studyLists.has(path)||path==='/vehicles/scans'||referenceLists.has(path)||path==='/garage/collections')return {media:'none',action:'detail'};
+ if(studyLists.has(path)||path==='/vehicles/scans'||path==='/weapons/standard-issue'||referenceLists.has(path)||path==='/garage/collections')return {media:'none',action:'detail'};
  if(path.startsWith('/wildlife'))return {media:view==='list'?'none':'verified',action:'detail'};
  if(path.startsWith('/style/')){
   const editorial=['Tattoos','Hairstyles','Appearance'].includes(e.sub_group);

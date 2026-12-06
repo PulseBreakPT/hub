@@ -1,0 +1,634 @@
+{
+  "Guns": {
+    "total": 53,
+    "slots": {
+      "1": [
+        "scorpio-nipper-38",
+        "Scorpio Nipper .38"
+      ],
+      "2": [
+        "klose-k17",
+        "Klose K17"
+      ],
+      "3": [
+        "duke-1992",
+        "Duke 1922"
+      ],
+      "4": [
+        "girardi-es9",
+        "Girardi ES9"
+      ],
+      "5": [
+        "girardi-es18",
+        "Girardi ES18"
+      ],
+      "6": [
+        "klose-k17-mcd",
+        "Klose K17 MCD"
+      ],
+      "7": [
+        "schlamm-drx",
+        "Schlamm DRX"
+      ],
+      "8": [
+        "fairview-kalinga-50",
+        "Fairview Kalinga .50"
+      ],
+      "9": [
+        "hawk-and-little-38",
+        "Hawk & Little .38"
+      ],
+      "10": [
+        "duke-mustang-357",
+        "Duke Mustang .357"
+      ],
+      "11": [
+        "wortham-wcr1",
+        "Wortham WCR1"
+      ],
+      "12": [
+        "scorpio-akulus",
+        "Scorpio Akulus"
+      ],
+      "13": [
+        "vom-feuer-vf5",
+        "VOM Feuer VF5"
+      ],
+      "14": [
+        "wortham-w-10",
+        "Wortham W-10"
+      ],
+      "15": [
+        "zhang-wu-type-9",
+        "Zhang Wu Type 9"
+      ],
+      "16": [
+        "deever-tech-dsg",
+        "Deever Tech DSG"
+      ],
+      "17": [
+        "vom-feuer-vf5c",
+        "VOM Feuer VF5C"
+      ],
+      "18": [
+        "schlamm-dw-9",
+        "Schlamm DW-9"
+      ],
+      "19": [
+        "bzi-vatra",
+        "BZI Vatra"
+      ],
+      "20": [
+        "adb-pd-90",
+        "ADB PD-90"
+      ],
+      "21": [
+        "mason-and-keen-longshot",
+        "Mason & Keen Longshot"
+      ],
+      "22": [
+        "fortune-son-moreland-850",
+        "Fortune & Son Moreland 850"
+      ],
+      "23": [
+        "girardi-verro",
+        "Girardi Verro"
+      ],
+      "24": [
+        "girardi-az1200",
+        "Girardi AZ1200"
+      ],
+      "25": [
+        "fortune-and-son-gorse-425",
+        "Fortune & Son Gorse 425"
+      ],
+      "26": [
+        "shrewsbury-drifter",
+        "Shrewsbury Drifter"
+      ],
+      "27": [
+        "shrewsbury-hobo",
+        "Shrewsbury Hobo"
+      ],
+      "28": [
+        "mason-and-keen-shortstraw",
+        "Mason & Keen Shortstraw"
+      ],
+      "29": [
+        "goodwin-comshot-12",
+        "Goodwin Comshot 12"
+      ],
+      "30": [
+        "girardi-super400",
+        "Girardi Super400"
+      ],
+      "31": [
+        "kozlov-kvga-12",
+        "Kozlov KVGA-12"
+      ],
+      "32": [
+        "kozlov-kz-59",
+        "Kozlov KZ-59"
+      ],
+      "33": [
+        "hillinger-heathen",
+        "Hillinger Heathen"
+      ],
+      "34": [
+        "duke-556",
+        "Duke 556"
+      ],
+      "35": [
+        "kozlov-hind",
+        "Kozlov Hind"
+      ],
+      "36": [
+        "vom-feuer-vf-g1",
+        "VOM Feuer VF-G1"
+      ],
+      "37": [
+        "adb-fra",
+        "ADB FRA"
+      ],
+      "38": [
+        "wortham-w-22",
+        "Wortham W-22"
+      ],
+      "39": [
+        "hillinger-m306",
+        "Hillinger M306"
+      ],
+      "40": [
+        "hawk-and-little-mediator",
+        "Hawk & Little Mediator"
+      ],
+      "41": [
+        "wortham-w-14",
+        "Wortham W-14"
+      ],
+      "42": [
+        "weapons-hillinger-m306-tmr",
+        "Hillinger M306 TMR"
+      ],
+      "43": [
+        "fairview-ff-sr",
+        "Fairview FF-SR"
+      ],
+      "44": [
+        "shrewsbury-sm-69",
+        "Shrewsbury SM-69"
+      ],
+      "45": [
+        "shrewsbury-sms-01",
+        "Shrewsbury SMS-01"
+      ],
+      "46": [
+        "fortune-and-son-laird-350",
+        "Fortune & Son Laird 350"
+      ],
+      "47": [
+        "fairview-ff-50",
+        "Fairview FF-50"
+      ],
+      "48": [
+        "goodwin-lmg-6",
+        "Goodwin LMG 6"
+      ],
+      "49": [
+        "adb-m350",
+        "ADB M350"
+      ],
+      "50": [
+        "weapons-hillinger-boomer",
+        "Hillinger Boomer"
+      ],
+      "51": [
+        "deever-tech-glr40",
+        "Deever Tech GLR40"
+      ],
+      "52": [
+        "weapons-hauners-h-at",
+        "Hauners H-AT"
+      ],
+      "53": [
+        "hawk-and-little-morgan",
+        "Hawk & Little Morgan"
+      ]
+    }
+  },
+  "Melee": {
+    "total": 9,
+    "slots": {
+      "1": [
+        "baseball-bat",
+        "Baseball Bat"
+      ],
+      "2": [
+        "brass-knuckles",
+        "Brass Knuckles"
+      ],
+      "3": [
+        "weapons-hammer",
+        "Hammer"
+      ],
+      "4": [
+        "weapons-golf-club",
+        "Golf Club"
+      ],
+      "5": [
+        "knife",
+        "Knife"
+      ],
+      "6": [
+        "standard-issue-heavy-duty-blade",
+        "Heavy-Duty Blade"
+      ],
+      "7": [
+        "standard-issue-wrench",
+        "Wrench"
+      ],
+      "8": [
+        "pool-cue",
+        "Pool Cue"
+      ],
+      "9": [
+        "switchblade",
+        "Switchblade"
+      ]
+    }
+  },
+  "Explosives": {
+    "total": 4,
+    "slots": {
+      "1": [
+        "flash-grenade",
+        "Flash Grenade"
+      ],
+      "2": [
+        "frag-grenade",
+        "Frag Grenade"
+      ],
+      "3": [
+        "molotov",
+        "Molotov"
+      ],
+      "4": [
+        "sticky-bomb",
+        "Sticky Bomb"
+      ]
+    }
+  },
+  "Variants": {
+    "total": 130,
+    "slots": {
+      "1": [
+        "mahi-nipper-38",
+        "Mahi Nipper .38"
+      ],
+      "3": [
+        "assassin-nipper-38",
+        "Assassin Nipper .38"
+      ],
+      "4": [
+        "turnt-nipper-38",
+        "Turnt Nipper .38"
+      ],
+      "6": [
+        "gils-kalinga-50",
+        "Gil’s Kalinga .50"
+      ],
+      "9": [
+        "sand-storm-es9",
+        "Sand Storm ES9"
+      ],
+      "10": [
+        "the-guardian-es18",
+        "The Guardian ES18"
+      ],
+      "11": [
+        "quarter-mile-es9",
+        "Quarter Mile ES9"
+      ],
+      "12": [
+        "nite-raptor-k17",
+        "NITE Raptor K17"
+      ],
+      "14": [
+        "dumpster-k17-mcd",
+        "Dumpster K17 MCD"
+      ],
+      "15": [
+        "ejs-k17",
+        "EJ’s K17"
+      ],
+      "17": [
+        "san4san-k17",
+        "San4San K17"
+      ],
+      "19": [
+        "the-silver-1992",
+        "The Silver 1922"
+      ],
+      "20": [
+        "rauls-1992",
+        "Raul’s 1922"
+      ],
+      "27": [
+        "montys-1992",
+        "Monty’s 1922"
+      ],
+      "28": [
+        "rogue-alpha-drx",
+        "Rogue Alpha DRX"
+      ],
+      "29": [
+        "the-patriarch-drx",
+        "The Patriarch DRX"
+      ],
+      "30": [
+        "jack-sheepe-h-and-l-38",
+        "Jack Sheepe H&L .38"
+      ],
+      "31": [
+        "donnies-h-and-l-38",
+        "Donnie’s H&L .38"
+      ],
+      "32": [
+        "lyles-h-and-l-38",
+        "Lyle’s H&L .38"
+      ],
+      "33": [
+        "ride-free-h-and-l-38",
+        "Ride Free H&L .38"
+      ],
+      "35": [
+        "iron-and-oak-wcr-1",
+        "Iron & Oak WCR1"
+      ],
+      "36": [
+        "swamp-bait-akulus",
+        "Swamp Bait Akulus"
+      ],
+      "37": [
+        "kingfishers-akulus",
+        "Kingfishers Akulus"
+      ],
+      "38": [
+        "honky-tonk-mustang-357",
+        "Honky Tonk Mustang .357"
+      ],
+      "39": [
+        "couch-potato-mustang-357",
+        "Couch Potato Mustang .357"
+      ],
+      "40": [
+        "dazzler-dw-9",
+        "Dazzler DW-9"
+      ],
+      "41": [
+        "furry-dw-9",
+        "Furry DW-9"
+      ],
+      "42": [
+        "crabshack-vf5",
+        "Crabshack VF5"
+      ],
+      "44": [
+        "scrapper-vf5c",
+        "Scrapper VF5C"
+      ],
+      "45": [
+        "weapons-guardia-brothers-vf5",
+        "Guardia Brothers VF5"
+      ],
+      "48": [
+        "chronic-vatra",
+        "Chronic Vatra"
+      ],
+      "49": [
+        "kolt-and-associates-vatra",
+        "Kolt & Associates Vatra"
+      ],
+      "50": [
+        "neon-sunset-type-9",
+        "Neon Sunset Type 9"
+      ],
+      "52": [
+        "conspiracist-type-9",
+        "Conspiracist Type 9"
+      ],
+      "53": [
+        "moneymaker-w-10",
+        "Moneymaker W-10"
+      ],
+      "54": [
+        "roxys-w-10",
+        "Roxy’s W-10"
+      ],
+      "55": [
+        "bae-luxs-w-10",
+        "Bae-Luxe’s W-10"
+      ],
+      "56": [
+        "tyrones-w-10",
+        "Tyrone’s W-10"
+      ],
+      "58": [
+        "weapons-chromium-w-10",
+        "Chromium W-10"
+      ],
+      "60": [
+        "final-chapter-kvga-12",
+        "Final Chapter KVGA-12"
+      ],
+      "63": [
+        "woodhatch-longshot",
+        "Woodhatch Longshot"
+      ],
+      "64": [
+        "final-chapter-shortstraw",
+        "Final Chapter Shortstraw"
+      ],
+      "65": [
+        "watcher-pro-moreland-850",
+        "Watcher Pro Moreland 850"
+      ],
+      "66": [
+        "basher-gorse-425",
+        "Basher Gorse 425"
+      ],
+      "67": [
+        "gutterball-moreland-850",
+        "Gutterball Moreland 850"
+      ],
+      "68": [
+        "cpd-moreland-850",
+        "CPD Moreland 850"
+      ],
+      "69": [
+        "smuggler-gorse-425",
+        "Smuggler Gorse 425"
+      ],
+      "71": [
+        "bruiser-super400",
+        "Bruiser Super400"
+      ],
+      "72": [
+        "hostile-super400",
+        "Hostile Super400"
+      ],
+      "73": [
+        "darknite-drifter",
+        "Darknite Drifter"
+      ],
+      "74": [
+        "backdoor-hobo",
+        "Backdoor Hobo"
+      ],
+      "76": [
+        "marabunta-grande-hobo",
+        "Marabunta Grande Hobo"
+      ],
+      "77": [
+        "nitepower-az1200",
+        "Nitepower AZ1200"
+      ],
+      "78": [
+        "throttler-verro",
+        "Throttler Verro"
+      ],
+      "80": [
+        "little-cuba-hind",
+        "Little Cuba Hind"
+      ],
+      "81": [
+        "weapons-drug-mule-kz-59",
+        "Drug Mule KZ-59"
+      ],
+      "82": [
+        "marabunta-grande-kz-59",
+        "Marabunta Grande KZ-59"
+      ],
+      "83": [
+        "san4san-kz-59",
+        "San4San KZ-59"
+      ],
+      "84": [
+        "petes-kz-59",
+        "Pete’s KZ-59"
+      ],
+      "85": [
+        "guardia-brothers-fra",
+        "Guardia Brothers FRA"
+      ],
+      "86": [
+        "weapons-la-polilla-negra-kz-59",
+        "La Polilla Negra KZ-59"
+      ],
+      "87": [
+        "vice-city-heathen",
+        "Vice City Heathen"
+      ],
+      "88": [
+        "weapons-kingpin-heathen",
+        "Kingpin Heathen"
+      ],
+      "90": [
+        "rauls-cqb-556",
+        "Raul’s CQB 556"
+      ],
+      "91": [
+        "rauls-heist-556",
+        "Raul’s Heist 556"
+      ],
+      "92": [
+        "cockroach-xtreme-556",
+        "Cockroach Xtreme 556"
+      ],
+      "94": [
+        "clunker-556",
+        "Clunker 556"
+      ],
+      "95": [
+        "kolt-and-associates-556",
+        "Kolt & Associates 556"
+      ],
+      "96": [
+        "grx-556",
+        "GRX 556"
+      ],
+      "97": [
+        "la-polilla-negra-vf-g1",
+        "La Polilla Negra VF-G1"
+      ],
+      "98": [
+        "franciscos-lmg-6",
+        "Francisco’s LMG 6"
+      ],
+      "100": [
+        "fincredible-laird-350",
+        "Fincredible Laird 350"
+      ],
+      "101": [
+        "mister-mangrove-laird-350",
+        "Mister Mangrove Laird 350"
+      ],
+      "102": [
+        "twins-laird-350",
+        "Twin’s Laird 350"
+      ],
+      "103": [
+        "hunters-laird-350",
+        "Hunter’s Laird 350"
+      ],
+      "104": [
+        "kingfishers-laird-350",
+        "Kingfishers Laird 350"
+      ],
+      "107": [
+        "gun-nut-sms-01",
+        "Gun Nut SMS-01"
+      ],
+      "108": [
+        "cruel-huntsman-s-sm-69",
+        "Cruel Huntsman’s SM-69"
+      ],
+      "110": [
+        "killtelligence-sm-69",
+        "Killtelligence SM-69"
+      ],
+      "112": [
+        "island-poacher-ff-50",
+        "Island Poacher FF-50"
+      ],
+      "113": [
+        "mossy-mediator",
+        "Mossy Mediator"
+      ],
+      "114": [
+        "black-eagle-import-m306-tmr",
+        "Black Eagle Import M306 TMR"
+      ],
+      "116": [
+        "kingfishers-w-22",
+        "Kingfishers W-22"
+      ],
+      "120": [
+        "bae-luxes-bat",
+        "Bae-Luxe’s Bat"
+      ],
+      "128": [
+        "duval-signature-es9",
+        "Duval Signature ES9"
+      ],
+      "129": [
+        "caminos-signature-k17",
+        "Caminos Signature K17"
+      ],
+      "130": [
+        "eris-fresh-dsg",
+        "Eris Fresh DSG"
+      ]
+    }
+  }
+}
