@@ -232,4 +232,5 @@ def build_entries():
     from card_collection import enrich_cards
     diving = enrich_diving(enrich_exploration(waink, record, slugify), record, slugify)
     from wildlife_index import enrich_wildlife_index
-    return enrich_wildlife_index(enrich_cards(diving, record, slugify), record, slugify)
+    from vehicle_scan_index import enrich_vehicle_scan_index
+    return enrich_vehicle_scan_index(enrich_wildlife_index(enrich_cards(diving, record, slugify), record, slugify), record)

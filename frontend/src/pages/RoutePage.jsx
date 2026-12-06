@@ -70,7 +70,7 @@ export default function RoutePage() {
  if(page.type==='chapter'){const chapter=entries.find(e=>e.category==='missoes'&&e.chapter===page.chapter);return chapter?<EntryDetail entry={chapter} entries={entries}/>:<NotFound/>;}
  if(page.type==='hub')return <HubPage page={page}/>;
  if(page.path==='/radio')return <RadioPage page={page} entries={entries}/>;
- if(page.type==='catalogue'&&page.kind==='vehicles')return <VehicleCatalogue page={page} entries={entries}/>;
+ if(page.type==='catalogue'&&page.kind==='vehicles'&&!page.vehicleScans)return <VehicleCatalogue page={page} entries={entries}/>;
  if(page.type==='catalogue')return <Category page={page} entries={entries}/>;
  if(page.type==='map')return <MapPage page={page} entries={entries}/>;
  if(page.type==='progress')return <ProgressPage page={page} entries={entries}/>;

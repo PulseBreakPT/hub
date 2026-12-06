@@ -63,6 +63,7 @@ export default function VehicleCatalogue({ page, entries }) {
  return <div className="catalogue-v2 vehicle-catalogue sss-catalogue" data-testid={`category-page-${pathId(page.path)}`}>
   <PageHeading page={page} compact/>
   <div className="directory-body vehicle-browser">
+   {page.path==='/vehicles'&&<Link className="text-link-row" to="/vehicles/scans">Track base-model scans for 100% <ArrowUpRight size={16} aria-hidden="true"/></Link>}
    <div className="vehicle-toolbar">
     <label className="field vehicle-search">Search vehicles
      <span><Search size={16} aria-hidden="true"/><Input type="search" value={query} onChange={event=>update('q',event.target.value)} placeholder="Model, manufacturer or class…" data-testid="catalogue-search"/></span>

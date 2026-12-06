@@ -1,0 +1,374 @@
+{
+  "Coupes": {
+    "source": "https://www.powerpyx.com/gta-6-all-coupes/",
+    "total": 18,
+    "matches": {
+      "declasse-akane": 1,
+      "ubermacht-apoc": 2,
+      "dundreary-arcturus-93": 3,
+      "dinka-blista-85": 4,
+      "ubermacht-cypher": 5,
+      "obey-8f-drafter": 6,
+      "annis-elegy-90": 7,
+      "fathom-fr36": 8,
+      "karin-futo-85": 9,
+      "vapid-hustler-32": 10,
+      "willard-lasso-90": 11,
+      "ascot-paragon": 12,
+      "maibatsu-penumbra": 13,
+      "maibatsu-penumbra-ff-97": 14,
+      "imponte-ruiner-82": 15,
+      "benefactor-schutzen": 16,
+      "emperor-vectre": 17,
+      "buckingham-windsor-drop": 18
+    }
+  },
+  "Muscle Cars": {
+    "source": "https://www.powerpyx.com/gta-6-all-muscle-cars/",
+    "total": 26,
+    "matches": {
+      "albany-buccaneer-65": 1,
+      "declasse-bobcat-500-55": 2,
+      "declasse-tulip-72": 3,
+      "dundreary-chino-65": 4,
+      "invetero-coquette-64": 5,
+      "vapid-dominator": 6,
+      "vapid-dominator-asp": 7,
+      "vapid-dominator-gt": 8,
+      "vapid-dominator-65": 9,
+      "albany-devanity-59": 10,
+      "vapid-ganado-70": 11,
+      "gauntlet-hellfire": 12,
+      "bravado-gauntlet-custom-69": 13,
+      "albany-hermes-50": 14,
+      "albany-manana-77": 15,
+      "imponte-phoenix-77": 16,
+      "declasse-picador-72": 17,
+      "vapid-slamvan-56": 18,
+      "classique-stallion-68": 19,
+      "declasse-tulip-m-100-78": 20,
+      "declasse-vamos-74": 21,
+      "declasse-vigero-zx-convertible": 22,
+      "declasse-yosemite-67": 23,
+      "vapid-stanier-55": 24,
+      "schyster-deviant-72": 25,
+      "sirius-transgressor-67": 26
+    }
+  },
+  "Off-Road Vehicles": {
+    "source": "https://www.powerpyx.com/gta-6-all-off-road-vehicles/",
+    "total": 8,
+    "matches": {
+      "bf-bandito-77": 1,
+      "vapid-dominator-buggy-67": 2,
+      "mer-can-blast": 3,
+      "73-bf-injection": 4,
+      "vapid-marshall": 5,
+      "mer-can-outlaw": 6,
+      "bravado-swamp-blaster": 7,
+      "hvy-wastelander": 8
+    }
+  },
+  "Pickups": {
+    "source": "https://www.powerpyx.com/gta-6-all-pickups-pickup-trucks/",
+    "total": 17,
+    "matches": {
+      "bravado-bison": 1,
+      "bravado-bison-1800": 2,
+      "bravado-bison-3800": 3,
+      "bravado-bison-900-95": 4,
+      "declasse-bobcat-xl-84": 5,
+      "vapid-caracara-4x4": 6,
+      "karin-contender": 7,
+      "vapid-montagne-pickup": 8,
+      "declasse-rancher-86": 9,
+      "karin-rebel-84": 10,
+      "vapid-reclaimer": 11,
+      "vapid-reclaimer-70": 12,
+      "vapid-riata": 13,
+      "vapid-sandking-xl": 14,
+      "vapid-sandking-xt": 15,
+      "declasse-walton-81": 16,
+      "declasse-yosemite-1500": 17
+    }
+  },
+  "Sedans": {
+    "source": "https://www.powerpyx.com/gta-6-all-sedans/",
+    "total": 29,
+    "matches": {
+      "obey-animus": 1,
+      "karin-asterope-gz": 2,
+      "bravado-bogan": 3,
+      "bravado-buffalo-07": 4,
+      "bravado-buffalo-19": 5,
+      "dinka-chavos-xs": 6,
+      "albany-emperor-85": 7,
+      "karin-feroci-98": 8,
+      "bf-greta": 9,
+      "willard-grouse-92": 10,
+      "declasse-impaler-80": 11,
+      "declasse-impaler-sz-95": 13,
+      "karin-intruder": 14,
+      "ocelot-jugular": 15,
+      "vapid-lowline": 16,
+      "declasse-parkland-71": 17,
+      "schyster-pmp-700": 18,
+      "albany-primo": 19,
+      "coil-raiden": 20,
+      "benefactor-schafter-s": 21,
+      "vapid-stanier-98": 22,
+      "vapid-stanier-g2": 23,
+      "dinka-sugoi": 24,
+      "sirius-sungrazer-61": 25,
+      "obey-tailgater-s": 26,
+      "willard-transient": 27,
+      "albany-v-str": 28,
+      "schyster-woodland-85": 29
+    }
+  },
+  "Sports Cars": {
+    "source": "https://www.powerpyx.com/gta-6-all-sports-cars/",
+    "total": 13,
+    "matches": {
+      "bravado-banshee": 1,
+      "grotti-carbonizzare": 2,
+      "comet-s2": 3,
+      "pfister-comet-88": 4,
+      "invetero-coquette": 5,
+      "invetero-coquette-d10": 6,
+      "pfister-growler": 7,
+      "declasse-mamba-gt-64": 8,
+      "pfister-neon": 9,
+      "benefactor-schafter-v12": 10,
+      "ubermacht-sentinel-85": 11,
+      "emperor-sultan": 12
+    }
+  },
+  "Supercars": {
+    "source": "https://www.powerpyx.com/gta-6-all-supercars/",
+    "total": 9,
+    "matches": {
+      "95-grotti-cheetah": 1,
+      "emerus": 2,
+      "piccia-furia": 3,
+      "pegassi-infernus-96": 4,
+      "grotti-itali-rsx": 5,
+      "tempesta": 6,
+      "thrax": 7,
+      "vitello": 8,
+      "granforma-zorrusso": 9
+    }
+  },
+  "SUVs": {
+    "source": "https://www.powerpyx.com/gta-6-all-suvs/",
+    "total": 23,
+    "matches": {
+      "vapid-aleutian": 1,
+      "karin-allander": 2,
+      "pfister-astron": 3,
+      "gallivanter-baller": 4,
+      "gallivanter-baller-st-d": 5,
+      "albany-cavalcade-xl": 6,
+      "canis-crawler-82": 7,
+      "bravado-dorado": 8,
+      "benefactor-dubsta": 9,
+      "declasse-granger": 10,
+      "declasse-granger-3600lx": 11,
+      "bravado-gresley-xt": 12,
+      "annis-hellion-95": 13,
+      "buckingham-jubilee": 14,
+      "canis-kamacho": 15,
+      "dundreary-landstalker-xl": 16,
+      "canis-mesa": 17,
+      "vapid-montagne": 18,
+      "vapid-montagne-xl": 19,
+      "ubermacht-rebla-gts": 20,
+      "pegassi-toros": 21,
+      "benefactor-xls": 22
+    }
+  },
+  "Vans": {
+    "source": "https://www.powerpyx.com/gta-6-all-vans/",
+    "total": 14,
+    "matches": {
+      "brute-boxville": 1,
+      "declasse-burrito-98": 2,
+      "osprey-journey-78": 3,
+      "willard-moocher-83": 4,
+      "vapid-rumpo": 5,
+      "vapid-shifter": 6,
+      "vapid-shuttle": 7,
+      "bravado-sojourn": 8,
+      "vapid-speedo": 9,
+      "benefactor-spritz": 10,
+      "willard-trotter-95": 11,
+      "karin-vivanite": 12,
+      "bravado-youga-74": 13,
+      "bravado-youga-xl-79": 14
+    }
+  },
+  "Bikes": {
+    "source": "https://www.powerpyx.com/gta-6-all-bikes-motorcycles/",
+    "total": 29,
+    "matches": {
+      "endurex-aerobike": 1,
+      "alvino-v1": 2,
+      "western-zombie-bobber": 3,
+      "maibatsu-boomazoom": 4,
+      "bravado-aphid": 5,
+      "lcc-avarus": 6,
+      "tuff-bmx": 7,
+      "carbon-rs": 8,
+      "western-cliffhanger-72": 9,
+      "walter-cruiser": 10,
+      "walter-crusher": 11,
+      "dinka-double-t": 12,
+      "shift-e-fan-e": 13,
+      "dinka-enduro-72": 14,
+      "del-perro-erode": 15,
+      "principe-esskey": 16,
+      "ubermacht-fcr-1000": 17,
+      "principe-lectro": 18,
+      "walter-lombike": 19,
+      "maibatsu-manchez": 20,
+      "western-nightblade": 21,
+      "nagasaki-nimbe": 22,
+      "taci-ragno": 23,
+      "maibatsu-sanchez": 24,
+      "del-perro-scorcher": 25,
+      "nagasaki-sfb-1000": 26,
+      "western-sovereign-107": 27,
+      "nagasaki-street-blazer": 28
+    }
+  },
+  "Watercraft": {
+    "source": "https://www.powerpyx.com/gta-6-all-watercraft-boats/",
+    "total": 28,
+    "matches": {
+      "airgator-airboat-09": 1,
+      "seashark-azure": 2,
+      "blade-500": 3,
+      "calder-cb69": 4,
+      "dingus-como": 6,
+      "calder-dibnah": 8,
+      "hulls-flatdeck": 9,
+      "rugger-fortune": 10,
+      "rugger-hemming": 11,
+      "seashark-hydroblast": 12,
+      "crest-kayak": 13,
+      "calder-marquis": 14,
+      "dingus-nepa": 15,
+      "hulls-pontoon": 16,
+      "lure-predator-l20s": 17,
+      "lure-predator-l35p": 18,
+      "rugger-rhode": 19,
+      "hulls-sea-enchantress": 21,
+      "seashark-sedna": 22,
+      "calder-shasa": 23,
+      "speeder-700-gt": 24,
+      "shitzu-squalo": 25,
+      "nagasaki-tao": 26,
+      "calder-torlan": 27,
+      "calder-yakuruna": 28
+    }
+  },
+  "Aircraft": {
+    "source": "https://www.powerpyx.com/gta-6-all-aircraft/",
+    "total": 16,
+    "matches": {
+      "bottcher-015a": 1,
+      "bottcher-020": 2,
+      "lapwing-300-h": 3,
+      "decker-crake": 4,
+      "mammoth-dodo": 5,
+      "bottcher-duster": 6,
+      "lapwing-mallard": 7,
+      "lapwing-mammatus": 8,
+      "buckingham-maverick": 9,
+      "lapwing-nimbus": 10,
+      "nagasaki-sea-sparrow": 11,
+      "buckingham-shamal": 12,
+      "lapwing-streamer-216-c": 13,
+      "buckingham-supervolito": 14,
+      "buckingham-swift": 15,
+      "buckingham-volatus": 16
+    }
+  },
+  "Trucks": {
+    "source": "https://www.powerpyx.com/gta-6-all-service-trucks/",
+    "total": 11,
+    "matches": {
+      "cartright-biff": 2,
+      "declasse-d7700": 3,
+      "vapid-guardian-tx2": 4,
+      "cartright-hauler": 5,
+      "maibatsu-iota": 6,
+      "jobuilt-mb2-10": 7,
+      "maibatsu-mule": 8,
+      "mtl-packer": 9,
+      "jobuilt-phantom-custom-81": 10,
+      "jobuilt-rubble": 11
+    }
+  },
+  "Utility Vehicles": {
+    "source": "https://www.powerpyx.com/gta-6-all-utility-vehicles/",
+    "total": 9,
+    "matches": {
+      "hvy-airtug": 1,
+      "maibatsu-caddy": 2,
+      "maibatsu-caddy-82": 3,
+      "lifta": 5,
+      "brute-ripley": 6,
+      "brute-taco-van": 7,
+      "th42-telehandler": 8,
+      "interstate-yankee-80": 9
+    }
+  },
+  "Emergency Vehicles": {
+    "source": "https://www.powerpyx.com/gta-6-all-emergency-vehicles/",
+    "total": 7,
+    "matches": {
+      "declasse-ambulance": 1,
+      "hauners-brigade": 3,
+      "mtl-pumper": 4,
+      "dingus-garda": 5,
+      "brute-police-riot": 6,
+      "interstate-stockade-99": 7
+    }
+  },
+  "Military Vehicles": {
+    "source": "https://www.powerpyx.com/gta-6-all-military-vehicles/",
+    "total": 8,
+    "matches": {
+      "hauners-apc": 1,
+      "bottcher-buzzard": 2,
+      "hauners-cargobob": 3,
+      "hauners-p-996-lazer": 4,
+      "mammoth-patriot-92": 5,
+      "hauners-rhino-tank": 6
+    }
+  },
+  "Industrial Vehicles": {
+    "source": "https://www.powerpyx.com/gta-6-all-industrial-vehicles/",
+    "total": 6,
+    "matches": {
+      "hvy-bulldozer": 1,
+      "mtl-cr5013": 2,
+      "dump": 3,
+      "b3000-excavator": 4,
+      "stanley-furrow-tc-2350": 5,
+      "jack-sheepe-fieldmaster-99": 6
+    }
+  },
+  "Transport Vehicles": {
+    "source": "https://www.powerpyx.com/gta-6-all-transport-vehicles/",
+    "total": 6,
+    "matches": {
+      "whiffler-bus": 2,
+      "whiffler-dashound": 3,
+      "brute-rental-bus": 4,
+      "hulls-seacab": 5,
+      "taxi": 6
+    }
+  }
+}

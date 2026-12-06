@@ -6,7 +6,7 @@ import { toast } from 'sonner';
 import { useStore } from '../lib/store';
 import { entryPath } from '../lib/api';
 import { stillProps } from '../lib/images';
-import { PAGE_BY_PATH } from '../lib/site';
+import { PAGE_BY_PATH, vehicleScanKey } from '../lib/site';
 import { fact, safeExternal, vehicleDossierData } from '../lib/vehicleDossier.mjs';
 import { VehiclePhoto, VehiclePhotoCredit, VehicleStats } from '../components/VehicleMedia';
 import GuideHeading from '../components/GuideHeading';
@@ -34,6 +34,7 @@ export default function VehicleDossier({e,entries}) {
  const d=useMemo(()=>vehicleDossierData(e,entries,st.spoilers),[e,entries,st.spoilers]);
  const [note,setNote]=useState('');
  const collected=!!st.checks[e.slug];
+ const scanned=!!st.checks[vehicleScanKey(e)];
  const brand=e.manufacturer&&entries.find(x=>x.category==='brands'&&x.title.toLowerCase()===e.manufacturer.toLowerCase()&&(!x.spoiler||st.spoilers));
  const localBuilds=st.builds.filter(b=>b.vehicle===e.slug);
  const localNotes=st.notes.filter(n=>n.entry===e.slug);
@@ -64,7 +65,13 @@ export default function VehicleDossier({e,entries}) {
      {map?<a href={map} target="_blank" rel="noreferrer" className="btn btn-pink"><MapPin size={16}/>Open the full map <ArrowUpRight size={15}/></a>:<Link to="/map" className="btn btn-ghost">Explore the Hub atlas <MapPin size={15}/></Link>}
     </div>
    </div>
-   <nav className="vd-jumps" aria-label="Vehicle sections"><a href="#vehicle-specifications">Specs</a><a href="#vehicle-performance">Stats</a><a href="#vehicle-acquisition">How to get</a><a href="#vehicle-related">Related</a></nav>
+   <nav className="vd-jumps" aria-label="Vehicle sections"><a href="#vehicle-specifications">Specs</a><a href="#vehicle-performance">Stats</a><a href="#vehicle-acquisition">How to get</a>{e.scan_status&&<a href="#vehicle-scan">Scan</a>}<a href="#vehicle-related">Related</a></nav>
+   {e.scan_status&&<Block id="vehicle-scan" title="Progress Database">
+    <p>{e.scan_status==='base'?`Base model · ${e.sub_group} · slot ${e.scan_slot}. Counts towards the 200-vehicle goal.`:e.scan_status==='standout'?'Standout variant. This does not add a base-model scan.':'No confirmed base slot. This fiche is not included in the scan counter.'}</p>
+    {e.scan_status==='base'&&<button type="button" className={'btn '+(scanned?'btn-lime':'btn-ghost')} data-testid="vehicle-scan-toggle" aria-pressed={scanned} onClick={()=>st.toggleCheck(vehicleScanKey(e))}><Check size={17}/>{scanned?'Scanned':'Mark scanned'}</button>}
+    {e.scan_status==='unmatched'&&fact(e,'Verification note')&&<p className="vd-muted">{fact(e,'Verification note')}</p>}
+    <TextLink to="/vehicles/scans">View the base-model scan checklist</TextLink>
+   </Block>}
    <Block id="vehicle-specifications" title="Specifications">
     {facts.length?<dl className="vd-facts">{facts.map(([k,v],i)=><div key={k+i}><dt>{k}</dt><dd data-testid={'detail-fact-'+i}>{k==='Manufacturer'&&brand?<Link to={entryPath(brand)}>{v}</Link>:v}</dd></div>)}</dl>:<p className="vd-muted">No detailed specifications documented.</p>}
     {moneyLabels.some(k=>fact(e,k)!==undefined)&&<p className="vd-muted">Registration, purchase and resale values are different amounts. Only documented values are shown.</p>}
