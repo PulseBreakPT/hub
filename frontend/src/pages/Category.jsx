@@ -181,7 +181,7 @@ missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({l
    {page.busStopCatalogue&&<Link className="text-link-row" to="/locations/transport">Back to trains and ferries <ArrowUpRight size={16} aria-hidden="true"/></Link>}
    {vehicleServiceGuide&&<section className="dossier-factcard" aria-label="Vehicle service coverage" data-testid="vehicle-service-coverage">
     <div className="entry-topline"><span>GTA VI STORY MODE</span><strong>{all.length+unmatchedStores.length} in-game service locations</strong></div>
-    <dl>{vehicleServiceGuide.vehicle_service_coverage.map(({kind,total,mapped,service})=><div key={kind}><dt>{kind}</dt><dd>{total} listed · {mapped} matched pins. {service}</dd></div>)}</dl>
+    <dl>{vehicleServiceGuide.vehicle_service_coverage.map(({kind,total,mapped})=><div key={kind}><dt>{kind}</dt><dd>{total} listed · {mapped} matched pins</dd></div>)}</dl>
     <p>Two workshops are exclusive to the Ultimate Edition. Named branches without a confirmed Hub pin are listed separately.</p>
     <Link className="text-link-row" to={vehicleServiceGuide.path}>Compare services and find their game map filters <ArrowUpRight size={16} aria-hidden="true"/></Link>
    </section>}

@@ -76,7 +76,7 @@ def enrich_vehicle_services(entries, record):
     assert not any(e["slug"] == GUIDE for e in entries)
     mapped, unresolved, coverage = set(), [], []
     for kind, (source, service, icon, branches) in DIRECTORY.items():
-        coverage.append({"kind": kind, "total": len(branches), "mapped": sum(bool(b[2]) for b in branches), "service": service, "source": source})
+        coverage.append({"kind": kind, "total": len(branches), "mapped": sum(bool(b[2]) for b in branches), "source": source})
         for name, county, slug, specialty in branches:
             if slug is None:
                 unresolved.append({"name": name, "county": county, "kind": kind, "note": specialty})
