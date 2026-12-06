@@ -136,6 +136,7 @@ function Dossier({ e, entries }) {
  const wildlifeReferences=resolveReferences(e.wildlife_references);
  const stuntReferences=resolveReferences(e.stunt_references);
  const racingReferences=resolveReferences(e.racing_references);
+ const minigameReferences=resolveReferences(e.minigame_references);
  const references=resolveReferences(e.challenge_references);
  const fishingReferences=resolveReferences(e.fishing_references);
  const editorial=['noticias','guias','patches','fixes','reviews','sales','answers'].includes(e.category);
@@ -153,6 +154,11 @@ function Dossier({ e, entries }) {
     {e.retired&&<ContentNotice text="This earlier record has been withdrawn from public listings because its claims were not verified. Your bookmark is preserved; it is not a published game fact."/>}
     <p className="dossier-summary" data-testid="entry-summary">{e.summary}</p>
     {e.radio_source&&<RadioTracklist entry={e}/>}
+    {(minigameReferences.length>0||e.minigame_links)&&<section className="dossier-section" data-testid="minigame-cross-references">
+     <h2>Minigame links</h2>
+     {e.minigame_links&&<Link className="text-link-row" to="/activities/minigames">Open the minigames checklist<ArrowUpRight size={16} aria-hidden="true"/></Link>}
+     {minigameReferences.map(record=><Link className="text-link-row" key={record.slug} to={entryPath(record)}>{record.title}<ArrowUpRight size={16} aria-hidden="true"/></Link>)}
+    </section>}
     {(racingReferences.length>0||e.racing_links)&&<section className="dossier-section" data-testid="racing-cross-references">
      <h2>Racing links</h2>
      {e.racing_links&&<Link className="text-link-row" to="/activities/racing">Open the racing checklist<ArrowUpRight size={16} aria-hidden="true"/></Link>}

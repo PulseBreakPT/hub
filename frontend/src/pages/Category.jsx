@@ -19,7 +19,12 @@ export default function Category({ page, entries }) {
  const gear=page.kind==='weapons'||page.kind==='vehicles',tier=params.get('tier')||'All',purpose=purposes(page.kind).includes(params.get('purpose'))?params.get('purpose'):'Overall';
  const factionCatalogue=page.path==='/gangs';
  const challengeCatalogue=page.path==='/challenges';
- const kindOf=e=>page.stuntCatalogue?e.stunt_kind:page.racingCatalogue?e.racing_kind:e.sub_group;
+ const kindOf=e=>page.stuntCatalogue?e.stunt_kind:page.racingCatalogue?e.racing_kind:page.minigameCatalogue?e.minigame_kind:e.sub_group;
+ const miniGoals=[['Basketball hoops',90],['Pool opponents',5],['Mini golf',2],['Video games',4]];
+ const miniGroups=page.minigameCatalogue?miniGoals.map(([kind,goal])=>{
+   const members=all.filter(e=>e.minigame_kind===kind);
+   return {kind,goal,total:members.length,done:members.filter(e=>st.checks[e.slug]).length};
+ }):[];
  const raceGroups=page.racingCatalogue?['Unique races','Gold challenges','Drone time trials'].map(kind=>{
    const members=all.filter(e=>e.racing_kind===kind);
    return {kind,total:members.length,done:members.filter(e=>st.checks[e.slug]).length};
@@ -63,7 +68,7 @@ export default function Category({ page, entries }) {
    <button type="button" className="reset-filters" data-testid={prefix+'-reset'} disabled={!chips.length} onClick={resetFilters}>Reset filters</button>
  </div>;
  const compare=(page.kind==='vehicles'||page.kind==='weapons')&&<Link to={`/garage/compare?kind=${page.kind}`} className="btn btn-ghost" data-testid="catalogue-compare">Compare <ArrowUpRight size={14}/></Link>;
- const checkable=page.racingCatalogue||profile.format==='checklist'||['trofeus','gangues','side-missions','challenges','collectibles','wildlife','secrets'].some(c=>page.categories?.includes(c))||page.layout==='checklist';
+ const checkable=page.minigameCatalogue||page.racingCatalogue||profile.format==='checklist'||['trofeus','gangues','side-missions','challenges','collectibles','wildlife','secrets'].some(c=>page.categories?.includes(c))||page.layout==='checklist';
  return <div className={`catalogue-v2 generic-catalogue sss-catalogue sss-format-${profile.format} ${page.layout==='editorial'?'editorial-catalogue':''} ${page.kind==='vehicles'?'vehicle-catalogue':''} ${characterCatalogue?'character-catalogue':''}`} data-testid={`category-page-${pathId(page.path)}`}>
   <PageHeading page={page} compact={profile.compact}/>
   <div className="directory-body">
@@ -101,6 +106,12 @@ export default function Category({ page, entries }) {
     <p className="muted">Mark a race after winning, a challenge after gold, or a drone trial after it counts in game. The first two drone trials require par; finishing the third is enough. Progress is stored on this device.</p>
     <Link className="text-link-row" to="/guides/racing-roadmap">View the racing roadmap <ArrowUpRight size={16} aria-hidden="true"/></Link>
    </section>}
+   {miniGroups.some(row=>row.total>0)&&<section className="dossier-factcard" aria-label="Local minigames checklist" data-testid="minigames-progress">
+    <div className="entry-topline"><span>MINIGAMES CHECKLIST</span><strong>Four separate goals</strong></div>
+    <dl>{miniGroups.map(({kind,goal,total,done})=><div key={kind}><dt>{kind}</dt><dd aria-live="polite">{done} / {total} · goal {goal}</dd></div>)}</dl>
+    <p className="muted">Mark a scored hoop, a defeated opponent, a played mini-golf course or a launched title. Practice tables, full-size golf and extra cabinets do not increase these counters.</p>
+    <Link className="text-link-row" to="/guides/minigames-roadmap">View the minigames roadmap <ArrowUpRight size={16} aria-hidden="true"/></Link>
+   </section>}
    <div className="catalogue-toolbar">
     <label className="field search-field">Search this collection<input data-testid="catalogue-search" value={q} onChange={e=>update('q',e.target.value)} placeholder="Find a name, category or detail…"/></label>
     <SiteSelectField className="catalogue-sort-field" label="Sort by" testId="catalogue-sort" value={sort} onValueChange={v=>update('sort',v)} options={['Featured','A–Z','Z–A','Newest',...(gear?['Score']:[])]}/>
@@ -118,7 +129,7 @@ export default function Category({ page, entries }) {
    <div className="catalogue-layout"><aside className="catalogue-filters catalogue-desktop-filters" data-testid="catalogue-filters" aria-label="Catalogue filters"><h2><SlidersHorizontal size={15}/> Filters</h2>{filterFields('catalogue')}</aside>
    <section className="catalogue-results" aria-busy={deferredQuery!==q}><div className="result-heading"><span data-testid="catalogue-count" role="status">{shown.length} of {base.length} records{characterCatalogue&&!st.spoilers&&all.length>base.length?` · ${all.length-base.length} story characters hidden`:''}</span>{compare}{gear&&<Link className="hub-rank-link" to={'/tier-lists/'+page.kind}>Tier rankings</Link>}</div>
     {chips.length>0&&<ul className="catalogue-active-filters" aria-label="Active filters">{chips.map(([key,label,value])=><li key={key}><button type="button" onClick={()=>update(key,'All')} aria-label={`Remove ${label} filter`}>{label}: {value.replace(/-/g,' ')} <X size={14}/></button></li>)}</ul>}
-    {shown.length?<div className={`entry-collection sss-grid sss-cols-${profile.columns||3} ${view==='list'?'list-view':''} ${page.kind==='vehicles'&&view!=='list'?'vehicle-grid':''} ${characterCatalogue&&view!=='list'?'character-grid':''}`}>{shown.slice(0,visibleLimit).map(e=><EntryCard e={e} key={e.slug} list={view==='list'} checkable={checkable&&(!page.racingCatalogue||e.racing_kind!=='Venue and access')&&(!page.stuntCatalogue||e.stunt_counted)&&(e.category!=='gangues'||Number.isInteger(e.gang_standard_operations))} compact showAttributes rankPurpose={purpose} textOnly={view==='list'&&profile.locked}/>)}</div>:<div className="empty-directory" data-testid="catalogue-empty"><h2>{base.length?'No records match these filters.':'What the checked sources establish'}</h2><p>{base.length?'Try another term or reset your filters.':'Detailed records are not available in the material checked for this section. We do not replace missing evidence with invented entries. Read the methodology and explore related source-backed pages above.'}</p><button onClick={()=>setParams({})} data-testid="catalogue-empty-reset" className="btn btn-ghost">Reset filters</button>{page.path==='/style/outfits'?<Link to="/style/create" className="btn btn-peach">Create your own outfit</Link>:<Link to="/methodology" data-testid="catalogue-methodology" className="btn btn-peach">Read our source policy</Link>}</div>}
+    {shown.length?<div className={`entry-collection sss-grid sss-cols-${profile.columns||3} ${view==='list'?'list-view':''} ${page.kind==='vehicles'&&view!=='list'?'vehicle-grid':''} ${characterCatalogue&&view!=='list'?'character-grid':''}`}>{shown.slice(0,visibleLimit).map(e=><EntryCard e={e} key={e.slug} list={view==='list'} checkable={checkable&&(!page.minigameCatalogue||miniGoals.some(([k])=>k===e.minigame_kind))&&(!page.racingCatalogue||e.racing_kind!=='Venue and access')&&(!page.stuntCatalogue||e.stunt_counted)&&(e.category!=='gangues'||Number.isInteger(e.gang_standard_operations))} compact showAttributes rankPurpose={purpose} textOnly={view==='list'&&profile.locked}/>)}</div>:<div className="empty-directory" data-testid="catalogue-empty"><h2>{base.length?'No records match these filters.':'What the checked sources establish'}</h2><p>{base.length?'Try another term or reset your filters.':'Detailed records are not available in the material checked for this section. We do not replace missing evidence with invented entries. Read the methodology and explore related source-backed pages above.'}</p><button onClick={()=>setParams({})} data-testid="catalogue-empty-reset" className="btn btn-ghost">Reset filters</button>{page.path==='/style/outfits'?<Link to="/style/create" className="btn btn-peach">Create your own outfit</Link>:<Link to="/methodology" data-testid="catalogue-methodology" className="btn btn-peach">Read our source policy</Link>}</div>}
    {shown.length>visibleLimit&&<button type="button" className="btn btn-ghost sss-more" onClick={showMore}>Show more · {Math.min(visibleLimit,shown.length)} / {shown.length}</button>}
    </section></div>{base.some(e=>e.vehicle_source||e.character_source)&&<p className="catalogue-attribution">Data: <a href="https://gtatown.com/" target="_blank" rel="noreferrer">GTA Town</a></p>}<ContentNotice/>
   </div>

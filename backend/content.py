@@ -223,4 +223,6 @@ def build_entries():
     from stunt_catalogue import enrich_stunts
     from racing_catalogue import enrich_racing
     stunts = enrich_stunts(enrich_compendium(fishing, record, slugify), record)
-    return enrich_racing(stunts, record, slugify)
+    from minigame_catalogue import enrich_minigames
+    racing = enrich_racing(stunts, record, slugify)
+    return enrich_minigames(racing, record, slugify)
