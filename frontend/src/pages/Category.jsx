@@ -1,6 +1,7 @@
 import { TIERS, purposes, rankGear, compareRanks } from '../lib/tierRanking.mjs';
 import { useDeferredValue, useMemo, useState } from 'react';
 import { useCatalogueWindow } from '../hooks/useFrontendPolicy';
+import { buildCatalogueCompare } from '../components/CatalogueCompare';
 import { SiteSelectField } from '../components/SiteSelect';
 import { useSearchParams, Link } from 'react-router-dom';
 import { LayoutGrid, List, SlidersHorizontal, ArrowUpRight, X } from 'lucide-react';
@@ -125,7 +126,7 @@ export default function Category({ page, entries }) {
    {gear&&<><SiteSelectField label="Tier" value={tier} options={['All',...TIERS]} onValueChange={v=>update('tier',v)}/><SiteSelectField label="Purpose" value={purpose} options={purposes(page.kind)} onValueChange={v=>update('purpose',v)}/></>}
    <button type="button" className="reset-filters" data-testid={prefix+'-reset'} disabled={!chips.length} onClick={resetFilters}>Reset filters</button>
  </div>;
- const compare=!page.vehicleScans&&page.weaponProgress!=='standard'&&(page.kind==='vehicles'||page.kind==='weapons')&&<Link to={`/garage/compare?kind=${page.kind}`} className="btn btn-ghost" data-testid="catalogue-compare">Compare <ArrowUpRight size={14}/></Link>;
+ const compare=buildCatalogueCompare(gear?page.kind:null,gear?base.filter(e=>!e.spoiler||st.spoilers):[],params,setParams);
  const checkable=page.robberyCatalogue||page.vehicleScans||page.minigameCatalogue||page.racingCatalogue||profile.format==='checklist'||['trofeus','gangues','side-missions','challenges','collectibles','wildlife','secrets'].some(c=>page.categories?.includes(c))||page.layout==='checklist';
  const shownWindow=shown.slice(0,visibleLimit);
  const sectionRows=evGuide&&region==='All'&&sort==='Featured'?evGuide.ev_charging_counties.map(({county})=>({label:county,rows:shownWindow.filter(e=>e.source_county===county),mode:'list'})):
@@ -141,7 +142,7 @@ missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({l
    {rows.map(e=><EntryCard e={e} key={e.slug} list={list} surface={recordSurface(page.path,e,mode)}
     checkable={checkable&&(!page.robberyCatalogue||!!e.robbery_set)&&!page.meditationCatalogue&&(!page.minigameCatalogue||miniGoals.some(([k])=>k===e.minigame_kind))&&(!page.racingCatalogue||e.racing_kind!=='Venue and access')&&(!page.stuntCatalogue||e.stunt_counted)&&(e.category!=='gangues'||Number.isInteger(e.gang_standard_operations))}
     checkKey={page.weaponProgress==='standard'?standardIssueKey(e):page.vehicleScans?vehicleScanKey(e):page.studyGuide?wildlifeStudyKey(e):undefined}
-    checkLabels={page.robberyCatalogue?['Mark venue complete','Venue complete']:page.weaponProgress==='standard'?['Mark discovered','Discovered']:page.flamingoCatalogue?['Mark found','Found']:page.vehicleScans||page.playlistDiscovery?['Mark scanned','Scanned']:page.styleDiscovery?['Mark discovered','Discovered']:undefined} extraActions={page.robberyCatalogue&&e.robbery_vault?<button type="button" className={`check-pill ${vaultMarked(e,st.checks)?'checked':''}`} data-testid={`vault-check-${e.slug}`} aria-pressed={vaultMarked(e,st.checks)} disabled={!!st.checks[e.slug]} onClick={()=>st.toggleCheck(vaultProgressKey(e))}>{vaultMarked(e,st.checks)?'Vault recorded':'Mark vault only'}</button>:undefined} compact showAttributes={page.weaponProgress!=='standard'&&!page.robberyCatalogue} rankPurpose={purpose}/>)}
+    checkLabels={page.robberyCatalogue?['Mark venue complete','Venue complete']:page.weaponProgress==='standard'?['Mark discovered','Discovered']:page.flamingoCatalogue?['Mark found','Found']:page.vehicleScans||page.playlistDiscovery?['Mark scanned','Scanned']:page.styleDiscovery?['Mark discovered','Discovered']:undefined} extraActions={compare.action(e)||(page.robberyCatalogue&&e.robbery_vault?<button type="button" className={`check-pill ${vaultMarked(e,st.checks)?'checked':''}`} data-testid={`vault-check-${e.slug}`} aria-pressed={vaultMarked(e,st.checks)} disabled={!!st.checks[e.slug]} onClick={()=>st.toggleCheck(vaultProgressKey(e))}>{vaultMarked(e,st.checks)?'Vault recorded':'Mark vault only'}</button>:undefined)} compact showAttributes={page.weaponProgress!=='standard'&&!page.robberyCatalogue} rankPurpose={purpose}/>)}
   </div>;
   return !rows.length?null:label?<section key={label} className="catalogue-group"><h2>{label}</h2>{inner}</section>:inner;
  };
@@ -342,7 +343,8 @@ missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({l
     </div>
    </div>
    <div className="catalogue-layout"><aside className="catalogue-filters catalogue-desktop-filters" data-testid="catalogue-filters" aria-label="Catalogue filters"><h2><SlidersHorizontal size={15}/> Filters</h2>{filterFields('catalogue')}</aside>
-   <section className="catalogue-results" aria-busy={deferredQuery!==q}><div className="result-heading"><span data-testid="catalogue-count" role="status">{shown.length} of {base.length} {page.convenienceCatalogue||page.diningCatalogue||page.transportCatalogue||page.vehicleServiceCatalogue||page.evChargingCatalogue?'map matches':'records'}{characterCatalogue&&!st.spoilers&&all.length>base.length?` · ${all.length-base.length} story characters hidden`:''}</span>{compare}{gear&&<Link className="hub-rank-link" to={'/tier-lists/'+page.kind}>Tier rankings</Link>}</div>
+   <section className="catalogue-results" aria-busy={deferredQuery!==q}><div className="result-heading"><span data-testid="catalogue-count" role="status">{shown.length} of {base.length} {page.convenienceCatalogue||page.diningCatalogue||page.transportCatalogue||page.vehicleServiceCatalogue||page.evChargingCatalogue?'map matches':'records'}{characterCatalogue&&!st.spoilers&&all.length>base.length?` · ${all.length-base.length} story characters hidden`:''}</span>{compare.button}{gear&&<Link className="hub-rank-link" to={'/tier-lists/'+page.kind}>Tier rankings</Link>}</div>
+    {compare.tray}
     {chips.length>0&&<ul className="catalogue-active-filters" aria-label="Active filters">{chips.map(([key,label,value])=><li key={key}><button type="button" onClick={()=>update(key,'All')} aria-label={`Remove ${label} filter`}>{label}: {value.replace(/-/g,' ')} <X size={14}/></button></li>)}</ul>}
    {shownUnmatched.length>0&&<details className="dossier-factcard" key={deferredQuery?'searched':'all'} open={deferredQuery?true:undefined} data-testid={vehicleServiceGuide?'vehicle-service-reference-only':transportGuide?'transport-reference-only':diningGuide?'dining-reference-only':'convenience-reference-only'}>
      <summary>{shownUnmatched.length} {shownUnmatched.length===1?'reference':'references'} without a matched pin</summary>
