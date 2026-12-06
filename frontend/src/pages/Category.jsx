@@ -19,7 +19,10 @@ export default function Category({ page, entries }) {
  const gear=page.kind==='weapons'||page.kind==='vehicles',tier=params.get('tier')||'All',purpose=purposes(page.kind).includes(params.get('purpose'))?params.get('purpose'):'Overall';
  const factionCatalogue=page.path==='/gangs';
  const challengeCatalogue=page.path==='/challenges';
- const kindOf=e=>page.stuntCatalogue?e.stunt_kind:page.racingCatalogue?e.racing_kind:page.minigameCatalogue?e.minigame_kind:e.sub_group;
+ const kindOf=e=>page.wainkCatalogue?e.waink_set:page.stuntCatalogue?e.stunt_kind:page.racingCatalogue?e.racing_kind:page.minigameCatalogue?e.minigame_kind:e.sub_group;
+ const scanSets=[['Landmarks',31],['Curiosities',35],['Sculptures',23],['Peewees Billboards',4],['No Flusher Tags',15]];
+ const scans=page.wainkCatalogue?all.filter(e=>e.waink_set&&(!e.spoiler||st.spoilers)):[];
+ const scanned=scans.filter(e=>st.checks[e.slug]);
  const miniGoals=[['Basketball hoops',90],['Pool opponents',5],['Mini golf',2],['Video games',4]];
  const miniGroups=page.minigameCatalogue?miniGoals.map(([kind,goal])=>{
    const members=all.filter(e=>e.minigame_kind===kind);
@@ -51,11 +54,11 @@ export default function Category({ page, entries }) {
  const partnerDone=gangGroups.reduce((n,e)=>n+(e.items||[]).filter(site=>st.checks[e.slug+':partner:'+site]).length,0);
  const gangDiscovered=gangGroups.reduce((n,e)=>n+(e.items||[]).filter((site,i)=>st.checks[e.slug+':discovered:'+site]||st.checks[e.slug+':partner:'+site]||st.checks[`${e.slug}:${i}`]).length,0);
  const characterCatalogue=page.path==='/characters'||all.some(e=>e.category==='personagens')&&all.every(e=>e.category==='personagens');
- const base=all.filter(e=>!characterCatalogue||st.spoilers||!e.spoiler);
+ const base=all.filter(e=>!(characterCatalogue||page.wainkCatalogue)||st.spoilers||!e.spoiler);
  const groups=['All',...[...new Set(base.map(kindOf).filter(Boolean))].sort()];
  const regionValue=e=>e.source_county||e.region;
  const regions=['All',...new Set(base.map(regionValue).filter(Boolean))];
- let shown=base.filter(e=>(group==='All'||kindOf(e)===group)&&(region==='All'||regionValue(e)===region)&&(status==='All'||(status==='Saved'?st.favorites.includes(e.slug):e.verified===status))&&`${e.spoiler&&!st.spoilers?'':e.title+' '+e.summary+' '+(e.subtitle||'')+' '+[e.source_area,e.source_county,e.source_set,e.source_type,e.source_category].filter(Boolean).join(' ')+' '+(e.source_dataset?(e.facts||[]).flat().join(' '):'')+(factionCatalogue?' '+(e.facts||[]).flat().join(' ')+' '+(e.items||[]).join(' ')+(st.spoilers?' '+(e.gang_story||[]).flat().join(' '):''):'')}`.toLowerCase().includes(deferredQuery.toLowerCase()));
+ let shown=base.filter(e=>(group==='All'||kindOf(e)===group)&&(region==='All'||regionValue(e)===region)&&(status==='All'||(status==='Saved'?st.favorites.includes(e.slug):e.verified===status))&&`${e.spoiler&&!st.spoilers?'':e.title+' '+e.summary+' '+(e.subtitle||'')+' '+[e.source_area,e.source_county,e.source_set,e.source_type,e.source_category].filter(Boolean).join(' ')+' '+((e.source_dataset||e.waink_set)?(e.facts||[]).flat().join(' '):'')+(factionCatalogue?' '+(e.facts||[]).flat().join(' ')+' '+(e.items||[]).join(' ')+(st.spoilers?' '+(e.gang_story||[]).flat().join(' '):''):'')}`.toLowerCase().includes(deferredQuery.toLowerCase()));
  if(gear&&tier!=='All')shown=shown.filter(e=>rankGear(e,purpose).tier===tier);
  shown=[...shown].sort((a,b)=>gear&&sort==='Score'?compareRanks(a,b,purpose):sort==='A–Z'?a.title.localeCompare(b.title):sort==='Z–A'?b.title.localeCompare(a.title):sort==='Newest'?(b.date||'').localeCompare(a.date||''):sort==='Speed'?(b.stats?.['Speed rating / 10']??-1)-(a.stats?.['Speed rating / 10']??-1):sort==='Acceleration'?(b.stats?.['Acceleration rating / 10']??-1)-(a.stats?.['Acceleration rating / 10']??-1):a.order-b.order);
  const chips=[['group','Category',group],['status','Source',status],['region','Region',region],...(gear?[['tier','Tier',tier],['purpose','Purpose',purpose==='Overall'?'All':purpose]]:[])].filter(([, ,value])=>value!=='All');
@@ -72,6 +75,19 @@ export default function Category({ page, entries }) {
  return <div className={`catalogue-v2 generic-catalogue sss-catalogue sss-format-${profile.format} ${page.layout==='editorial'?'editorial-catalogue':''} ${page.kind==='vehicles'?'vehicle-catalogue':''} ${characterCatalogue?'character-catalogue':''}`} data-testid={`category-page-${pathId(page.path)}`}>
   <PageHeading page={page} compact={profile.compact}/>
   <div className="directory-body">
+   {page.wainkCatalogue&&<section className="dossier-factcard" aria-label="Local WAiNK checklist" data-testid="waink-progress">
+    <div className="entry-topline"><span>WAiNK CHECKLIST</span><strong aria-live="polite">{Math.min(scanned.length,100)} / 100 for the trophy and 100% completion</strong></div>
+    <dl>{scanSets.map(([kind,total])=><div key={kind}><dt>{kind}</dt><dd>{scanned.filter(e=>e.waink_set===kind).length} / {total}</dd></div>)}</dl>
+    <p className="muted">{scans.length} of 108 scans matched in the Hub. Five tags still lack individually verified map matches. Marks stay on this device.</p>
+    <Link className="text-link-row" to="/guides/waink-scan-roadmap">How to scan and reach 100 <ArrowUpRight size={16} aria-hidden="true"/></Link>
+    <Link className="text-link-row" to="/collectibles/ahol">Separate collection: Ahol Street Art <ArrowUpRight size={16} aria-hidden="true"/></Link>
+    <Link className="text-link-row" to="/collectibles/murals">Separate collection: 1010 Murals <ArrowUpRight size={16} aria-hidden="true"/></Link>
+   </section>}
+   {page.wainkOther&&<section className="dossier-factcard" aria-label="Separate collection" data-testid="waink-separate">
+    <h2>{page.wainkOther==='1010'?'Photograph all five murals':'Geographies of Trash'}</h2>
+    <p className="muted">{page.wainkOther==='1010'?'First view the early Chapter 3 Snapmatic post. If you miss it, the mural photos may not register.':'The in-game collection has 112 objects. The Hub includes existing map records; some are not individually matched.'} This collection does not count towards the 100 WAiNK scans.</p>
+    <Link className="text-link-row" to="/collectibles/waink">Back to the WAiNK checklist <ArrowUpRight size={16} aria-hidden="true"/></Link>
+   </section>}
    {factionCatalogue&&<p className="catalogue-attribution" data-testid="gang-operation-progress"><strong>{gangDone} / {gangTotal} standard operations completed</strong> · {gangDiscovered} / {gangTotal} discovered · 33 compounds · 6 fronts · 1 optional Ultimate Edition site (not counted). <span data-testid="gang-partner-progress">Partner clears: {partnerDone} / 25 for Pinhole (reported challenge).</span> Progress is saved on this device.</p>}
    {challengeCatalogue&&inGameChallenges.length>0&&<section className="dossier-factcard" aria-label="Local challenge progress" data-testid="in-game-challenge-progress">
     <div className="entry-topline"><span>IN-GAME CHALLENGES</span><strong aria-live="polite">{challengesDone} / {inGameChallenges.length} marked on this device</strong></div>
