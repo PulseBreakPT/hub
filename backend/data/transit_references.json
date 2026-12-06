@@ -1,0 +1,222 @@
+{
+  "Train stations": [
+    [
+      1,
+      "Mariana County",
+      "Amloco Railway · reference #1",
+      "Amloco Railway",
+      "metro-station-big-pine-opublictransport035",
+      "https://www.powerpyx.com/wp-content/uploads/gta-6-train-station-location-1.jpg"
+    ],
+    [
+      2,
+      "Mariana County",
+      "Capri",
+      "Amloco Railway",
+      "train-station",
+      "https://www.powerpyx.com/wp-content/uploads/gta-6-train-station-location-3.jpg"
+    ],
+    [
+      3,
+      "Vice-Dale County",
+      "Mule Airport Line · reference #3",
+      "Mule Airport Line",
+      null,
+      "https://www.powerpyx.com/wp-content/uploads/gta-6-train-station-location-5.jpg"
+    ],
+    [
+      4,
+      "Vice-Dale County",
+      "Mule City Line · reference #4",
+      "Mule City Line",
+      null,
+      "https://www.powerpyx.com/wp-content/uploads/gta-6-train-station-location-7.jpg"
+    ],
+    [
+      5,
+      "Vice-Dale County",
+      "Tequesta",
+      "Mule City Line",
+      "tequesta-station",
+      "https://www.powerpyx.com/wp-content/uploads/gta-6-train-station-location-9.jpg"
+    ],
+    [
+      6,
+      "Vice-Dale County",
+      "Mule City Line · reference #6",
+      "Mule City Line",
+      null,
+      "https://www.powerpyx.com/wp-content/uploads/gta-6-train-station-location-11.jpg"
+    ],
+    [
+      7,
+      "Vice-Dale County",
+      "Downtown",
+      "Mule City Line",
+      null,
+      "https://www.powerpyx.com/wp-content/uploads/gta-6-train-station-location-13.jpg"
+    ],
+    [
+      8,
+      "Vice-Dale County",
+      "Shoreline Park",
+      "Mule City Line",
+      null,
+      "https://www.powerpyx.com/wp-content/uploads/gta-6-train-station-location-15.jpg"
+    ],
+    [
+      9,
+      "Vice-Dale County",
+      "Downtown North",
+      "Mule City Line",
+      null,
+      "https://www.powerpyx.com/wp-content/uploads/gta-6-train-station-location-17.jpg"
+    ],
+    [
+      10,
+      "Vice-Dale County",
+      "Central Line · reference #10",
+      "Central Line",
+      null,
+      "https://www.powerpyx.com/wp-content/uploads/gta-6-train-station-location-19.jpg"
+    ],
+    [
+      11,
+      "Vice-Dale County",
+      "Mule City Line · reference #11",
+      "Mule City Line",
+      null,
+      "https://www.powerpyx.com/wp-content/uploads/gta-6-train-station-location-21.jpg"
+    ],
+    [
+      12,
+      "Vice-Dale County",
+      "Courthouse",
+      "Mule City Line",
+      null,
+      "https://www.powerpyx.com/wp-content/uploads/gta-6-train-station-location-23.jpg"
+    ],
+    [
+      13,
+      "Vice-Dale County",
+      "Vice City Arts Center",
+      "Mule City Line",
+      "vice-city-arts-center-metro-station",
+      "https://www.powerpyx.com/wp-content/uploads/gta-6-train-station-location-25.jpg"
+    ],
+    [
+      14,
+      "Vice-Dale County",
+      "Crosstown",
+      "Mule City Line",
+      null,
+      "https://www.powerpyx.com/wp-content/uploads/gta-6-train-station-location-27.jpg"
+    ],
+    [
+      15,
+      "Vice-Dale County",
+      "Central Line · reference #15",
+      "Central Line",
+      null,
+      "https://www.powerpyx.com/wp-content/uploads/gta-6-train-station-location-29.jpg"
+    ],
+    [
+      16,
+      "Vice-Dale County",
+      "Vice City Airport Village",
+      "Mule Airport Line",
+      "metro-station-salton-opublictransport039",
+      "https://www.powerpyx.com/wp-content/uploads/gta-6-train-station-location-31.jpg"
+    ],
+    [
+      17,
+      "Vice-Dale County",
+      "Central Line · reference #17",
+      "Central Line",
+      null,
+      "https://www.powerpyx.com/wp-content/uploads/gta-6-train-station-location-33.jpg"
+    ],
+    [
+      18,
+      "Vice-Dale County",
+      "Vice City Central",
+      "Amloco Railway",
+      null,
+      "https://www.powerpyx.com/wp-content/uploads/gta-6-train-station-location-35.jpg"
+    ],
+    [
+      19,
+      "Vice-Dale County",
+      "Vice City Airport Central",
+      "Mule Airport Line",
+      null,
+      "https://www.powerpyx.com/wp-content/uploads/gta-6-train-station-location-37.jpg"
+    ],
+    [
+      20,
+      "Leonard County",
+      "Waning Sands",
+      "Amloco Railway",
+      "train-station-waning-sands",
+      "https://www.powerpyx.com/wp-content/uploads/gta-6-train-station-location-39.jpg"
+    ],
+    [
+      21,
+      "Kelly County",
+      "Ambrosia",
+      "Amloco Railway",
+      "ambrosia-station",
+      "https://www.powerpyx.com/wp-content/uploads/gta-6-train-station-location-41.jpg"
+    ],
+    [
+      22,
+      "Kelly County",
+      "Port Gellhorn",
+      "Amloco Railway",
+      "port-gellhorn-train-station",
+      "https://www.powerpyx.com/wp-content/uploads/gta-6-train-station-location-43.jpg"
+    ],
+    [
+      23,
+      "Kelly County",
+      "Draper Island",
+      "Amloco Railway",
+      "metro-station-draper-island-opublictransport040",
+      "https://www.powerpyx.com/wp-content/uploads/gta-6-train-station-location-45.jpg"
+    ],
+    [
+      24,
+      "Lummox County",
+      "Grayson",
+      "Amloco Railway",
+      "metro-station-grayson-opublictransport026",
+      "https://www.powerpyx.com/wp-content/uploads/gta-6-train-station-location-47.jpg"
+    ],
+    [
+      25,
+      "Lummox County",
+      "Millport",
+      "Amloco Railway",
+      "train-station-millport",
+      "https://www.powerpyx.com/wp-content/uploads/gta-6-train-station-location-49.jpg"
+    ]
+  ],
+  "Ferry terminals": [
+    [
+      1,
+      "Vice-Dale County",
+      "Waxman Island",
+      "Waxman ↔ Dalton",
+      "ferry-terminal-ferry-island-rf0",
+      "https://www.powerpyx.com/wp-content/uploads/gta-6-ferry-terminal-location-1.jpg"
+    ],
+    [
+      2,
+      "Vice-Dale County",
+      "Dalton Island",
+      "Waxman ↔ Dalton",
+      "ferry-terminal-dalton-island-rf1",
+      "https://www.powerpyx.com/wp-content/uploads/gta-6-ferry-terminal-location-3.jpg"
+    ]
+  ]
+}

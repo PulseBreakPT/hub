@@ -246,4 +246,6 @@ def build_entries():
     from edition_artwork import enrich_edition_artwork
     shops = enrich_convenience_stores(venues, record)
     from dining_catalogue import enrich_dining
-    return assign_dossier_artwork(enrich_edition_artwork(enrich_dining(shops, record), record))
+    from transit_catalogue import enrich_transit
+    dining = enrich_dining(shops, record)
+    return assign_dossier_artwork(enrich_edition_artwork(enrich_transit(dining, record), record))
