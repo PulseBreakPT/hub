@@ -4,6 +4,12 @@ from mission_guides import add_evidence
 GALLERY = "https://www.rockstargames.com/VI/media/screenshots"
 REVIEWED_STILLS = {
     "electric-fang-tattoo": ("electric-fang-exterior", "Rockstar’s first named studio capture shows the entrance and its Electric Fang Tattoo neon signage."),
+    "ricardo-s-tires": ("ricardos-tires-rockstar", "Rockstar’s Vice City 22 capture shows the distinctive Ricardo Tires wheel sign above the red GAS sign."),
+    "wonder-whale": ("wonder-whale-rockstar", "Rockstar’s Leonida Keys 02 shows the painted roadside whale and the Wonder Whale sign. It does not show the marked picnic-area bar."),
+    "the-wonder-whale-key-lento": ("wonder-whale-rockstar", "The painted whale visible beside the road in Rockstar’s Leonida Keys capture is the sculpture, not a scan of the shop or the picnic-area bar."),
+    "hotel-valetta": ("hotel-valetta-rockstar", "Rockstar’s Vice City 03 capture shows the building and readable Hotel Valetta name. It does not establish access to a particular bar."),
+    "restaurant-key-lento-ofoodanddrink002": ("rusty-anchor-rockstar", "The exterior and sign identify the restaurant building; this image does not identify a separate in-game outdoor bar counter."),
+    "final-chapter": ("final-chapter-rockstar", "The motorcycle riders in Rockstar’s Ambrosia 01 capture wear Final Chapter and Ambrosia patches. This does not depict a specific clubhouse or operation."),
     "the-rusty-anchor": ("rusty-anchor-rockstar", "Rockstar’s Leonida Keys capture shows the building and readable Rusty Anchor sign at this named venue."),
     "starlet-motel": ("starlet-motel-rockstar", "Rockstar's Port Gellhorn capture shows the motel exterior and its readable Starlet Motel sign."),
     "starlet-motel-sign": ("starlet-motel-rockstar", "The left side of the official capture shows this exact illuminated sign."),

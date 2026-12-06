@@ -1,6 +1,10 @@
 // Links to the exact named Rockstar capture, not reused on another person/model.
 export const OFFICIAL_SUBJECTS={
  'electric-fang-exterior':{file:'/VI/_next/static/media/ULTIMATE_EDITION_ELECTRIC_FANG_01.04tsytu7qp2b-.jpg',alt:'Electric Fang Tattoo studio entrance with its red neon shop sign'},
+ 'ricardos-tires-rockstar':{file:'/VI/_next/static/media/Vice_City_22.0--9jlb822n~g.jpg',alt:'Ricardo Tires wheel sign over the red GAS sign in Vice City',source:'https://www.rockstargames.com/VI/launch-gallery'},
+ 'wonder-whale-rockstar':{file:'/VI/_next/static/media/Leonida_Keys_02.0~ptk-53gl0lq.jpg',alt:'Colourfully painted Wonder Whale beside the road in Key Lento'},
+ 'hotel-valetta-rockstar':{file:'/VI/_next/static/media/Vice_City_03.0nqz~lrqdmlze.jpg',alt:'Hotel Valetta and its sign next to the canal in Vice City'},
+ 'final-chapter-rockstar':{file:'/VI/_next/static/media/Ambrosia_01.0rqphs0gazkm..jpg',alt:'Motorcycle riders wearing Final Chapter and Ambrosia patches'},
  'rusty-anchor-rockstar':{file:'/VI/_next/static/media/Leonida_Keys_03.0v_3~-9ceyixc.jpg',alt:'The Rusty Anchor exterior and its sign with picnic tables in the Leonida Keys'},
  'starlet-motel-rockstar':{file:'/VI/_next/static/media/Port_Gellhorn_01.0fmisvza-5-cq.jpg',alt:'The Starlet Motel exterior and illuminated roadside sign at dusk'},
  'delights-exterior-rockstar':{file:'/VI/_next/static/media/Port_Gellhorn_04.0hd-7kzfi51q..jpg',alt:'Exterior of Delights Cabaret and its illuminated roadside sign in Port Gellhorn'},
