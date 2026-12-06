@@ -29,6 +29,7 @@ const catalogue = [
  ['/collectibles','Collectibles','Keep every little discovery in one place. Research targets are labelled, not official.','Progress','boat',['colecionaveis','collectibles']],
  ['/collectibles/cards','Collectible cards','Your personal card-collection research tracker.','Progress','style',['colecionaveis','collectibles'],{groups:['Cards']}],
  ['/collectibles/stashes','Hidden stashes','Keep a personal investigation list without relying on unverified coordinates.','Progress','boat',['collectibles'],{groups:['Stashes']}],
+ ['/collectibles/stunts','Stunts','Track stunt jumps, bridge passes, knife flights and BASE jumps. Equipment pickups are listed separately.','Progress','car',['collectibles'],{sourceCategory:'Stunts',stuntCatalogue:true}],
 ];
 // Remaining catalogue destinations use the same filtering contract, not blank stubs.
 const moreCatalogue = [
