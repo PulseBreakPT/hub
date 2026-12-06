@@ -38,7 +38,7 @@ const thumbnailLists=new Set(['/shops','/style/stores','/style/brands','/brands'
 const locationLists=new Set(['/locations','/locations/vice-dale','/locations/mariana']);
 export function catalogueView(path) {
  if(isMissionIndex(path)||path==='/encounters'||collectionLists.has(path)||fieldLists.has(path)||studyLists.has(path)||['/vehicles/scans','/weapons/standard-issue','/trophies','/challenges','/garage/collections'].includes(path))return {view:'list',lock:true,format:'checklist'};
- if(['/shops/convenience','/shops/dining','/shops/vehicle-services','/shops/ev-chargers','/locations/transport','/locations/transport/bus-stops'].includes(path)||referenceLists.has(path)||thumbnailLists.has(path)||locationLists.has(path))return {view:'list',lock:true,format:path==='/patches'?'timeline':'list'};
+ if(['/shops/convenience','/shops/dining','/shops/vehicle-services','/shops/ev-chargers','/locations/transport','/locations/transport/bus-stops','/locations/transport/parking-rentals'].includes(path)||referenceLists.has(path)||thumbnailLists.has(path)||locationLists.has(path))return {view:'list',lock:true,format:path==='/patches'?'timeline':'list'};
  return null;
 }
 export function recordSurface(path,e,view) {
@@ -51,7 +51,7 @@ export function recordSurface(path,e,view) {
   if(e.category==='mapa')return {media:'context',action:'detail'};
   return {media:'none',action:e.category==='districts'?'detail':'map'};
  }
- if(['/shops/convenience','/shops/dining','/shops/vehicle-services','/shops/ev-chargers','/locations/transport','/locations/transport/bus-stops'].includes(path))return {media:'none',action:'map'};
+ if(['/shops/convenience','/shops/dining','/shops/vehicle-services','/shops/ev-chargers','/locations/transport','/locations/transport/bus-stops','/locations/transport/parking-rentals'].includes(path))return {media:'none',action:'map'};
  if(thumbnailLists.has(path)){
   if(path==='/properties')return {media:'none',action:'detail',mapShortcut:true};
   if(e.category==='brands')return {media:'none',action:e.sub_group==='Automotive'||e.facts?.some(([k])=>k==='Named Hub map pins')?'detail':'static'};
