@@ -19,6 +19,12 @@ export default function Category({ page, entries }) {
  const gear=page.kind==='weapons'||page.kind==='vehicles',tier=params.get('tier')||'All',purpose=purposes(page.kind).includes(params.get('purpose'))?params.get('purpose'):'Overall';
  const factionCatalogue=page.path==='/gangs';
  const challengeCatalogue=page.path==='/challenges';
+ const kindOf=e=>page.stuntCatalogue?e.stunt_kind:page.racingCatalogue?e.racing_kind:e.sub_group;
+ const raceGroups=page.racingCatalogue?['Unique races','Gold challenges','Drone time trials'].map(kind=>{
+   const members=all.filter(e=>e.racing_kind===kind);
+   return {kind,total:members.length,done:members.filter(e=>st.checks[e.slug]).length};
+ }):[];
+ const topFunVenues=new Set(page.racingCatalogue?all.filter(e=>e.drone_venue&&e.drone_stage<3&&st.checks[e.slug]).map(e=>e.drone_venue):[]).size;
  const stunts=page.stuntCatalogue?all.filter(e=>e.stunt_counted):[];
  const stuntsDone=stunts.filter(e=>st.checks[e.slug]).length;
  const stuntGroups=page.stuntCatalogue?['Stunt jump','Under the bridge','Knife flight','Base jump'].map(kind=>{
@@ -41,10 +47,10 @@ export default function Category({ page, entries }) {
  const gangDiscovered=gangGroups.reduce((n,e)=>n+(e.items||[]).filter((site,i)=>st.checks[e.slug+':discovered:'+site]||st.checks[e.slug+':partner:'+site]||st.checks[`${e.slug}:${i}`]).length,0);
  const characterCatalogue=page.path==='/characters'||all.some(e=>e.category==='personagens')&&all.every(e=>e.category==='personagens');
  const base=all.filter(e=>!characterCatalogue||st.spoilers||!e.spoiler);
- const groups=['All',...[...new Set(base.map(e=>page.stuntCatalogue?e.stunt_kind:e.sub_group).filter(Boolean))].sort()];
+ const groups=['All',...[...new Set(base.map(kindOf).filter(Boolean))].sort()];
  const regionValue=e=>e.source_county||e.region;
  const regions=['All',...new Set(base.map(regionValue).filter(Boolean))];
- let shown=base.filter(e=>(group==='All'||(page.stuntCatalogue?e.stunt_kind:e.sub_group)===group)&&(region==='All'||regionValue(e)===region)&&(status==='All'||(status==='Saved'?st.favorites.includes(e.slug):e.verified===status))&&`${e.spoiler&&!st.spoilers?'':e.title+' '+e.summary+' '+(e.subtitle||'')+' '+[e.source_area,e.source_county,e.source_set,e.source_type,e.source_category].filter(Boolean).join(' ')+' '+(e.source_dataset?(e.facts||[]).flat().join(' '):'')+(factionCatalogue?' '+(e.facts||[]).flat().join(' ')+' '+(e.items||[]).join(' ')+(st.spoilers?' '+(e.gang_story||[]).flat().join(' '):''):'')}`.toLowerCase().includes(deferredQuery.toLowerCase()));
+ let shown=base.filter(e=>(group==='All'||kindOf(e)===group)&&(region==='All'||regionValue(e)===region)&&(status==='All'||(status==='Saved'?st.favorites.includes(e.slug):e.verified===status))&&`${e.spoiler&&!st.spoilers?'':e.title+' '+e.summary+' '+(e.subtitle||'')+' '+[e.source_area,e.source_county,e.source_set,e.source_type,e.source_category].filter(Boolean).join(' ')+' '+(e.source_dataset?(e.facts||[]).flat().join(' '):'')+(factionCatalogue?' '+(e.facts||[]).flat().join(' ')+' '+(e.items||[]).join(' ')+(st.spoilers?' '+(e.gang_story||[]).flat().join(' '):''):'')}`.toLowerCase().includes(deferredQuery.toLowerCase()));
  if(gear&&tier!=='All')shown=shown.filter(e=>rankGear(e,purpose).tier===tier);
  shown=[...shown].sort((a,b)=>gear&&sort==='Score'?compareRanks(a,b,purpose):sort==='A–Z'?a.title.localeCompare(b.title):sort==='Z–A'?b.title.localeCompare(a.title):sort==='Newest'?(b.date||'').localeCompare(a.date||''):sort==='Speed'?(b.stats?.['Speed rating / 10']??-1)-(a.stats?.['Speed rating / 10']??-1):sort==='Acceleration'?(b.stats?.['Acceleration rating / 10']??-1)-(a.stats?.['Acceleration rating / 10']??-1):a.order-b.order);
  const chips=[['group','Category',group],['status','Source',status],['region','Region',region],...(gear?[['tier','Tier',tier],['purpose','Purpose',purpose==='Overall'?'All':purpose]]:[])].filter(([, ,value])=>value!=='All');
@@ -57,7 +63,7 @@ export default function Category({ page, entries }) {
    <button type="button" className="reset-filters" data-testid={prefix+'-reset'} disabled={!chips.length} onClick={resetFilters}>Reset filters</button>
  </div>;
  const compare=(page.kind==='vehicles'||page.kind==='weapons')&&<Link to={`/garage/compare?kind=${page.kind}`} className="btn btn-ghost" data-testid="catalogue-compare">Compare <ArrowUpRight size={14}/></Link>;
- const checkable=profile.format==='checklist'||['trofeus','gangues','side-missions','challenges','collectibles','wildlife','secrets'].some(c=>page.categories?.includes(c))||page.layout==='checklist';
+ const checkable=page.racingCatalogue||profile.format==='checklist'||['trofeus','gangues','side-missions','challenges','collectibles','wildlife','secrets'].some(c=>page.categories?.includes(c))||page.layout==='checklist';
  return <div className={`catalogue-v2 generic-catalogue sss-catalogue sss-format-${profile.format} ${page.layout==='editorial'?'editorial-catalogue':''} ${page.kind==='vehicles'?'vehicle-catalogue':''} ${characterCatalogue?'character-catalogue':''}`} data-testid={`category-page-${pathId(page.path)}`}>
   <PageHeading page={page} compact={profile.compact}/>
   <div className="directory-body">
@@ -87,6 +93,14 @@ export default function Category({ page, entries }) {
     <p className="muted">Personal checklist. Parachute pickups don’t increase the stunt total. Confirm completion in GTA VI.</p>
     <Link className="text-link-row" to="/guides/stunt-roadmap">View the stunt roadmap <ArrowUpRight size={16} aria-hidden="true"/></Link>
    </section>}
+   {raceGroups.some(row=>row.total>0)&&<section className="dossier-factcard" aria-label="Local racing checklist" data-testid="racing-progress">
+    <div className="entry-topline"><span>RACING CHECKLIST</span><strong>Three separate goals</strong></div>
+    <dl>{raceGroups.map(({kind,total,done})=><div key={kind}><dt>{kind}</dt><dd aria-live="polite">{done} / {total}</dd></div>)}
+     <div><dt>Top Fun trophy venues</dt><dd aria-live="polite">{topFunVenues} / 14</dd></div>
+    </dl>
+    <p className="muted">Mark a race after winning, a challenge after gold, or a drone trial after it counts in game. The first two drone trials require par; finishing the third is enough. Progress is stored on this device.</p>
+    <Link className="text-link-row" to="/guides/racing-roadmap">View the racing roadmap <ArrowUpRight size={16} aria-hidden="true"/></Link>
+   </section>}
    <div className="catalogue-toolbar">
     <label className="field search-field">Search this collection<input data-testid="catalogue-search" value={q} onChange={e=>update('q',e.target.value)} placeholder="Find a name, category or detail…"/></label>
     <SiteSelectField className="catalogue-sort-field" label="Sort by" testId="catalogue-sort" value={sort} onValueChange={v=>update('sort',v)} options={['Featured','A–Z','Z–A','Newest',...(gear?['Score']:[])]}/>
@@ -104,7 +118,7 @@ export default function Category({ page, entries }) {
    <div className="catalogue-layout"><aside className="catalogue-filters catalogue-desktop-filters" data-testid="catalogue-filters" aria-label="Catalogue filters"><h2><SlidersHorizontal size={15}/> Filters</h2>{filterFields('catalogue')}</aside>
    <section className="catalogue-results" aria-busy={deferredQuery!==q}><div className="result-heading"><span data-testid="catalogue-count" role="status">{shown.length} of {base.length} records{characterCatalogue&&!st.spoilers&&all.length>base.length?` · ${all.length-base.length} story characters hidden`:''}</span>{compare}{gear&&<Link className="hub-rank-link" to={'/tier-lists/'+page.kind}>Tier rankings</Link>}</div>
     {chips.length>0&&<ul className="catalogue-active-filters" aria-label="Active filters">{chips.map(([key,label,value])=><li key={key}><button type="button" onClick={()=>update(key,'All')} aria-label={`Remove ${label} filter`}>{label}: {value.replace(/-/g,' ')} <X size={14}/></button></li>)}</ul>}
-    {shown.length?<div className={`entry-collection sss-grid sss-cols-${profile.columns||3} ${view==='list'?'list-view':''} ${page.kind==='vehicles'&&view!=='list'?'vehicle-grid':''} ${characterCatalogue&&view!=='list'?'character-grid':''}`}>{shown.slice(0,visibleLimit).map(e=><EntryCard e={e} key={e.slug} list={view==='list'} checkable={checkable&&(!page.stuntCatalogue||e.stunt_counted)&&(e.category!=='gangues'||Number.isInteger(e.gang_standard_operations))} compact showAttributes rankPurpose={purpose} textOnly={view==='list'&&profile.locked}/>)}</div>:<div className="empty-directory" data-testid="catalogue-empty"><h2>{base.length?'No records match these filters.':'What the checked sources establish'}</h2><p>{base.length?'Try another term or reset your filters.':'Detailed records are not available in the material checked for this section. We do not replace missing evidence with invented entries. Read the methodology and explore related source-backed pages above.'}</p><button onClick={()=>setParams({})} data-testid="catalogue-empty-reset" className="btn btn-ghost">Reset filters</button>{page.path==='/style/outfits'?<Link to="/style/create" className="btn btn-peach">Create your own outfit</Link>:<Link to="/methodology" data-testid="catalogue-methodology" className="btn btn-peach">Read our source policy</Link>}</div>}
+    {shown.length?<div className={`entry-collection sss-grid sss-cols-${profile.columns||3} ${view==='list'?'list-view':''} ${page.kind==='vehicles'&&view!=='list'?'vehicle-grid':''} ${characterCatalogue&&view!=='list'?'character-grid':''}`}>{shown.slice(0,visibleLimit).map(e=><EntryCard e={e} key={e.slug} list={view==='list'} checkable={checkable&&(!page.racingCatalogue||e.racing_kind!=='Venue and access')&&(!page.stuntCatalogue||e.stunt_counted)&&(e.category!=='gangues'||Number.isInteger(e.gang_standard_operations))} compact showAttributes rankPurpose={purpose} textOnly={view==='list'&&profile.locked}/>)}</div>:<div className="empty-directory" data-testid="catalogue-empty"><h2>{base.length?'No records match these filters.':'What the checked sources establish'}</h2><p>{base.length?'Try another term or reset your filters.':'Detailed records are not available in the material checked for this section. We do not replace missing evidence with invented entries. Read the methodology and explore related source-backed pages above.'}</p><button onClick={()=>setParams({})} data-testid="catalogue-empty-reset" className="btn btn-ghost">Reset filters</button>{page.path==='/style/outfits'?<Link to="/style/create" className="btn btn-peach">Create your own outfit</Link>:<Link to="/methodology" data-testid="catalogue-methodology" className="btn btn-peach">Read our source policy</Link>}</div>}
    {shown.length>visibleLimit&&<button type="button" className="btn btn-ghost sss-more" onClick={showMore}>Show more · {Math.min(visibleLimit,shown.length)} / {shown.length}</button>}
    </section></div>{base.some(e=>e.vehicle_source||e.character_source)&&<p className="catalogue-attribution">Data: <a href="https://gtatown.com/" target="_blank" rel="noreferrer">GTA Town</a></p>}<ContentNotice/>
   </div>
