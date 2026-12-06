@@ -1,0 +1,37 @@
+// Return context belongs to browser history, not saved profile data.
+const appPath=/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\/?$/i;
+let restoreFocus=null,lastFallbackKey=null;
+const cleanPath=value=>typeof value==='string'&&appPath.test(value)?value.replace(/\/$/,''):null;
+
+export function dossierNavigationState(location,page,entryPath,slug,index,scrollY) {
+ const from=cleanPath(location.pathname), target=cleanPath(entryPath);
+ if(!from||!target||from===target||page?.type!=='catalogue'||typeof location.key!=='string')return undefined;
+ return {dossierReturn:{from,target,slug,search:location.search,historyKey:location.key,index:Number.isInteger(index)?index:null,
+   scrollY:Number.isFinite(scrollY)&&scrollY>=0?scrollY:0}};
+}
+
+export function validDossierReturn(location,knownPages) {
+ const origin=location.state?.dossierReturn;
+ if(!origin||!cleanPath(origin.from)||typeof knownPages[origin.from]!=='object'||knownPages[origin.from].type!=='catalogue')return null;
+ if(!cleanPath(origin.target)||origin.target!==cleanPath(location.pathname)||origin.from===origin.target)return null;
+ if(typeof origin.slug!=='string'||!/^[a-z0-9-]+$/i.test(origin.slug)||typeof origin.historyKey!=='string')return null;
+ if(typeof origin.search!=='string'||(origin.search!==''&&!origin.search.startsWith('?')))return null;
+ return origin;
+}
+
+export function dossierHistoryDistance(from,index) {
+ if(!Number.isInteger(from.index)||!Number.isInteger(index))return null;
+ const n=index-from.index;
+ return n>=1&&n<=16?n:null;
+}
+
+export function requestResultFocus(origin) {restoreFocus={key:origin.historyKey,path:origin.from,slug:origin.slug};}
+export function claimResultFocus(location,slug) {
+ if(location.state?.restoreDossierFocus===slug&&location.key!==lastFallbackKey){
+  lastFallbackKey=location.key;
+  return true;
+ }
+ if(restoreFocus?.slug!==slug||restoreFocus.key!==location.key||restoreFocus.path!==cleanPath(location.pathname))return false;
+ restoreFocus=null;
+ return true;
+}
