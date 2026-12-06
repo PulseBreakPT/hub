@@ -1,5 +1,6 @@
 // Links to the exact named Rockstar capture, not reused on another person/model.
 export const OFFICIAL_SUBJECTS={
+ 'rusty-anchor-rockstar':{file:'/VI/_next/static/media/Leonida_Keys_03.0v_3~-9ceyixc.jpg',alt:'The Rusty Anchor exterior and its sign with picnic tables in the Leonida Keys'},
  'starlet-motel-rockstar':{file:'/VI/_next/static/media/Port_Gellhorn_01.0fmisvza-5-cq.jpg',alt:'The Starlet Motel exterior and illuminated roadside sign at dusk'},
  'delights-exterior-rockstar':{file:'/VI/_next/static/media/Port_Gellhorn_04.0hd-7kzfi51q..jpg',alt:'Exterior of Delights Cabaret and its illuminated roadside sign in Port Gellhorn'},
  'boobie-ike-rockstar':{file:'/VI/_next/static/media/Boobie_Ike_01.0-wji2pg5anfs.jpg',alt:'Boobie Ike seated at a desk wearing glasses and a gold-patterned jacket'},

@@ -3,6 +3,7 @@ from mission_guides import add_evidence
 
 GALLERY = "https://www.rockstargames.com/VI/media/screenshots"
 REVIEWED_STILLS = {
+    "the-rusty-anchor": ("rusty-anchor-rockstar", "Rockstar’s Leonida Keys capture shows the building and readable Rusty Anchor sign at this named venue."),
     "starlet-motel": ("starlet-motel-rockstar", "Rockstar's Port Gellhorn capture shows the motel exterior and its readable Starlet Motel sign."),
     "starlet-motel-sign": ("starlet-motel-rockstar", "The left side of the official capture shows this exact illuminated sign."),
     "starlet-motel-safehouse": ("starlet-motel-rockstar", "The exterior is visible in the official Port Gellhorn gallery. The image does not identify a room or disclose a story event."),
