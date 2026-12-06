@@ -140,6 +140,8 @@ function Dossier({ e, entries }) {
  const wainkReferences=resolveReferences(e.waink_links);
  const explorationReferences=resolveReferences(e.exploration_refs);
  const divingReferences=resolveReferences(e.diving_refs);
+ const cardReferences=resolveReferences(e.card_refs);
+ const cardMembers=resolveReferences(e.card_members);
  const references=resolveReferences(e.challenge_references);
  const fishingReferences=resolveReferences(e.fishing_references);
  const editorial=['noticias','guias','patches','fixes','reviews','sales','answers'].includes(e.category);
@@ -157,6 +159,20 @@ function Dossier({ e, entries }) {
     {e.retired&&<ContentNotice text="This earlier record has been withdrawn from public listings because its claims were not verified. Your bookmark is preserved; it is not a published game fact."/>}
     <p className="dossier-summary" data-testid="entry-summary">{e.summary}</p>
     {e.radio_source&&<RadioTracklist entry={e}/>}
+    {Array.isArray(e.card_refs)&&<section className="dossier-section" data-testid="card-cross-references">
+     <h2>Card collection</h2>
+     <Link className="text-link-row" to="/collectibles/cards/sets">Open the set checklist<ArrowUpRight size={16} aria-hidden="true"/></Link>
+     {cardReferences.map(record=><Link className="text-link-row" key={record.slug} to={entryPath(record)}>{record.title}<ArrowUpRight size={16} aria-hidden="true"/></Link>)}
+    </section>}
+    {cardMembers.length>0&&<section className="dossier-section" data-testid="card-members">
+     <h2>Distinct cards</h2>
+     <p className="muted" aria-live="polite">{cardMembers.filter(card=>st.checks[card.slug]).length} / {e.card_set_total} collected on this device.</p>
+     <ul className="objective-list">{cardMembers.map((card,i)=><li key={card.slug}>
+       <span>{i+1}</span><p><Link to={entryPath(card)}>{card.facts?.find(([key])=>key==='Variant in progress')?.[1]||card.title}</Link></p>
+       <button type="button" className={`check-pill ${st.checks[card.slug]?'checked':''}`} data-testid={`card-variant-${card.slug}`}
+         aria-pressed={!!st.checks[card.slug]} onClick={()=>st.toggleCheck(card.slug)}>{st.checks[card.slug]?'Collected':'Mark collected'}</button>
+     </li>)}</ul>
+    </section>}
     {Array.isArray(e.diving_refs)&&<section className="dossier-section" data-testid="diving-cross-references">
      <h2>Diving links</h2>
      <Link className="text-link-row" to="/collectibles/diving">Open the diving checklist<ArrowUpRight size={16} aria-hidden="true"/></Link>
@@ -212,7 +228,7 @@ function Dossier({ e, entries }) {
     {brandVehicles.length>0&&<section className="dossier-section"><h2>Vehicles by this manufacturer</h2>{brandVehicles.map(x=><Link className="text-link-row" key={x.slug} to={entryPath(x)}>{x.title}<ArrowUpRight size={16}/></Link>)}</section>}<div id="dossier-sources" className="sss-dossier-sources">{dataSource&&<p className="catalogue-attribution" data-testid="record-attribution">Data: {character ? <span>GTA Town</span> : <a href={dataSource} target="_blank" rel="noreferrer">GTA Town</a>}{e.vehicle_photo||e.character_photo?' · Game images © respective owners':''}{e.character_photo_candidates?.length>0&&<span> · Image references: {[...new Map(e.character_photo_candidates.map(p=>[p.source,p])).values()].map((p,i)=><span key={p.source}>{i>0?' / ':''}{p.source.startsWith('https://gtatown.com/')?'Rockstar Games':<a href={p.source} target="_blank" rel="noreferrer">{p.credit}</a>}</span>)}</span>}{e.vehicle_photo?.reference_type==='licensed'&&e.vehicle_photo.license?` · ${e.vehicle_photo.credit} (${e.vehicle_photo.license})`:''}</p>}
     {otherSources.length>0?<Sources list={otherSources}/>:!dataSource&&<p className="source-date" data-testid="editorial-attribution">Original Leonida Companion guidance about the tools on this website. Not an official game guide.</p>}</div>
     <div className="chapter-pagination">{previous&&<Link data-testid="previous-chapter" to={entryPath(previous)}>← Chapter {previous.chapter}</Link>}{next&&<Link data-testid="next-chapter" to={entryPath(next)}>Chapter {next.chapter} →</Link>}</div>
-   </div><aside className="dossier-aside" id="dossier-facts"><div className="dossier-factcard"><div className="entry-topline"><span>THE DOSSIER</span><FavButton slug={e.slug}/></div><dl>{[['Category',CAT_LABEL[e.category]||e.category],...(characterFacts||[])].map(([k,v],i)=><div key={i}><dt>{k}</dt><dd data-testid={`detail-fact-${i}`}>{v}</dd></div>)}</dl>{e.total>0&&<Counter slug={e.slug} total={e.total} required={e.required}/>}{!e.total&&<button className={`btn ${st.checks[e.slug]?'btn-lime':'btn-ghost'} w-full mt-5`} data-testid="detail-complete" aria-pressed={!!st.checks[e.slug]} onClick={()=>st.toggleCheck(e.slug)}><Check size={16}/>{st.checks[e.slug]?'Marked complete':'Mark complete'}</button>}</div>
+   </div><aside className="dossier-aside" id="dossier-facts"><div className="dossier-factcard"><div className="entry-topline"><span>THE DOSSIER</span><FavButton slug={e.slug}/></div><dl>{[['Category',CAT_LABEL[e.category]||e.category],...(characterFacts||[])].map(([k,v],i)=><div key={i}><dt>{k}</dt><dd data-testid={`detail-fact-${i}`}>{v}</dd></div>)}</dl>{e.total>0&&<Counter slug={e.slug} total={e.total} required={e.required}/>}{!e.total&&<button className={`btn ${st.checks[e.slug]?'btn-lime':'btn-ghost'} w-full mt-5`} data-testid="detail-complete" aria-pressed={!!st.checks[e.slug]} onClick={()=>st.toggleCheck(e.slug)}><Check size={16}/>{e.card_set_total?(st.checks[e.slug]?'Full set confirmed':'Confirm full set in game'):(st.checks[e.slug]?'Marked complete':'Mark complete')}</button>}</div>
     {brand&&<Link className="aside-action" to={entryPath(brand)}>{brand.title}<ArrowUpRight size={16}/></Link>}{region&&<Link className="aside-action" to={`/locations/${region.slug}`} data-testid="detail-region"><MapPin size={16}/>{region.title}</Link>}
     {e.kind&&<Link className="aside-action" to={`/garage/compare?kind=${e.kind}&ids=${encodeURIComponent(e.slug)}`} data-testid="detail-compare">Compare this {e.kind==='vehicles'?'vehicle':'weapon'}<ArrowUpRight size={16}/></Link>}
     <Link className="aside-action" to={`/notes?entry=${encodeURIComponent(e.slug)}`} data-testid="detail-note"><FilePenLine size={16}/>Write a linked note</Link><button onClick={copy} className="aside-action" data-testid="detail-copy-link"><Copy size={16}/>Copy page link</button><Link to={`/corrections?page=${encodeURIComponent(entryPath(e))}`} className="small-link" data-testid="detail-correction">Suggest a correction</Link>

@@ -20,6 +20,10 @@ export default function Category({ page, entries }) {
  const factionCatalogue=page.path==='/gangs';
  const challengeCatalogue=page.path==='/challenges';
  const kindOf=e=>page.divingCatalogue?e.diving_kind:page.readingCatalogue?e.reading_set:page.wainkCatalogue?e.waink_set:page.stuntCatalogue?e.stunt_kind:page.racingCatalogue?e.racing_kind:page.minigameCatalogue?e.minigame_kind:e.sub_group;
+ const cardSets=page.cardSetsCatalogue?all.filter(e=>e.card_set_total):[];
+ const completedSets=cardSets.filter(e=>st.checks[e.slug]||(e.card_members?.length===e.card_set_total&&e.card_members.every(slug=>st.checks[slug]))).length;
+ const knownCards=cardSets.flatMap(e=>e.card_members||[]);
+ const cardsFound=knownCards.filter(slug=>st.checks[slug]).length;
  const diveGroups=page.divingCatalogue?['Underwater discoveries','Kenton sets','Kenton treasures'].map(kind=>{
    const members=all.filter(e=>e.diving_kind===kind&&(!e.spoiler||st.spoilers));
    return {kind,total:members.length,done:members.filter(e=>st.checks[e.slug]).length};
@@ -84,6 +88,16 @@ export default function Category({ page, entries }) {
  return <div className={`catalogue-v2 generic-catalogue sss-catalogue sss-format-${profile.format} ${page.layout==='editorial'?'editorial-catalogue':''} ${page.kind==='vehicles'?'vehicle-catalogue':''} ${characterCatalogue?'character-catalogue':''}`} data-testid={`category-page-${pathId(page.path)}`}>
   <PageHeading page={page} compact={profile.compact}/>
   <div className="directory-body">
+   {page.path==='/collectibles/cards'&&<Link className="text-link-row" to="/collectibles/cards/sets">Track the 18 full card sets <ArrowUpRight size={16} aria-hidden="true"/></Link>}
+   {page.cardSetsCatalogue&&<section className="dossier-factcard" aria-label="Local card set checklist" data-testid="card-sets-progress">
+    <div className="entry-topline"><span>CARD SET CHECKLIST</span><strong aria-live="polite">{completedSets} / {cardSets.length} full sets recorded</strong></div>
+    <dl><div><dt>Don’t Touch My Deck</dt><dd>{Math.min(3,completedSets)} / 3</dd></div>
+     <div><dt>Card sets for 100%</dt><dd>{Math.min(15,completedSets)} / 15</dd></div>
+     <div><dt>Individually matched cards marked</dt><dd>{cardsFound} / {knownCards.length}</dd></div></dl>
+    <p className="muted">Check the set in GTA VI before marking it complete manually. The three individually matched sets can also complete automatically, one mark per variant.</p>
+    <Link className="text-link-row" to="/guides/card-collection-roadmap">View the collection roadmap <ArrowUpRight size={16} aria-hidden="true"/></Link>
+    <Link className="text-link-row" to="/collectibles/cards">Browse individual pickup records <ArrowUpRight size={16} aria-hidden="true"/></Link>
+   </section>}
    {page.divingCatalogue&&<section className="dossier-factcard" aria-label="Local diving checklist" data-testid="diving-progress">
     <div className="entry-topline"><span>DIVING CHECKLIST</span><strong>Visits, set clears and finds</strong></div>
     <dl>{diveGroups.map(({kind,total,done})=><div key={kind}><dt>{kind}</dt><dd aria-live="polite">{done} / {total}{kind==='Kenton sets'?' · 5 for 100%':''}</dd></div>)}</dl>
