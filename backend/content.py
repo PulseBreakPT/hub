@@ -265,5 +265,6 @@ def build_entries():
     from clothing_branches import enrich_clothing_branches
     from range_medals import enrich_range_medals
     from atm_directory import enrich_atm_directory
+    from radio_release import enrich_radio_release
     retail = enrich_accessory_shops(enrich_food_drink_map(appearance, record), record)
-    return assign_dossier_artwork(enrich_atm_directory(enrich_range_medals(enrich_fitness(enrich_clothing_branches(retail, record), record)), record))
+    return assign_dossier_artwork(enrich_radio_release(enrich_atm_directory(enrich_range_medals(enrich_fitness(enrich_clothing_branches(retail, record), record)), record), record))

@@ -3,6 +3,7 @@ import { OFFICIAL_SUBJECTS } from '../data/officialSubjects.mjs';
 import { stillProps } from './images.js';
 
 const ROCKSTAR='https://www.rockstargames.com';
+const ROCKSTAR_MEDIA='https://media-rockstargames-com.akamaized.net';
 export const hasOfficialSubject=e=>Object.hasOwn(OFFICIAL_SUBJECTS,e.dossier_subject_still)||Object.hasOwn(OFFICIAL_STILLS,e.dossier_subject_still);
 
 // One exact assignment, regardless of which surface requests the artwork.
@@ -10,8 +11,9 @@ export function officialSubject(e,sizes) {
  const key=e.dossier_subject_still;
  if(Object.hasOwn(OFFICIAL_SUBJECTS,key)){
   const source=OFFICIAL_SUBJECTS[key];
-  const url=width=>ROCKSTAR+source.file+`?akim=1&imdensity=1&imwidth=${width}`;
-  return {props:{src:url(640),srcSet:[360,640,1280].map(w=>url(w)+' '+w+'w').join(', '),sizes},alt:source.alt,
+  const url=width=>source.newswire?ROCKSTAR_MEDIA+source.newswire+`?im=Resize,width=${width}`:ROCKSTAR+source.file+`?akim=1&imdensity=1&imwidth=${width}`;
+  const props=source.logo?{src:ROCKSTAR+source.logo}:{src:url(640),srcSet:[360,640,1280].map(w=>url(w)+' '+w+'w').join(', '),sizes};
+  return {props,alt:source.alt,
    source:source.source||ROCKSTAR_SCREENSHOTS,credit:'Rockstar Games',mode:'official-subject'};
  }
  if(Object.hasOwn(OFFICIAL_STILLS,key))return {props:stillProps(key,sizes),alt:OFFICIAL_STILLS[key].alt,

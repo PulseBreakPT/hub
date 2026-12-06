@@ -7,6 +7,7 @@ import { FavButton } from '../components/kit';
 import { SiteSelectField } from '../components/SiteSelect';
 import { radioExactTrack, radioMatch, radioTrackTarget, radioWords } from '../lib/radioSearch.mjs';
 import { entryPath } from '../lib/api';
+import { officialSubject } from '../lib/officialSubject.mjs';
 import './radio.css';
 
 const GROUPS=['Stations','Unlockable playlists','Talk radio','Podcasts','More music'];
@@ -16,6 +17,13 @@ const CREDITS='https://www.rockstargames.com/VI/credits';
 const trimmed=value=>(value||'').slice(0,200);
 const GENRES=FILTERS.map(value=>({value,label:value==='All'?'All genres':value}));
 function Credits({entry}){return <a className="radio-credit" href={entry.radio_source} target="_blank" rel="noopener">Data: GTA Town <ArrowUpRight size={12}/></a>;}
+function StationMark({entry,icon}) {
+ const [failed,setFailed]=useState(false);
+ const subject=officialSubject(entry,'112px');
+ return subject&&!failed?<a href={subject.source} target="_blank" rel="noreferrer" className="radio-publisher-mark" aria-label="Official station page" title="Station mark: Rockstar Games">
+  <img {...subject.props} alt={subject.alt} loading="lazy" decoding="async" onError={()=>setFailed(true)}/>
+ </a>:<span className="radio-mark">{icon}</span>;
+}
 function TrackRows({rows,showStation=false}){
  return <ol className="radio-tracks">{rows.map((t,i)=><li key={i}>
   <span className="radio-number">{String(i+1).padStart(2,'0')}</span>
@@ -74,7 +82,7 @@ export default function RadioPage({page,entries}){
    <TrackRows rows={tracks.slice(0,3)} showStation/>
    {tracks.length>3&&<button type="button" className="btn btn-ghost" onClick={()=>update('view','tracks')}>See all {tracks.length} matching tracks</button>}
   </section>}
-  {view==='tracks'?<section><div className="section-heading"><h2>All credited tracks</h2><span>{tracks.length} station/track matches</span></div><TrackRows rows={tracks.slice(0,limit)} showStation/>{tracks.length>limit&&<button className="btn btn-ghost sss-more" onClick={()=>setLimit(n=>n+60)}>Show more</button>}{!tracks.length&&<p className="muted">No matching track credits.</p>}</section>:<>{GROUPS.map(group=>{const list=filtered.filter(e=>e.radio_group===group);return list.length>0&&<section className="radio-group" key={group}><div className="section-heading"><h2>{group}</h2><span>{list.length}</span></div><div className="radio-grid">{list.map(e=><article className="radio-card" key={e.slug}><div className="radio-card-top"><span className="radio-mark">{group==='Podcasts'||group==='Talk radio'?<Mic2 size={26}/>:group==='More music'?<Music2 size={26}/>:<Radio size={26}/>}</span><FavButton slug={e.slug}/></div><Link to={entryPath(e)} className="radio-card-title">{e.title}<ArrowUpRight size={16}/></Link><p>{e.radio_genre}</p>{(e.radio_host||e.radio_official_hosts?.length>0)&&<small>{e.radio_host||e.radio_official_hosts.join(' · ')}</small>}{e.radio_reported_count!=null&&<span className="radio-count">{e.radio_reported_count} reported tracks</span>}{e.radio_tracks?.length>0&&<small>{e.radio_tracks.length} local credits</small>}<Credits entry={e}/></article>)}</div></section>})}{!filtered.length&&!trackPreview&&<div className="radio-empty"><p>No stations or songs match this search and genre.</p>{(q||filter!=='All')&&<button type="button" className="btn btn-ghost" onClick={()=>setParams({}, {replace:true})}>Reset search and genre</button>}</div>}</>}
+  {view==='tracks'?<section><div className="section-heading"><h2>All credited tracks</h2><span>{tracks.length} station/track matches</span></div><TrackRows rows={tracks.slice(0,limit)} showStation/>{tracks.length>limit&&<button className="btn btn-ghost sss-more" onClick={()=>setLimit(n=>n+60)}>Show more</button>}{!tracks.length&&<p className="muted">No matching track credits.</p>}</section>:<>{GROUPS.map(group=>{const list=filtered.filter(e=>e.radio_group===group);return list.length>0&&<section className="radio-group" key={group}><div className="section-heading"><h2>{group}</h2><span>{list.length}</span></div><div className="radio-grid">{list.map(e=><article className="radio-card" key={e.slug}><div className="radio-card-top"><StationMark entry={e} icon={group==='Podcasts'||group==='Talk radio'?<Mic2 size={26}/>:group==='More music'?<Music2 size={26}/>:<Radio size={26}/>}/><FavButton slug={e.slug}/></div><Link to={entryPath(e)} className="radio-card-title">{e.title}<ArrowUpRight size={16}/></Link><p>{e.radio_genre}</p>{(e.radio_host||e.radio_official_hosts?.length>0)&&<small>{e.radio_host||e.radio_official_hosts.join(' · ')}</small>}{e.radio_reported_count!=null&&<span className="radio-count">{e.radio_reported_count} reported tracks</span>}{e.radio_tracks?.length>0&&<small>{e.radio_tracks.length} local credits</small>}{e.radio_release_path&&e.slug==='circoloco-records-radio'&&<Link className="radio-credit" to={e.radio_release_path}>Vice City Dreamin’ announcement <ArrowUpRight size={12}/></Link>}<Credits entry={e}/></article>)}</div></section>})}{!filtered.length&&!trackPreview&&<div className="radio-empty"><p>No stations or songs match this search and genre.</p>{(q||filter!=='All')&&<button type="button" className="btn btn-ghost" onClick={()=>setParams({}, {replace:true})}>Reset search and genre</button>}</div>}</>}
   <p className="radio-footnote">Station metadata: <a href="https://gtatown.com/more/radio" target="_blank" rel="noopener">GTA Town</a>. Local music credits: <a href={CREDITS} target="_blank" rel="noopener">Rockstar Games</a>. Reported counts may differ from imported credits. No licensed audio is hosted or streamed.</p>
  </div></div>;
 }
