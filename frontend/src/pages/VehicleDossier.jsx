@@ -50,7 +50,7 @@ export default function VehicleDossier({e,entries}) {
  const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);toast.success('Link copied');}catch{toast.error('Copy the link from your address bar.');}};
  const saveNote=event=>{event.preventDefault();if(!note.trim())return;st.saveItem('notes',{title:e.title+' · Field note',entry:e.slug,body:note.trim(),updatedAt:new Date().toISOString()});setNote('');toast.success('Saved on this device');};
  return <article className="vehicle-dossier" data-testid={'entry-page-'+e.slug}>
-  <GuideHeading crumbs={[{label:'Home',to:'/'},{label:'Garage',to:'/garage'},{label:'Vehicles',to:'/vehicles'}]}
+  <GuideHeading catalogueReturn crumbs={[{label:'Home',to:'/'},{label:'Garage',to:'/garage'},{label:'Vehicles',to:'/vehicles'}]}
     title={e.title} description={e.summary} summaryId="entry-summary" meta={<VerifiedTag v={e.verified}/>}
     media={<DossierArtwork entry={e}/>}>
     <div className="vd-quickfacts">{[['Manufacturer',e.manufacturer],['Class',e.sub_group],['Drivetrain',fact(e,'Drivetrain')],['Seats',fact(e,'Seats')]].filter(([,v])=>v).map(([k,v])=><div key={k}><small>{k}</small><strong>{v}</strong></div>)}</div>

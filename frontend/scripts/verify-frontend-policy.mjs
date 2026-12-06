@@ -34,3 +34,17 @@ assert(!pool.has('a'));assert.equal(pool.peek('b'),'b.value');
 await assert.rejects(pool.get('unavailable'));await assert.rejects(pool.get('unavailable'));
 assert.equal(calls,5);
 console.log('Frontend policy: bounded state, Back restoration policy, velocity, resource guard and request cache verified.');
+
+const {dossierNavigationState,validDossierReturn,dossierHistoryDistance,requestResultFocus,claimResultFocus}=await import('../src/lib/dossierReturn.mjs');
+const sourceRoute={pathname:'/characters',search:'?q=Real+Dimez',key:'original'};
+const registered={'/characters':{type:'catalogue'}};
+const good=dossierNavigationState(sourceRoute,registered['/characters'],'/characters/real-dimez','real-dimez',3,245);
+assert.deepEqual(validDossierReturn({pathname:'/characters/real-dimez',state:good},registered),good.dossierReturn);
+assert.equal(validDossierReturn({pathname:'/characters/real-dimez',state:{dossierReturn:{...good.dossierReturn,from:'//example.com'}}},registered),null);
+assert.equal(validDossierReturn({pathname:'/characters/jason-duval',state:good},registered),null);
+assert.equal(dossierHistoryDistance(good.dossierReturn,5),2);
+assert.equal(dossierHistoryDistance(good.dossierReturn,20),null);
+requestResultFocus(good.dossierReturn);
+assert.equal(claimResultFocus(sourceRoute,'some-other-card'),false);
+assert.equal(claimResultFocus(sourceRoute,'real-dimez'),true);
+assert.equal(claimResultFocus(sourceRoute,'real-dimez'),false);

@@ -33,7 +33,7 @@ export default function WeaponDossier({e,entries}){
  const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);toast.success('Link copied');}catch{toast.error('Copy the link from your address bar.');}};
  const togglePlan=()=>{if(!planned&&st.loadout.length>=4){toast.error('Your personal plan already has four items.');return;}st.update('loadout',old=>planned?old.filter(x=>x!==e.slug):[...old,e.slug]);};
  return <article className="weapon-dossier" data-testid={'entry-page-'+e.slug}>
-  <GuideHeading crumbs={[{label:'Home',to:'/'},{label:'Garage',to:'/garage'},{label:'Weapons',to:'/weapons'}]}
+  <GuideHeading catalogueReturn crumbs={[{label:'Home',to:'/'},{label:'Garage',to:'/garage'},{label:'Weapons',to:'/weapons'}]}
     title={e.title} description={e.summary} summaryId="entry-summary"
     meta={<><VerifiedTag v={e.verified}/>{e.sub_group && <span>{e.sub_group}</span>}</>}
     media={<DossierArtwork entry={e}/>}>

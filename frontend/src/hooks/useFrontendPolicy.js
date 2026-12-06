@@ -19,7 +19,7 @@ export function useCatalogueWindow(scope, step=policy.catalogueBatch) {
 
 const go=top=>window.scrollTo({top,left:0,behavior:'instant'});
 export function useRouteExperience(frame) {
- const {key,pathname,hash}=useLocation(), action=useNavigationType();
+ const {key,pathname,hash,state}=useLocation(), action=useNavigationType();
  const previous=useRef(null);
  useLayoutEffect(()=>{
    const initial=window.history.scrollRestoration;
@@ -32,7 +32,8 @@ export function useRouteExperience(frame) {
    previous.current={pathname,hash};
    const target=anchorId(hash);
    let applyHash=!!target&&(pageChanged||last?.hash!==hash||action==='POP');
-   const saved=action==='POP'?positions.get(key):undefined;
+   const fallback=state?.restoreDossierScroll;
+   const saved=action==='POP'?positions.get(key):typeof fallback==='number'&&Number.isFinite(fallback)&&fallback>=0?fallback:undefined;
    let y=window.scrollY, raf=0, timer=0, observer, restoring=applyHash||saved!==undefined;
    const root=frame.current;
    const stop=()=>{restoring=false;observer?.disconnect();clearTimeout(timer);if(raf)cancelAnimationFrame(raf);raf=0;};
@@ -56,7 +57,7 @@ export function useRouteExperience(frame) {
      stop();y=window.scrollY;
    };
    if(pageChanged&&!restoring)go(0);
-   if(pageChanged&&last&&action!=='POP'&&!target)root?.focus({preventScroll:true});
+   if(pageChanged&&last&&action!=='POP'&&!target&&!restoring)root?.focus({preventScroll:true});
    y=window.scrollY;
    if(restoring&&root){
      observer=new MutationObserver(queue);observer.observe(root,{childList:true,subtree:true});
@@ -70,7 +71,7 @@ export function useRouteExperience(frame) {
      stop();window.removeEventListener('scroll',onScroll);
      for(const event of ['wheel','touchstart','keydown'])window.removeEventListener(event,cancelForInput);
    };
- },[action,frame,hash,key,pathname]);
+ },[action,frame,hash,key,pathname,state]);
 }
 
 export function useInputEnvironment() {

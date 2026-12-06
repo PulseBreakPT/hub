@@ -5,7 +5,8 @@ import { Spinner } from './ui/spinner';
 import { SiteSelectField } from './SiteSelect';
 import GuideHeading from './GuideHeading';
 import { navigationContext } from '../lib/navigationContext.mjs';
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { claimResultFocus, dossierNavigationState } from '../lib/dossierReturn.mjs';
 import { Link, useLocation } from 'react-router-dom';
 import { useCatalogueWindow, useRouteViewState } from '../hooks/useFrontendPolicy';
 import { FRONTEND_POLICY } from '../lib/frontendPolicy.mjs';
@@ -72,6 +73,11 @@ function CardAttributes({e, gear, spoilers}) {
 
 export function EntryCard({ e, list = false, checkable = false, compact = false, textOnly = false, showAttributes = false, rankPurpose = 'Overall', checkKey, checkLabels = ['Mark done','Done'], surface, extraActions }) {
  const st=useStore();
+ const location=useLocation(),resultTitle=useRef(null);
+ const origin=PAGE_BY_PATH[location.pathname.replace(/\/$/,'')];
+ const returnState=dossierNavigationState(location,origin,entryPath(e),e.slug,window.history.state?.idx,window.scrollY);
+ const captureResultScroll=()=>{if(returnState)returnState.dossierReturn.scrollY=window.scrollY;};
+ useLayoutEffect(()=>{if(resultTitle.current&&claimResultFocus(location,e.slug))resultTitle.current.focus({preventScroll:true});},[location,e.slug]);
  const hidden=e.spoiler&&!st.spoilers;
  const vehicle=e.kind==='vehicles';
  const character=e.category==='personagens';
@@ -94,10 +100,10 @@ export function EntryCard({ e, list = false, checkable = false, compact = false,
   data-official-subject={e.dossier_subject_still} loading="lazy" decoding="async"
   referrerPolicy="strict-origin-when-cross-origin" onError={()=>setFailedOfficial(exactOfficial.props.src)}/>:media==='initials'&&!hidden?<div className="faction-monogram" aria-hidden="true">{e.title.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('')}</div>:vehicle?<VehiclePhoto e={e} hidden={hidden}/>:!hidden&&e.kind==='weapons'?<WeaponPhoto e={e} compact/>:character?<CharacterPhoto e={e} hidden={hidden}/>:hidden?<div className="sss-hidden-art" aria-label="Spoiler-protected image"><Eye size={26}/></div>:<img {...stillProps(recordStill(e),catalogueSizes)} alt="" loading="lazy"/>;
  return <article className={`directory-card ${compact?'sss-card':''} ${!art&&list?'sss-text-row':''} ${!art?'directory-card-no-art':''} ${list?'is-list':''} ${vehicle?'vehicle-directory-card':character?'character-directory-card':''}`} data-testid={`entry-card-${e.slug}`} data-record-action={action}>
-  {art&&(canOpen?<Link to={entryPath(e)} aria-label={hidden?"Open hidden story entry":e.title} className="directory-card-image rb-card-art" data-testid={`entry-image-${e.slug}`}>{image}<span className="round-arrow"><ArrowUpRight size={19}/></span></Link>:<div className="directory-card-image rb-card-art" data-testid={`entry-image-${e.slug}`}>{image}</div>)}
+  {art&&(canOpen?<Link state={returnState} onClick={captureResultScroll} to={entryPath(e)} aria-label={hidden?"Open hidden story entry":e.title} className="directory-card-image rb-card-art" data-testid={`entry-image-${e.slug}`}>{image}<span className="round-arrow"><ArrowUpRight size={19}/></span></Link>:<div className="directory-card-image rb-card-art" data-testid={`entry-image-${e.slug}`}>{image}</div>)}
   <div className="directory-card-copy">
    <div className="entry-topline"><span>{hidden?'Spoiler-protected':e.subtitle || LABELS[e.category]}{!hidden&&vehicle&&e.manufacturer?` · ${e.manufacturer}`:""}</span><FavButton slug={e.slug} size={15}/></div>
-   {canOpen?<Link to={entryPath(e)} className="entry-title" data-testid={`entry-link-${e.slug}`}><SafeTitle e={e}/></Link>:<h3 className="entry-title entry-title-static" data-testid={`entry-title-${e.slug}`}><SafeTitle e={e}/></h3>}
+   {canOpen?<Link ref={resultTitle} state={returnState} onClick={captureResultScroll} to={entryPath(e)} className="entry-title" data-testid={`entry-link-${e.slug}`}><SafeTitle e={e}/></Link>:<h3 className="entry-title entry-title-static" data-testid={`entry-title-${e.slug}`}><SafeTitle e={e}/></h3>}
    {art&&exactOfficial&&<a href={exactOfficial.source} target="_blank" rel="noreferrer" className="vehicle-data-link">Image: {exactOfficial.credit}</a>}
    {!hidden&&media==='context'&&e.category==='propriedades'&&!exactOfficial&&<small className="muted">Contextual GTA VI artwork</small>}
    {!hidden&&<TierBadge e={e} purpose={rankPurpose}/>}
