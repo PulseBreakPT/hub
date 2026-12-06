@@ -447,3 +447,22 @@
     border-color: CanvasText;
   }
 }
+
+/* Full-height sheets and tooltip content are always stable reading surfaces. */
+.glass-sheet.glass-dialog, .glass-tooltip {
+  background-color: var(--glass-fallback);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.glass-input { border-color: var(--ui-control-border); }
+.glass-input:focus-visible { border-color: var(--ui-focus-ring); }
+@media (max-width: 700px), (pointer: coarse) {
+  .page-bg :is(.hub-menu-bubble,.home-opening .hub-film-chapters) {
+    background-color: var(--glass-fallback);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.glass-tooltip,.glass-sheet) { animation: none; transition: none; }
+}
