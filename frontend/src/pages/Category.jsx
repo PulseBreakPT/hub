@@ -305,13 +305,13 @@ export default function Category({ page, entries }) {
     </div>
    </div>
    <div className="catalogue-layout"><aside className="catalogue-filters catalogue-desktop-filters" data-testid="catalogue-filters" aria-label="Catalogue filters"><h2><SlidersHorizontal size={15}/> Filters</h2>{filterFields('catalogue')}</aside>
-   {shownUnmatched.length>0&&<details key={deferredQuery?'searched':'all'} open={deferredQuery?true:undefined} data-testid="convenience-reference-only">
-     <summary>{shownUnmatched.length} references without a matched pin</summary>
-     <ul>{shownUnmatched.map(({name,county})=><li key={county+name}>{name} · {county}</li>)}</ul>
-     {supplyGuide.sources?.[0]&&<a href={supplyGuide.sources[0]} target="_blank" rel="noreferrer">PowerPyx in-game map reference <ArrowUpRight size={14} aria-hidden="true"/></a>}
-    </details>}
    <section className="catalogue-results" aria-busy={deferredQuery!==q}><div className="result-heading"><span data-testid="catalogue-count" role="status">{shown.length} of {base.length} {page.convenienceCatalogue?'map matches':'records'}{characterCatalogue&&!st.spoilers&&all.length>base.length?` · ${all.length-base.length} story characters hidden`:''}</span>{compare}{gear&&<Link className="hub-rank-link" to={'/tier-lists/'+page.kind}>Tier rankings</Link>}</div>
     {chips.length>0&&<ul className="catalogue-active-filters" aria-label="Active filters">{chips.map(([key,label,value])=><li key={key}><button type="button" onClick={()=>update(key,'All')} aria-label={`Remove ${label} filter`}>{label}: {value.replace(/-/g,' ')} <X size={14}/></button></li>)}</ul>}
+   {shownUnmatched.length>0&&<details className="dossier-factcard" key={deferredQuery?'searched':'all'} open={deferredQuery?true:undefined} data-testid="convenience-reference-only">
+     <summary>{shownUnmatched.length} {shownUnmatched.length===1?'reference':'references'} without a matched pin</summary>
+     <ul>{shownUnmatched.map(({name,county})=><li key={county+name}>{name} · {county}</li>)}</ul>
+     {supplyGuide.sources?.[0]&&<a href={supplyGuide.sources[0]} target="_blank" rel="noreferrer" className="text-link-row">PowerPyx in-game map reference <ArrowUpRight size={14} aria-hidden="true"/></a>}
+    </details>}
     {shown.length?sectionRows.map(renderEntries):shownUnmatched.length?null:<div className="empty-directory" data-testid="catalogue-empty"><h2>{base.length?'No records match these filters.':'What the checked sources establish'}</h2><p>{base.length?'Try another term or reset your filters.':'Detailed records are not available in the material checked for this section. We do not replace missing evidence with invented entries. Read the methodology and explore related source-backed pages above.'}</p><button onClick={()=>setParams({})} data-testid="catalogue-empty-reset" className="btn btn-ghost">Reset filters</button>{page.path==='/style/outfits'?<Link to="/style/create" className="btn btn-peach">Create your own outfit</Link>:<Link to="/methodology" data-testid="catalogue-methodology" className="btn btn-peach">Read our source policy</Link>}</div>}
    {shown.length>visibleLimit&&<button type="button" className="btn btn-ghost sss-more" onClick={showMore}>Show more · {Math.min(visibleLimit,shown.length)} / {shown.length}</button>}
    </section></div>{base.some(e=>e.vehicle_source||e.character_source)&&<p className="catalogue-attribution">Data: <a href="https://gtatown.com/" target="_blank" rel="noreferrer">GTA Town</a></p>}<ContentNotice/>
