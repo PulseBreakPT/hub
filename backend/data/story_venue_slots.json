@@ -1,0 +1,465 @@
+{
+  "Bank jobs": {
+    "source": "https://www.powerpyx.com/gta-6-all-bank-jobs-locations-bank-vaults/",
+    "slots": [
+      [
+        1,
+        "Fleeca – Key Lento",
+        null,
+        "Small bank",
+        "fleeca-key-lento-key-lento"
+      ],
+      [
+        2,
+        "Shorefront – Watson Bay",
+        null,
+        "Small bank",
+        "shorefront-watson-bay-watson-bay"
+      ],
+      [
+        3,
+        "Gibson Brothers Bank",
+        null,
+        "Small bank",
+        "gibson-brothers-bank-capri"
+      ],
+      [
+        4,
+        "Lombank – Peacock Bay",
+        null,
+        "Small bank",
+        "lombank-peacock-bay-vice-city"
+      ],
+      [
+        5,
+        "Fleeca – Peacock Bay",
+        null,
+        "Small bank",
+        "fleeca-peacock-bay-vice-city"
+      ],
+      [
+        6,
+        "Shorefront – Downtown",
+        null,
+        "Small bank",
+        "shorefront-downtown-vice-city"
+      ],
+      [
+        7,
+        "Shorefront – Rockridge",
+        null,
+        "Small bank",
+        "shorefront-rockridge-vice-city"
+      ],
+      [
+        8,
+        "Lombank – Bayside",
+        null,
+        "Small bank",
+        "lombank-bayside-vice-city"
+      ],
+      [
+        9,
+        "Fleeca – Washington Beach",
+        null,
+        "Small bank",
+        "fleeca-washington-beach-vice-beach"
+      ],
+      [
+        10,
+        "Lombank – Ocean Beach",
+        null,
+        "Small bank",
+        null
+      ],
+      [
+        11,
+        "Fleeca – Ocean Beach",
+        null,
+        "Small bank",
+        null
+      ],
+      [
+        12,
+        "Shorefront – Ocean Beach",
+        null,
+        "Small bank",
+        null
+      ],
+      [
+        13,
+        "Druthers State Bank",
+        null,
+        "Small bank",
+        "druthers-state-bank"
+      ],
+      [
+        14,
+        "Shorefront – Ambrosia",
+        null,
+        "Small bank",
+        "shorefront-ambrosia-ambrosia"
+      ],
+      [
+        15,
+        "Fleeca – VCIA",
+        null,
+        "Vault venue",
+        "fleeca-vcia-vice-city"
+      ],
+      [
+        16,
+        "Fleeca – Tequesta",
+        null,
+        "Vault venue",
+        "fleeca-tequesta-vice-city"
+      ],
+      [
+        17,
+        "Lombank – Downtown",
+        null,
+        "Vault venue",
+        "lombank-downtown-vice-city"
+      ],
+      [
+        18,
+        "Fleeca – Downtown",
+        null,
+        "Vault venue",
+        "fleeca-downtown-vice-city"
+      ],
+      [
+        19,
+        "Lombank – Ocean Beach",
+        null,
+        "Vault venue",
+        null
+      ],
+      [
+        20,
+        "Fleeca – Ocean Beach",
+        null,
+        "Vault venue",
+        null
+      ],
+      [
+        21,
+        "Lombank – Ocean Beach",
+        null,
+        "Vault venue",
+        null
+      ],
+      [
+        22,
+        "Shorefront – Ocean Beach",
+        null,
+        "Vault venue",
+        null
+      ]
+    ]
+  },
+  "Payday Loan jobs": {
+    "source": "https://www.powerpyx.com/gta-6-all-payday-loans-jobs-locations/",
+    "slots": [
+      [
+        1,
+        "Quick Buck – Hamlet",
+        "Vice-Dale County",
+        "Payday Loan",
+        "quick-buck-hamlet-hamlet"
+      ],
+      [
+        2,
+        "Payline Loans 247",
+        "Vice-Dale County",
+        "Payday Loan",
+        "payline-loans-247-hamlet"
+      ],
+      [
+        3,
+        "Payday Loans Store – Southside",
+        "Vice-Dale County",
+        "Payday Loan",
+        "payday-loans-store-southside-vice-city"
+      ],
+      [
+        4,
+        "Payday Loans Store – Little Cuba",
+        "Vice-Dale County",
+        "Payday Loan",
+        "payday-loans-store-little-cuba-vice-city"
+      ],
+      [
+        5,
+        "Payday Loans Store – Rockridge",
+        "Vice-Dale County",
+        "Payday Loan",
+        "payday-loans-store-rockridge-vice-city"
+      ],
+      [
+        6,
+        "Quick Buck – La Perle",
+        "Vice-Dale County",
+        "Payday Loan",
+        "quick-buck-la-perle-vice-city"
+      ],
+      [
+        7,
+        "Cash Flow",
+        "Kelly County",
+        "Payday Loan",
+        "cash-flow-port-gellhorn"
+      ]
+    ]
+  },
+  "Smash ’n’ Grabs": {
+    "source": "https://www.powerpyx.com/gta-6-all-smash-n-grabs-locations/",
+    "slots": [
+      [
+        1,
+        "The Siren’s Chest",
+        "Mariana County",
+        "Jewelry",
+        "the-siren-s-chest-key-lento"
+      ],
+      [
+        2,
+        "Timeless Peculiars",
+        "Mariana County",
+        "Pawn Shop",
+        "timeless-peculiars-watson-bay"
+      ],
+      [
+        3,
+        "Victoria Lee Jeweler",
+        "Mariana County",
+        "Jewelry",
+        "victoria-lee-jeweler-capri"
+      ],
+      [
+        4,
+        "Hamlet Pawn",
+        "Vice-Dale County",
+        "Pawn Shop",
+        "hamlet-pawn-hamlet"
+      ],
+      [
+        5,
+        "Joyeria Empenos",
+        "Vice-Dale County",
+        "Pawn Shop",
+        "joyeria-empenos-vice-city"
+      ],
+      [
+        6,
+        "Ernesto’s Pawn",
+        "Vice-Dale County",
+        "Pawn Shop",
+        "ernesto-s-pawn-vice-city"
+      ],
+      [
+        7,
+        "Donovan Banks & Co.",
+        "Vice-Dale County",
+        "Jewelry",
+        "donovan-banks-co-vice-city"
+      ],
+      [
+        8,
+        "Plush",
+        "Vice-Dale County",
+        "Jewelry",
+        "plush-vice-city"
+      ],
+      [
+        9,
+        "Pawn City",
+        "Vice-Dale County",
+        "Pawn Shop",
+        "pawn-city-vice-city"
+      ],
+      [
+        10,
+        "Icegem Diamonds & Watches",
+        "Vice-Dale County",
+        "Jewelry",
+        "icegem-diamonds-watches-vice-city"
+      ],
+      [
+        11,
+        "Richardson Jewelry & Diamonds",
+        "Vice-Dale County",
+        "Jewelry",
+        "richardson-jewelry-diamonds-vice-city"
+      ],
+      [
+        12,
+        "All That Glitters",
+        "Vice-Dale County",
+        "Jewelry",
+        "all-that-glitters-vice-city"
+      ],
+      [
+        13,
+        "Peacock",
+        "Vice-Dale County",
+        "Jewelry",
+        "peacock-vice-city"
+      ],
+      [
+        14,
+        "Fast Cash",
+        "Vice-Dale County",
+        "Pawn Shop",
+        "fast-cash-vice-city"
+      ],
+      [
+        15,
+        "The Jewelry Place",
+        "Vice-Dale County",
+        "Jewelry",
+        "the-jewelry-place-vice-city"
+      ],
+      [
+        16,
+        "Crown Jewels",
+        "Vice-Dale County",
+        "Jewelry",
+        "crown-jewels-vice-city"
+      ],
+      [
+        17,
+        "Dorado Pawn Shop",
+        "Vice-Dale County",
+        "Pawn Shop",
+        "dorado-pawn-shop-vice-city"
+      ],
+      [
+        18,
+        "White Sands Jewelry Pawn",
+        "Vice-Dale County",
+        "Pawn Shop",
+        "white-sand-jewelry-pawn-vice-city"
+      ],
+      [
+        19,
+        "Down Town Pawn",
+        "Vice-Dale County",
+        "Pawn Shop",
+        "down-town-pawn-vice-city"
+      ],
+      [
+        20,
+        "Vice City Pawn",
+        "Vice-Dale County",
+        "Pawn Shop",
+        "vice-city-pawn-vice-city"
+      ],
+      [
+        21,
+        "Pawn Stash",
+        "Vice-Dale County",
+        "Pawn Shop",
+        "pawn-stash-vice-city"
+      ],
+      [
+        22,
+        "Blanc & Giroux",
+        "Vice-Dale County",
+        "Jewelry",
+        "blanc-giroux-vice-city"
+      ],
+      [
+        23,
+        "Roval Jewelry",
+        "Vice-Dale County",
+        "Jewelry",
+        "roval-jewelry-vice-city"
+      ],
+      [
+        24,
+        "Covgari",
+        "Vice-Dale County",
+        "Jewelry",
+        "covgari-vice-city"
+      ],
+      [
+        25,
+        "Akoya Jewelers",
+        "Vice-Dale County",
+        "Jewelry",
+        "ayoka-jewelers-vice-beach"
+      ],
+      [
+        26,
+        "Marshal’s",
+        "Vice-Dale County",
+        "Jewelry",
+        "marshals-vice-beach"
+      ],
+      [
+        27,
+        "Casa De Empeno",
+        "Vice-Dale County",
+        "Pawn Shop",
+        "casa-de-empeno-vice-beach"
+      ],
+      [
+        28,
+        "Rococo Rich",
+        "Vice-Dale County",
+        "Jewelry",
+        "rococo-rich-vice-beach"
+      ],
+      [
+        29,
+        "Legendary Custom Jewelry",
+        "Vice-Dale County",
+        "Jewelry",
+        "legendary-custom-jewelry-vice-beach"
+      ],
+      [
+        30,
+        "Brilliant Cuts",
+        "Leonard County",
+        "Jewelry",
+        "brilliant-cuts"
+      ],
+      [
+        31,
+        "Skala",
+        "Leonard County",
+        "Jewelry",
+        "skala-waning-sands"
+      ],
+      [
+        32,
+        "Kowalski",
+        "Leonard County",
+        "Jewelry",
+        "kowalski-waning-sands"
+      ],
+      [
+        33,
+        "Buck’s Jewelry & Pawn",
+        "Kelly County",
+        "Pawn Shop",
+        "buck-s-jewelry-pawn-port-gellhorn"
+      ],
+      [
+        34,
+        "Avery Pawn",
+        "Kelly County",
+        "Pawn Shop",
+        "avery-pawn-port-gellhorn"
+      ],
+      [
+        35,
+        "Florence & Co.",
+        "Kelly County",
+        "Pawn Shop",
+        "florence-co-ambrosia"
+      ]
+    ]
+  }
+}

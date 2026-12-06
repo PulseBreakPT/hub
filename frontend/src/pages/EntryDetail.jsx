@@ -207,6 +207,7 @@ function Dossier({ e, entries }) {
      {e.stunt_links&&<Link className="text-link-row" to="/collectibles/stunts">Open the stunt checklist<ArrowUpRight size={16} aria-hidden="true"/></Link>}
      {stuntReferences.map(record=><Link className="text-link-row" key={record.slug} to={entryPath(record)}>{record.title}<ArrowUpRight size={16} aria-hidden="true"/></Link>)}
     </section>}
+    {e.story_venue_link&&<Link className="text-link-row" to={e.story_venue_link}>Open the fictional Story Mode venue checklist <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {e.weapon_progress_link&&<Link className="text-link-row" to={e.weapon_progress_link}>Open the weapon discovery catalogue <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {(e.completion_links?.length>0||e.completion_goal)&&<section className="dossier-section" data-testid="game-completion-reference">
      <h2>On the 100% checklist</h2>

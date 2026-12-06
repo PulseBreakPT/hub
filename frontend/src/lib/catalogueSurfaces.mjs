@@ -37,7 +37,7 @@ export function recordSurface(path,e,view) {
   return {media:'verified',action:'detail'};
  }
  if(fieldLists.has(path)){
-  const guide=e.category==='robberies'||e.category==='activities'&&(e.racing_kind==='Venue and access'||e.minigame_kind==='Video games'||!e.racing_kind&&!e.minigame_kind);
+  const guide=e.category==='robberies'&&!e.robbery_set||e.category==='activities'&&(e.racing_kind==='Venue and access'||e.minigame_kind==='Video games'||!e.racing_kind&&!e.minigame_kind);
   return {media:'none',action:guide?'detail':'inline'};
  }
  if(collectionLists.has(path)){
@@ -70,6 +70,6 @@ export function markerUrl(e) {
  return null;
 }
 export function inlineFacts(e) {
- const allow=/^(how to|unlock|finding|where|local landmark|game target|100%|setting|area in walkthrough|scan$|location|region|area$|county$|chapter$|platform|gamerscore|grade|missable|hidden|console|what it unlocks|use after discovery|required|medal|target|reward|venue|game|playlist|guide slot)/i;
+ const allow=/^(how to|unlock|finding|where|local landmark|game target|100%|setting|area in walkthrough|scan$|location|region|area$|county$|chapter$|platform|gamerscore|grade|missable|hidden|console|what it unlocks|use after discovery|required|medal|target|reward|venue|game|playlist|guide slot|reference slot|map scope|separate vault)/i;
  return (e.facts||[]).filter(row=>Array.isArray(row)&&typeof row[0]==='string'&&allow.test(row[0])&&typeof row[1]==='string').slice(0,8);
 }
