@@ -1,5 +1,7 @@
 // Links to the exact named Rockstar capture, not reused on another person/model.
 export const OFFICIAL_SUBJECTS={
+ 'brian-heder-rockstar':{file:'/VI/_next/static/media/Brian_Heder_03.10ntuqh2h6upf.jpg',alt:'Brian Heder in an open white floral shirt talking by a vehicle'},
+ 'cal-hampton-rockstar':{file:'/VI/_next/static/media/Cal_Hampton_01.0xlil231_osh4.jpg',alt:'Cal Hampton in a green shirt and bucket hat holding a mini-golf putter'},
  'real-dimez':{file:'/VI/_next/static/media/Real_Dimez_04.0wa3vo07lz4e2.jpg',alt:'Roxy Rashad and Bae-Luxe recording together in GTA VI'},
  'bae-luxe-rockstar':{file:'/VI/_next/static/media/Real_Dimez_01.0djwwboo8-glx.jpg',alt:'Bae-Luxe with braided hair, headphones and her BL pendant in the studio'},
  'roxy-rashad-rockstar':{file:'/VI/_next/static/media/Real_Dimez_03.02o2si7.op.ye.jpg',alt:'Roxy Rashad in the foreground with her ROXY nameplate necklace'},

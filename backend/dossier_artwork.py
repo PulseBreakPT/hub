@@ -18,6 +18,8 @@ CONTEXT = {
 }
 # Exact matches reviewed against the Rockstar gallery title, not fuzzy filenames.
 NAMED = {
+    "brian-heder":"brian-heder-rockstar",
+    "cal-hampton":"cal-hampton-rockstar",
     "green-iguana":"wild",
     "stock-305":"shops",
     "jasons-safehouse":"property",
