@@ -233,6 +233,7 @@ function Dossier({ e, entries }) {
     </section>}
     {(e.convenience_store||e.convenience_reference_only)&&<Link className="text-link-row" to="/shops/convenience">Browse convenience stores by county <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {e.parking_rental_peer&&resolveReferences([e.parking_rental_peer]).map(peer=><Link className="text-link-row" key={peer.slug} to={entryPath(peer)}>{peer.ev_charger?'Charger by this car park':'Car park by this charger'} <ArrowUpRight size={16} aria-hidden="true"/></Link>)}
+    {(e.aviation_kind||e.aviation_coverage)&&<Link className="text-link-row" to="/locations/transport/aviation">Browse airfields and helipads <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {(e.parking_rental_kind||e.parking_rental_totals)&&<Link className="text-link-row" to="/locations/transport/parking-rentals">Browse parking and rentals <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {(e.ev_charger||e.ev_charging_counties)&&<Link className="text-link-row" to="/shops/ev-chargers">Browse electric chargers by county <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {(e.vehicle_service_kind||e.vehicle_service_coverage)&&<Link className="text-link-row" to="/shops/vehicle-services">Browse vehicle services by county <ArrowUpRight size={16} aria-hidden="true"/></Link>}
