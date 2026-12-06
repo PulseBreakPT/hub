@@ -22,12 +22,13 @@ export default function Category({ page, entries }) {
  const gear=!page.vehicleScans&&page.weaponProgress!=='standard'&&(page.kind==='weapons'||page.kind==='vehicles'),tier=params.get('tier')||'All',purpose=purposes(page.kind).includes(params.get('purpose'))?params.get('purpose'):'Overall';
  const factionCatalogue=page.path==='/gangs';
  const supplyGuide=page.convenienceCatalogue?entries.find(e=>e.slug==='convenience-store-supplies'&&e.published&&!e.retired):null;
- const unmatchedStores=supplyGuide?.convenience_reference_only||[];
- const shownUnmatched=status==='All'||status==='community'?unmatchedStores.filter(({name,county})=>(region==='All'||county===region)&&`${name} ${county}`.toLowerCase().includes(deferredQuery.toLowerCase())):[];
+ const diningGuide=page.diningCatalogue?entries.find(e=>e.slug==='dining-map-and-food-guide'&&e.published&&!e.retired):null;
+ const unmatchedStores=supplyGuide?.convenience_reference_only||diningGuide?.dining_reference_only||[];
+ const shownUnmatched=status==='All'||status==='community'?unmatchedStores.filter(({name,county,kind})=>(!kind||group==='All'||kind===group)&&(region==='All'||county===region)&&`${name} ${county}`.toLowerCase().includes(deferredQuery.toLowerCase())):[];
  const challengeCatalogue=page.path==='/challenges';
  const missionIndex=isMissionIndex(page.path);
  const regionalOverview=page.path==='/locations';
- const kindOf=e=>page.robberyCatalogue?e.robbery_set||'Guides':page.weaponProgress==='standard'?e.weapon_progress_tab:missionIndex?missionChapter(e):page.flamingoCatalogue?e.flamingo_group:page.styleDiscovery?e.discovered_style:page.playlistDiscovery?e.playlist_scan:page.studyCatalogue?e.study_tab:page.divingCatalogue?e.diving_kind:page.readingCatalogue?e.reading_set:page.wainkCatalogue?e.waink_set:page.stuntCatalogue?e.stunt_kind:page.racingCatalogue?e.racing_kind:page.minigameCatalogue?e.minigame_kind:e.sub_group;
+ const kindOf=e=>page.diningCatalogue?e.dining_kind:page.robberyCatalogue?e.robbery_set||'Guides':page.weaponProgress==='standard'?e.weapon_progress_tab:missionIndex?missionChapter(e):page.flamingoCatalogue?e.flamingo_group:page.styleDiscovery?e.discovered_style:page.playlistDiscovery?e.playlist_scan:page.studyCatalogue?e.study_tab:page.divingCatalogue?e.diving_kind:page.readingCatalogue?e.reading_set:page.wainkCatalogue?e.waink_set:page.stuntCatalogue?e.stunt_kind:page.racingCatalogue?e.racing_kind:page.minigameCatalogue?e.minigame_kind:e.sub_group;
  const cardSets=page.cardSetsCatalogue?all.filter(e=>e.card_set_total):[];
  const completedSets=cardSets.filter(e=>fullCardSetMarked(e,st.checks)).length;
  const knownCards=cardSets.flatMap(e=>e.card_members||[]);
@@ -124,7 +125,8 @@ export default function Category({ page, entries }) {
  const compare=!page.vehicleScans&&page.weaponProgress!=='standard'&&(page.kind==='vehicles'||page.kind==='weapons')&&<Link to={`/garage/compare?kind=${page.kind}`} className="btn btn-ghost" data-testid="catalogue-compare">Compare <ArrowUpRight size={14}/></Link>;
  const checkable=page.robberyCatalogue||page.vehicleScans||page.minigameCatalogue||page.racingCatalogue||profile.format==='checklist'||['trofeus','gangues','side-missions','challenges','collectibles','wildlife','secrets'].some(c=>page.categories?.includes(c))||page.layout==='checklist';
  const shownWindow=shown.slice(0,visibleLimit);
- const sectionRows=missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({label,rows:shownWindow.filter(e=>missionChapter(e)===label),mode:'list'})):
+ const sectionRows=page.diningCatalogue&&group==='All'&&sort==='Featured'?(diningGuide?.dining_coverage||[]).map(({kind})=>({label:kind,rows:shownWindow.filter(e=>e.dining_kind===kind),mode:'list'})):
+missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({label,rows:shownWindow.filter(e=>missionChapter(e)===label),mode:'list'})):
  regionalOverview?[{label:'Regions',rows:shownWindow.filter(e=>e.category==='mapa'),mode:'grid'},{label:'Districts & map points',rows:shownWindow.filter(e=>e.category!=='mapa'),mode:'list'}]:
  [{label:null,rows:shownWindow,mode:view}];
  const renderEntries=({label,rows,mode})=>{
@@ -170,7 +172,13 @@ export default function Category({ page, entries }) {
     <Link className="text-link-row" to="/guides/unique-playlists-roadmap">How to play the unlocked music <ArrowUpRight size={16} aria-hidden="true"/></Link>
    </section>}
    {page.path==='/weapons'&&<><Link className="text-link-row" to="/weapons/standard-issue">Standard Issue checklist for 100% <ArrowUpRight size={16} aria-hidden="true"/></Link><Link className="text-link-row" to="/weapons/verified-variants">Browse verified Variants <ArrowUpRight size={16} aria-hidden="true"/></Link></>}
-   {page.path==='/shops'&&<Link className="text-link-row" to="/shops/convenience">Find convenience stores and supplies <ArrowUpRight size={16} aria-hidden="true"/></Link>}
+   {page.path==='/shops'&&<><Link className="text-link-row" to="/shops/convenience">Find convenience stores and supplies <ArrowUpRight size={16} aria-hidden="true"/></Link><Link className="text-link-row" to="/shops/dining">Find fast food, cafés and takeout <ArrowUpRight size={16} aria-hidden="true"/></Link></>}
+   {diningGuide&&<section className="dossier-factcard" aria-label="Dining directory coverage" data-testid="dining-coverage">
+    <div className="entry-topline"><span>FOOD &amp; DRINK</span><strong>{all.length+unmatchedStores.length} named dining references</strong></div>
+    <dl>{diningGuide.dining_coverage.map(({kind,named,game_total,mapped})=><div key={kind}><dt>{kind}</dt><dd>{game_total===null?`${named} outside the counter`:`${named} of ${game_total} named`} · {mapped} matched pins</dd></div>)}</dl>
+    <p>Fast food and blue-icon cafés have separate in-game counters. The 15 white-icon cafés are extras; one counted café is not named in the current reference.</p>
+    <Link className="text-link-row" to={diningGuide.path}>Food effects and in-game map filters <ArrowUpRight size={16} aria-hidden="true"/></Link>
+   </section>}
    {supplyGuide&&<section className="dossier-factcard" aria-label="Convenience store coverage" data-testid="convenience-coverage">
     <div className="entry-topline"><span>FOOD &amp; DRINK</span><strong>{all.length+unmatchedStores.length} in-game store references</strong></div>
     <p>{all.length} matched to existing map pins. The other {unmatchedStores.length} are named in the game reference but have no confirmed Hub pin.</p>
@@ -305,12 +313,13 @@ export default function Category({ page, entries }) {
     </div>
    </div>
    <div className="catalogue-layout"><aside className="catalogue-filters catalogue-desktop-filters" data-testid="catalogue-filters" aria-label="Catalogue filters"><h2><SlidersHorizontal size={15}/> Filters</h2>{filterFields('catalogue')}</aside>
-   <section className="catalogue-results" aria-busy={deferredQuery!==q}><div className="result-heading"><span data-testid="catalogue-count" role="status">{shown.length} of {base.length} {page.convenienceCatalogue?'map matches':'records'}{characterCatalogue&&!st.spoilers&&all.length>base.length?` · ${all.length-base.length} story characters hidden`:''}</span>{compare}{gear&&<Link className="hub-rank-link" to={'/tier-lists/'+page.kind}>Tier rankings</Link>}</div>
+   <section className="catalogue-results" aria-busy={deferredQuery!==q}><div className="result-heading"><span data-testid="catalogue-count" role="status">{shown.length} of {base.length} {page.convenienceCatalogue||page.diningCatalogue?'map matches':'records'}{characterCatalogue&&!st.spoilers&&all.length>base.length?` · ${all.length-base.length} story characters hidden`:''}</span>{compare}{gear&&<Link className="hub-rank-link" to={'/tier-lists/'+page.kind}>Tier rankings</Link>}</div>
     {chips.length>0&&<ul className="catalogue-active-filters" aria-label="Active filters">{chips.map(([key,label,value])=><li key={key}><button type="button" onClick={()=>update(key,'All')} aria-label={`Remove ${label} filter`}>{label}: {value.replace(/-/g,' ')} <X size={14}/></button></li>)}</ul>}
-   {shownUnmatched.length>0&&<details className="dossier-factcard" key={deferredQuery?'searched':'all'} open={deferredQuery?true:undefined} data-testid="convenience-reference-only">
+   {shownUnmatched.length>0&&<details className="dossier-factcard" key={deferredQuery?'searched':'all'} open={deferredQuery?true:undefined} data-testid={diningGuide?'dining-reference-only':'convenience-reference-only'}>
      <summary>{shownUnmatched.length} {shownUnmatched.length===1?'reference':'references'} without a matched pin</summary>
-     <ul>{shownUnmatched.map(({name,county})=><li key={county+name}>{name} · {county}</li>)}</ul>
-     {supplyGuide.sources?.[0]&&<a href={supplyGuide.sources[0]} target="_blank" rel="noreferrer" className="text-link-row">PowerPyx in-game map reference <ArrowUpRight size={14} aria-hidden="true"/></a>}
+     <ul>{shownUnmatched.map(({name,county,kind})=><li key={[county,name,kind].join("|")}>{name} · {county}{kind?` · ${kind}`:null}</li>)}</ul>
+     {diningGuide?.dining_coverage.filter(({kind})=>kind!=='Extra cafés').map(({kind,source})=><a key={kind} href={source} target="_blank" rel="noreferrer" className="text-link-row">PowerPyx: {kind} <ArrowUpRight size={14} aria-hidden="true"/></a>)}
+     {supplyGuide?.sources?.[0]&&<a href={supplyGuide.sources[0]} target="_blank" rel="noreferrer" className="text-link-row">PowerPyx in-game map reference <ArrowUpRight size={14} aria-hidden="true"/></a>}
     </details>}
     {shown.length?sectionRows.map(renderEntries):shownUnmatched.length?null:<div className="empty-directory" data-testid="catalogue-empty"><h2>{base.length?'No records match these filters.':'What the checked sources establish'}</h2><p>{base.length?'Try another term or reset your filters.':'Detailed records are not available in the material checked for this section. We do not replace missing evidence with invented entries. Read the methodology and explore related source-backed pages above.'}</p><button onClick={()=>setParams({})} data-testid="catalogue-empty-reset" className="btn btn-ghost">Reset filters</button>{page.path==='/style/outfits'?<Link to="/style/create" className="btn btn-peach">Create your own outfit</Link>:<Link to="/methodology" data-testid="catalogue-methodology" className="btn btn-peach">Read our source policy</Link>}</div>}
    {shown.length>visibleLimit&&<button type="button" className="btn btn-ghost sss-more" onClick={showMore}>Show more · {Math.min(visibleLimit,shown.length)} / {shown.length}</button>}

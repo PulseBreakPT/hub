@@ -1,0 +1,618 @@
+{
+  "Fast food": [
+    [
+      "Kelly County",
+      "Hank’s Waffles",
+      "hank-s-waffles"
+    ],
+    [
+      "Kelly County",
+      "Marbles – Ambrosia",
+      "restaurant-ambrosia-ofoodanddrink031"
+    ],
+    [
+      "Kelly County",
+      "Taco Bomb – Gellhorn",
+      "restaurant-north-gellhorn-hills-ofoodanddrink030"
+    ],
+    [
+      "Leonard County",
+      "Peewees – Belville",
+      "restaurant-belville-ofoodanddrink027"
+    ],
+    [
+      "Leonard County",
+      "Pollo Diablo – Waning Sands",
+      "restaurant-sabal-palms-ofoodanddrink029"
+    ],
+    [
+      "Leonard County",
+      "Taco Bomb – Belville",
+      "restaurant-belville-ofoodanddrink026"
+    ],
+    [
+      "Leonard County",
+      "Taco Bomb – Waning Sands",
+      "restaurant-sabal-palms-ofoodanddrink028"
+    ],
+    [
+      "Lummox County",
+      "Pollo Diablo – Millport",
+      "restaurant-tallaloko-ofoodanddrink033"
+    ],
+    [
+      "Lummox County",
+      "Taco Bomb – West Kalaga",
+      "restaurant-moreau-ofoodanddrink032"
+    ],
+    [
+      "Mariana County",
+      "Marbles – Key Lento",
+      "restaurant-key-lento-ofoodanddrink013"
+    ],
+    [
+      "Vice-Dale County",
+      "Burger Shot – Ocean Beach",
+      "restaurant-ocean-beach-east-ofoodanddrink024"
+    ],
+    [
+      "Vice-Dale County",
+      "Chacey’s – Salton",
+      "restaurant-salton-ofoodanddrink021"
+    ],
+    [
+      "Vice-Dale County",
+      "Chacey’s – Southside",
+      null
+    ],
+    [
+      "Vice-Dale County",
+      "Frank’s Waffles",
+      "restaurant-tequesta-ofoodanddrink018"
+    ],
+    [
+      "Vice-Dale County",
+      "Marbles – Salton",
+      "restaurant-salton-ofoodanddrink019"
+    ],
+    [
+      "Vice-Dale County",
+      "Marbles – West Vice-Dale County",
+      "restaurant-west-vice-dale-county-ofoodanddrink022"
+    ],
+    [
+      "Vice-Dale County",
+      "Peewees – Rockridge",
+      "restaurant-rockridge-ofoodanddrink023"
+    ],
+    [
+      "Vice-Dale County",
+      "Peewees – Southside",
+      "restaurant-southside-ofoodanddrink011"
+    ],
+    [
+      "Vice-Dale County",
+      "Pollo Diablo – Hamlet",
+      null
+    ],
+    [
+      "Vice-Dale County",
+      "Pollo Diablo – Ocean Beach",
+      null
+    ],
+    [
+      "Vice-Dale County",
+      "Pollo Diablo – VCIA",
+      "restaurant-vice-city-international-airport-ofoodanddrink020"
+    ]
+  ],
+  "Cafés & takeout": [
+    [
+      "Kelly County",
+      "Adventure Golf Desk Deli",
+      "cafe-buckskin-ocafetakeout022"
+    ],
+    [
+      "Kelly County",
+      "Asian Fusion",
+      "cafe-port-gellhorn-ocafetakeout078"
+    ],
+    [
+      "Kelly County",
+      "Black Bear Cafe",
+      "cafe-emerald-springs-ocafetakeout080"
+    ],
+    [
+      "Kelly County",
+      "Kowaachobee Cafe & Bar",
+      "cafe-buckskin-swamp-ocafetakeout014"
+    ],
+    [
+      "Kelly County",
+      "Lola’s Cantina",
+      "cafe-ambrosia-ocafetakeout072"
+    ],
+    [
+      "Kelly County",
+      "The Chomp Stop",
+      "cafe-buckskin-swamp-ocafetakeout013"
+    ],
+    [
+      "Kelly County",
+      "The Sweetie Pie Cafe",
+      "cafe-ambrosia-ocafetakeout071"
+    ],
+    [
+      "Leonard County",
+      "Alderney Joe’s – Waning Sands",
+      "cafe-waning-sands-ocafetakeout081"
+    ],
+    [
+      "Leonard County",
+      "Health, Self & Happiness",
+      "cafe-belville-ocafetakeout075"
+    ],
+    [
+      "Leonard County",
+      "Mezzasega Espresso – Waning Sands",
+      "cafe-waning-sands-ocafetakeout083"
+    ],
+    [
+      "Leonard County",
+      "Milk King – Waning Sands",
+      "cafe-waning-sands-ocafetakeout082"
+    ],
+    [
+      "Leonard County",
+      "Tasty Temaki – Waning Sands",
+      "cafe-waning-sands-ocafetakeout073"
+    ],
+    [
+      "Mariana County",
+      "Brewtiful Coffee Co. – Capri",
+      "cafe-capri-ocafetakeout027"
+    ],
+    [
+      "Mariana County",
+      "Carla’s Pantry",
+      "cafe-watson-bay-ocafetakeout006"
+    ],
+    [
+      "Mariana County",
+      "Chang Thai & Sushi",
+      "cafe-capri-ocafetakeout037"
+    ],
+    [
+      "Mariana County",
+      "Gator Shack",
+      "cafe-big-pine-ocafetakeout045"
+    ],
+    [
+      "Mariana County",
+      "Grassrivers Cafe & Deli",
+      "cafe-southern-grassrivers-ocafetakeout009"
+    ],
+    [
+      "Mariana County",
+      "Mezzasega Espresso – Capri",
+      "cafe-capri-ocafetakeout025"
+    ],
+    [
+      "Mariana County",
+      "Shrimp & Save",
+      "cafe-key-lento-ocafetakeout011"
+    ],
+    [
+      "Mariana County",
+      "Vivi’s Vegan Deli & Bakery",
+      "cafe-capri-ocafetakeout023"
+    ],
+    [
+      "Mariana County",
+      "Volcano Coffee Co. – Capri",
+      "cafe-capri-ocafetakeout024"
+    ],
+    [
+      "Vice-Dale County",
+      "Alderney Joe’s – Bayside",
+      "cafe-bayside-ocafetakeout061"
+    ],
+    [
+      "Vice-Dale County",
+      "Alderney Joe’s – Downtown",
+      "cafe-shoreline-ocafetakeout093"
+    ],
+    [
+      "Vice-Dale County",
+      "Aleja’s Cafe",
+      null
+    ],
+    [
+      "Vice-Dale County",
+      "Aletha’s Panaderia Y Cafeteria",
+      "cafe-tisha-wocka-ocafetakeout020"
+    ],
+    [
+      "Vice-Dale County",
+      "Aunt Zola’s Soul Food",
+      "cafe-la-perle-ocafetakeout059"
+    ],
+    [
+      "Vice-Dale County",
+      "Bimyou",
+      "cafe-downtown-ocafetakeout039"
+    ],
+    [
+      "Vice-Dale County",
+      "Blend Coffee House",
+      "cafe-peacock-bay-ocafetakeout001"
+    ],
+    [
+      "Vice-Dale County",
+      "Brewtiful Coffee Co. – Downtown",
+      "cafe-shoreline-ocafetakeout065"
+    ],
+    [
+      "Vice-Dale County",
+      "Bump & Grind Coffee",
+      "cafe-rockridge-ocafetakeout018"
+    ],
+    [
+      "Vice-Dale County",
+      "Cafe Orquidea",
+      "cafe-ocean-beach-west-ocafetakeout089"
+    ],
+    [
+      "Vice-Dale County",
+      "Calypso’s Crab House",
+      "cafe-la-perle-ocafetakeout012"
+    ],
+    [
+      "Vice-Dale County",
+      "Chez Lovelie Restaurant",
+      "cafe-la-perle-ocafetakeout060"
+    ],
+    [
+      "Vice-Dale County",
+      "Chido! – Ocean Beach",
+      "cafe-ocean-beach-west-ocafetakeout058"
+    ],
+    [
+      "Vice-Dale County",
+      "Chido! – Stockyard",
+      "cafe-stockyard-ocafetakeout084"
+    ],
+    [
+      "Vice-Dale County",
+      "Craw Mama!",
+      "cafe-ocean-beach-west-ocafetakeout057"
+    ],
+    [
+      "Vice-Dale County",
+      "Cuban Food Counter",
+      "cafe-tisha-wocka-ocafetakeout021"
+    ],
+    [
+      "Vice-Dale County",
+      "Down Time Café",
+      "cafe-downtown-ocafetakeout036"
+    ],
+    [
+      "Vice-Dale County",
+      "Fate’s Brew",
+      "cafe-ocean-beach-south-ocafetakeout068"
+    ],
+    [
+      "Vice-Dale County",
+      "Fresco",
+      "cafe-stockyard-ocafetakeout050"
+    ],
+    [
+      "Vice-Dale County",
+      "Galina Ballet Opera House Deli",
+      "cafe-crosstown-ocafetakeout015"
+    ],
+    [
+      "Vice-Dale County",
+      "Gino’s Nitrogen Ice Cream",
+      "cafe-tequesta-ocafetakeout100"
+    ],
+    [
+      "Vice-Dale County",
+      "Grubbies",
+      "cafe-ocean-beach-south-ocafetakeout097"
+    ],
+    [
+      "Vice-Dale County",
+      "Homeslice – Ocean Beach 1",
+      null
+    ],
+    [
+      "Vice-Dale County",
+      "Homeslice – Ocean Beach 2",
+      null
+    ],
+    [
+      "Vice-Dale County",
+      "La Madre Cafeteria",
+      "cafe-rockridge-ocafetakeout019"
+    ],
+    [
+      "Vice-Dale County",
+      "Lickety Split",
+      "cafe-ocean-beach-west-ocafetakeout052"
+    ],
+    [
+      "Vice-Dale County",
+      "Los Bollos – Peacock Bay",
+      "cafe-peacock-bay-ocafetakeout002"
+    ],
+    [
+      "Vice-Dale County",
+      "Los Bollos – Tequesta",
+      "cafe-tequesta-ocafetakeout044"
+    ],
+    [
+      "Vice-Dale County",
+      "Lovemunch",
+      "cafe-shoreline-ocafetakeout096"
+    ],
+    [
+      "Vice-Dale County",
+      "Mamma Cita’s Cafe – Downtown 1",
+      null
+    ],
+    [
+      "Vice-Dale County",
+      "Mamma Cita’s Cafe – Downtown 2",
+      null
+    ],
+    [
+      "Vice-Dale County",
+      "Mamma Cita’s Cafe – Ocean Beach",
+      "cafe-ocean-beach-west-ocafetakeout085"
+    ],
+    [
+      "Vice-Dale County",
+      "Mamma Cita’s Cafe – Tequesta",
+      "cafe-tequesta-ocafetakeout041"
+    ],
+    [
+      "Vice-Dale County",
+      "Mariana’s Cafeteria",
+      "cafe-hamlet-ocafetakeout005"
+    ],
+    [
+      "Vice-Dale County",
+      "Marzoli Italian Cafe",
+      "cafe-ocean-beach-west-ocafetakeout086"
+    ],
+    [
+      "Vice-Dale County",
+      "Mezzasega Espresso – Decor District",
+      "cafe-decor-district-ocafetakeout048"
+    ],
+    [
+      "Vice-Dale County",
+      "Mezzasega Espresso – Ocean Beach",
+      "cafe-ocean-beach-west-ocafetakeout087"
+    ],
+    [
+      "Vice-Dale County",
+      "Mezzasega Espresso – Tequesta",
+      "cafe-tequesta-ocafetakeout101"
+    ],
+    [
+      "Vice-Dale County",
+      "Milk King – Downtown",
+      "cafe-shoreline-ocafetakeout067"
+    ],
+    [
+      "Vice-Dale County",
+      "Milk King – Ocean Beach 1",
+      null
+    ],
+    [
+      "Vice-Dale County",
+      "Milk King – Ocean Beach 2",
+      null
+    ],
+    [
+      "Vice-Dale County",
+      "Milk King – Ocean Beach 3",
+      null
+    ],
+    [
+      "Vice-Dale County",
+      "Milk King – Peacock Bay",
+      "cafe-peacock-bay-ocafetakeout102"
+    ],
+    [
+      "Vice-Dale County",
+      "Perkins Deli",
+      "perkins-deli"
+    ],
+    [
+      "Vice-Dale County",
+      "Pith Heads",
+      "cafe-stockyard-ocafetakeout049"
+    ],
+    [
+      "Vice-Dale County",
+      "Pizza Pete",
+      "cafe-crosstown-ocafetakeout016"
+    ],
+    [
+      "Vice-Dale County",
+      "Promenade Bistro",
+      "cafe-ocean-beach-east-ocafetakeout062"
+    ],
+    [
+      "Vice-Dale County",
+      "Reggie’s Family Soul Food",
+      "cafe-southside-ocafetakeout003"
+    ],
+    [
+      "Vice-Dale County",
+      "Robinsons Bakery",
+      "cafe-decor-district-ocafetakeout046"
+    ],
+    [
+      "Vice-Dale County",
+      "Robusta Coffee House",
+      "cafe-ocean-beach-east-ocafetakeout063"
+    ],
+    [
+      "Vice-Dale County",
+      "Rosita’s Cuban Cafe",
+      "rosita-s-cuban-cafe"
+    ],
+    [
+      "Vice-Dale County",
+      "Safia Restaurant",
+      "cafe-little-cuba-ocafetakeout031"
+    ],
+    [
+      "Vice-Dale County",
+      "Sipster",
+      "cafe-decor-district-ocafetakeout047"
+    ],
+    [
+      "Vice-Dale County",
+      "Spin-Itch – Downtown",
+      "cafe-shoreline-ocafetakeout094"
+    ],
+    [
+      "Vice-Dale County",
+      "Spin-Itch! – Tequesta",
+      "cafe-tequesta-ocafetakeout043"
+    ],
+    [
+      "Vice-Dale County",
+      "Taco Jonudo",
+      "cafe-ocean-beach-west-ocafetakeout053"
+    ],
+    [
+      "Vice-Dale County",
+      "Tasty Temaki – Ocean Beach",
+      "cafe-ocean-beach-west-ocafetakeout092"
+    ],
+    [
+      "Vice-Dale County",
+      "Tasty Temaki – Tequesta",
+      null
+    ],
+    [
+      "Vice-Dale County",
+      "The Baker’s Rack",
+      "cafe-downtown-ocafetakeout095"
+    ],
+    [
+      "Vice-Dale County",
+      "Torreri Bread – Downtown",
+      "cafe-shoreline-ocafetakeout066"
+    ],
+    [
+      "Vice-Dale County",
+      "Torreri Bread – Ocean Beach",
+      "cafe-ocean-beach-west-ocafetakeout088"
+    ],
+    [
+      "Vice-Dale County",
+      "Urban Edge Food Counter",
+      "cafe-ocean-beach-west-ocafetakeout055"
+    ],
+    [
+      "Vice-Dale County",
+      "Valentin’s Cuban Cuisine",
+      "cafe-hamlet-ocafetakeout007"
+    ],
+    [
+      "Vice-Dale County",
+      "Volcano Coffee Co. – Downtown",
+      "cafe-downtown-ocafetakeout038"
+    ],
+    [
+      "Vice-Dale County",
+      "Yuma Taco",
+      "cafe-ocean-beach-east-ocafetakeout064"
+    ]
+  ],
+  "Extra cafés": [
+    [
+      "Kelly County",
+      "Tucker’s Citrus Farms Cafe",
+      null
+    ],
+    [
+      "Leonard County",
+      "Ice Cream Cafe",
+      null
+    ],
+    [
+      "Mariana County",
+      "Cone Castle",
+      "cafe-big-pine-ocafetakeout103"
+    ],
+    [
+      "Mariana County",
+      "Jeb’s Snack Bar",
+      "street-vendor-key-lento-ostreetfood154"
+    ],
+    [
+      "Mariana County",
+      "Key Lento Candy",
+      "cafe-key-lento-h15065b0"
+    ],
+    [
+      "Mariana County",
+      "Queen’s Cream",
+      null
+    ],
+    [
+      "Mariana County",
+      "Sugar Shack",
+      "cafe-capri-ocafetakeout104"
+    ],
+    [
+      "Mariana County",
+      "The Cherry Popper",
+      "cafe-west-bluegrass-ocafetakeout004"
+    ],
+    [
+      "Vice-Dale County",
+      "Ajax Gym Deli/Cafe",
+      null
+    ],
+    [
+      "Vice-Dale County",
+      "Ajax Gym Poolside Bar",
+      null
+    ],
+    [
+      "Vice-Dale County",
+      "Merry Berry",
+      null
+    ],
+    [
+      "Vice-Dale County",
+      "Romeo Cole Ice Cream",
+      null
+    ],
+    [
+      "Vice-Dale County",
+      "Ron Stop’N’Snack – Bayside",
+      "convenience-store-bayside-oconveniencestore011"
+    ],
+    [
+      "Vice-Dale County",
+      "Scoop Daddy",
+      null
+    ],
+    [
+      "Vice-Dale County",
+      "The Ripe Guys",
+      "street-vendor-stockyard-ostreetfood158"
+    ]
+  ]
+}
