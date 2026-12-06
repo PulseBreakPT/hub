@@ -25,6 +25,7 @@ export default function Category({ page, entries }) {
  const diningGuide=page.diningCatalogue?entries.find(e=>e.slug==='dining-map-and-food-guide'&&e.published&&!e.retired):null;
  const transportGuide=page.transportCatalogue?entries.find(e=>e.slug==='public-transport-guide'&&e.published&&!e.retired):null;
  const vehicleServiceGuide=page.vehicleServiceCatalogue?entries.find(e=>e.slug==='vehicle-services-guide'&&e.published&&!e.retired):null;
+ const evGuide=page.evChargingCatalogue?entries.find(e=>e.slug==='electric-vehicle-charging-guide'&&e.published&&!e.retired):null;
  const unmatchedStores=supplyGuide?.convenience_reference_only||diningGuide?.dining_reference_only||transportGuide?.transport_reference_only||vehicleServiceGuide?.vehicle_service_reference_only||[];
  const shownUnmatched=status==='All'||status==='community'?unmatchedStores.filter(({name,county,kind,line,note})=>(!kind||group==='All'||kind===group)&&(region==='All'||county===region)&&`${name} ${county} ${line||''} ${note||''}`.toLowerCase().includes(deferredQuery.toLowerCase())):[];
  const challengeCatalogue=page.path==='/challenges';
@@ -127,7 +128,8 @@ export default function Category({ page, entries }) {
  const compare=!page.vehicleScans&&page.weaponProgress!=='standard'&&(page.kind==='vehicles'||page.kind==='weapons')&&<Link to={`/garage/compare?kind=${page.kind}`} className="btn btn-ghost" data-testid="catalogue-compare">Compare <ArrowUpRight size={14}/></Link>;
  const checkable=page.robberyCatalogue||page.vehicleScans||page.minigameCatalogue||page.racingCatalogue||profile.format==='checklist'||['trofeus','gangues','side-missions','challenges','collectibles','wildlife','secrets'].some(c=>page.categories?.includes(c))||page.layout==='checklist';
  const shownWindow=shown.slice(0,visibleLimit);
- const sectionRows=page.vehicleServiceCatalogue&&group==='All'&&sort==='Featured'?(vehicleServiceGuide?.vehicle_service_coverage||[]).map(({kind})=>({label:kind,rows:shownWindow.filter(e=>e.vehicle_service_kind===kind),mode:'list'})):
+ const sectionRows=evGuide&&region==='All'&&sort==='Featured'?evGuide.ev_charging_counties.map(({county})=>({label:county,rows:shownWindow.filter(e=>e.source_county===county),mode:'list'})):
+ page.vehicleServiceCatalogue&&group==='All'&&sort==='Featured'?(vehicleServiceGuide?.vehicle_service_coverage||[]).map(({kind})=>({label:kind,rows:shownWindow.filter(e=>e.vehicle_service_kind===kind),mode:'list'})):
  page.transportCatalogue&&group==='All'&&sort==='Featured'?(transportGuide?.transport_coverage||[]).map(({kind})=>({label:kind,rows:shownWindow.filter(e=>e.transport_kind===kind),mode:'list'})):
  page.diningCatalogue&&group==='All'&&sort==='Featured'?(diningGuide?.dining_coverage||[]).map(({kind})=>({label:kind,rows:shownWindow.filter(e=>e.dining_kind===kind),mode:'list'})):
 missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({label,rows:shownWindow.filter(e=>missionChapter(e)===label),mode:'list'})):
@@ -179,11 +181,19 @@ missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({l
    {page.path==='/shops'&&<><Link className="text-link-row" to="/style/stores">Browse clothing chains and stores <ArrowUpRight size={16} aria-hidden="true"/></Link><Link className="text-link-row" to="/shops/convenience">Find convenience stores and supplies <ArrowUpRight size={16} aria-hidden="true"/></Link><Link className="text-link-row" to="/shops/dining">Find fast food, cafés and takeout <ArrowUpRight size={16} aria-hidden="true"/></Link><Link className="text-link-row" to="/shops/vehicle-services">Find mod shops, Pay ’n’ Sprays and car washes <ArrowUpRight size={16} aria-hidden="true"/></Link></>}
    {page.path==='/locations'&&<Link className="text-link-row" to="/locations/transport">Find trains, ferries and bus stops <ArrowUpRight size={16} aria-hidden="true"/></Link>}
    {page.busStopCatalogue&&<Link className="text-link-row" to="/locations/transport">Back to trains and ferries <ArrowUpRight size={16} aria-hidden="true"/></Link>}
+   {evGuide&&<section className="dossier-factcard" aria-label="Electric charger coverage" data-testid="ev-charger-coverage">
+    <div className="entry-topline"><span>GTA VI STORY MODE</span><strong>{all.length} existing Hub charger pins</strong></div>
+    <dl>{evGuide.ev_charging_counties.map(({county,pins})=><div key={county}><dt>{county}</dt><dd>{pins} pins</dd></div>)}</dl>
+    <p>These are community-mapped pins, not an official completion count. The reference map reports {evGuide.ev_reference_count} pins; the extra references are not matched to new Hub coordinates.</p>
+    <Link className="text-link-row" to={evGuide.path}>How charging works in GTA VI <ArrowUpRight size={16} aria-hidden="true"/></Link>
+    <Link className="text-link-row" to="/shops/vehicle-services?group=Gas%20stations">Looking for regular fuel stations? <ArrowUpRight size={16} aria-hidden="true"/></Link>
+   </section>}
    {vehicleServiceGuide&&<section className="dossier-factcard" aria-label="Vehicle service coverage" data-testid="vehicle-service-coverage">
     <div className="entry-topline"><span>GTA VI STORY MODE</span><strong>{all.length+unmatchedStores.length} in-game service locations</strong></div>
     <dl>{vehicleServiceGuide.vehicle_service_coverage.map(({kind,total,mapped})=><div key={kind}><dt>{kind}</dt><dd>{total} listed · {mapped} matched pins</dd></div>)}</dl>
     <p>Two workshops are exclusive to the Ultimate Edition. Named branches without a confirmed Hub pin are listed separately.</p>
     <Link className="text-link-row" to={vehicleServiceGuide.path}>Compare services and find their game map filters <ArrowUpRight size={16} aria-hidden="true"/></Link>
+    <Link className="text-link-row" to="/shops/ev-chargers">Browse electric vehicle chargers separately <ArrowUpRight size={16} aria-hidden="true"/></Link>
    </section>}
    {transportGuide&&<section className="dossier-factcard" aria-label="Transport reference coverage" data-testid="transport-coverage">
     <div className="entry-topline"><span>PUBLIC TRANSPORT</span><strong>{all.length+unmatchedStores.length} in-game references</strong></div>
@@ -332,7 +342,7 @@ missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({l
     </div>
    </div>
    <div className="catalogue-layout"><aside className="catalogue-filters catalogue-desktop-filters" data-testid="catalogue-filters" aria-label="Catalogue filters"><h2><SlidersHorizontal size={15}/> Filters</h2>{filterFields('catalogue')}</aside>
-   <section className="catalogue-results" aria-busy={deferredQuery!==q}><div className="result-heading"><span data-testid="catalogue-count" role="status">{shown.length} of {base.length} {page.convenienceCatalogue||page.diningCatalogue||page.transportCatalogue||page.vehicleServiceCatalogue?'map matches':'records'}{characterCatalogue&&!st.spoilers&&all.length>base.length?` · ${all.length-base.length} story characters hidden`:''}</span>{compare}{gear&&<Link className="hub-rank-link" to={'/tier-lists/'+page.kind}>Tier rankings</Link>}</div>
+   <section className="catalogue-results" aria-busy={deferredQuery!==q}><div className="result-heading"><span data-testid="catalogue-count" role="status">{shown.length} of {base.length} {page.convenienceCatalogue||page.diningCatalogue||page.transportCatalogue||page.vehicleServiceCatalogue||page.evChargingCatalogue?'map matches':'records'}{characterCatalogue&&!st.spoilers&&all.length>base.length?` · ${all.length-base.length} story characters hidden`:''}</span>{compare}{gear&&<Link className="hub-rank-link" to={'/tier-lists/'+page.kind}>Tier rankings</Link>}</div>
     {chips.length>0&&<ul className="catalogue-active-filters" aria-label="Active filters">{chips.map(([key,label,value])=><li key={key}><button type="button" onClick={()=>update(key,'All')} aria-label={`Remove ${label} filter`}>{label}: {value.replace(/-/g,' ')} <X size={14}/></button></li>)}</ul>}
    {shownUnmatched.length>0&&<details className="dossier-factcard" key={deferredQuery?'searched':'all'} open={deferredQuery?true:undefined} data-testid={vehicleServiceGuide?'vehicle-service-reference-only':transportGuide?'transport-reference-only':diningGuide?'dining-reference-only':'convenience-reference-only'}>
      <summary>{shownUnmatched.length} {shownUnmatched.length===1?'reference':'references'} without a matched pin</summary>
