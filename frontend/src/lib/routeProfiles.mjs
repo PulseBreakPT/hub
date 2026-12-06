@@ -5,7 +5,7 @@ export const REDIRECTS = Object.freeze({
 });
 export const HUB_DESTINATIONS = {
  '/explore':['/map','/locations','/properties','/shops','/activities','/wildlife','/secrets','/easter-eggs'],
- '/garage':['/vehicles','/weapons','/garage/compare','/garage/free-cars','/garage/collections','/garage/best-car-for','/garage/builds','/weapons/loadout'],
+ '/garage':['/vehicles','/vehicles/scans','/weapons','/garage/compare','/garage/free-cars','/garage/collections','/garage/best-car-for','/garage/builds','/weapons/loadout'],
  '/story':['/missions','/characters','/side-missions','/strangers-and-freaks','/encounters','/robberies','/gangs','/cast','/radio','/brands'],
  '/style':['/style/clothes','/style/outfits','/shops','/style/hair-and-beauty','/style/brands','/style/wardrobe','/style/create','/style/challenges'],
  '/style/hair-and-beauty':['/style/hairstyles','/style/tattoos'],
@@ -14,7 +14,7 @@ export const HUB_DESTINATIONS = {
  '/workspace':['/favorites','/notes','/pins','/garage/builds','/style/creators','/progress','/checklist','/search'],
 };
 const LIST = new Set(['/locations','/locations/vice-dale','/locations/mariana','/collectibles','/collectibles/cards','/missions/all','/gangs','/cast','/side-missions','/encounters','/collectibles/stashes','/patches','/fixes','/news/guides','/news/industry','/news/rumours']);
-const CHECK = new Set(['/trophies','/challenges','/wildlife/target-decks','/garage/collections']);
+const CHECK = new Set(['/vehicles/scans','/trophies','/challenges','/wildlife/target-decks','/garage/collections']);
 const EDITORIAL = new Set(['/news','/reviews','/news/community','/guides']);
 const DENSE = new Set(['/style/clothes','/style/hairstyles','/style/tattoos']);
 const GEAR = new Set(['/characters','/vehicles','/weapons']);

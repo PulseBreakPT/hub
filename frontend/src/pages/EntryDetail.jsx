@@ -207,6 +207,7 @@ function Dossier({ e, entries }) {
      {e.stunt_links&&<Link className="text-link-row" to="/collectibles/stunts">Open the stunt checklist<ArrowUpRight size={16} aria-hidden="true"/></Link>}
      {stuntReferences.map(record=><Link className="text-link-row" key={record.slug} to={entryPath(record)}>{record.title}<ArrowUpRight size={16} aria-hidden="true"/></Link>)}
     </section>}
+    {e.vehicle_scan_link&&<Link className="text-link-row" to="/vehicles/scans">Open the base-model scan checklist <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {wildlifeReferences.length>0&&<section className="dossier-section" data-testid="wildlife-cross-references">
      <h2>Wildlife links</h2>
      {wildlifeReferences.map(record=><Link className="text-link-row" key={record.slug} to={entryPath(record)}>{record.title}<ArrowUpRight size={16} aria-hidden="true"/></Link>)}

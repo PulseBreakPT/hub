@@ -5,7 +5,7 @@ import { SiteSelectField } from '../components/SiteSelect';
 import { useSearchParams, Link } from 'react-router-dom';
 import { LayoutGrid, List, SlidersHorizontal, ArrowUpRight, X } from 'lucide-react';
 import { PageHeading, ContentNotice, EntryCard } from '../components/Directory';
-import { selectEntries, pathId, wildlifeStudyKey } from '../lib/site';
+import { selectEntries, pathId, vehicleScanKey, wildlifeStudyKey } from '../lib/site';
 import { useStore } from '../lib/store';
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '../components/ui/sheet';
 
@@ -16,7 +16,7 @@ export default function Category({ page, entries }) {
  const deferredQuery=useDeferredValue(q);
  const update=(k,v)=>{resetWindow();setParams(p=>{const n=new URLSearchParams(p);v&&v!=='All'?n.set(k,v):n.delete(k);return n;},{replace:true});};
  const all=useMemo(()=>selectEntries(entries,page),[entries,page]);
- const gear=page.kind==='weapons'||page.kind==='vehicles',tier=params.get('tier')||'All',purpose=purposes(page.kind).includes(params.get('purpose'))?params.get('purpose'):'Overall';
+ const gear=!page.vehicleScans&&(page.kind==='weapons'||page.kind==='vehicles'),tier=params.get('tier')||'All',purpose=purposes(page.kind).includes(params.get('purpose'))?params.get('purpose'):'Overall';
  const factionCatalogue=page.path==='/gangs';
  const challengeCatalogue=page.path==='/challenges';
  const kindOf=e=>page.studyCatalogue?e.study_tab:page.divingCatalogue?e.diving_kind:page.readingCatalogue?e.reading_set:page.wainkCatalogue?e.waink_set:page.stuntCatalogue?e.stunt_kind:page.racingCatalogue?e.racing_kind:page.minigameCatalogue?e.minigame_kind:e.sub_group;
@@ -54,6 +54,8 @@ export default function Category({ page, entries }) {
  }):[];
 
  const fishingCatalogue=page.path==='/wildlife/fishing';
+ const baseScans=page.vehicleScans?all.filter(e=>!e.spoiler||st.spoilers):[];
+ const baseScanned=baseScans.filter(e=>st.checks[vehicleScanKey(e)]).length;
  const studySpecies=page.studyGuide?all.filter(e=>(e.study_species||page.studyCatalogue&&e.study_tab)&&(!e.spoiler||st.spoilers)):[];
  const studyGuide=page.studyGuide?entries.find(e=>e.slug===page.studyGuide&&e.published&&!e.retired):null;
  const studied=studySpecies.filter(e=>st.checks[wildlifeStudyKey(e)]).length;
@@ -68,7 +70,7 @@ export default function Category({ page, entries }) {
  const partnerDone=gangGroups.reduce((n,e)=>n+(e.items||[]).filter(site=>st.checks[e.slug+':partner:'+site]).length,0);
  const gangDiscovered=gangGroups.reduce((n,e)=>n+(e.items||[]).filter((site,i)=>st.checks[e.slug+':discovered:'+site]||st.checks[e.slug+':partner:'+site]||st.checks[`${e.slug}:${i}`]).length,0);
  const characterCatalogue=page.path==='/characters'||all.some(e=>e.category==='personagens')&&all.every(e=>e.category==='personagens');
- const base=all.filter(e=>!(characterCatalogue||page.wainkCatalogue||page.readingCatalogue||page.meditationCatalogue||page.divingCatalogue||page.studyGuide)||st.spoilers||!e.spoiler);
+ const base=all.filter(e=>!(characterCatalogue||page.wainkCatalogue||page.readingCatalogue||page.meditationCatalogue||page.divingCatalogue||page.studyGuide||page.vehicleScans)||st.spoilers||!e.spoiler);
  const groups=['All',...[...new Set(base.map(kindOf).filter(Boolean))].sort()];
  const regionValue=e=>e.diving_county||e.source_county||e.region;
  const regions=['All',...new Set(base.map(regionValue).filter(Boolean))];
@@ -84,11 +86,19 @@ export default function Category({ page, entries }) {
    {gear&&<><SiteSelectField label="Tier" value={tier} options={['All',...TIERS]} onValueChange={v=>update('tier',v)}/><SiteSelectField label="Purpose" value={purpose} options={purposes(page.kind)} onValueChange={v=>update('purpose',v)}/></>}
    <button type="button" className="reset-filters" data-testid={prefix+'-reset'} disabled={!chips.length} onClick={resetFilters}>Reset filters</button>
  </div>;
- const compare=(page.kind==='vehicles'||page.kind==='weapons')&&<Link to={`/garage/compare?kind=${page.kind}`} className="btn btn-ghost" data-testid="catalogue-compare">Compare <ArrowUpRight size={14}/></Link>;
- const checkable=page.minigameCatalogue||page.racingCatalogue||profile.format==='checklist'||['trofeus','gangues','side-missions','challenges','collectibles','wildlife','secrets'].some(c=>page.categories?.includes(c))||page.layout==='checklist';
+ const compare=!page.vehicleScans&&(page.kind==='vehicles'||page.kind==='weapons')&&<Link to={`/garage/compare?kind=${page.kind}`} className="btn btn-ghost" data-testid="catalogue-compare">Compare <ArrowUpRight size={14}/></Link>;
+ const checkable=page.vehicleScans||page.minigameCatalogue||page.racingCatalogue||profile.format==='checklist'||['trofeus','gangues','side-missions','challenges','collectibles','wildlife','secrets'].some(c=>page.categories?.includes(c))||page.layout==='checklist';
  return <div className={`catalogue-v2 generic-catalogue sss-catalogue sss-format-${profile.format} ${page.layout==='editorial'?'editorial-catalogue':''} ${page.kind==='vehicles'?'vehicle-catalogue':''} ${characterCatalogue?'character-catalogue':''}`} data-testid={`category-page-${pathId(page.path)}`}>
   <PageHeading page={page} compact={profile.compact}/>
   <div className="directory-body">
+   {page.vehicleScans&&<section className="dossier-factcard" aria-label="Local base vehicle progress" data-testid="vehicle-scan-progress">
+    <div className="entry-topline"><span>BASE-MODEL SCANS</span><strong aria-live="polite">{Math.min(baseScanned,200)} / 200 for game completion</strong></div>
+    <p>{baseScanned} of {baseScans.length} visible base models marked. The Hub has matched {all.length} of 277 Progress slots; Standouts and unresolved identities do not count here.</p>
+    {baseScans.length<all.length&&<p className="muted">{all.length-baseScans.length} models are hidden by your spoiler setting.</p>}
+    <p className="muted">Mark a vehicle after it appears in GTA VI’s Progress menu. These marks stay on this device and are separate from your vehicle collection.</p>
+    <Link className="text-link-row" to="/guides/vehicle-scan-roadmap">How to scan and check your in-game progress <ArrowUpRight size={16} aria-hidden="true"/></Link>
+    <Link className="text-link-row" to="/vehicles">Return to all vehicles <ArrowUpRight size={16} aria-hidden="true"/></Link>
+   </section>}
    {page.path==='/collectibles/cards'&&<Link className="text-link-row" to="/collectibles/cards/sets">Track the 18 full card sets <ArrowUpRight size={16} aria-hidden="true"/></Link>}
    {page.cardSetsCatalogue&&<section className="dossier-factcard" aria-label="Local card set checklist" data-testid="card-sets-progress">
     <div className="entry-topline"><span>CARD SET CHECKLIST</span><strong aria-live="polite">{completedSets} / {cardSets.length} full sets recorded</strong></div>
@@ -198,7 +208,7 @@ export default function Category({ page, entries }) {
    <div className="catalogue-layout"><aside className="catalogue-filters catalogue-desktop-filters" data-testid="catalogue-filters" aria-label="Catalogue filters"><h2><SlidersHorizontal size={15}/> Filters</h2>{filterFields('catalogue')}</aside>
    <section className="catalogue-results" aria-busy={deferredQuery!==q}><div className="result-heading"><span data-testid="catalogue-count" role="status">{shown.length} of {base.length} records{characterCatalogue&&!st.spoilers&&all.length>base.length?` · ${all.length-base.length} story characters hidden`:''}</span>{compare}{gear&&<Link className="hub-rank-link" to={'/tier-lists/'+page.kind}>Tier rankings</Link>}</div>
     {chips.length>0&&<ul className="catalogue-active-filters" aria-label="Active filters">{chips.map(([key,label,value])=><li key={key}><button type="button" onClick={()=>update(key,'All')} aria-label={`Remove ${label} filter`}>{label}: {value.replace(/-/g,' ')} <X size={14}/></button></li>)}</ul>}
-    {shown.length?<div className={`entry-collection sss-grid sss-cols-${profile.columns||3} ${view==='list'?'list-view':''} ${page.kind==='vehicles'&&view!=='list'?'vehicle-grid':''} ${characterCatalogue&&view!=='list'?'character-grid':''}`}>{shown.slice(0,visibleLimit).map(e=><EntryCard e={e} key={e.slug} list={view==='list'} checkable={checkable&&!page.meditationCatalogue&&(!page.minigameCatalogue||miniGoals.some(([k])=>k===e.minigame_kind))&&(!page.racingCatalogue||e.racing_kind!=='Venue and access')&&(!page.stuntCatalogue||e.stunt_counted)&&(e.category!=='gangues'||Number.isInteger(e.gang_standard_operations))} checkKey={page.studyGuide?wildlifeStudyKey(e):undefined} compact showAttributes rankPurpose={purpose} textOnly={view==='list'&&profile.locked}/>)}</div>:<div className="empty-directory" data-testid="catalogue-empty"><h2>{base.length?'No records match these filters.':'What the checked sources establish'}</h2><p>{base.length?'Try another term or reset your filters.':'Detailed records are not available in the material checked for this section. We do not replace missing evidence with invented entries. Read the methodology and explore related source-backed pages above.'}</p><button onClick={()=>setParams({})} data-testid="catalogue-empty-reset" className="btn btn-ghost">Reset filters</button>{page.path==='/style/outfits'?<Link to="/style/create" className="btn btn-peach">Create your own outfit</Link>:<Link to="/methodology" data-testid="catalogue-methodology" className="btn btn-peach">Read our source policy</Link>}</div>}
+    {shown.length?<div className={`entry-collection sss-grid sss-cols-${profile.columns||3} ${view==='list'?'list-view':''} ${page.kind==='vehicles'&&view!=='list'?'vehicle-grid':''} ${characterCatalogue&&view!=='list'?'character-grid':''}`}>{shown.slice(0,visibleLimit).map(e=><EntryCard e={e} key={e.slug} list={view==='list'} checkable={checkable&&!page.meditationCatalogue&&(!page.minigameCatalogue||miniGoals.some(([k])=>k===e.minigame_kind))&&(!page.racingCatalogue||e.racing_kind!=='Venue and access')&&(!page.stuntCatalogue||e.stunt_counted)&&(e.category!=='gangues'||Number.isInteger(e.gang_standard_operations))} checkKey={page.vehicleScans?vehicleScanKey(e):page.studyGuide?wildlifeStudyKey(e):undefined} checkLabels={page.vehicleScans?['Mark scanned','Scanned']:undefined} compact showAttributes rankPurpose={purpose} textOnly={view==='list'&&profile.locked}/>)}</div>:<div className="empty-directory" data-testid="catalogue-empty"><h2>{base.length?'No records match these filters.':'What the checked sources establish'}</h2><p>{base.length?'Try another term or reset your filters.':'Detailed records are not available in the material checked for this section. We do not replace missing evidence with invented entries. Read the methodology and explore related source-backed pages above.'}</p><button onClick={()=>setParams({})} data-testid="catalogue-empty-reset" className="btn btn-ghost">Reset filters</button>{page.path==='/style/outfits'?<Link to="/style/create" className="btn btn-peach">Create your own outfit</Link>:<Link to="/methodology" data-testid="catalogue-methodology" className="btn btn-peach">Read our source policy</Link>}</div>}
    {shown.length>visibleLimit&&<button type="button" className="btn btn-ghost sss-more" onClick={showMore}>Show more · {Math.min(visibleLimit,shown.length)} / {shown.length}</button>}
    </section></div>{base.some(e=>e.vehicle_source||e.character_source)&&<p className="catalogue-attribution">Data: <a href="https://gtatown.com/" target="_blank" rel="noreferrer">GTA Town</a></p>}<ContentNotice/>
   </div>
