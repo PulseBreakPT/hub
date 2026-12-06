@@ -14,11 +14,18 @@ RECENT = {
     "declasse-impaler-20": "The Progress walkthrough labels its sedan slot ’29 Declasse Impaler; this fiche says ’20. The Hub has not merged those identities.",
     "interstate-benson-97": "The truck slot is reported as ’95 Interstate Benson; this fiche says ’97. The Hub has not merged those identities.",
     "dinka-verus": "The bike roster spells this possible match Dinka Versus. The spelling discrepancy is still unresolved.",
-    "bombora-s23-ccs": "The watercraft roster spells this possible match Bombora S23 CSS. No identity has been assumed.",
-    "clarion": "The watercraft roster lists Clario. The Hub has not assumed this is the same entry.",
     "pegassi-tempesti": "The base supercar roster lists Pegassi Tempesta separately and does not list Tempesti. This fiche is not a second base scan.",
     "inflatable-flamingo": "This catalogue entry is not matched to a named Progress base slot and is outside the Hub scan counter.",
 }
+WATERCRAFT_EVIDENCE = {
+    "clarion": ("The in-game menu recording labels slot 5 Clarion; an older walkthrough transcribes it as Clario.",
+                "https://mygta.gg/vehicles/clarion/"),
+    "rugger-cretacean": ("The ordered FullSweep roster lists this fishing boat seventh, matching the gap in the earlier partial roster.",
+                         "https://www.fullsweepmap.com/wiki/gta6-vehicle-list/"),
+    "bombora-s23-ccs": ("The recorded menu labels slot 20 Bombora S23 CCS. Some guides transpose the last two letters.",
+                        "https://mygta.gg/vehicles/bombora-s23-ccs/"),
+}
+CRETACEAN = "https://gtatown.com/garage/vehicles/rugger-cretacean"
 APPROACH = {
     "Coupes": "Check urban traffic.",
     "Muscle Cars": "Look for a new model in road traffic; paint alone is not a new base model.",
@@ -59,6 +66,14 @@ def enrich_vehicle_scan_index(entries, record):
             add_evidence(row, facts=[("Progress Database", "Base model — eligible for the goal of 200 distinct vehicles."),
                                      ("In-game slot", f"{group} · {slot} of {info['total']}"),
                                      ("Where to start scanning", APPROACH[group])], sources=[info["source"], SCANS])
+            if slug in WATERCRAFT_EVIDENCE:
+                evidence, source = WATERCRAFT_EVIDENCE[slug]
+                add_evidence(row, facts=[("Slot verification", evidence)], sources=[source])
+            if slug == "rugger-cretacean":
+                row["vehicle_locations"].append({"description": "Reported mooring at the Watson Bay jetty; the boat need not be present on every visit.", "source": CRETACEAN})
+                add_evidence(row, facts=[("Hull type", "Commercial fishing boat fitted out for shrimping."),
+                                         ("Mooring evidence", "The community vehicle guide lists eight possible moorings. Watson Bay is a documented starting point, not a guaranteed spawn.")],
+                             sources=[CRETACEAN, "https://www.youtube.com/watch?v=u-cVSYlCOt8&t=1906s"])
         if len(matched) < info["total"]:
             missing_by_group[group] = info["total"] - len(matched)
 
@@ -83,23 +98,23 @@ def enrich_vehicle_scan_index(entries, record):
                                      ("Verification note", explanation)],
                          sources=[groups.get(group, {}).get("source", ROSTER)])
 
-    assert total == 277 and len(seen) == 264 and variant_total == 281 and unresolved == 15
+    assert total == 277 and len(seen) == 267 and variant_total == 281 and unresolved == 12
     source_rows = (
         (GUIDE, "GTA VI vehicle scan roadmap",
-         "Track 264 individually matched base models towards the 200-vehicle goal. Standouts are separate.",
+         "Track 267 individually matched base models towards the 200-vehicle goal. Standouts are separate.",
          [("100% requirement", "Register any 200 of 277 distinct base models. The 200 target is not the total number of vehicles."),
           ("Controls", METHOD),
           ("Where to check", "Open Progress → Vehicles. Cars, bikes, watercraft, aircraft and service vehicles each have a tab."),
-          ("Tracked here", "264 named base models across 18 classes. Thirteen slots are still unnamed in the walkthrough or do not match the Hub catalogue closely enough."),
+          ("Tracked here", "267 named base models across 18 classes. Ten slots are still unnamed in the walkthrough or do not match the Hub catalogue closely enough."),
           ("Outstanding slots", "; ".join(f"{n} {g}" for g, n in missing_by_group.items())),
           ("Standout count difference", "The published gameplay roster reports 280. The Hub has 281 catalogue fichas tagged Standout, including 17 Street Racer versus 16 listed in the Progress roster. None adds a base scan."),
-          ("Local tracking", "Scanning, your collected vehicles and favourites are separate. The Hub does not read or modify your game save.")], [ROSTER, SCANS, COMPLETE]),
+          ("Local tracking", "Scanning, your collected vehicles and favourites are separate. The Hub does not read or modify your game save.")], [ROSTER, SCANS, COMPLETE, *(source for _, source in WATERCRAFT_EVIDENCE.values())]),
         ("vehicle-scans-water-and-air", "Scan boats and aircraft",
          "Use the Watercraft and Aircraft tabs when road traffic is no longer giving you new models.",
-         [("Eligible classes", "The game roster lists 28 base watercraft and 16 base aircraft. The Hub has 25 and 16 exact matches, respectively."),
+         [("Eligible classes", "The game roster lists 28 base watercraft and 16 base aircraft. The Hub matches all 28 watercraft and all 16 aircraft to their roster slots."),
           ("Starting points", "Check Vice City’s harbour, the airport, smaller airstrips and rooftops marked with a helicopter pad. These are starting points, not fixed model spawns."),
           ("Controls", METHOD)],
-         [groups["Watercraft"]["source"], groups["Aircraft"]["source"], SCANS]),
+         [groups["Watercraft"]["source"], groups["Aircraft"]["source"], SCANS, *(source for _, source in WATERCRAFT_EVIDENCE.values())]),
         ("vehicle-scans-service", "Scan service vehicles",
          "Truck, Utility, Emergency, Military, Industrial and Transport entries count separately.",
          [("Coverage", "The game lists 47 service positions. The Hub has 41 individually matched fichas across six classes."),
