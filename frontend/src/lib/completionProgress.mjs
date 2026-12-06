@@ -1,3 +1,4 @@
+export const standardIssueKey = entry => 'standard-issue:'+entry.slug;
 export const vehicleScanKey = entry => 'vehicle-scan:'+entry.slug;
 export const wildlifeStudyKey = entry => entry.fish_species || entry.study_tab==='Hunting' ? 'study:'+entry.slug : entry.slug;
 export const meditationKey = (entry,slot) => `meditation:${entry.slug}:${slot.toLowerCase()}`;
@@ -17,6 +18,7 @@ export function linkedCompletionCounts(entries, checks, spoilers) {
   if(e.category==='gangues'&&Number.isInteger(e.gang_standard_operations))add('gangs',gangOperationsMarked(e,checks));
   if(e.card_set_total&&fullCardSetMarked(e,checks))add('card-sets');
   if(e.meditation_slots?.length)add('meditation',e.meditation_slots.filter(slot=>checks[meditationKey(e,slot)]).length);
+  if(e.weapon_progress_type==='standard'&&e.kind==='weapons'&&checks[standardIssueKey(e)])add('weapons');
   if(e.scan_status==='base'&&e.kind==='vehicles'&&checks[vehicleScanKey(e)])add('vehicles');
   if(e.study_tab&&e.category==='wildlife'&&checks[wildlifeStudyKey(e)])add('animals');
   if(e.playlist_scan){

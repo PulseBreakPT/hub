@@ -9,7 +9,7 @@ import { PAGE_BY_PATH, selectEntries, pathId, vehicleScanKey, wildlifeStudyKey }
 import { stillProps } from '../lib/images';
 import { COLLECTION_FAMILIES, isMissionIndex, missionChapter, recordSurface } from '../lib/catalogueSurfaces.mjs';
 import { useStore } from '../lib/store';
-import { fullCardSetMarked, gangOperationsMarked, meditationKey } from '../lib/completionProgress.mjs';
+import { fullCardSetMarked, gangOperationsMarked, meditationKey, standardIssueKey } from '../lib/completionProgress.mjs';
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '../components/ui/sheet';
 
 export default function Category({ page, entries }) {
@@ -19,12 +19,12 @@ export default function Category({ page, entries }) {
  const deferredQuery=useDeferredValue(q);
  const update=(k,v)=>{resetWindow();setParams(p=>{const n=new URLSearchParams(p);v&&v!=='All'?n.set(k,v):n.delete(k);return n;},{replace:true});};
  const all=useMemo(()=>selectEntries(entries,page),[entries,page]);
- const gear=!page.vehicleScans&&(page.kind==='weapons'||page.kind==='vehicles'),tier=params.get('tier')||'All',purpose=purposes(page.kind).includes(params.get('purpose'))?params.get('purpose'):'Overall';
+ const gear=!page.vehicleScans&&page.weaponProgress!=='standard'&&(page.kind==='weapons'||page.kind==='vehicles'),tier=params.get('tier')||'All',purpose=purposes(page.kind).includes(params.get('purpose'))?params.get('purpose'):'Overall';
  const factionCatalogue=page.path==='/gangs';
  const challengeCatalogue=page.path==='/challenges';
  const missionIndex=isMissionIndex(page.path);
  const regionalOverview=page.path==='/locations';
- const kindOf=e=>missionIndex?missionChapter(e):page.flamingoCatalogue?e.flamingo_group:page.styleDiscovery?e.discovered_style:page.playlistDiscovery?e.playlist_scan:page.studyCatalogue?e.study_tab:page.divingCatalogue?e.diving_kind:page.readingCatalogue?e.reading_set:page.wainkCatalogue?e.waink_set:page.stuntCatalogue?e.stunt_kind:page.racingCatalogue?e.racing_kind:page.minigameCatalogue?e.minigame_kind:e.sub_group;
+ const kindOf=e=>page.weaponProgress==='standard'?e.weapon_progress_tab:missionIndex?missionChapter(e):page.flamingoCatalogue?e.flamingo_group:page.styleDiscovery?e.discovered_style:page.playlistDiscovery?e.playlist_scan:page.studyCatalogue?e.study_tab:page.divingCatalogue?e.diving_kind:page.readingCatalogue?e.reading_set:page.wainkCatalogue?e.waink_set:page.stuntCatalogue?e.stunt_kind:page.racingCatalogue?e.racing_kind:page.minigameCatalogue?e.minigame_kind:e.sub_group;
  const cardSets=page.cardSetsCatalogue?all.filter(e=>e.card_set_total):[];
  const completedSets=cardSets.filter(e=>fullCardSetMarked(e,st.checks)).length;
  const knownCards=cardSets.flatMap(e=>e.card_members||[]);
@@ -74,6 +74,12 @@ export default function Category({ page, entries }) {
    const posters=all.filter(e=>e.playlist_scan===label&&(!e.spoiler||st.spoilers));
    return {label,total:posters.length,done:posters.filter(e=>st.checks[e.slug]).length};
  }):[];
+ const standardRows=page.weaponProgress==='standard'?all.filter(e=>!e.spoiler||st.spoilers):[];
+ const standardDone=standardRows.filter(e=>st.checks[standardIssueKey(e)]).length;
+ const standardGroups=page.weaponProgress==='standard'?['Guns','Melee','Explosives'].map(label=>{
+  const members=standardRows.filter(e=>e.weapon_progress_tab===label);
+  return {label,total:members.length,done:members.filter(e=>st.checks[standardIssueKey(e)]).length};
+ }):[];
  const baseScans=page.vehicleScans?all.filter(e=>!e.spoiler||st.spoilers):[];
  const baseScanned=baseScans.filter(e=>st.checks[vehicleScanKey(e)]).length;
  const studySpecies=page.studyGuide?all.filter(e=>(e.study_species||page.studyCatalogue&&e.study_tab)&&(!e.spoiler||st.spoilers)):[];
@@ -90,13 +96,13 @@ export default function Category({ page, entries }) {
  const partnerDone=gangGroups.reduce((n,e)=>n+(e.items||[]).filter(site=>st.checks[e.slug+':partner:'+site]).length,0);
  const gangDiscovered=gangGroups.reduce((n,e)=>n+(e.items||[]).filter((site,i)=>st.checks[e.slug+':discovered:'+site]||st.checks[e.slug+':partner:'+site]||st.checks[`${e.slug}:${i}`]).length,0);
  const characterCatalogue=page.path==='/characters'||all.some(e=>e.category==='personagens')&&all.every(e=>e.category==='personagens');
- const base=all.filter(e=>!(characterCatalogue||page.wainkCatalogue||page.readingCatalogue||page.meditationCatalogue||page.divingCatalogue||page.studyGuide||page.vehicleScans||page.styleDiscovery||page.playlistDiscovery||page.flamingoCatalogue)||st.spoilers||!e.spoiler);
+ const base=all.filter(e=>!(characterCatalogue||page.wainkCatalogue||page.readingCatalogue||page.meditationCatalogue||page.divingCatalogue||page.studyGuide||page.vehicleScans||page.styleDiscovery||page.playlistDiscovery||page.flamingoCatalogue||page.weaponProgress==='standard')||st.spoilers||!e.spoiler);
  const groups=['All',...[...new Set(base.map(kindOf).filter(Boolean))].sort()];
  const regionValue=e=>e.diving_county||e.source_county||e.region;
  const regions=['All',...new Set(base.map(regionValue).filter(Boolean))];
  let shown=base.filter(e=>(group==='All'||kindOf(e)===group)&&(region==='All'||regionValue(e)===region)&&(status==='All'||(status==='Saved'?st.favorites.includes(e.slug):e.verified===status))&&`${e.spoiler&&!st.spoilers?'':e.title+' '+e.summary+' '+(e.subtitle||'')+' '+[e.source_area,e.source_county,e.source_set,e.source_type,e.source_category].filter(Boolean).join(' ')+' '+((e.flamingo_slot||e.discovered_style||e.playlist_scan||e.source_dataset||e.waink_set||e.reading_set||e.meditation_slots||e.diving_kind)?(e.facts||[]).flat().join(' '):'')+(factionCatalogue?' '+(e.facts||[]).flat().join(' ')+' '+(e.items||[]).join(' ')+(st.spoilers?' '+(e.gang_story||[]).flat().join(' '):''):'')}`.toLowerCase().includes(deferredQuery.toLowerCase()));
  if(gear&&tier!=='All')shown=shown.filter(e=>rankGear(e,purpose).tier===tier);
- shown=[...shown].sort((a,b)=>regionalOverview&&sort==='Featured'&&(a.category==='mapa')!==(b.category==='mapa')?(a.category==='mapa'?-1:1):gear&&sort==='Score'?compareRanks(a,b,purpose):sort==='A–Z'?a.title.localeCompare(b.title):sort==='Z–A'?b.title.localeCompare(a.title):sort==='Newest'?(b.date||'').localeCompare(a.date||''):sort==='Speed'?(b.stats?.['Speed rating / 10']??-1)-(a.stats?.['Speed rating / 10']??-1):sort==='Acceleration'?(b.stats?.['Acceleration rating / 10']??-1)-(a.stats?.['Acceleration rating / 10']??-1):page.flamingoCatalogue?a.flamingo_slot-b.flamingo_slot:a.order-b.order);
+ shown=[...shown].sort((a,b)=>regionalOverview&&sort==='Featured'&&(a.category==='mapa')!==(b.category==='mapa')?(a.category==='mapa'?-1:1):gear&&sort==='Score'?compareRanks(a,b,purpose):sort==='A–Z'?a.title.localeCompare(b.title):sort==='Z–A'?b.title.localeCompare(a.title):sort==='Newest'?(b.date||'').localeCompare(a.date||''):sort==='Speed'?(b.stats?.['Speed rating / 10']??-1)-(a.stats?.['Speed rating / 10']??-1):sort==='Acceleration'?(b.stats?.['Acceleration rating / 10']??-1)-(a.stats?.['Acceleration rating / 10']??-1):page.weaponProgress==='standard'?a.weapon_progress_order-b.weapon_progress_order:page.flamingoCatalogue?a.flamingo_slot-b.flamingo_slot:a.order-b.order);
  const chips=[['group','Category',group],['status','Source',status],['region','Region',region],...(gear?[['tier','Tier',tier],['purpose','Purpose',purpose==='Overall'?'All':purpose]]:[])].filter(([, ,value])=>value!=='All');
  const resetFilters=()=>{resetWindow();setParams(previous=>{const next=new URLSearchParams(previous);for(const key of ['group','status','region','tier','purpose'])next.delete(key);return next;},{replace:true});};
  const filterFields=prefix=><div className="catalogue-filter-fields">
@@ -106,7 +112,7 @@ export default function Category({ page, entries }) {
    {gear&&<><SiteSelectField label="Tier" value={tier} options={['All',...TIERS]} onValueChange={v=>update('tier',v)}/><SiteSelectField label="Purpose" value={purpose} options={purposes(page.kind)} onValueChange={v=>update('purpose',v)}/></>}
    <button type="button" className="reset-filters" data-testid={prefix+'-reset'} disabled={!chips.length} onClick={resetFilters}>Reset filters</button>
  </div>;
- const compare=!page.vehicleScans&&(page.kind==='vehicles'||page.kind==='weapons')&&<Link to={`/garage/compare?kind=${page.kind}`} className="btn btn-ghost" data-testid="catalogue-compare">Compare <ArrowUpRight size={14}/></Link>;
+ const compare=!page.vehicleScans&&page.weaponProgress!=='standard'&&(page.kind==='vehicles'||page.kind==='weapons')&&<Link to={`/garage/compare?kind=${page.kind}`} className="btn btn-ghost" data-testid="catalogue-compare">Compare <ArrowUpRight size={14}/></Link>;
  const checkable=page.vehicleScans||page.minigameCatalogue||page.racingCatalogue||profile.format==='checklist'||['trofeus','gangues','side-missions','challenges','collectibles','wildlife','secrets'].some(c=>page.categories?.includes(c))||page.layout==='checklist';
  const shownWindow=shown.slice(0,visibleLimit);
  const sectionRows=missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({label,rows:shownWindow.filter(e=>missionChapter(e)===label),mode:'list'})):
@@ -117,8 +123,8 @@ export default function Category({ page, entries }) {
   const inner=<div className={`entry-collection sss-grid sss-cols-${regionalOverview&&!list?3:profile.columns||3} ${list?'list-view':''} ${characterCatalogue&&!list?'character-grid':''}`} data-view={mode}>
    {rows.map(e=><EntryCard e={e} key={e.slug} list={list} surface={recordSurface(page.path,e,mode)}
     checkable={checkable&&!page.meditationCatalogue&&(!page.minigameCatalogue||miniGoals.some(([k])=>k===e.minigame_kind))&&(!page.racingCatalogue||e.racing_kind!=='Venue and access')&&(!page.stuntCatalogue||e.stunt_counted)&&(e.category!=='gangues'||Number.isInteger(e.gang_standard_operations))}
-    checkKey={page.vehicleScans?vehicleScanKey(e):page.studyGuide?wildlifeStudyKey(e):undefined}
-    checkLabels={page.flamingoCatalogue?['Mark found','Found']:page.vehicleScans||page.playlistDiscovery?['Mark scanned','Scanned']:page.styleDiscovery?['Mark discovered','Discovered']:undefined} compact showAttributes rankPurpose={purpose}/>)}
+    checkKey={page.weaponProgress==='standard'?standardIssueKey(e):page.vehicleScans?vehicleScanKey(e):page.studyGuide?wildlifeStudyKey(e):undefined}
+    checkLabels={page.weaponProgress==='standard'?['Mark discovered','Discovered']:page.flamingoCatalogue?['Mark found','Found']:page.vehicleScans||page.playlistDiscovery?['Mark scanned','Scanned']:page.styleDiscovery?['Mark discovered','Discovered']:undefined} compact showAttributes={page.weaponProgress!=='standard'} rankPurpose={purpose}/>)}
   </div>;
   return !rows.length?null:label?<section key={label} className="catalogue-group"><h2>{label}</h2>{inner}</section>:inner;
  };
@@ -154,6 +160,15 @@ export default function Category({ page, entries }) {
     <p>Mark each confirmed WAiNK scan. Both unlocks count towards 100%; local marks do not sync with the game.</p>
     <Link className="text-link-row" to="/guides/unique-playlists-roadmap">How to play the unlocked music <ArrowUpRight size={16} aria-hidden="true"/></Link>
    </section>}
+   {page.path==='/weapons'&&<><Link className="text-link-row" to="/weapons/standard-issue">Standard Issue checklist for 100% <ArrowUpRight size={16} aria-hidden="true"/></Link><Link className="text-link-row" to="/weapons/verified-variants">Browse verified Variants <ArrowUpRight size={16} aria-hidden="true"/></Link></>}
+   {page.weaponProgress==='standard'&&<section className="dossier-factcard" aria-label="Local Standard Issue progress" data-testid="weapon-standard-progress">
+    <div className="entry-topline"><span>STANDARD ISSUE</span><strong aria-live="polite">{Math.min(standardDone,50)} / 50 for game completion</strong></div>
+    <p>{standardDone} / {standardRows.length} Standard Issue discoveries marked. Variants, favourites and collection marks are separate.</p>
+    <dl>{standardGroups.map(({label,total,done})=><div key={label}><dt>{label}</dt><dd>{done} / {total}</dd></div>)}</dl>
+    <Link className="text-link-row" to="/guides/standard-issue-roadmap">Standard Issue game milestone <ArrowUpRight size={16} aria-hidden="true"/></Link>
+    <Link className="text-link-row" to="/weapons/verified-variants">Browse verified Variants separately <ArrowUpRight size={16} aria-hidden="true"/></Link>
+   </section>}
+   {page.weaponProgress==='variant'&&<p className="catalogue-attribution" data-testid="weapon-variant-scope">{all.length} verified named Variant matches. They do not contribute to Standard Issue progress.</p>}
    {page.vehicleScans&&<section className="dossier-factcard" aria-label="Local base vehicle progress" data-testid="vehicle-scan-progress">
     <div className="entry-topline"><span>BASE-MODEL SCANS</span><strong aria-live="polite">{Math.min(baseScanned,200)} / 200 for game completion</strong></div>
     <p>{baseScanned} of {baseScans.length} visible base models marked. The Hub has matched {all.length} of 277 Progress slots; Standouts and unresolved identities do not count here.</p>
