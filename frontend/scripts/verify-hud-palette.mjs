@@ -118,3 +118,17 @@ sc=scrollChrome(sc,0);assert.equal(sc.top,true);assert.equal(sc.dock,true);
 assert.match(chrome,/data-testid="menu-bubble"/);
 assert.match(dockCss,/data-scroll-chrome=compact/);
 console.log('Scroll chrome thresholds and menu bubble contracts verified.');
+
+// Cinematic Glass 2.0: check complete semantic levels and shared adapter wiring.
+const materialCss=read('../src/glassMaterials.css');
+for(let level=0;level<=5;level++){
+ for(const role of ['background','foreground','opacity','blur','saturation','border','highlight','shadow','elevation','radius','fallback']){
+  assert.ok(colors.includes('--glass-g'+level+'-'+role+':'),'Missing glass token G'+level+' '+role);
+ }
+ assert.ok(materialCss.includes('[data-glass="g'+level+'"]'),'Missing material selector G'+level);
+}
+for(const [file,role] of Object.entries({select:'glass-dropdown',dialog:'glass-dialog','alert-dialog':'glass-dialog','dropdown-menu':'glass-dropdown','context-menu':'glass-dropdown',popover:'glass-popover','hover-card':'glass-popover',menubar:'glass-dropdown',button:'glass-button',card:'glass-card',input:'glass-input',textarea:'glass-input',tabs:'glass-tabs',tooltip:'glass-tooltip',sheet:'glass-sheet'})){
+ assert.ok(read('../src/components/ui/'+file+'.jsx').includes(role),'Missing glass role on '+file);
+}
+for(const preference of ['prefers-reduced-motion','prefers-reduced-transparency','prefers-contrast','forced-colors']) assert.ok(materialCss.includes(preference));
+console.log('Six cinematic glass token levels, shared component adapters and preference contracts verified.');

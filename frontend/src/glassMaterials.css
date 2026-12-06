@@ -3,15 +3,15 @@
  --glass-chrome-solid: var(--indigo);
  --glass-content-solid: var(--indigo);
  --glass-overlay-solid: var(--ui-bg);
- --glass-chrome-tint: color-mix(in srgb, var(--indigo) 88%, transparent);
- --glass-overlay-tint: color-mix(in srgb, var(--indigo) 95%, transparent);
+ --glass-chrome-tint: color-mix(in srgb, var(--glass-g3-background) var(--glass-g3-opacity), transparent);
+ --glass-overlay-tint: color-mix(in srgb, var(--glass-g5-background) var(--glass-g5-opacity), transparent);
  --glass-edge: var(--line);
  --glass-highlight: var(--line);
  --glass-depth: color-mix(in srgb, var(--navy) 54%, transparent);
  --glass-wash: linear-gradient(145deg, var(--glass-highlight), transparent 60%);
  --glass-ambient: radial-gradient(ellipse at 18% 0%, color-mix(in srgb, var(--violet) 36%, transparent), transparent 68%);
- --glass-optical: blur(10px) saturate(116%);
- --glass-optical-small: blur(6px) saturate(110%);
+ --glass-optical: blur(var(--glass-g3-blur)) saturate(var(--glass-g3-saturation));
+ --glass-optical-small: blur(var(--glass-g1-blur)) saturate(var(--glass-g1-saturation));
  --glass-lift: 0 8px 24px var(--glass-depth);
 }
 
@@ -140,21 +140,20 @@
    https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter
    Keep the existing route-specific geometry, artwork and functional contrast. */
 :root {
- --glass-chrome-tint: color-mix(in srgb, var(--indigo) 91%, transparent);
- --glass-overlay-tint: color-mix(in srgb, var(--indigo) 96%, transparent);
- --glass-optical: blur(14px) saturate(120%);
- --glass-optical-small: blur(7px) saturate(110%);
- --glass-content-wash: linear-gradient(145deg, rgba(255,191,208,.055), transparent 58%, rgba(185,176,208,.045));
- --glass-chrome-wash: linear-gradient(150deg, rgba(255,191,208,.09), transparent 55%, rgba(185,176,208,.065));
+ --glass-chrome-tint: color-mix(in srgb, var(--glass-g3-background) var(--glass-g3-opacity), transparent);
+ --glass-overlay-tint: color-mix(in srgb, var(--glass-g5-background) var(--glass-g5-opacity), transparent);
+ --glass-optical: blur(var(--glass-g3-blur)) saturate(var(--glass-g3-saturation));
+ --glass-optical-small: blur(var(--glass-g1-blur)) saturate(var(--glass-g1-saturation));
+ --glass-content-wash: var(--glass-reading-reflection);
+ --glass-chrome-wash: var(--glass-reflection);
  --glass-rim-light: inset 0 1px 0 rgba(255,255,255,.09);
- --glass-panel-depth: 0 3px 12px rgba(11,13,26,.22);
- --glass-scene: radial-gradient(ellipse at 12% 0%, rgba(166,93,163,.16), transparent 58%),
-                radial-gradient(ellipse at 94% 24%, rgba(114,105,193,.12), transparent 55%);
+ --glass-panel-depth: var(--glass-elevation-panel);
+ --glass-scene: var(--glass-atmosphere-v2);
 }
 @supports (background: linear-gradient(145deg in oklch, white, black)) {
  :root {
-  --glass-content-wash: linear-gradient(145deg in oklch, rgba(255,191,208,.055), transparent 58%, rgba(185,176,208,.045));
-  --glass-chrome-wash: linear-gradient(150deg in oklch, rgba(255,191,208,.09), transparent 55%, rgba(185,176,208,.065));
+  --glass-content-wash: var(--glass-reading-reflection);
+  --glass-chrome-wash: var(--glass-reflection);
  }
 }
 /* Level 1: a static optical wash, no per-record backdrop capture. */
@@ -280,6 +279,192 @@
 }
 @media (forced-colors: active) {
  :root { --glass-edge: CanvasText; --glass-chrome-solid: Canvas; --glass-overlay-solid: Canvas; --glass-content-solid: Canvas; }
+}
+
+/* Material roles: existing surfaces and shadcn portal adapters share the same tokens.
+   Dense content stays solid, even when a card is nested in an elevated panel. */
+:is(.entry-collection.list-view,.dossier-main,.dossier-factcard,.cheat-row,.trophy-row,.chapter-record,.source-reference-list,.vd-map-card,.wd-more-panel), [data-glass="g0"] {
+  --glass-background: var(--glass-g0-background);
+  --glass-foreground: var(--glass-g0-foreground);
+  --glass-opacity: var(--glass-g0-opacity);
+  --glass-blur: var(--glass-g0-blur);
+  --glass-saturation: var(--glass-g0-saturation);
+  --glass-border: var(--glass-g0-border);
+  --glass-highlight: var(--glass-g0-highlight);
+  --glass-shadow: var(--glass-g0-shadow);
+  --glass-elevation: var(--glass-g0-elevation);
+  --glass-radius: var(--glass-g0-radius);
+  --glass-fallback: var(--glass-g0-fallback);
+}
+:is(.hub-select-trigger,.hub-ui-input-group,.vehicle-search > span,.glass-button,.glass-input,.glass-tabs), [data-glass="g1"] {
+  --glass-background: var(--glass-g1-background);
+  --glass-foreground: var(--glass-g1-foreground);
+  --glass-opacity: var(--glass-g1-opacity);
+  --glass-blur: var(--glass-g1-blur);
+  --glass-saturation: var(--glass-g1-saturation);
+  --glass-border: var(--glass-g1-border);
+  --glass-highlight: var(--glass-g1-highlight);
+  --glass-shadow: var(--glass-g1-shadow);
+  --glass-elevation: var(--glass-g1-elevation);
+  --glass-radius: var(--glass-g1-radius);
+  --glass-fallback: var(--glass-g1-fallback);
+}
+:is(.directory-card:not(.is-list),.sss-catalogue .sss-card,.catalogue-desktop-filters,.vehicle-desktop-filters,.workspace-form,.saved-record,.atlas-sidebar,.compare-picker,.backup-panel,.progress-track,.radio-card,.media-card,.field-index,.home-progress-panel,.card-glass,.glass-panel,.glass-card), [data-glass="g2"] {
+  --glass-background: var(--glass-g2-background);
+  --glass-foreground: var(--glass-g2-foreground);
+  --glass-opacity: var(--glass-g2-opacity);
+  --glass-blur: var(--glass-g2-blur);
+  --glass-saturation: var(--glass-g2-saturation);
+  --glass-border: var(--glass-g2-border);
+  --glass-highlight: var(--glass-g2-highlight);
+  --glass-shadow: var(--glass-g2-shadow);
+  --glass-elevation: var(--glass-g2-elevation);
+  --glass-radius: var(--glass-g2-radius);
+  --glass-fallback: var(--glass-g2-fallback);
+}
+:is(.site-header.unified-header,.mobile-dock.unified-dock > div,.hub-menu-bubble,.home-opening .hub-film-chapters,.glass-navigation,.glass-toolbar), [data-glass="g3"] {
+  --glass-background: var(--glass-g3-background);
+  --glass-foreground: var(--glass-g3-foreground);
+  --glass-opacity: var(--glass-g3-opacity);
+  --glass-blur: var(--glass-g3-blur);
+  --glass-saturation: var(--glass-g3-saturation);
+  --glass-border: var(--glass-g3-border);
+  --glass-highlight: var(--glass-g3-highlight);
+  --glass-shadow: var(--glass-g3-shadow);
+  --glass-elevation: var(--glass-g3-elevation);
+  --glass-radius: var(--glass-g3-radius);
+  --glass-fallback: var(--glass-g3-fallback);
+}
+:is(.hub-select-menu.hub-select-menu,.glass-dropdown,.glass-popover,.glass-tooltip), [data-glass="g4"] {
+  --glass-background: var(--glass-g4-background);
+  --glass-foreground: var(--glass-g4-foreground);
+  --glass-opacity: var(--glass-g4-opacity);
+  --glass-blur: var(--glass-g4-blur);
+  --glass-saturation: var(--glass-g4-saturation);
+  --glass-border: var(--glass-g4-border);
+  --glass-highlight: var(--glass-g4-highlight);
+  --glass-shadow: var(--glass-g4-shadow);
+  --glass-elevation: var(--glass-g4-elevation);
+  --glass-radius: var(--glass-g4-radius);
+  --glass-fallback: var(--glass-g4-fallback);
+}
+:is(.hub-fullscreen-menu.full-menu,.hub-fullscreen-search,.catalogue-filter-sheet,.vehicle-filter-sheet,.catalogue-map-sheet,.companion-dialog,.glass-dialog), [data-glass="g5"] {
+  --glass-background: var(--glass-g5-background);
+  --glass-foreground: var(--glass-g5-foreground);
+  --glass-opacity: var(--glass-g5-opacity);
+  --glass-blur: var(--glass-g5-blur);
+  --glass-saturation: var(--glass-g5-saturation);
+  --glass-border: var(--glass-g5-border);
+  --glass-highlight: var(--glass-g5-highlight);
+  --glass-shadow: var(--glass-g5-shadow);
+  --glass-elevation: var(--glass-g5-elevation);
+  --glass-radius: var(--glass-g5-radius);
+  --glass-fallback: var(--glass-g5-fallback);
+}
+.page-bg [data-testid=hub-page-frame],
+.page-bg [data-testid=site-footer] { background-image: var(--glass-atmosphere-v2); }
+.page-bg .hub-page-frame :is(.entry-collection.list-view,.dossier-main,.dossier-factcard,.cheat-row,.trophy-row,.chapter-record,.source-reference-list,.vd-map-card,.wd-more-panel) {
+  background-color: var(--glass-fallback);
+  background-image: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.page-bg .hub-page-frame :is(.directory-card:not(.is-list),.sss-catalogue .sss-card,.catalogue-desktop-filters,.vehicle-desktop-filters,.workspace-form,.saved-record,.atlas-sidebar,.compare-picker,.backup-panel,.progress-track,.radio-card,.media-card,.field-index,.home-progress-panel,.card-glass) {
+  background-color: var(--glass-fallback);
+  background-image: var(--glass-reading-reflection);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+:is(.glass-surface,.glass-panel,.glass-card,.glass-navigation,.glass-toolbar,.glass-dropdown,.glass-popover,.glass-tooltip,.glass-dialog,.glass-input,.glass-tabs),
+.hub-select-menu.hub-select-menu {
+  background-color: var(--glass-fallback);
+  background-image: var(--glass-reading-reflection);
+  color: var(--glass-foreground);
+  border-color: var(--glass-border);
+}
+:is(.glass-dropdown,.glass-popover,.glass-dialog), .hub-select-menu.hub-select-menu {
+  box-shadow: var(--glass-shadow), var(--glass-elevation);
+}
+.glass-tooltip { background-image: none; }
+@supports (color: color-mix(in srgb, white, black)) and ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  /* No backdrop capture on fullscreen sheets, content cards or nested tooltips. */
+  .page-bg :is(.site-header.unified-header,.mobile-dock.unified-dock > div,.hub-menu-bubble,.home-opening .hub-film-chapters),
+  :is(.glass-dropdown,.glass-popover,.glass-dialog), .hub-select-menu.hub-select-menu {
+    background-color: color-mix(in srgb, var(--glass-background) var(--glass-opacity), transparent);
+    background-image: var(--glass-reflection);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  }
+  /* A single optical layer per open portal: underlying floating chrome is solid. */
+  body:has(:is(.glass-dropdown,.glass-popover,.glass-dialog,.hub-select-menu)[data-state=open],.hub-fullscreen-menu[data-state=open],.hub-fullscreen-search[data-state=open]) .page-bg :is(.site-header.unified-header,.mobile-dock.unified-dock > div,.hub-menu-bubble,.home-opening .hub-film-chapters),
+  body:has(.glass-dialog[data-state=open]) :is(.glass-dropdown,.glass-popover,.hub-select-menu),
+  :is(.glass-dialog,.hub-fullscreen-search,.hub-fullscreen-menu) :is(.glass-dropdown,.glass-popover,.hub-select-menu) {
+    background-color: var(--glass-fallback);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+:where(.glass-button,.glass-input,.glass-tabs,.hub-select-trigger) {
+  transition-property: background-color, border-color, color, opacity, transform;
+  transition-duration: var(--motion-duration);
+  transition-timing-function: var(--motion-easing);
+}
+:where(.glass-button,.glass-tabs,.hub-select-trigger):active:not(:disabled) { transition-duration: var(--motion-press); }
+:where(.glass-button,.glass-input,.glass-tabs,.glass-dropdown,.glass-popover,.glass-dialog,.hub-select-trigger):focus-visible {
+  outline: var(--ui-focus);
+  outline-offset: 3px;
+}
+@media (max-width: 700px), (pointer: coarse) {
+  .page-bg .home-opening .hub-film-chapters,
+  .page-bg .hub-menu-bubble, :is(.glass-popover,.glass-dropdown,.glass-dialog), .hub-select-menu.hub-select-menu {
+    background-color: var(--glass-fallback);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.glass-button,.glass-input,.glass-tabs,.glass-dropdown,.glass-popover,.glass-dialog,.hub-select-trigger) {
+    animation: none;
+    transition: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active), print {
+  .page-bg :is(.site-header.unified-header,.mobile-dock.unified-dock > div,.hub-menu-bubble,.home-opening .hub-film-chapters),
+  :is(.glass-dropdown,.glass-popover,.glass-dialog), .hub-select-menu.hub-select-menu {
+    background-color: var(--glass-fallback);
+    background-image: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+}
+@media (forced-colors: active) {
+  :is(.glass-dropdown,.glass-popover,.glass-dialog,.glass-tooltip,.hub-select-menu) {
+    background-color: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+  }
+}
+
+/* Full-height sheets and tooltip content are always stable reading surfaces. */
+.glass-sheet.glass-dialog, .glass-tooltip {
+  background-color: var(--glass-fallback);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.glass-input { border-color: var(--ui-control-border); }
+.glass-input:focus-visible { border-color: var(--ui-focus-ring); }
+@media (max-width: 700px), (pointer: coarse) {
+  .page-bg :is(.hub-menu-bubble,.home-opening .hub-film-chapters) {
+    background-color: var(--glass-fallback);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.glass-tooltip,.glass-sheet) { animation: none; transition: none; }
 }
 
 /* Keep the verified text surfaces opaque when the cinematic layer and the
