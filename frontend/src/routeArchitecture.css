@@ -123,3 +123,16 @@
 @media(min-width:420px) and (max-width:850px){.catalogue-filter-sheet .catalogue-filter-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:360px){.generic-catalogue .catalogue-filter-trigger{padding:0 7px}.generic-catalogue .view-switch button{width:30px}.generic-catalogue .catalogue-actions{gap:4px}.generic-catalogue .catalogue-toolbar .field{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.catalogue-filter-sheet,.catalogue-filter-overlay{animation:none!important;transition:none!important}}
+
+/* Verified shop photos use a wide crop on phones without covering the title. */
+.catalogue-v2[data-testid="category-page-style-appearance-shops"] .sss-card.is-list .directory-card-image{
+ width:100%; min-width:0; aspect-ratio:auto;
+}
+@media(max-width:600px){
+ .catalogue-v2[data-testid="category-page-style-appearance-shops"] .sss-card.is-list:has(.directory-card-image){
+  grid-template-columns:minmax(0,1fr);
+ }
+ .catalogue-v2[data-testid="category-page-style-appearance-shops"] .sss-card.is-list .directory-card-image{
+  min-height:0; aspect-ratio:16/9;
+ }
+}
