@@ -1,5 +1,9 @@
 // Links to the exact named Rockstar capture, not reused on another person/model.
 export const OFFICIAL_SUBJECTS={
+ 'ocean-view-hotel-rockstar':{file:'/VI/_next/static/media/VINTAGE_VICE_CITY_PACK_01.05zaof7o1uz.3.jpg',alt:'Neon Ocean View Hotel lettering above Jason and Lucia in GTA VI',source:'https://www.rockstargames.com/VI/add-ons/vintage-vice-city'},
+ 'vice-city-sign-rockstar':{file:'/VI/_next/static/media/Vice_City_01.135x56yoeu.6t.jpg',alt:'The large Vice City airport sign at sunset below a passenger jet'},
+ 'jason-portrait-rockstar':{file:'/VI/_next/static/media/Jason_Duval_02.1486~7_v40cn..jpg',alt:'Close-up of Jason Duval seated inside a car and looking out the window'},
+
  'electric-fang-exterior':{file:'/VI/_next/static/media/ULTIMATE_EDITION_ELECTRIC_FANG_01.04tsytu7qp2b-.jpg',alt:'Electric Fang Tattoo studio entrance with its red neon shop sign'},
  'ricardos-tires-rockstar':{file:'/VI/_next/static/media/Vice_City_22.0--9jlb822n~g.jpg',alt:'Ricardo Tires wheel sign over the red GAS sign in Vice City',source:'https://www.rockstargames.com/VI/launch-gallery'},
  'wonder-whale-rockstar':{file:'/VI/_next/static/media/Leonida_Keys_02.0~ptk-53gl0lq.jpg',alt:'Colourfully painted Wonder Whale beside the road in Key Lento'},

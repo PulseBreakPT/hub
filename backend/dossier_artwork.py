@@ -3,6 +3,10 @@ from mission_guides import add_evidence
 
 GALLERY = "https://www.rockstargames.com/VI/media/screenshots"
 REVIEWED_STILLS = {
+    "ocean-view-hotel": ("ocean-view-hotel-rockstar", "Rockstar’s first Vintage Vice City Pack capture shows the distinctive neon Ocean View Hotel sign above Jason and Lucia. It does not confirm hotel access."),
+    "vice-city-sign": ("vice-city-sign-rockstar", "Rockstar’s Vice City 01 capture clearly shows the giant airport sign and an aircraft overhead. The picture does not establish a map coordinate."),
+    "jason-duval": ("jason-portrait-rockstar", "Rockstar’s second named Jason Duval capture is a closer character portrait. The motorcycle capture remains an earlier portrait reference."),
+
     "electric-fang-tattoo": ("electric-fang-exterior", "Rockstar’s first named studio capture shows the entrance and its Electric Fang Tattoo neon signage."),
     "ricardo-s-tires": ("ricardos-tires-rockstar", "Rockstar’s Vice City 22 capture shows the distinctive Ricardo Tires wheel sign above the red GAS sign."),
     "wonder-whale": ("wonder-whale-rockstar", "Rockstar’s Leonida Keys 02 shows the painted roadside whale and the Wonder Whale sign. It does not show the marked picnic-area bar."),
