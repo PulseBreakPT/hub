@@ -1,0 +1,80 @@
+"""Assign a credited GTA VI cover, never equating editorial context with exact subject evidence."""
+REGION_ART = {
+    "vice-city":"vice-city","port-gellhorn":"west-coast","leonida-keys":"map",
+    "grassrivers":"grassrivers","ambrosia":"ambrosia","mount-kalaga":"mount-kalaga",
+}
+COUNTY_ART = {
+    "Vice-Dale County":"vice-city","Mariana County":"map","Kelly County":"west-coast",
+    "Leonard County":"ambrosia","Lummox County":"mount-kalaga",
+}
+CONTEXT = {
+    "personagens":"duo","gangues":"crew","robberies":"crew","story-missions":"duo",
+    "side-missions":"guide","missoes":"duo","propriedades":"property","style-stores":"shops",
+    "style":"style","outfits":"outfits","radio":"music","wildlife":"wild","fauna":"wild",
+    "brands":"style","trofeus":"hero","challenges":"guide","guias":"guide","answers":"guide",
+    "mapa":"map","districts":"map","locations":"map","collectibles":"map","colecionaveis":"map",
+    "patches":"hero","fixes":"guide","reviews":"duo","sales":"property","secrets":"grassrivers",
+    "noticias":"hero","activities":"guide",
+}
+# Exact matches reviewed against the Rockstar gallery title, not fuzzy filenames.
+NAMED = {
+    "green-iguana":"wild",
+    "stock-305":"shops",
+    "jasons-safehouse":"property",
+    "rideout-customs":"garage",
+    "electric-fang-tattoo":"tattoos",
+    "real-dimez":"real-dimez",
+    "one-eyed-willie":"one-eyed-willie",
+    "sara-s-unisex-salon":"saras-salon",
+    "wymans-dominator-buggy-67":"wyman-buggy",
+    "vapid-wymans-67-dominator-buggy":"wyman-buggy",
+}
+ART_KEYS = set(REGION_ART.values()) | set(COUNTY_ART.values()) | set(CONTEXT.values()) | {
+    "car","weapons","garage","tattoos","boat","outfits","style","hero",
+}
+
+
+def choose_context(e):
+    category = e["category"]
+    if e.get("kind") == "vehicles":
+        return "boat" if e.get("vehicle_type") in {"boat","watercraft"} else "garage"
+    if e.get("kind") == "weapons":
+        return "weapons"
+    if e.get("flamingo_slot") or e.get("meditation_slots"):
+        return COUNTY_ART.get(e.get("source_county"), "grassrivers")
+    if e.get("playlist_scan") or category=="radio":
+        return "music"
+    if e.get("discovered_style"):
+        return "tattoos" if e["discovered_style"]=="Magazine tattoos" else "style"
+    if e.get("diving_kind"):
+        return "boat"
+    if e.get("kind")=="mapa" or category in {"mapa","districts","locations","collectibles","colecionaveis","secrets"}:
+        return REGION_ART.get(e.get("region") or e["slug"]) or COUNTY_ART.get(e.get("source_county")) or CONTEXT.get(category, "map")
+    if category=="wildlife":
+        return {"Fish":"boat","Aquatic":"boat","Birds":"grassrivers","Mammals":"mount-kalaga",
+                "Cats & Dogs":"vice-city","Hunting":"mount-kalaga"}.get(e.get("study_tab"),"wild")
+    if category=="activities":
+        if e.get("minigame_kind")=="Video games":
+            return "vice-city"
+        if e.get("racing_kind") or e.get("sub_group")=="Racing":
+            return "car"
+        return e["image"] if e.get("image") in {"car","boat","guide","map","wild"} else "guide"
+    if category=="brands" and e.get("sub_group")=="Automotive":
+        return "garage"
+    if category=="guias" and e.get("completion_goal"):
+        section=e["completion_goal"]["section"]
+        return {"Story & tasks":"duo","Exploration & activities":"map","Discovery":"guide"}.get(section,"guide")
+    return CONTEXT.get(category,"guide")
+
+
+def assign_dossier_artwork(entries):
+    for e in entries:
+        context = choose_context(e)
+        assert context in ART_KEYS
+        e["dossier_cover"] = context
+        key = NAMED.get(e["slug"])
+        if not key and e["category"] == "mapa":
+            key = REGION_ART.get(e["slug"])
+        if key:
+            e["dossier_subject_still"] = key
+    return entries

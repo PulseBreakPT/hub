@@ -237,4 +237,5 @@ def build_entries():
     scanned = enrich_vehicle_scan_index(enrich_wildlife_index(enrich_cards(diving, record, slugify), record, slugify), record)
     from flamingo_collection import enrich_flamingos
     from completion_index import enrich_completion_index
-    return enrich_completion_index(enrich_flamingos(enrich_discovered_styles(scanned, record, slugify), record, slugify), record)
+    from dossier_artwork import assign_dossier_artwork
+    return assign_dossier_artwork(enrich_completion_index(enrich_flamingos(enrich_discovered_styles(scanned, record, slugify), record, slugify), record))

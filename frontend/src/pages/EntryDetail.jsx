@@ -7,7 +7,7 @@ import { ArrowUpRight, MapPin, FilePenLine, Check, Copy } from 'lucide-react';
 import { toast } from 'sonner';
 import { useStore } from '../lib/store';
 import { entryPath, CAT_LABEL, CAT_ROUTES, formatDate } from '../lib/api';
-import { recordStill, still, stillProps } from '../lib/images';
+import { DossierArtwork } from '../components/DossierArtwork';
 import { CharacterPhoto } from '../components/CharacterMedia';
 import { VehicleStats } from '../components/VehicleMedia';
 import GuideHeading from '../components/GuideHeading';
@@ -152,10 +152,7 @@ function Dossier({ e, entries }) {
  return <article className={`dossier sss-dossier ${editorial?'editorial-dossier':''}`} data-testid={`entry-page-${e.slug}`}>
   <GuideHeading crumbs={[{label:'Home',to:'/'},{label:CAT_LABEL[e.category]||e.category,to:character?'/characters':CAT_ROUTES[e.category]||'/sitemap'}]}
     title={e.title} description={e.subtitle} meta={<VerifiedTag v={e.verified}/>}
-    media={character ? (e.character_photo || e.character_photo_candidates?.length ? <CharacterPhoto e={e} priority/> : null) :
-      <img {...stillProps(recordStill(e),"(min-width: 760px) 42vw, 100vw")} alt={still(recordStill(e)).alt}/>}
-    credit={!character && 'Contextual GTA VI screenshot · Rockstar Games'}>
-    {character && !e.character_photo && !e.character_photo_candidates?.length && <small className="guide-photo-note">Portrait unavailable.</small>}
+    media={<DossierArtwork entry={e}/>}>
   </GuideHeading>
   <div className="dossier-content">
    <nav className="sss-dossier-nav" aria-label="Dossier sections"><a href="#dossier-overview">Overview</a><a href="#dossier-facts">Details</a>{(e.kind==='vehicles'&&e.vehicle_source)&&<a href="#dossier-performance">Performance & acquisition</a>}{related.length>0&&<a href="#dossier-related">Related</a>}<a href="#dossier-sources">Sources</a></nav><div className="dossier-columns" id="dossier-overview"><div className="dossier-main">
