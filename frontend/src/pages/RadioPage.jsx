@@ -1,5 +1,5 @@
 import { useRouteViewState } from '../hooks/useFrontendPolicy';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { Radio, Music2, Mic2, ArrowUpRight, Search } from 'lucide-react';
 import { PageHeading } from '../components/Directory';
@@ -34,6 +34,8 @@ function TrackRows({rows,showStation=false}){
 export function RadioTracklist({entry}){
  const [params]=useSearchParams(), {pathname,hash}=useLocation(), navigate=useNavigate();
  const [limit,setLimit]=useRouteViewState('radio-track:limit',60);
+ const tracklist=useRef(null);
+ useEffect(()=>{if(hash==='#dossier-tracklist')tracklist.current?.focus({preventScroll:true});},[hash,entry.slug]);
  const song=trimmed(params.get('song')),artist=trimmed(params.get('artist')),mix=trimmed(params.get('mix'));
  const q=song||trimmed(params.get('q'));
  const setQuery=value=>{
@@ -43,7 +45,7 @@ export function RadioTracklist({entry}){
   setLimit(60);
  };
  const rows=(entry.radio_tracks||[]).filter(t=>song?radioExactTrack(t,song,artist,mix):radioMatch(q,t.title,t.artist,t.mix));
- return <section className="dossier-section radio-detail" id="dossier-tracklist" tabIndex={-1} data-testid="radio-tracklist">
+ return <section ref={tracklist} className="dossier-section radio-detail" id="dossier-tracklist" tabIndex={-1} data-testid="radio-tracklist">
   <h2>Tracklist {entry.radio_tracks?.length>0&&<small> · {entry.radio_tracks.length}</small>}</h2>
   {entry.radio_tracks?.length>0?<><label className="field">Find a song<input type="search" maxLength={200} value={q} onChange={e=>setQuery(e.target.value)} placeholder="Title or artist" data-testid="station-track-query"/></label>
    {song&&<div className="radio-match-caption"><p role="status">{rows.length?`Matched track · ${rows.length} ${rows.length===1?'credit':'credits'}`:'That exact credit is not in this tracklist.'}</p><button className="btn btn-ghost" onClick={()=>setQuery('')}>Show full tracklist</button></div>}
@@ -68,21 +70,28 @@ export default function RadioPage({page,entries}){
  const tracks=useMemo(()=>catalogue.flatMap(station=>(station.radio_tracks||[]).filter(t=>radioMatch(q,t.title,t.artist,t.mix,station.title)).map(t=>({...t,station}))),[catalogue,q]);
  const trackPreview=view==='stations'&&!!radioWords(q)&&tracks.length>0;
  const total=stations.reduce((n,e)=>n+(e.radio_tracks?.length||0),0);
- const choose=()=>{const pool=stations.filter(e=>e.radio_group==='Stations');if(pool.length)setSpin(pool[Math.floor(Math.random()*pool.length)]);};
+ const choose=()=>{const available=stations.filter(e=>e.radio_group==='Stations');const alternatives=available.filter(e=>e.slug!==spin?.slug);const pool=alternatives.length?alternatives:available;if(pool.length)setSpin(pool[Math.floor(Math.random()*pool.length)]);};
  return <div className="radio-page" data-testid="radio-directory"><PageHeading page={page} compact/><div className="directory-body">
-  <section className="radio-banner"><div><p className="eyebrow">LEONIDA ON AIR</p><h2>Find your frequency.</h2><p>{stations.filter(e=>e.radio_group==='Stations').length} stations · {total} imported track credits · {stations.filter(e=>e.radio_group==='Podcasts').length} podcasts</p><a href={SPOTIFY} className="btn btn-peach" target="_blank" rel="noopener">Official Spotify hub <ArrowUpRight size={16}/></a></div><div className="radio-spin"><Radio size={30}/><p>{spin?spin.title:'Find a station for your next drive'}</p><button className="btn btn-ghost" onClick={choose}>Spin the dial</button>{spin&&<Link to={entryPath(spin)}>Open station <ArrowUpRight size={14}/></Link>}</div></section>
-  <Link className="text-link-row" to="/collectibles/playlists">Unlock the two Unique Playlists <ArrowUpRight size={16} aria-hidden="true"/></Link>
   <div className="radio-toolbar">
    <label className="field">Search stations, songs or artists<div className="radio-input"><Search size={16} aria-hidden="true"/><input type="search" maxLength={200} value={q} onChange={e=>update('q',e.target.value)} placeholder="Search music…" data-testid="radio-query"/></div></label>
    <SiteSelectField label="Genre" testId="radio-genre" options={GENRES} value={filter} onValueChange={value=>update('genre',value==='All'?'':value)}/>
-   <div className="radio-tabs" role="group" aria-label="Radio display">{[['stations','Stations & shows'],['tracks','All tracks']].map(([key,title])=><button type="button" aria-pressed={view===key} key={key} onClick={()=>update('view',key==='stations'?'':key)}>{title}</button>)}</div>
+   <div className="radio-tabs" role="group" aria-label="Radio content">{[['stations','Stations & shows'],['tracks','All tracks']].map(([key,title])=><button type="button" aria-pressed={view===key} key={key} onClick={()=>update('view',key==='stations'?'':key)}>{title}</button>)}</div>
   </div>
+  <section className="radio-tools" aria-label="Radio shortcuts">
+   <p className="radio-inventory"><Radio size={18} aria-hidden="true"/><span><strong>{stations.filter(e=>e.radio_group==='Stations').length} stations</strong> · {total} track credits · {stations.filter(e=>e.radio_group==='Podcasts').length} podcasts</span></p>
+   <div className="radio-utility-actions">
+    <button type="button" className="btn btn-ghost" onClick={choose}>Spin the dial</button>
+    <Link to="/collectibles/playlists">Unlockable playlists <ArrowUpRight size={14} aria-hidden="true"/></Link>
+    <a href={SPOTIFY} target="_blank" rel="noopener">Official Spotify <ArrowUpRight size={14} aria-hidden="true"/></a>
+   </div>
+   {spin&&<div className="radio-spin-result"><p role="status">Tuned to <strong>{spin.title}</strong></p><Link to={entryPath(spin)}>Open station <ArrowUpRight size={14} aria-hidden="true"/></Link></div>}
+  </section>
   {trackPreview&&<section className="radio-match-preview" aria-label="Matching music credits" data-testid="radio-track-preview">
    <div className="section-heading"><h2>Matching tracks</h2><span role="status">{tracks.length} matches</span></div>
    <TrackRows rows={tracks.slice(0,3)} showStation/>
    {tracks.length>3&&<button type="button" className="btn btn-ghost" onClick={()=>update('view','tracks')}>See all {tracks.length} matching tracks</button>}
   </section>}
-  {view==='tracks'?<section><div className="section-heading"><h2>All credited tracks</h2><span>{tracks.length} station/track matches</span></div><TrackRows rows={tracks.slice(0,limit)} showStation/>{tracks.length>limit&&<button className="btn btn-ghost sss-more" onClick={()=>setLimit(n=>n+60)}>Show more</button>}{!tracks.length&&<p className="muted">No matching track credits.</p>}</section>:<>{GROUPS.map(group=>{const list=filtered.filter(e=>e.radio_group===group);return list.length>0&&<section className="radio-group" key={group}><div className="section-heading"><h2>{group}</h2><span>{list.length}</span></div><div className="radio-grid">{list.map(e=><article className="radio-card" key={e.slug}><div className="radio-card-top"><StationMark entry={e} icon={group==='Podcasts'||group==='Talk radio'?<Mic2 size={26}/>:group==='More music'?<Music2 size={26}/>:<Radio size={26}/>}/><FavButton slug={e.slug}/></div><Link to={entryPath(e)} className="radio-card-title">{e.title}<ArrowUpRight size={16}/></Link><p>{e.radio_genre}</p>{(e.radio_host||e.radio_official_hosts?.length>0)&&<small>{e.radio_host||e.radio_official_hosts.join(' · ')}</small>}{e.radio_reported_count!=null&&<span className="radio-count">{e.radio_reported_count} reported tracks</span>}{e.radio_tracks?.length>0&&<small>{e.radio_tracks.length} local credits</small>}{e.radio_release_path&&e.slug==='circoloco-records-radio'&&<Link className="radio-credit" to={e.radio_release_path}>Vice City Dreamin’ announcement <ArrowUpRight size={12}/></Link>}<Credits entry={e}/></article>)}</div></section>})}{!filtered.length&&!trackPreview&&<div className="radio-empty"><p>No stations or songs match this search and genre.</p>{(q||filter!=='All')&&<button type="button" className="btn btn-ghost" onClick={()=>setParams({}, {replace:true})}>Reset search and genre</button>}</div>}</>}
+  {view==='tracks'?<section><div className="section-heading"><h2>All credited tracks</h2><span>{tracks.length} station/track matches</span></div><TrackRows rows={tracks.slice(0,limit)} showStation/>{tracks.length>limit&&<button className="btn btn-ghost sss-more" onClick={()=>setLimit(n=>n+60)}>Show more</button>}{!tracks.length&&<p className="muted">No matching track credits.</p>}</section>:<>{GROUPS.map(group=>{const list=filtered.filter(e=>e.radio_group===group);return list.length>0&&<section className="radio-group" key={group}><div className="section-heading"><h2>{group}</h2><span>{list.length}</span></div><div className="radio-grid">{list.map(e=><article className="radio-card" key={e.slug}><div className="radio-card-top"><StationMark entry={e} icon={group==='Podcasts'||group==='Talk radio'?<Mic2 size={26}/>:group==='More music'?<Music2 size={26}/>:<Radio size={26}/>}/><FavButton slug={e.slug}/></div><Link to={entryPath(e)} className="radio-card-title">{e.title}<ArrowUpRight size={16}/></Link><p>{e.radio_genre}</p>{(e.radio_host||e.radio_official_hosts?.length>0)&&<small>{e.radio_host||e.radio_official_hosts.join(' · ')}</small>}{e.radio_tracks?.length>0?<Link className="radio-count radio-track-link" to={`${entryPath(e)}#dossier-tracklist`} aria-label={`Open ${e.title} tracklist, ${e.radio_tracks.length} credits`}>{e.radio_tracks.length} track credits <ArrowUpRight size={13} aria-hidden="true"/></Link>:e.radio_reported_count>0&&<small>{e.radio_reported_count} reported tracks</small>}{e.radio_release_path&&e.slug==='circoloco-records-radio'&&<Link className="radio-credit" to={e.radio_release_path}>Vice City Dreamin’ announcement <ArrowUpRight size={12}/></Link>}<Credits entry={e}/></article>)}</div></section>})}{!filtered.length&&!trackPreview&&<div className="radio-empty"><p>No stations or songs match this search and genre.</p>{(q||filter!=='All')&&<button type="button" className="btn btn-ghost" onClick={()=>setParams({}, {replace:true})}>Reset search and genre</button>}</div>}</>}
   <p className="radio-footnote">Station metadata: <a href="https://gtatown.com/more/radio" target="_blank" rel="noopener">GTA Town</a>. Local music credits: <a href={CREDITS} target="_blank" rel="noopener">Rockstar Games</a>. Reported counts may differ from imported credits. No licensed audio is hosted or streamed.</p>
  </div></div>;
 }
