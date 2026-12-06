@@ -108,6 +108,7 @@
       "willard-grouse-92": 10,
       "declasse-impaler-80": 11,
       "declasse-impaler-sz-95": 13,
+      "declasse-impaler-20": 12,
       "karin-intruder": 14,
       "ocelot-jugular": 15,
       "vapid-lowline": 16,
@@ -238,7 +239,8 @@
       "del-perro-scorcher": 25,
       "nagasaki-sfb-1000": 26,
       "western-sovereign-107": 27,
-      "nagasaki-street-blazer": 28
+      "nagasaki-street-blazer": 28,
+      "dinka-verus": 29
     }
   },
   "Watercraft": {
@@ -301,6 +303,7 @@
     "source": "https://www.powerpyx.com/gta-6-all-service-trucks/",
     "total": 11,
     "matches": {
+      "interstate-benson-97": 1,
       "cartright-biff": 2,
       "declasse-d7700": 3,
       "vapid-guardian-tx2": 4,
@@ -320,6 +323,7 @@
       "hvy-airtug": 1,
       "maibatsu-caddy": 2,
       "maibatsu-caddy-82": 3,
+      "vapid-golfer-32": 4,
       "lifta": 5,
       "brute-ripley": 6,
       "brute-taco-van": 7,
@@ -332,6 +336,7 @@
     "total": 7,
     "matches": {
       "declasse-ambulance": 1,
+      "interstate-ambulance": 2,
       "hauners-brigade": 3,
       "mtl-pumper": 4,
       "dingus-garda": 5,
@@ -348,7 +353,9 @@
       "hauners-cargobob": 3,
       "hauners-p-996-lazer": 4,
       "mammoth-patriot-92": 5,
-      "hauners-rhino-tank": 6
+      "hauners-rhino-tank": 6,
+      "hauners-ridgway": 7,
+      "buckingham-valkyrie": 8
     }
   },
   "Industrial Vehicles": {
@@ -367,6 +374,7 @@
     "source": "https://www.powerpyx.com/gta-6-all-transport-vehicles/",
     "total": 6,
     "matches": {
+      "whiffler-airport-bus": 1,
       "whiffler-bus": 2,
       "whiffler-dashound": 3,
       "brute-rental-bus": 4,
