@@ -132,3 +132,152 @@
 @media (forced-colors: active) {
  :root { --glass-edge: CanvasText; --glass-chrome-solid: Canvas; --glass-overlay-solid: Canvas; --glass-content-solid: Canvas; }
 }
+
+/* Refined material hierarchy — content, floating chrome and transient overlays.
+   References: https://www.figma.com/resource-library/glassmorphism/
+   https://www.nngroup.com/articles/glassmorphism/
+   https://developer.apple.com/design/human-interface-guidelines/materials
+   https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter
+   Keep the existing route-specific geometry, artwork and functional contrast. */
+:root {
+ --glass-chrome-tint: color-mix(in srgb, var(--indigo) 91%, transparent);
+ --glass-overlay-tint: color-mix(in srgb, var(--indigo) 96%, transparent);
+ --glass-optical: blur(14px) saturate(120%);
+ --glass-optical-small: blur(7px) saturate(110%);
+ --glass-content-wash: linear-gradient(145deg, rgba(255,191,208,.055), transparent 58%, rgba(185,176,208,.045));
+ --glass-chrome-wash: linear-gradient(150deg, rgba(255,191,208,.09), transparent 55%, rgba(185,176,208,.065));
+ --glass-rim-light: inset 0 1px 0 rgba(255,255,255,.09);
+ --glass-panel-depth: 0 3px 12px rgba(11,13,26,.22);
+ --glass-scene: radial-gradient(ellipse at 12% 0%, rgba(166,93,163,.16), transparent 58%),
+                radial-gradient(ellipse at 94% 24%, rgba(114,105,193,.12), transparent 55%);
+}
+@supports (background: linear-gradient(145deg in oklch, white, black)) {
+ :root {
+  --glass-content-wash: linear-gradient(145deg in oklch, rgba(255,191,208,.055), transparent 58%, rgba(185,176,208,.045));
+  --glass-chrome-wash: linear-gradient(150deg in oklch, rgba(255,191,208,.09), transparent 55%, rgba(185,176,208,.065));
+ }
+}
+/* Level 1: a static optical wash, no per-record backdrop capture. */
+.page-bg [data-testid=hub-page-frame],
+.page-bg [data-testid=site-footer] { background-image: var(--glass-scene); }
+.page-bg .hub-page-frame :is(.directory-card:not(.is-list),.sss-catalogue .sss-card,
+ .catalogue-desktop-filters,.vehicle-desktop-filters,.dossier-factcard,.dossier-main,
+ .saved-record,.workspace-editor,.workspace-form,.atlas-sidebar,.compare-picker,.backup-panel,
+ .progress-track,.money-result,.radio-card,.media-card,.home-progress-panel,.field-index,
+ .source-reference-list,.collection-family-grid > a,.route-directory-links > li > a,
+ .entry-collection.list-view,.card-glass,.vd-map-card,.wd-more-panel) {
+ background-color: var(--glass-content-solid);
+ background-image: var(--glass-content-wash);
+ border-color: var(--glass-edge);
+ box-shadow: var(--glass-rim-light);
+ -webkit-backdrop-filter: none;
+ backdrop-filter: none;
+}
+/* List records remain compact and do not become independent floating layers. */
+.page-bg .hub-page-frame :is(.sss-catalogue .list-view .directory-card,.entry-collection.list-view > .directory-card,
+ .linked-records > a,.text-link-row,.vd-related-row,.wd-related > a) {
+ background-image: none;
+ box-shadow: none;
+ -webkit-backdrop-filter: none;
+ backdrop-filter: none;
+}
+.page-bg .hub-page-frame :is(.cheat-row,.trophy-row,.chapter-record,.radio-banner,.rank-option) {
+ background-color: var(--glass-content-solid);
+ background-image: var(--glass-content-wash);
+ border-color: var(--glass-edge);
+ -webkit-backdrop-filter: none;
+ backdrop-filter: none;
+}
+@media (hover: hover) {
+ .page-bg .hub-page-frame :is(.directory-card:not(.is-list),.route-directory-links a):hover {
+  border-color: var(--ui-control-border);
+  box-shadow: var(--glass-rim-light), var(--glass-panel-depth);
+ }
+}
+/* Level 2: bounded floating chrome. The solid base is the browser fallback. */
+.page-bg .site-header.unified-header,
+.page-bg .mobile-dock.unified-dock > div,
+.page-bg .hub-menu-bubble,
+.page-bg .home-opening .hub-film-chapters,
+.page-bg .atlas-viewport .atlas-controls {
+ background-color: var(--glass-chrome-solid);
+ background-image: var(--glass-chrome-wash);
+ border-color: var(--glass-edge);
+ -webkit-backdrop-filter: none;
+ backdrop-filter: none;
+}
+.page-bg .site-header.unified-header { box-shadow: var(--glass-rim-light); }
+.page-bg .mobile-dock.unified-dock > div,
+.page-bg .hub-menu-bubble { box-shadow: var(--glass-rim-light), var(--glass-panel-depth); }
+@supports (color: color-mix(in srgb, white, black)) and ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+ .page-bg .site-header.unified-header,
+ .page-bg .mobile-dock.unified-dock > div,
+ .page-bg .hub-menu-bubble,
+ .page-bg .home-opening .hub-film-chapters {
+  background-color: var(--glass-chrome-tint);
+  -webkit-backdrop-filter: var(--glass-optical);
+  backdrop-filter: var(--glass-optical);
+ }
+}
+/* Level 3: dialogs and input panels are opaque reading surfaces. Avoid stacking
+   a full-screen blur underneath another blur; keep map tiles unfiltered. */
+.menu-backdrop,.fs-search-backdrop,
+:is(.catalogue-filter-overlay,.vehicle-filter-overlay,.catalogue-map-overlay) {
+ background-image: none;
+ background-color: rgba(11,13,26,.78);
+ -webkit-backdrop-filter: none;
+ backdrop-filter: none;
+}
+.hub-fullscreen-menu.full-menu,.hub-fullscreen-search,
+:is(.catalogue-filter-sheet,.vehicle-filter-sheet,.catalogue-map-sheet,.companion-dialog)[role=dialog],
+.hub-select-menu.hub-select-menu,
+.toaster [data-sonner-toast][data-styled=true] {
+ background-color: var(--glass-overlay-solid);
+ background-image: var(--glass-content-wash);
+ border-color: var(--glass-edge);
+ -webkit-backdrop-filter: none;
+ backdrop-filter: none;
+}
+.page-bg :is(.hub-select-trigger,.hub-ui-input-group,.vehicle-search > span),
+.hub-fullscreen-search .fs-search-form {
+ background-color: var(--glass-content-solid);
+ background-image: var(--glass-content-wash);
+ border-color: var(--ui-control-border);
+}
+.page-bg :is(.hub-select-trigger,.hub-ui-input-group,.vehicle-search > span):focus-within,
+.hub-fullscreen-search .fs-search-form:focus-within { border-color: var(--ui-focus-ring); }
+/* Coarse pointers use fewer and smaller optical layers; no animated blur. */
+@media (max-width: 700px), (pointer: coarse) {
+ :root { --glass-optical: var(--glass-optical-small); --glass-panel-depth: none; }
+ .page-bg .home-opening .hub-film-chapters {
+  background-color: var(--glass-chrome-solid);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+ }
+}
+@media (prefers-reduced-motion: reduce) {
+ .page-bg .hub-page-frame :is(.directory-card,.card-glass,.route-directory-links a) {
+  transition: none;
+ }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active), print {
+ :root {
+  --glass-chrome-tint: var(--glass-chrome-solid);
+  --glass-overlay-tint: var(--glass-overlay-solid);
+  --glass-optical: none;
+  --glass-optical-small: none;
+  --glass-content-wash: none;
+  --glass-chrome-wash: none;
+  --glass-scene: none;
+  --glass-rim-light: none;
+  --glass-panel-depth: none;
+  --glass-edge: var(--ui-control-border);
+ }
+ .menu-backdrop,.fs-search-backdrop,
+ :is(.catalogue-filter-overlay,.vehicle-filter-overlay,.catalogue-map-overlay) {
+  background-color: var(--glass-chrome-solid);
+ }
+}
+@media (forced-colors: active) {
+ :root { --glass-edge: CanvasText; --glass-chrome-solid: Canvas; --glass-overlay-solid: Canvas; --glass-content-solid: Canvas; }
+}
