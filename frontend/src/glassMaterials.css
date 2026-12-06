@@ -31,8 +31,14 @@
 }
 .page-bg .mobile-dock.unified-dock > div,
 .page-bg .hub-menu-bubble { box-shadow: var(--glass-lift); }
-.page-bg .mobile-dock.unified-dock a.active {
- background-image: var(--glass-wash);
+.page-bg .mobile-dock.unified-dock .dock-label {
+ /* Every label has a solid ink plate even on a bright hero or map. */
+ background-color: var(--glass-chrome-solid);
+ border-radius: var(--radius-control);
+ padding-inline: var(--space-1);
+}
+.page-bg .mobile-dock.unified-dock a:is(:hover,:active,:focus-visible,.active) .dock-label {
+ background-color: var(--ui-hover);
 }
 
 .page-bg [data-testid=hub-page-frame],
@@ -61,7 +67,10 @@
 .page-bg .atlas-controls > button { background-color: var(--glass-chrome-solid); }
 .page-bg .atlas-controls > span { color: var(--ui-text); }
 .hub-fullscreen-menu.full-menu,
-.hub-fullscreen-search,
+.hub-fullscreen-search {
+ background-color: var(--glass-overlay-solid);
+ background-image: none;
+}
 :is(.catalogue-filter-sheet,.vehicle-filter-sheet)[role=dialog] {
  background-color: var(--glass-overlay-solid);
  background-image: var(--glass-ambient), var(--glass-wash);
