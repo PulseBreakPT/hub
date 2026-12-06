@@ -39,6 +39,8 @@ const Button = React.forwardRef(({ className, variant, size, asChild = false, ..
   return (
     <Comp
       className={cn("glass-button", buttonVariants({ variant, size, className }))}
+      data-glass-variant={variant || "default"}
+      data-glass-size={size || "default"}
       ref={ref}
       {...props} />
   );

@@ -70,7 +70,7 @@ function Hero() {
     }
   }, [selected, visited]);
   return (
-    <section className="hub-film-hero" data-testid="home-hero" aria-label="Explore Leonida">
+    <section className="hub-film-hero glass-hero" data-testid="home-hero" aria-label="Explore Leonida">
       <div className="hub-film-backdrop" aria-hidden="true">
         {visited.map(index => {
           const item = SCENES[index];
