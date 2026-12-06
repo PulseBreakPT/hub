@@ -11,6 +11,7 @@ import { DossierArtwork } from '../components/DossierArtwork';
 import { CharacterPhoto } from '../components/CharacterMedia';
 import { VehicleStats } from '../components/VehicleMedia';
 import GuideHeading from '../components/GuideHeading';
+import { RangeMedals } from '../components/RangeMedals';
 import { Counter, FavButton, Sources, VerifiedTag } from '../components/kit';
 import { ContentNotice, EntryCard, SpoilerGate, SafeTitle } from '../components/Directory';
 import { markerUrl, recordSurface } from '../lib/catalogueSurfaces.mjs';
@@ -252,6 +253,8 @@ function Dossier({ e, entries }) {
     {(e.transport_kind||e.transport_guide||e.transport_coverage)&&<Link className="text-link-row" to="/locations/transport">Browse the train and ferry directory <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {e.transport_peer&&resolveReferences([e.transport_peer]).map(peer=><Link className="text-link-row" key={peer.slug} to={entryPath(peer)}>Other terminal: {peer.transport_label} <ArrowUpRight size={16} aria-hidden="true"/></Link>)}
     {e.story_venue_link&&<Link className="text-link-row" to={e.story_venue_link}>Open the fictional Story Mode venue checklist <ArrowUpRight size={16} aria-hidden="true"/></Link>}
+    {e.range_medals&&<RangeMedals sections={e.range_medals} resolveReferences={resolveReferences}/>}
+    {e.range_crosslink&&<Link className="text-link-row" to="/activities/shooting-range#range-medals">See the 42 Story Mode gold medals <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {e.weapon_progress_link&&<Link className="text-link-row" to={e.weapon_progress_link}>Open the weapon discovery catalogue <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {(e.completion_links?.length>0||e.completion_goal)&&<section className="dossier-section" data-testid="game-completion-reference">
      <h2>On the 100% checklist</h2>

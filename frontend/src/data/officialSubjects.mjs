@@ -1,5 +1,7 @@
 // Links to the exact named Rockstar capture, not reused on another person/model.
 export const OFFICIAL_SUBJECTS={
+ 'american-alligator-rockstar':{file:'/VI/_next/static/media/Grassrivers_01.1096rw4lbjur_.jpg',alt:'Broad-snouted alligator in the foreground of Rockstar’s Grassrivers screenshot'},
+ 'red-lionfish-rockstar':{file:'/VI/_next/static/media/Leonida_Keys_07.0z9tb69ssp4rq.jpg',alt:'Striped lionfish beside a diver in Rockstar’s Leonida Keys screenshot'},
  'jason-strength-training-rockstar':{file:'/VI/_next/static/media/Jason_Duval_15.0oze53sounjp2.jpg',alt:'Jason Duval doing strength training with a barbell in GTA VI'},
  'lucia-training-rockstar':{file:'/VI/_next/static/media/Lucia_Caminos_09.0pd.ppokmi8-n.jpg',alt:'Lucia Caminos wearing training gloves and headphones at a workout bench'},
 

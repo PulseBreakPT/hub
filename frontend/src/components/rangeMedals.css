@@ -1,0 +1,11 @@
+.range-medals { scroll-margin-top: var(--space-8); }
+.range-medals-progress { color: var(--ui-accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+.range-venue { margin-block: var(--space-4); }
+.range-venue > summary { cursor: pointer; min-height: var(--control-touch); padding-block: var(--space-3); overflow-wrap: anywhere; }
+.range-venue > summary strong { color: var(--ui-accent); margin-inline-start: var(--space-4); font-variant-numeric: tabular-nums; }
+.range-course-list { margin: 0; padding: 0; list-style: none; }
+.range-course-list > li { padding-block: var(--space-3); border-block-start: 1px solid var(--ui-line); }
+.range-course-name { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); }
+.range-course-map { color: var(--ui-accent); font-size: var(--type-meta); min-height: var(--control-touch); display: inline-flex; gap: var(--space-2); align-items: center; }
+.range-course-buttons { display: flex; flex-wrap: wrap; gap: var(--space-2); padding-block: var(--space-2); }
+.range-course-buttons button { min-height: var(--control-touch); max-width: 100%; }
