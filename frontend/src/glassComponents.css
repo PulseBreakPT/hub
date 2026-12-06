@@ -38,7 +38,9 @@
   background-image: var(--component-glass-soft);
   border-color: var(--component-glass-edge);
 }
-.hub-fullscreen-menu.full-menu { background-color: var(--glass-overlay-solid); }
+/* The full-screen menu is a solid reading surface. Frost and reflections
+   remain on the surrounding chrome and on its separate shortcut controls. */
+.hub-fullscreen-menu.full-menu { background-color: var(--glass-overlay-solid); background-image: none; }
 .hub-fullscreen-menu :is(.menu-profile,.menu-settings,.menu-search-shortcut) {
   border-color: var(--component-glass-edge);
   background-image: var(--component-glass-soft);
