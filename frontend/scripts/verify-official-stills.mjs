@@ -28,8 +28,21 @@ check(src);
 console.log(values.length+' official GTA VI editorial images, with no remaining generated-cover host.');
 
 const {OFFICIAL_SUBJECTS}=await import('../src/data/officialSubjects.mjs');
-for(const subject of Object.values(OFFICIAL_SUBJECTS)){
- assert(/^\/VI\/_next\/static\/media\/[\w.~-]+\.jpg$/.test(subject.file)&&subject.alt,'Unreviewed named screenshot');
+for(const [id,subject] of Object.entries(OFFICIAL_SUBJECTS)){
+ const forms=[subject.file,subject.logo,subject.newswire].filter(Boolean);
+ assert.equal(forms.length,1,`Single reviewed artwork source required for ${id}`);
+ assert.ok(subject.alt,`Missing artwork description for ${id}`);
+ if(subject.file)assert.match(subject.file,/^\/VI\/_next\/static\/media\/[\w.~-]+\.jpg$/,'Unreviewed named screenshot');
+ if(subject.logo){
+  assert.equal(id,'circoloco-radio-logo','Only the visually verified official station mark is registered');
+  assert.match(subject.logo,/^\/VI\/_next\/static\/media\/circoloco-logo\.[\w.~-]+\.svg$/);
+  assert.equal(subject.source,'https://www.rockstargames.com/VI/music/circoloco');
+ }
+ if(subject.newswire){
+  assert.equal(id,'vice-city-dreamin-official','Only the named Newswire release artwork is registered');
+  assert.match(subject.newswire,/^\/tina-uploads\/posts\/o3953831k8932o\/[a-f0-9]+\.jpg$/);
+  assert.equal(subject.source,'https://www.rockstargames.com/newswire/article/o3953831k8932o/circoloco-records-presents-vice-city-dreamin');
+ }
 }
 const { hasOfficialSubject, officialSubject }=await import('../src/lib/officialSubject.mjs');
 const portrait={dossier_subject_still:'bae-luxe-rockstar',dossier_cover:'duo'};
@@ -40,6 +53,16 @@ assert.equal(portraitCard.credit,'Rockstar Games');
 assert.equal(officialSubject({dossier_cover:'duo'},'100vw'),null,'Context does not become an exact match');
 assert.equal(hasOfficialSubject({dossier_subject_still:'does-not-exist'}),false);
 assert.match(officialSubject({dossier_subject_still:'mount-kalaga'},'52vw').props.src,/mount-kalaga-420\.webp$/);
+const coverKey={dossier_subject_still:'vice-city-dreamin-official'};
+const press=officialSubject(coverKey,'52vw');
+assert.equal(new URL(press.props.src).hostname,'media-rockstargames-com.akamaized.net');
+assert.equal(press.props.src,officialSubject(coverKey,'100vw').props.src);
+assert.match(press.props.srcSet,/Resize,width=360/);
+const logoKey={dossier_subject_still:'circoloco-radio-logo'};
+const logo=officialSubject(logoKey,'112px');
+assert.equal(new URL(logo.props.src).hostname,'www.rockstargames.com');
+assert.equal(logo.props.src,officialSubject(logoKey,'100vw').props.src);
+assert.equal(logo.props.srcSet,undefined,'Vector logos do not need raster presets');
 const exported=new URL('../public/entries.json',import.meta.url);
 if(existsSync(exported)){
  const entries=JSON.parse(readFileSync(exported,'utf8'));
