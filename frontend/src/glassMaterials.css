@@ -39,11 +39,11 @@
 .page-bg [data-testid=site-footer] {
  background-image: var(--glass-ambient);
 }
-.page-bg :is(.guide-heading,.catalogue-filters,.dossier-factcard,.saved-record,.atlas-sidebar,.workspace-form),
+.page-bg :is(.guide-heading,.catalogue-filters,.vehicle-desktop-filters,.dossier-factcard,.saved-record,.atlas-sidebar,.workspace-form),
 .page-bg :is(.sss-catalogue .sss-card,.route-directory-links a,.hub-destinations .hub-destination) {
  border-color: var(--glass-edge);
 }
-.page-bg :is(.catalogue-filters,.dossier-factcard,.saved-record,.atlas-sidebar,.workspace-form),
+.page-bg :is(.catalogue-filters,.vehicle-desktop-filters,.dossier-factcard,.saved-record,.atlas-sidebar,.workspace-form),
 .page-bg :is(.sss-catalogue .sss-card,.route-directory-links a) {
  background-color: var(--glass-content-solid);
  background-image: var(--glass-wash);
@@ -62,20 +62,20 @@
 .page-bg .atlas-controls > span { color: var(--ui-text); }
 .hub-fullscreen-menu.full-menu,
 .hub-fullscreen-search,
-.catalogue-filter-sheet {
+:is(.catalogue-filter-sheet,.vehicle-filter-sheet)[role=dialog] {
  background-color: var(--glass-overlay-solid);
  background-image: var(--glass-ambient), var(--glass-wash);
 }
 .hub-fullscreen-search .fs-search-form,
 .hub-select-menu.hub-select-menu,
-.catalogue-filter-sheet .catalogue-sheet-footer {
+:is(.catalogue-filter-sheet,.vehicle-filter-sheet) :is(.catalogue-sheet-footer,.vehicle-sheet-footer) {
  background-color: var(--glass-content-solid);
  background-image: var(--glass-wash);
  border-color: var(--glass-edge);
 }
 .hub-fullscreen-search .fs-search-form:focus-within,
 .hub-select-menu.hub-select-menu:focus-visible { border-color: var(--ui-focus-ring); }
-.catalogue-filter-overlay { backdrop-filter: none; }
+:is(.catalogue-filter-overlay,.vehicle-filter-overlay)[data-state] { backdrop-filter: none; }
 
 /* Do not allocate a glass filter per card, above the map tiles or over whole-screen dialogs. */
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -87,7 +87,7 @@
   -webkit-backdrop-filter: var(--glass-optical);
   backdrop-filter: var(--glass-optical);
  }
- .catalogue-filter-sheet {
+ :is(.catalogue-filter-sheet,.vehicle-filter-sheet)[role=dialog] {
   background-color: var(--glass-overlay-tint);
   -webkit-backdrop-filter: var(--glass-optical-small);
   backdrop-filter: var(--glass-optical-small);
