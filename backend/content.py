@@ -214,4 +214,5 @@ def build_entries():
     from style_catalogue import enrich_style
     from region_catalogue import enrich_regions
     styled = enrich_style(enrich_wildlife_activities(contextual_updates(enrich_properties(merged, record)), record, slugify), record, slugify)
-    return enrich_regions(styled, record, slugify)
+    from mission_guides import enrich_mission_guides
+    return enrich_mission_guides(enrich_regions(styled, record, slugify), record)
