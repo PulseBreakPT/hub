@@ -18,7 +18,7 @@ function namedStill(e) {
  if(Object.hasOwn(OFFICIAL_SUBJECTS,key)){
   const source=OFFICIAL_SUBJECTS[key];
   return {props:{src:rockstarUrl(source.file,640),srcSet:[360,640,1280].map(w=>rockstarUrl(source.file,w)+' '+w+'w').join(', '),sizes},
-   alt:source.alt,source:ROCKSTAR_SCREENSHOTS,credit:'Rockstar Games',mode:'official-subject'};
+   alt:source.alt,source:source.source||ROCKSTAR_SCREENSHOTS,credit:'Rockstar Games',mode:'official-subject'};
  }
  if(Object.hasOwn(OFFICIAL_STILLS,key))return {props:stillProps(key,sizes),alt:still(key).alt,
   source:ROCKSTAR_SCREENSHOTS,credit:'Rockstar Games',mode:'official-subject'};

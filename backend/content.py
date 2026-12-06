@@ -243,4 +243,6 @@ def build_entries():
     from story_venue_progress import enrich_story_venues
     from convenience_catalogue import enrich_convenience_stores
     venues = enrich_story_venues(enrich_weapon_progress(milestones, record), record, slugify)
-    return assign_dossier_artwork(enrich_convenience_stores(venues, record))
+    from edition_artwork import enrich_edition_artwork
+    shops = enrich_convenience_stores(venues, record)
+    return assign_dossier_artwork(enrich_edition_artwork(shops, record))
