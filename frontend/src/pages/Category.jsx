@@ -21,6 +21,9 @@ export default function Category({ page, entries }) {
  const all=useMemo(()=>selectEntries(entries,page),[entries,page]);
  const gear=!page.vehicleScans&&page.weaponProgress!=='standard'&&(page.kind==='weapons'||page.kind==='vehicles'),tier=params.get('tier')||'All',purpose=purposes(page.kind).includes(params.get('purpose'))?params.get('purpose'):'Overall';
  const factionCatalogue=page.path==='/gangs';
+ const supplyGuide=page.convenienceCatalogue?entries.find(e=>e.slug==='convenience-store-supplies'&&e.published&&!e.retired):null;
+ const unmatchedStores=supplyGuide?.convenience_reference_only||[];
+ const shownUnmatched=status==='All'||status==='community'?unmatchedStores.filter(({name,county})=>(region==='All'||county===region)&&`${name} ${county}`.toLowerCase().includes(deferredQuery.toLowerCase())):[];
  const challengeCatalogue=page.path==='/challenges';
  const missionIndex=isMissionIndex(page.path);
  const regionalOverview=page.path==='/locations';
@@ -167,6 +170,12 @@ export default function Category({ page, entries }) {
     <Link className="text-link-row" to="/guides/unique-playlists-roadmap">How to play the unlocked music <ArrowUpRight size={16} aria-hidden="true"/></Link>
    </section>}
    {page.path==='/weapons'&&<><Link className="text-link-row" to="/weapons/standard-issue">Standard Issue checklist for 100% <ArrowUpRight size={16} aria-hidden="true"/></Link><Link className="text-link-row" to="/weapons/verified-variants">Browse verified Variants <ArrowUpRight size={16} aria-hidden="true"/></Link></>}
+   {page.path==='/shops'&&<Link className="text-link-row" to="/shops/convenience">Find convenience stores and supplies <ArrowUpRight size={16} aria-hidden="true"/></Link>}
+   {supplyGuide&&<section className="dossier-factcard" aria-label="Convenience store coverage" data-testid="convenience-coverage">
+    <div className="entry-topline"><span>FOOD &amp; DRINK</span><strong>{all.length+unmatchedStores.length} in-game store references</strong></div>
+    <p>{all.length} matched to existing map pins. The other {unmatchedStores.length} are named in the game reference but have no confirmed Hub pin.</p>
+    <Link className="text-link-row" to={supplyGuide.path}>What you can buy and how to find stores <ArrowUpRight size={16} aria-hidden="true"/></Link>
+   </section>}
    {page.robberyCatalogue&&<section className="dossier-factcard" aria-label="Local Story Mode venue progress" data-testid="story-venue-progress">
     <div className="entry-topline"><span>GTA VI STORY MODE</span><strong>64 venue entries</strong></div>
     <dl>{venueGroups.map(({label,goal,total,done})=><div key={label}><dt>{label}</dt><dd aria-live="polite">{done} / {total} · goal {goal}</dd></div>)}<div><dt>Vault objectives</dt><dd aria-live="polite">{vaultDone} / 8</dd></div></dl>
@@ -290,15 +299,20 @@ export default function Category({ page, entries }) {
       <SheetContent side="bottom" className="catalogue-filter-sheet" overlayClassName="catalogue-filter-overlay">
        <SheetHeader className="catalogue-sheet-header"><SheetTitle>Filters</SheetTitle><SheetDescription>Refine this collection.</SheetDescription></SheetHeader>
        <div className="catalogue-sheet-scroll">{filterFields('catalogue-mobile')}</div>
-       <div className="catalogue-sheet-footer"><SheetClose asChild><button type="button" className="btn btn-peach" data-testid="catalogue-show-results">Show {shown.length} results</button></SheetClose></div>
+       <div className="catalogue-sheet-footer"><SheetClose asChild><button type="button" className="btn btn-peach" data-testid="catalogue-show-results">Show {shown.length+shownUnmatched.length} results</button></SheetClose></div>
       </SheetContent>
      </Sheet>
     </div>
    </div>
    <div className="catalogue-layout"><aside className="catalogue-filters catalogue-desktop-filters" data-testid="catalogue-filters" aria-label="Catalogue filters"><h2><SlidersHorizontal size={15}/> Filters</h2>{filterFields('catalogue')}</aside>
-   <section className="catalogue-results" aria-busy={deferredQuery!==q}><div className="result-heading"><span data-testid="catalogue-count" role="status">{shown.length} of {base.length} records{characterCatalogue&&!st.spoilers&&all.length>base.length?` · ${all.length-base.length} story characters hidden`:''}</span>{compare}{gear&&<Link className="hub-rank-link" to={'/tier-lists/'+page.kind}>Tier rankings</Link>}</div>
+   {shownUnmatched.length>0&&<details key={deferredQuery?'searched':'all'} open={deferredQuery?true:undefined} data-testid="convenience-reference-only">
+     <summary>{shownUnmatched.length} references without a matched pin</summary>
+     <ul>{shownUnmatched.map(({name,county})=><li key={county+name}>{name} · {county}</li>)}</ul>
+     {supplyGuide.sources?.[0]&&<a href={supplyGuide.sources[0]} target="_blank" rel="noreferrer">PowerPyx in-game map reference <ArrowUpRight size={14} aria-hidden="true"/></a>}
+    </details>}
+   <section className="catalogue-results" aria-busy={deferredQuery!==q}><div className="result-heading"><span data-testid="catalogue-count" role="status">{shown.length} of {base.length} {page.convenienceCatalogue?'map matches':'records'}{characterCatalogue&&!st.spoilers&&all.length>base.length?` · ${all.length-base.length} story characters hidden`:''}</span>{compare}{gear&&<Link className="hub-rank-link" to={'/tier-lists/'+page.kind}>Tier rankings</Link>}</div>
     {chips.length>0&&<ul className="catalogue-active-filters" aria-label="Active filters">{chips.map(([key,label,value])=><li key={key}><button type="button" onClick={()=>update(key,'All')} aria-label={`Remove ${label} filter`}>{label}: {value.replace(/-/g,' ')} <X size={14}/></button></li>)}</ul>}
-    {shown.length?sectionRows.map(renderEntries):<div className="empty-directory" data-testid="catalogue-empty"><h2>{base.length?'No records match these filters.':'What the checked sources establish'}</h2><p>{base.length?'Try another term or reset your filters.':'Detailed records are not available in the material checked for this section. We do not replace missing evidence with invented entries. Read the methodology and explore related source-backed pages above.'}</p><button onClick={()=>setParams({})} data-testid="catalogue-empty-reset" className="btn btn-ghost">Reset filters</button>{page.path==='/style/outfits'?<Link to="/style/create" className="btn btn-peach">Create your own outfit</Link>:<Link to="/methodology" data-testid="catalogue-methodology" className="btn btn-peach">Read our source policy</Link>}</div>}
+    {shown.length?sectionRows.map(renderEntries):shownUnmatched.length?null:<div className="empty-directory" data-testid="catalogue-empty"><h2>{base.length?'No records match these filters.':'What the checked sources establish'}</h2><p>{base.length?'Try another term or reset your filters.':'Detailed records are not available in the material checked for this section. We do not replace missing evidence with invented entries. Read the methodology and explore related source-backed pages above.'}</p><button onClick={()=>setParams({})} data-testid="catalogue-empty-reset" className="btn btn-ghost">Reset filters</button>{page.path==='/style/outfits'?<Link to="/style/create" className="btn btn-peach">Create your own outfit</Link>:<Link to="/methodology" data-testid="catalogue-methodology" className="btn btn-peach">Read our source policy</Link>}</div>}
    {shown.length>visibleLimit&&<button type="button" className="btn btn-ghost sss-more" onClick={showMore}>Show more · {Math.min(visibleLimit,shown.length)} / {shown.length}</button>}
    </section></div>{base.some(e=>e.vehicle_source||e.character_source)&&<p className="catalogue-attribution">Data: <a href="https://gtatown.com/" target="_blank" rel="noreferrer">GTA Town</a></p>}<ContentNotice/>
   </div>

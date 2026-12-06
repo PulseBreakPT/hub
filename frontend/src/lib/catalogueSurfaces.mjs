@@ -19,7 +19,7 @@ const thumbnailLists=new Set(['/shops','/style/stores','/style/brands','/brands'
 const locationLists=new Set(['/locations','/locations/vice-dale','/locations/mariana']);
 export function catalogueView(path) {
  if(isMissionIndex(path)||collectionLists.has(path)||fieldLists.has(path)||studyLists.has(path)||['/vehicles/scans','/weapons/standard-issue','/trophies','/challenges','/garage/collections'].includes(path))return {view:'list',lock:true,format:'checklist'};
- if(referenceLists.has(path)||thumbnailLists.has(path)||locationLists.has(path))return {view:'list',lock:true,format:path==='/patches'?'timeline':'list'};
+ if(path==='/shops/convenience'||referenceLists.has(path)||thumbnailLists.has(path)||locationLists.has(path))return {view:'list',lock:true,format:path==='/patches'?'timeline':'list'};
  return null;
 }
 export function recordSurface(path,e,view) {
@@ -31,6 +31,7 @@ export function recordSurface(path,e,view) {
   if(e.category==='mapa')return {media:'context',action:'detail'};
   return {media:'none',action:e.category==='districts'?'detail':'map'};
  }
+ if(path==='/shops/convenience')return {media:'none',action:'map'};
  if(thumbnailLists.has(path)){
   if(path==='/shops'||path==='/style/stores')return {media:'verified',action:e.category==='style-stores'||e.category==='propriedades'?'detail':'map'};
   if(path==='/secrets'||path==='/easter-eggs')return {media:'verified',action:e.items?.length||e.facts?.some(([k])=>/trigger|how to|steps|unlock/i.test(k))?'detail':'inline'};

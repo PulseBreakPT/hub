@@ -1,0 +1,300 @@
+{
+  "Kelly County": [
+    [
+      "247 – Emerald Springs",
+      "convenience-store-south-ambrosia-oconveniencestore062"
+    ],
+    [
+      "247 – Port Gellhorn",
+      "convenience-store-port-gellhorn-oconveniencestore066"
+    ],
+    [
+      "Alpha Convenience Store – Gellhorn",
+      "convenience-store-north-gellhorn-hills-oconveniencestore064"
+    ],
+    [
+      "Bunch Farms Country Store",
+      null
+    ],
+    [
+      "Cane Grocery",
+      null
+    ],
+    [
+      "Dale’s Shopwell",
+      "convenience-store-port-gellhorn-oconveniencestore067"
+    ],
+    [
+      "Eager Beaver Express",
+      "convenience-store-gellhorn-oconveniencestore069"
+    ],
+    [
+      "Emerald Springs Country Store",
+      "convenience-store-emerald-springs-oconveniencestore073"
+    ],
+    [
+      "Sarena’s Bargain Store",
+      "convenience-store-port-gellhorn-oconveniencestore065"
+    ],
+    [
+      "Tucker’s Citrus Farms",
+      "convenience-store-south-ambrosia-oconveniencestore068"
+    ],
+    [
+      "Xero Food Mart – Ambrosia",
+      null
+    ],
+    [
+      "Xero Food Mart – Buckskin Swamp 1",
+      null
+    ],
+    [
+      "Xero Food Mart – Buckskin Swamp 2",
+      null
+    ],
+    [
+      "Xero Food Mart – South Kelly County",
+      "convenience-store-buckskin-oconveniencestore026"
+    ]
+  ],
+  "Leonard County": [
+    [
+      "247 – Belville",
+      "convenience-store-belville-oconveniencestore056"
+    ],
+    [
+      "247 – Waning Sands",
+      null
+    ],
+    [
+      "Alpha Convenience Store – Belville",
+      "convenience-store-belville-oconveniencestore054"
+    ],
+    [
+      "Xero Food Mart – Belville",
+      "convenience-store-belville-oconveniencestore057"
+    ],
+    [
+      "Xero Food Mart – Waning Sands",
+      null
+    ]
+  ],
+  "Lummox County": [
+    [
+      "247 – Millport",
+      null
+    ],
+    [
+      "247 – West Kalaga",
+      "convenience-store-moreau-oconveniencestore072"
+    ],
+    [
+      "Huck’s Pump N Go",
+      "convenience-store-grayson-oconveniencestore071"
+    ],
+    [
+      "Redshaw’s General Store",
+      "convenience-store-mount-kalaga-oconveniencestore070"
+    ],
+    [
+      "Trotman’s Supermarket",
+      "trotman-s-super-market"
+    ],
+    [
+      "Xero Food Mart – Millport",
+      null
+    ]
+  ],
+  "Mariana County": [
+    [
+      "247 – Key Lento",
+      "convenience-store-key-lento-oconveniencestore002"
+    ],
+    [
+      "Jim’s Mini Mart",
+      "convenience-store-watson-bay-oconveniencestore017"
+    ],
+    [
+      "LTD Food Mart – Capri",
+      "convenience-store-capri-oconveniencestore029"
+    ],
+    [
+      "Leonida Key Lento Mini Mart",
+      "convenience-store-key-lento-oconveniencestore007"
+    ],
+    [
+      "Poppers Convenience Store",
+      "convenience-store-watson-bay-oconveniencestore021"
+    ],
+    [
+      "Randy’s Big Gas Mart",
+      "convenience-store-watson-bay-oconveniencestore022"
+    ],
+    [
+      "Xero Food Mart – Capri",
+      null
+    ],
+    [
+      "Xero Food Mart – Grassrivers 1",
+      null
+    ],
+    [
+      "Xero Food Mart – Grassrivers 2",
+      null
+    ],
+    [
+      "Xero Food Mart – Southwind",
+      "convenience-store-goose-key-oconveniencestore023"
+    ]
+  ],
+  "Vice-Dale County": [
+    [
+      "!Superprecious! Market",
+      null
+    ],
+    [
+      "247 – Bayside",
+      null
+    ],
+    [
+      "247 – Downtown",
+      "convenience-store-downtown-oconveniencestore032"
+    ],
+    [
+      "247 – Hamlet",
+      "convenience-store-hamlet-oconveniencestore018"
+    ],
+    [
+      "247 – Ocean Beach",
+      null
+    ],
+    [
+      "247 – Washington Beach",
+      "convenience-store-haulover-oconveniencestore055"
+    ],
+    [
+      "247 – West Vice-Dale County",
+      null
+    ],
+    [
+      "A&L Surf Mart",
+      "convenience-store-ocean-beach-east-oconveniencestore043"
+    ],
+    [
+      "Blessed Food Market",
+      null
+    ],
+    [
+      "Delgado & Sons",
+      null
+    ],
+    [
+      "Emilio’s Auto Center Food Store",
+      null
+    ],
+    [
+      "Globe Oil Food Center – Crosstown",
+      null
+    ],
+    [
+      "Globe Oil Food Center – Hamlet",
+      "convenience-store-hamlet-oconveniencestore020"
+    ],
+    [
+      "Hugo’s Quick-Mart",
+      null
+    ],
+    [
+      "LTD Food Mart – Hamlet",
+      "convenience-store-hamlet-oconveniencestore016"
+    ],
+    [
+      "LTD Food Mart – Ocean Beach",
+      null
+    ],
+    [
+      "Leonida Truck Stop",
+      "convenience-store-hamlet-oconveniencestore015"
+    ],
+    [
+      "Quick Picks Mini Mart",
+      null
+    ],
+    [
+      "Ramon’s Groceries",
+      "convenience-store-hamlet-oconveniencestore019"
+    ],
+    [
+      "Rico’s Convenience Store",
+      null
+    ],
+    [
+      "Righto Cash & Carry",
+      null
+    ],
+    [
+      "Ron Stop’N’Snack – Balsero 1",
+      null
+    ],
+    [
+      "Ron Stop’N’Snack – Balsero 2",
+      null
+    ],
+    [
+      "Ron Stop’N’Snack – Bayside",
+      "convenience-store-bayside-oconveniencestore011"
+    ],
+    [
+      "Ron Stop’N’Snack – Little Cuba",
+      null
+    ],
+    [
+      "Ron Stop’N’Snack – Salton",
+      null
+    ],
+    [
+      "Ron Stop’N’Snack – Southside",
+      "convenience-store-southside-oconveniencestore012"
+    ],
+    [
+      "Ron Stop’N’Snack – Washington Beach",
+      "convenience-store-oldby-island-oconveniencestore042"
+    ],
+    [
+      "Vetiver Minimarket",
+      "convenience-store-la-perle-oconveniencestore005"
+    ],
+    [
+      "Wells Rosa",
+      "convenience-store-peacock-bay-oconveniencestore013"
+    ],
+    [
+      "XYZ Market",
+      "convenience-store-crosstown-oconveniencestore045"
+    ],
+    [
+      "Xero Food Mart – Crosstown",
+      null
+    ],
+    [
+      "Xero Food Mart – La Perle",
+      "convenience-store-la-perle-oconveniencestore041"
+    ],
+    [
+      "Xero Food Mart – Rockridge",
+      "convenience-store-rockridge-oconveniencestore046"
+    ],
+    [
+      "Xero Food Mart – Salton",
+      null
+    ],
+    [
+      "Xero Food Mart – Southside",
+      "convenience-store-southside-oconveniencestore003"
+    ],
+    [
+      "Xero Food Mart – Tequesta",
+      null
+    ]
+  ]
+}
