@@ -8,8 +8,9 @@ import { entryPath } from '../lib/api';
 import { stillProps } from '../lib/images';
 import { PAGE_BY_PATH, vehicleScanKey } from '../lib/site';
 import { fact, safeExternal, vehicleDossierData } from '../lib/vehicleDossier.mjs';
-import { VehiclePhoto, VehiclePhotoCredit, VehicleStats } from '../components/VehicleMedia';
+import { VehiclePhoto, VehicleStats } from '../components/VehicleMedia';
 import GuideHeading from '../components/GuideHeading';
+import { DossierArtwork } from '../components/DossierArtwork';
 import { FavButton, Sources, VerifiedTag } from '../components/kit';
 import { SpoilerGate } from '../components/Directory';
 import './vehicleDossier.css';
@@ -51,10 +52,9 @@ export default function VehicleDossier({e,entries}) {
  return <article className="vehicle-dossier" data-testid={'entry-page-'+e.slug}>
   <GuideHeading crumbs={[{label:'Home',to:'/'},{label:'Garage',to:'/garage'},{label:'Vehicles',to:'/vehicles'}]}
     title={e.title} description={e.summary} summaryId="entry-summary" meta={<VerifiedTag v={e.verified}/>}
-    media={e.vehicle_photo?.path && <VehiclePhoto e={e} priority/>} credit={e.vehicle_photo && <VehiclePhotoCredit e={e}/>}>
+    media={<DossierArtwork entry={e}/>}>
     <div className="vd-quickfacts">{[['Manufacturer',e.manufacturer],['Class',e.sub_group],['Drivetrain',fact(e,'Drivetrain')],['Seats',fact(e,'Seats')]].filter(([,v])=>v).map(([k,v])=><div key={k}><small>{k}</small><strong>{v}</strong></div>)}</div>
     <div className="vd-actions"><button type="button" className={'btn '+(collected?'btn-lime':'btn-pink')} data-testid="detail-complete" aria-pressed={collected} onClick={()=>st.toggleCheck(e.slug)}><Check size={17}/>{collected?'Collected':'Mark collected'}</button><FavButton slug={e.slug}/><button type="button" className="btn btn-ghost" onClick={copy} data-testid="detail-copy-link"><Copy size={16}/>Share</button><Link className="btn btn-ghost" to={'/garage/compare?kind=vehicles&ids='+encodeURIComponent(e.slug)} data-testid="detail-compare">Compare <ArrowUpRight size={15}/></Link></div>
-    {!e.vehicle_photo?.path && <small className="guide-photo-note">Vehicle photograph unavailable.</small>}
     <div className="vd-mini-meta"><span>{e.vehicle_detail_level==='index'?'Catalogue reference':'Source-attributed record'}</span>{e.checked_at&&<span data-testid="source-checked-date">Reviewed {e.checked_at}</span>}</div>
   </GuideHeading>
   <div className="vd-container vd-body">

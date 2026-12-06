@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { useStore } from '../lib/store';
 import { entryPath } from '../lib/api';
 import GuideHeading from '../components/GuideHeading';
+import { DossierArtwork } from '../components/DossierArtwork';
 import { WeaponPhoto } from '../components/WeaponMedia';
 import { PAGE_BY_PATH, pageLabel, selectEntries } from '../lib/site';
 import { HUB_DESTINATIONS, uniqueRecords } from '../lib/routeProfiles.mjs';
@@ -34,15 +35,13 @@ export default function WeaponDossier({e,entries}){
   <GuideHeading crumbs={[{label:'Home',to:'/'},{label:'Garage',to:'/garage'},{label:'Weapons',to:'/weapons'}]}
     title={e.title} description={e.summary} summaryId="entry-summary"
     meta={<><VerifiedTag v={e.verified}/>{e.sub_group && <span>{e.sub_group}</span>}</>}
-    media={e.weapon_photo?.path && <WeaponPhoto e={e}/>}
-    credit={e.weapon_photo && <a href={safeExternal(e.weapon_photo.source)} target="_blank" rel="noreferrer">{e.weapon_photo.credit}</a>}>
+    media={<DossierArtwork entry={e}/>}>
    <div className="wd-actions">
     <button className="wd-pill" aria-pressed={saved} onClick={()=>st.toggleFav(e.slug)} data-testid={'fav-btn-'+e.slug}><Bookmark size={20} fill={saved?'currentColor':'none'}/>{saved?'Saved':'Save'}</button>
     <Link className="wd-pill" data-testid="detail-compare" to={'/garage/compare?kind=weapons&ids='+encodeURIComponent(e.slug)}><Scale size={20}/>Compare</Link>
     <button className="wd-pill wd-more" aria-label="More weapon actions" aria-expanded={more} onClick={()=>setMore(v=>!v)}><Ellipsis size={23}/></button>
    </div>
    {more&&<div className="wd-more-panel"><button onClick={togglePlan} aria-pressed={planned}><Plus size={16}/>{planned?'Remove from plan':'Add to plan'}</button><button onClick={()=>st.toggleCheck(e.slug)} data-testid="detail-complete" aria-pressed={owned}><Check size={16}/>{owned?'Owned':'Own it'}</button><button onClick={copy} data-testid="detail-copy-link"><Copy size={16}/>Share</button><Link to={'/notes?entry='+encodeURIComponent(e.slug)} data-testid="detail-note"><FilePenLine size={16}/>Write a note</Link></div>}
-   {!e.weapon_photo?.path && <small className="guide-photo-note">No exact weapon image documented.</small>}
   </GuideHeading>
   <div className="wd-container">
    <TierPanel e={e} entries={entries}/>
