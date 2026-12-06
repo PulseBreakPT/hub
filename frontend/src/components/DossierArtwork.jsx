@@ -33,7 +33,7 @@ function factionPhoto(e) {
  return src?{props:{src},alt:e.title+' in the GTA VI Progress menu',source:safeUrl(ref.source)||src,
   credit:ref.credit||'Attributed gameplay capture',mode:'faction'}:null;
 }
-function MapArtwork({plan,title,onFail}) {
+export function MapArtwork({plan,title,onFail,linkToPin=true}) {
  const [loaded,setLoaded]=useState(0);
  const ready=loaded===plan.tiles.length;
  return <>
@@ -43,7 +43,7 @@ function MapArtwork({plan,title,onFail}) {
    {ready?<span className="dossier-map-pin" aria-hidden="true"><MapPin size={28}/></span>:<span className="dossier-map-placeholder" aria-hidden="true">Loading location map…</span>}
   </div>
   <figcaption data-testid="dossier-art-caption" data-image-scope="map">
-   Reported game location · <a href={plan.map} target="_blank" rel="noreferrer">Open this pin</a> · <a href={MAP_ORIGINAL} target="_blank" rel="noreferrer">Map: GTA VI Mapping Community</a>, via <a href={MAP_CREDITS} target="_blank" rel="noreferrer">GTA Town</a> (<a href={MAP_LICENSE} target="_blank" rel="noreferrer">CC BY 4.0</a>; cropped and marked)
+   Reported game location · {linkToPin&&<><a href={plan.map} target="_blank" rel="noreferrer">Open this pin</a> · </>}<a href={MAP_ORIGINAL} target="_blank" rel="noreferrer">Map: GTA VI Mapping Community</a>, via <a href={MAP_CREDITS} target="_blank" rel="noreferrer">GTA Town</a> (<a href={MAP_LICENSE} target="_blank" rel="noreferrer">CC BY 4.0</a>; cropped and marked)
   </figcaption>
  </>;
 }

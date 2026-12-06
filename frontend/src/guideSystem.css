@@ -212,8 +212,8 @@
 .guide-heading-media .dossier-cover-portrait {object-position:center 25%}
 .guide-heading-media [data-image-scope] a {text-decoration:underline;text-underline-offset:.18em}
 
-.guide-heading-media .dossier-map-preview {position:relative;overflow:hidden;isolation:isolate;width:100%;aspect-ratio:16/9;background:var(--navy)}
-.guide-heading-media .dossier-map-preview img {position:absolute;width:100%;max-width:none;height:auto;aspect-ratio:1;object-fit:fill;display:block}
+.dossier-map-preview {position:relative;overflow:hidden;isolation:isolate;width:100%;aspect-ratio:16/9;background:var(--navy)}
+.dossier-map-preview img {position:absolute;width:100%;max-width:none;height:auto;aspect-ratio:1;object-fit:fill;display:block}
 .dossier-map-preview[data-map-ready="false"] img {visibility:hidden}
 .dossier-map-pin,.dossier-map-placeholder {position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);z-index:1}
 .dossier-map-pin {display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--ui-on-image);background:var(--ui-image-backplate);color:var(--pink)}
@@ -221,3 +221,29 @@
 .guide-heading-media [data-image-scope="map"] {line-height:1.55;white-space:normal;overflow-wrap:anywhere}
 /* Keep the projected tile geometry square at mobile and desktop widths. */
 .guide-heading-media:has(>.dossier-map-preview) {height:auto;max-height:none;aspect-ratio:16/9}
+
+/* Map-only rows keep their density; tiles load only while the matching sheet is open. */
+.catalogue-map-trigger {font:inherit;font-weight:var(--ui-weight-label);min-height:var(--control-touch);text-align:left}
+.catalogue-map-overlay {z-index:var(--z-search-backdrop);background:var(--ui-scrim)}
+.catalogue-map-sheet {
+ z-index:var(--z-search);display:grid;gap:var(--space-5);max-height:calc(100dvh - var(--space-5) - env(safe-area-inset-top,0px));
+ overflow:auto;overscroll-behavior:contain;
+ padding:var(--space-5) max(var(--space-5),env(safe-area-inset-right,0px)) max(var(--space-5),env(safe-area-inset-bottom,0px)) max(var(--space-5),env(safe-area-inset-left,0px));
+ background:var(--ui-panel);color:var(--ui-text);border-color:var(--ui-border);border-radius:var(--radius-sheet) var(--radius-sheet) 0 0;
+}
+.catalogue-map-sheet > button {display:grid;place-items:center;min-width:var(--control-touch);min-height:var(--control-touch);inset:var(--space-3) var(--space-3) auto auto;color:var(--ui-text);opacity:1}
+.catalogue-map-header {display:grid;gap:var(--space-1);padding-inline-end:var(--control-touch)}
+.catalogue-map-header h2 {font:var(--weight-display) var(--type-section)/1 var(--font-display);overflow-wrap:anywhere}
+.catalogue-map-header p,.catalogue-map-status,.catalogue-map-figure figcaption {color:var(--ui-muted);line-height:var(--ui-leading-body)}
+.catalogue-map-figure {display:grid;gap:var(--space-3);min-width:0}
+.catalogue-map-figure .dossier-map-preview {border-radius:var(--radius-panel)}
+.catalogue-map-figure figcaption {font-size:var(--type-meta);overflow-wrap:anywhere}
+.catalogue-map-figure figcaption a {color:var(--ui-icon);text-decoration:underline;text-underline-offset:.18em}
+.catalogue-map-open {min-height:var(--control-touch)}
+@media (min-width: 760px) {
+ .catalogue-map-sheet {inset:auto var(--page-gutter) var(--page-gutter) auto;width:min(34rem,calc(100% - var(--page-gutter)*2));border:var(--border-width) solid var(--ui-border);border-radius:var(--radius-sheet)}
+ .catalogue-map-open {justify-self:start}
+}
+@media (prefers-reduced-motion: reduce) {
+ .catalogue-map-sheet,.catalogue-map-overlay {animation:none!important;transition:none!important}
+}
