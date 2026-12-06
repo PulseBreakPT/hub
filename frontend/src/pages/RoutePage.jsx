@@ -10,6 +10,7 @@ import VehicleCatalogue from './VehicleCatalogue';
 import EntryDetail from './EntryDetail';
 
 import ProgressPage, { Checklist } from './ProgressPage';
+import CompletionPage from './CompletionPage';
 import { FavoritesPage, SearchPage } from './Misc';
 import { CompareTool, TierTool, CollectionTool, MoneyTool, CarFinder, RecordsWorkspace } from './Workspace';
 import { InfoPage, ContactPage, StatusPage, EditionsPage, MediaPage, ChaptersPage, AnswersPage, CastPage } from './Editorial';
@@ -73,6 +74,7 @@ export default function RoutePage() {
  if(page.type==='catalogue'&&page.kind==='vehicles'&&!page.vehicleScans)return <VehicleCatalogue page={page} entries={entries}/>;
  if(page.type==='catalogue')return <Category page={page} entries={entries}/>;
  if(page.type==='map')return <MapPage page={page} entries={entries}/>;
+ if(page.type==='game-completion')return <CompletionPage page={page} entries={entries}/>;
  if(page.type==='progress')return <ProgressPage page={page} entries={entries}/>;
  const compact=page.presentation?.compact;
  return <div className={`sss-route sss-format-${page.presentation?.format||page.type}`} data-testid={`route-page-${page.type}`}><PageHeading page={page} compact={compact}/><div className="directory-body"><PageBody page={page} entries={entries}/></div></div>;
