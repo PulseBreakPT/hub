@@ -18,6 +18,9 @@ export default function Category({ page, entries }) {
  const all=useMemo(()=>selectEntries(entries,page),[entries,page]);
  const gear=page.kind==='weapons'||page.kind==='vehicles',tier=params.get('tier')||'All',purpose=purposes(page.kind).includes(params.get('purpose'))?params.get('purpose'):'Overall';
  const factionCatalogue=page.path==='/gangs';
+ const challengeCatalogue=page.path==='/challenges';
+ const inGameChallenges=challengeCatalogue?all.filter(e=>e.source_dataset==='challenges'):[];
+ const challengesDone=inGameChallenges.filter(e=>st.checks[e.slug]).length;
  const gangGroups=factionCatalogue?all.filter(e=>Number.isInteger(e.gang_standard_operations)):[];
  const gangTotal=gangGroups.reduce((n,e)=>n+e.gang_standard_operations,0);
  const gangDone=gangGroups.reduce((n,e)=>n+(e.items||[]).filter((_,i)=>st.checks[`${e.slug}:${i}`]).length,0);
@@ -46,6 +49,12 @@ export default function Category({ page, entries }) {
   <PageHeading page={page} compact={profile.compact}/>
   <div className="directory-body">
    {factionCatalogue&&<p className="catalogue-attribution" data-testid="gang-operation-progress"><strong>{gangDone} / {gangTotal} standard operations completed</strong> · {gangDiscovered} / {gangTotal} discovered · 33 compounds · 6 fronts · 1 optional Ultimate Edition site (not counted). <span data-testid="gang-partner-progress">Partner clears: {partnerDone} / 25 for Pinhole (reported challenge).</span> Progress is saved on this device.</p>}
+   {challengeCatalogue&&inGameChallenges.length>0&&<section className="dossier-factcard" aria-label="Local challenge progress" data-testid="in-game-challenge-progress">
+    <div className="entry-topline"><span>IN-GAME CHALLENGES</span><strong aria-live="polite">{challengesDone} / {inGameChallenges.length} marked on this device</strong></div>
+    <dl><div><dt>One Last Thing</dt><dd>{Math.min(challengesDone,50)} / 50</dd></div><div><dt>Challenge goal for 100%</dt><dd>{Math.min(challengesDone,70)} / 70</dd></div></dl>
+    <p className="muted">Personal checklist. Check Progress → Challenges in GTA VI to confirm awards and completion.</p>
+    <Link className="text-link-row" to="/guides/challenge-roadmap">View the challenge roadmap <ArrowUpRight size={16} aria-hidden="true"/></Link>
+   </section>}
    <div className="catalogue-toolbar">
     <label className="field search-field">Search this collection<input data-testid="catalogue-search" value={q} onChange={e=>update('q',e.target.value)} placeholder="Find a name, category or detail…"/></label>
     <SiteSelectField className="catalogue-sort-field" label="Sort by" testId="catalogue-sort" value={sort} onValueChange={v=>update('sort',v)} options={['Featured','A–Z','Z–A','Newest',...(gear?['Score']:[])]}/>
