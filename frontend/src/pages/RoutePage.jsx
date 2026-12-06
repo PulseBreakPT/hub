@@ -49,7 +49,7 @@ function PageBody({ page, entries }) {
   case 'money': return <MoneyTool/>;
   case 'car-finder': return <CarFinder entries={entries}/>;
   case 'answers': return <AnswersPage entries={entries}/>;
-  case 'editions': return <EditionsPage/>;
+  case 'editions': return <EditionsPage entries={entries}/>;
   case 'status': return <StatusPage page={page}/>;
   case 'media': return <MediaPage page={page}/>;
   case 'info': return <InfoPage page={page}/>;
