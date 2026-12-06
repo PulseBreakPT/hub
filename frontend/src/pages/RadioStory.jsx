@@ -17,10 +17,16 @@ const BYLINE={
  Stations:'On the dial','Unlockable playlists':'Off the dial','Talk radio':'Talk radio',
  Podcasts:'The podcast desk','More music':'Beyond the stations',
 };
+function readWithEmphasis(text, emphasis) {
+ if(!emphasis)return text;
+ const index=text.indexOf(emphasis);
+ if(index<0)return text;
+ return <>{text.slice(0,index)}<strong>{emphasis}</strong>{text.slice(index+emphasis.length)}</>;
+}
 export default function RadioStory({entry,entries}) {
  const st=useStore();
  const mark=officialSubject(entry,'320px');
- const [deck,opening,followup]=RADIO_EDITORIAL[entry.slug]??[null,entry.summary,null];
+ const [deck,opening,followup,emphasis]=RADIO_EDITORIAL[entry.slug]??[null,entry.summary,null];
  const trackCount=entry.radio_tracks?.length||0;
  const thisRelease=entry.slug==='circoloco-records-radio';
  const source=entry.radio_source;
@@ -40,8 +46,8 @@ export default function RadioStory({entry,entries}) {
     <a href="#dossier-sources">Sources</a><FavButton slug={entry.slug}/>
    </nav>
    <div id="dossier-overview" tabIndex={-1} className="radio-story-copy">
-    <p className="radio-story-lede" data-testid="entry-summary">{opening}</p>
-    {followup&&<p id="dossier-facts" tabIndex={-1}>{followup}</p>}
+    <p className="radio-story-lede" data-testid="entry-summary">{readWithEmphasis(opening,emphasis)}</p>
+    {followup&&<p id="dossier-facts" tabIndex={-1}>{readWithEmphasis(followup,opening.includes(emphasis)?null:emphasis)}</p>}
    </div>
    {entry.radio_group==='Unlockable playlists'&&<section className="radio-story-section"><h2>Finding it in the game</h2><p>{entry.slug==='radio-the-vault-radio'?<>Looking for The Vault rather than another house station? Check its entry in the <Link to="/collectibles/playlists">unlockable playlist guide</Link>.</>:<>The <Link to="/collectibles/playlists">playlist guide</Link> puts The Sniper of La Perle alongside the other unlock without treating either one as a standard frequency.</>}</p></section>}
    {thisRelease&&entry.radio_release_path&&<section className="radio-story-section">

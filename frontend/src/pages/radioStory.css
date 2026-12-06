@@ -36,6 +36,7 @@
  font: 400 clamp(1.08rem,1.8vw,1.22rem)/1.68 Georgia,serif; color: var(--ui-text);
  overflow-wrap: anywhere;
 }
+.radio-story-copy strong {font-weight: 700; color: var(--cream)}
 .radio-story-copy>p+p {margin-block-start: var(--space-4)}
 .radio-story .radio-story-lede {font-size: 1.15em; line-height: 1.52}
 .radio-story-section,.radio-story .radio-detail {
