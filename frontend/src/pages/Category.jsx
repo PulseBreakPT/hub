@@ -1,13 +1,15 @@
 import { TIERS, purposes, rankGear, compareRanks } from '../lib/tierRanking.mjs';
 import { useDeferredValue, useMemo, useState } from 'react';
 import { useCatalogueWindow } from '../hooks/useFrontendPolicy';
+import { RouteDirectory } from '../components/RouteDirectory';
+import { normalize } from '../lib/searchRank.mjs';
 import { buildCatalogueCompare } from '../components/CatalogueCompare';
 import { SiteSelectField } from '../components/SiteSelect';
 import { useSearchParams, Link } from 'react-router-dom';
 import { SlidersHorizontal, ArrowUpRight, X } from 'lucide-react';
 import { PageHeading, ContentNotice, EntryCard } from '../components/Directory';
-import { PAGE_BY_PATH, selectEntries, pathId, vehicleScanKey, wildlifeStudyKey } from '../lib/site';
-import { COLLECTION_FAMILIES, activityHasGuide, featuredSections, isMissionIndex, missionChapter, recordSurface } from '../lib/catalogueSurfaces.mjs';
+import { selectEntries, pathId, vehicleScanKey, wildlifeStudyKey } from '../lib/site';
+import { activityHasGuide, featuredSections, isMissionIndex, missionChapter, recordSurface } from '../lib/catalogueSurfaces.mjs';
 import { useStore } from '../lib/store';
 import { fullCardSetMarked, gangOperationsMarked, meditationKey, standardIssueKey, vaultMarked, vaultProgressKey } from '../lib/completionProgress.mjs';
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '../components/ui/sheet';
@@ -17,6 +19,8 @@ export default function Category({ page, entries }) {
  const profile=page.presentation; const [visibleLimit,showMore,resetWindow]=useCatalogueWindow('collection'); const [filtersOpen,setFiltersOpen]=useState(false);
  const q=params.get('q')||'', group=params.get('group')||'All', status=params.get('status')||'All', region=params.get('region')||'All', sort=params.get('sort')||(['timeline','editorial'].includes(profile.format)?'Newest':'Featured'), view=profile.view;
  const deferredQuery=useDeferredValue(q);
+ const searchTerm=normalize(deferredQuery);
+ const matchesQuery=value=>searchTerm?normalize(value).includes(searchTerm):value.toLowerCase().includes(deferredQuery.trim().toLowerCase());
  const update=(k,v)=>{resetWindow();setParams(p=>{const n=new URLSearchParams(p);v&&v!=='All'?n.set(k,v):n.delete(k);return n;},{replace:true});};
  const all=useMemo(()=>selectEntries(entries,page),[entries,page]);
  const gear=!page.vehicleScans&&page.weaponProgress!=='standard'&&(page.kind==='weapons'||page.kind==='vehicles'),tier=params.get('tier')||'All',purpose=purposes(page.kind).includes(params.get('purpose'))?params.get('purpose'):'Overall';
@@ -36,7 +40,7 @@ export default function Category({ page, entries }) {
  const waterfrontGuide=page.waterfrontCatalogue?entries.find(e=>e.slug==='waterfront-map-guide'&&e.published&&!e.retired):null;
  const aviationGuide=page.aviationCatalogue?entries.find(e=>e.slug==='aviation-map-guide'&&e.published&&!e.retired):null;
  const unmatchedStores=clothingGuide?.clothing_references||accessoryGuide?.accessory_references||appearanceGuide?.appearance_references||supplyGuide?.convenience_reference_only||diningGuide?.dining_reference_only||transportGuide?.transport_reference_only||vehicleServiceGuide?.vehicle_service_reference_only||parkingGuide?.parking_rental_references||[];
- const shownUnmatched=status==='All'||status==='community'?unmatchedStores.filter(({name,county,kind,line,note})=>(!kind||group==='All'||kind===group)&&(region==='All'||county===region)&&`${name} ${county} ${line||''} ${note||''}`.toLowerCase().includes(deferredQuery.toLowerCase())):[];
+ const shownUnmatched=status==='All'||status==='community'?unmatchedStores.filter(({name,county,kind,line,note})=>(!kind||group==='All'||kind===group)&&(region==='All'||county===region)&&matchesQuery(`${name} ${county} ${line||''} ${note||''}`)):[];
  const challengeCatalogue=page.path==='/challenges';
  const missionIndex=isMissionIndex(page.path);
  const regionalOverview=page.path==='/locations';
@@ -124,7 +128,7 @@ export default function Category({ page, entries }) {
  const groups=['All',...[...new Set(base.map(kindOf).filter(Boolean))].sort()];
  const regionValue=e=>e.diving_county||e.source_county||e.region;
  const regions=['All',...new Set(base.map(regionValue).filter(Boolean))];
- let shown=base.filter(e=>(group==='All'||kindOf(e)===group)&&(region==='All'||regionValue(e)===region)&&(status==='All'||(status==='Saved'?st.favorites.includes(e.slug):e.verified===status))&&`${e.spoiler&&!st.spoilers?'':e.title+' '+e.summary+' '+(e.subtitle||'')+' '+[e.source_area,e.source_county,e.source_set,e.source_type,e.source_category].filter(Boolean).join(' ')+' '+((e.fitness_venue||e.accessory_shop||e.food_drink_kind||e.appearance_venue||e.robbery_set||e.flamingo_slot||e.discovered_style||e.playlist_scan||e.source_dataset||e.waink_set||e.reading_set||e.meditation_slots||e.diving_kind)?(e.facts||[]).flat().join(' '):'')+(factionCatalogue?' '+(e.facts||[]).flat().join(' ')+' '+(e.items||[]).join(' ')+(st.spoilers?' '+(e.gang_story||[]).flat().join(' '):''):'')}`.toLowerCase().includes(deferredQuery.toLowerCase()));
+ let shown=base.filter(e=>(group==='All'||kindOf(e)===group)&&(region==='All'||regionValue(e)===region)&&(status==='All'||(status==='Saved'?st.favorites.includes(e.slug):e.verified===status))&&matchesQuery(`${e.spoiler&&!st.spoilers?'':e.title+' '+e.summary+' '+(e.subtitle||'')+' '+[e.source_area,e.source_county,e.source_set,e.source_type,e.source_category].filter(Boolean).join(' ')+' '+((e.fitness_venue||e.accessory_shop||e.food_drink_kind||e.appearance_venue||e.robbery_set||e.flamingo_slot||e.discovered_style||e.playlist_scan||e.source_dataset||e.waink_set||e.reading_set||e.meditation_slots||e.diving_kind)?(e.facts||[]).flat().join(' '):'')+(factionCatalogue?' '+(e.facts||[]).flat().join(' ')+' '+(e.items||[]).join(' ')+(st.spoilers?' '+(e.gang_story||[]).flat().join(' '):''):'')}`));
  if(gear&&tier!=='All')shown=shown.filter(e=>rankGear(e,purpose).tier===tier);
  shown=[...shown].sort((a,b)=>countyDirectory&&sort==='Featured'&&(a.category==='districts')!==(b.category==='districts')?(a.category==='districts'?-1:1):regionalOverview&&sort==='Featured'&&(a.category==='mapa')!==(b.category==='mapa')?(a.category==='mapa'?-1:1):gear&&sort==='Score'?compareRanks(a,b,purpose):sort==='A–Z'?a.title.localeCompare(b.title):sort==='Z–A'?b.title.localeCompare(a.title):sort==='Newest'?(b.date||'').localeCompare(a.date||''):sort==='Speed'?(b.stats?.['Speed rating / 10']??-1)-(a.stats?.['Speed rating / 10']??-1):sort==='Acceleration'?(b.stats?.['Acceleration rating / 10']??-1)-(a.stats?.['Acceleration rating / 10']??-1):page.robberyCatalogue?(a.robbery_order??999)-(b.robbery_order??999):page.weaponProgress==='standard'?a.weapon_progress_order-b.weapon_progress_order:page.flamingoCatalogue?a.flamingo_slot-b.flamingo_slot:a.order-b.order);
  const chips=[['group','Category',group],['status','Source',status],['region','Region',region],...(gear?[['tier','Tier',tier],['purpose','Purpose',purpose==='Overall'?'All':purpose]]:[])].filter(([, ,value])=>value!=='All');
@@ -170,14 +174,6 @@ missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({l
  return <div className={`catalogue-v2 generic-catalogue sss-catalogue sss-format-${profile.format} ${page.layout==='editorial'?'editorial-catalogue':''} ${page.kind==='vehicles'?'vehicle-catalogue':''} ${characterCatalogue?'character-catalogue':''}`} data-testid={`category-page-${pathId(page.path)}`}>
   <PageHeading page={page} compact={profile.compact}/>
   <div className="directory-body">
-   {page.path==='/collectibles'&&!q&&group==='All'&&region==='All'&&status==='All'&&<section className="catalogue-group" data-testid="collectible-family-grid">
-    <h2>Browse collections</h2><div className="entry-collection sss-grid sss-cols-3 collection-family-grid">
-    {COLLECTION_FAMILIES.map(path=>PAGE_BY_PATH[path]).filter(Boolean).map(family=><Link key={family.path} to={family.path}>
-     <span>{family.title}<ArrowUpRight size={15} aria-hidden="true"/></span>
-    </Link>)}
-    </div>
-   </section>}
-
    {['/style/hairstyles','/style/tattoos'].includes(page.path)&&<Link className="text-link-row" to="/collectibles/discovered-styles">See the in-game magazine and watch checklist <ArrowUpRight size={16} aria-hidden="true"/></Link>}
    {page.flamingoCatalogue&&<section className="dossier-factcard" aria-label="Local Flamingo progress" data-testid="flamingo-progress">
     <div className="entry-topline"><span>FLAMINGO FIGURINES</span><strong aria-live="polite">{Math.min(flamingosDone,100)} / 100 for game completion</strong></div>
@@ -200,13 +196,11 @@ missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({l
     <Link className="text-link-row" to="/guides/unique-playlists-roadmap">How to play the unlocked music <ArrowUpRight size={16} aria-hidden="true"/></Link>
    </section>}
    {page.path==='/weapons'&&<><Link className="text-link-row" to="/weapons/standard-issue">Standard Issue checklist for 100% <ArrowUpRight size={16} aria-hidden="true"/></Link><Link className="text-link-row" to="/weapons/verified-variants">Browse verified Variants <ArrowUpRight size={16} aria-hidden="true"/></Link></>}
-   {page.path==='/shops'&&<><Link className="text-link-row" to="/style/stores">Browse clothing chains and stores <ArrowUpRight size={16} aria-hidden="true"/></Link><Link className="text-link-row" to="/shops/convenience">Find convenience stores and supplies <ArrowUpRight size={16} aria-hidden="true"/></Link><Link className="text-link-row" to="/shops/dining">Find fast food, cafés and takeout <ArrowUpRight size={16} aria-hidden="true"/></Link><Link className="text-link-row" to="/shops/vehicle-services">Find mod shops, Pay ’n’ Sprays and car washes <ArrowUpRight size={16} aria-hidden="true"/></Link></>}
-   {(page.path==='/shops'||page.diningCatalogue)&&<Link className="text-link-row" to="/shops/street-food-and-drinks">Browse street food, bars and liquor shops <ArrowUpRight size={16} aria-hidden="true"/></Link>}
+   {page.diningCatalogue&&<Link className="text-link-row" to="/shops/street-food-and-drinks">Browse street food, bars and liquor shops <ArrowUpRight size={16} aria-hidden="true"/></Link>}
    {page.path==='/locations'&&<Link className="text-link-row" to="/locations/transport">Find trains, ferries and bus stops <ArrowUpRight size={16} aria-hidden="true"/></Link>}
    {page.busStopCatalogue&&<Link className="text-link-row" to="/locations/transport">Back to trains and ferries <ArrowUpRight size={16} aria-hidden="true"/></Link>}
-   {(page.styleStoreCatalogue||page.path==='/shops')&&<Link className="text-link-row" to="/style/accessory-shops">Find footwear and electronics branches <ArrowUpRight size={16} aria-hidden="true"/></Link>}
-   {activityOverview&&<Link className="text-link-row" to="/activities/fitness">Find gyms and compare memberships <ArrowUpRight size={16} aria-hidden="true"/></Link>}
-   {(page.styleStoreCatalogue||page.path==='/shops')&&<Link className="text-link-row" to="/style/clothing-branches">Find individual clothing shops on the map <ArrowUpRight size={16} aria-hidden="true"/></Link>}
+   {page.styleStoreCatalogue&&<Link className="text-link-row" to="/style/accessory-shops">Find footwear and electronics branches <ArrowUpRight size={16} aria-hidden="true"/></Link>}
+   {page.styleStoreCatalogue&&<Link className="text-link-row" to="/style/clothing-branches">Find individual clothing shops on the map <ArrowUpRight size={16} aria-hidden="true"/></Link>}
    {clothingGuide&&<section className="dossier-factcard" aria-label="Clothing branch coverage" data-testid="clothing-coverage">
     <div className="entry-topline"><span>GTA VI STORY MODE</span><strong>67 listings · {all.length} matched map pins</strong></div>
     <dl>{clothingGuide.clothing_coverage.map(({kind,total,mapped})=><div key={kind}><dt><Link to={'?group='+encodeURIComponent(kind)}>{kind}</Link></dt><dd>{mapped} of {total} mapped</dd></div>)}</dl>
@@ -389,7 +383,6 @@ missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({l
     <Link className="text-link-row" to="/guides/fishing-tackle-guide">Rods and lures <ArrowUpRight size={16} aria-hidden="true"/></Link>
    </section>}
    {fishingCatalogue&&<Link className="text-link-row" to="/wildlife/study?group=Fish">Track fish studies separately <ArrowUpRight size={16} aria-hidden="true"/></Link>}
-   {page.path==='/wildlife'&&<Link className="text-link-row" to="/wildlife/study">Open the animal study checklist <ArrowUpRight size={16} aria-hidden="true"/></Link>}
    {studySpecies.length>0&&<section className="dossier-factcard" aria-label="Local wildlife checklist" data-testid="wildlife-study-progress">
     <div className="entry-topline"><span>WILDLIFE STUDIES</span><strong aria-live="polite">{studied} / {studySpecies.length} visible studies marked</strong></div>
     {page.studyCatalogue&&<p><strong>{Math.min(studied,100)} / 100 for game completion</strong>. The Hub lists 232 of 255 game entries across seven tabs.</p>}
@@ -433,6 +426,7 @@ missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({l
      </Sheet>
     </div>
    </div>
+   {!q&&group==='All'&&region==='All'&&status==='All'&&<RouteDirectory path={page.path} entries={entries} spoilers={st.spoilers}/>}
    <div className="catalogue-layout"><aside className="catalogue-filters catalogue-desktop-filters" data-testid="catalogue-filters" aria-label="Catalogue filters"><h2><SlidersHorizontal size={15}/> Filters</h2>{filterFields('catalogue')}</aside>
    <section className="catalogue-results" aria-busy={deferredQuery!==q}><div className="result-heading"><span data-testid="catalogue-count" role="status">{shown.length} of {base.length} {page.convenienceCatalogue||page.diningCatalogue||page.transportCatalogue||page.vehicleServiceCatalogue||page.evChargingCatalogue||page.parkingRentalCatalogue||page.aviationCatalogue||page.waterfrontCatalogue||page.crossingCatalogue||page.appearanceCatalogue||page.foodDrinkCatalogue||page.accessoryCatalogue||page.fitnessCatalogue||page.clothingCatalogue?'map matches':'records'}{characterCatalogue&&!st.spoilers&&all.length>base.length?` · ${all.length-base.length} story characters hidden`:''}</span>{compare.button}{gear&&<Link className="hub-rank-link" to={'/tier-lists/'+page.kind}>Tier rankings</Link>}</div>
     {compare.tray}
