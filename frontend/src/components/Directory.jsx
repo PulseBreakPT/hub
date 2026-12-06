@@ -88,7 +88,9 @@ export function EntryCard({ e, list = false, checkable = false, compact = false,
  const media=surface?.media||(textOnly?'none':'context');
  const canOpen=action==='detail';
  const [failedOfficial,setFailedOfficial]=useState(null);
- const catalogueSizes="(max-width: 700px) 52vw, 34vw";
+ const catalogueSizes=character&&origin?.path==='/characters'
+  ? "(max-width: 640px) 46vw, 304px"
+  : "(max-width: 700px) 52vw, 34vw";
  const subject=!hidden&&media!=='none'?officialSubject(e,catalogueSizes):null;
  const exactOfficial=subject&&subject.props.src!==failedOfficial?subject:null;
  const exact=exactOfficial||(vehicle?!!e.vehicle_photo?.path:character?!!(e.character_photo||e.character_photo_candidates?.length):e.kind==='weapons'?!!e.weapon_photo?.path:false);

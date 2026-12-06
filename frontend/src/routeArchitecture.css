@@ -9,7 +9,6 @@
 .sss-catalogue .sss-card .entry-topline>span{letter-spacing:.04em;overflow-wrap:anywhere}
 .sss-catalogue .sss-card .directory-card-image{aspect-ratio:4/3}
 .sss-catalogue .sss-card.vehicle-directory-card .directory-card-image img{object-fit:contain}
-.sss-catalogue .sss-card.character-directory-card .directory-card-image{aspect-ratio:3/4}
 .sss-catalogue .sss-card .directory-card-image .round-arrow{width:26px;height:26px;left:auto;right:9px;bottom:9px}
 .sss-card .sss-card-meta{margin:8px 0;font-size:11px;line-height:1.4;color:var(--ui-muted)}
 .sss-catalogue .sss-text-row{display:block;min-height:0}
@@ -141,4 +140,59 @@
  .catalogue-v2:is([data-testid="category-page-style-appearance-shops"],[data-testid="category-page-style-clothing-branches"],[data-testid="category-page-shops-street-food-and-drinks"]) .sss-card.is-list .directory-card-image{
   min-height:0; aspect-ratio:16/9;
  }
+}
+
+/* Cast cards keep the same frame and controls before and after filtering. */
+.character-catalogue .catalogue-layout .entry-collection.character-grid:not(.list-view){
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr));
+ gap:var(--space-4);
+ align-items:start;
+}
+.character-catalogue .character-grid>.character-directory-card{
+ min-width:0;
+ width:100%;
+ max-width:19rem;
+ overflow:hidden;
+}
+.character-catalogue .character-grid .directory-card-image{
+ aspect-ratio:4/3;
+ width:100%;
+ height:auto;
+ min-height:0;
+}
+.character-catalogue .character-grid .directory-card-copy{
+ min-width:0;
+ padding:var(--space-4);
+}
+.character-catalogue .character-grid .entry-title{
+ display:block;
+ font:700 clamp(1.05rem,2cqw,1.375rem)/1.15 var(--font-display);
+ overflow-wrap:anywhere;
+}
+.character-catalogue .character-grid .entry-topline{gap:var(--space-1)}
+.character-catalogue .character-grid .entry-topline>span{
+ font-size:var(--type-meta);
+ letter-spacing:normal;
+}
+.character-catalogue .character-grid :is(.entry-title,.directory-card-image,.vehicle-data-link):focus-visible{
+ outline-offset:-2px;
+}
+.character-catalogue .character-grid .entry-topline .btn-circle{
+ flex:none;
+ min-width:var(--control-touch);
+ min-height:var(--control-touch);
+}
+.character-catalogue .character-grid .entry-bottom{flex-wrap:wrap}
+.character-catalogue .character-grid .directory-card-no-art .directory-card-copy>p{
+ color:var(--ui-muted);
+ font-size:var(--type-meta);
+ overflow-wrap:anywhere;
+}
+@media(max-width:767px){
+ .character-catalogue .catalogue-layout .entry-collection.character-grid:not(.list-view){
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--space-3);
+ }
+ .character-catalogue .character-grid .directory-card-copy{padding:var(--space-3)}
 }

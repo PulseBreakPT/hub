@@ -50,7 +50,6 @@
 .sss-catalogue .sss-card .entry-topline .btn-circle {width:34px;height:34px;flex:none;background:transparent}
 .sss-catalogue .sss-card .entry-topline .btn-circle:hover {background:var(--surface-raised)}
 .sss-catalogue .sss-card .directory-card-image {aspect-ratio:16/10;background:var(--navy)}
-.sss-catalogue .sss-card.character-directory-card .directory-card-image {aspect-ratio:4/4.5}
 .sss-catalogue .sss-card .directory-card-image .round-arrow {width:22px;height:22px;color:var(--ink);background:#0b0d1abf;border:0;border-radius:3px;bottom:6px;right:6px}
 .sss-catalogue .sss-card .directory-card-image .round-arrow svg {width:13px;height:13px}
 .directory-card-image .wd-photo-placeholder,.guide-heading-media .wd-photo-placeholder {display:grid;place-content:center;height:100%;min-height:0;gap:8px;text-align:center;background:var(--surface);color:var(--ui-muted)}
