@@ -1,0 +1,41 @@
+.search-workspace{display:grid;gap:var(--space-5)}
+.search-workspace .search-workspace-form{
+ min-height:var(--control-touch);gap:var(--space-4);
+ padding:0 var(--space-4);border:var(--border-width) solid var(--ui-border);
+ background:var(--ui-panel);border-radius:var(--radius-control);
+}
+.search-workspace-form:focus-within{border-color:var(--ui-accent)}
+.search-workspace .search-workspace-form input{min-width:0;min-height:var(--control-touch);font-size:max(16px,var(--type-body));color:var(--ui-text)}
+.search-workspace-form input::-webkit-search-cancel-button{appearance:none}
+.search-workspace-form>svg,.search-workspace-clear svg{flex:none}
+.search-workspace-clear{
+ display:grid;place-items:center;min-width:var(--control-touch);min-height:var(--control-touch);
+ color:var(--ui-accent);margin-inline-end:calc(-1 * var(--space-3));
+}
+.search-workspace-controls{display:flex;align-items:end;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap}
+.search-workspace-controls>.field{width:min(100%,16rem);margin:0}
+.search-workspace-controls .seg{flex-wrap:wrap}
+.search-workspace-controls .seg button{min-height:var(--control-touch)}
+.search-workspace-status{margin:0;color:var(--ui-muted);font-size:var(--type-meta)}
+.search-result-section{
+ background:var(--ui-panel);border:var(--border-width) solid var(--ui-border);min-width:0;
+ padding:var(--space-4);border-radius:var(--radius-panel);
+}
+.search-result-section>h2{
+ font:700 var(--type-body)/1.4 var(--font-body);color:var(--ui-text);margin:0 0 var(--space-3);
+}
+.search-result-section>h2 span{font-size:var(--type-meta);color:var(--ui-muted);margin-inline-start:var(--space-3)}
+.search-result-list{list-style:none;padding:0;margin:0}
+.search-best-match{background:var(--ui-raised)}
+.search-best-match>h2{color:var(--ui-accent)}
+.search-result-section :is(.search-result-row,.page-search-result,.fs-search-row){
+ margin:0;padding:var(--space-3);min-width:0;min-height:var(--control-touch);
+}
+.search-result-section :is(.search-result-row,.page-search-result)>div{min-width:0;overflow-wrap:anywhere}
+.search-result-section :is(.search-result-row,.page-search-result)>svg{flex:none}
+.search-result-section .search-more{min-height:var(--control-touch);margin:var(--space-4) var(--space-3) 0}
+.search-reset-scope{color:var(--ui-accent);text-decoration:underline}
+@media(max-width:600px){
+ .search-workspace-controls>.field{width:100%}
+ .search-result-section{padding:var(--space-3)}
+}
