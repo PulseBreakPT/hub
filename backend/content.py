@@ -211,4 +211,5 @@ def build_entries():
     from patch_catalogue import contextual_updates
     merged = merge_csv(extend_weapon_dossiers(enrich_gangs(extend_gangs(extend_characters(extend_catalogue(publish_records(out, record, slugify))), record), record), record))
     from wildlife_activities import enrich_wildlife_activities
-    return enrich_wildlife_activities(contextual_updates(enrich_properties(merged, record)), record, slugify)
+    from style_catalogue import enrich_style
+    return enrich_style(enrich_wildlife_activities(contextual_updates(enrich_properties(merged, record)), record, slugify), record, slugify)
