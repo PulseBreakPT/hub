@@ -31,3 +31,12 @@
 .guide-heading-media .dossier-station-logo {
  object-fit: contain; padding: var(--space-7); background: var(--navy);
 }
+
+.directory-card-image :is(img.catalogue-station-logo) {
+ object-fit: contain; padding: var(--space-4); background: var(--navy);
+}
+.radio-publisher-mark[data-logo-backplate="light"],
+.guide-heading-media .dossier-station-logo[data-logo-backplate="light"],
+.directory-card-image .catalogue-station-logo[data-logo-backplate="light"] {
+ background: var(--cream);
+}

@@ -1,5 +1,11 @@
 // Links to the exact named Rockstar capture, not reused on another person/model.
 export const OFFICIAL_SUBJECTS={
+ 'afrobank-publisher-logo':{backplate:'light',logo:'/VI/_next/static/media/afrobank-logo.0r-.t_v9b~9l_.png',alt:'Official AfroBank FM station logo',source:'https://www.rockstargames.com/VI/music/afrobank'},
+ 'back-country-radio-publisher-logo':{logo:'/VI/_next/static/media/country-logo.0_u9b8toxgaqe.png',alt:'Official Back Country Radio station logo',source:'https://www.rockstargames.com/VI/music/back-country-radio'},
+ 'cocoteo-fm-publisher-logo':{logo:'/VI/_next/static/media/cocoteo-logo.0f_q~~9u45zf5.png',alt:'Official Cocoteo FM station logo',source:'https://www.rockstargames.com/VI/music/cocoteo-fm'},
+ 'dirty-south-classics-publisher-logo':{logo:'/VI/_next/static/media/dirty-south-logo.0oparlmygi1zd.png',alt:'Official Dirty South Classics station logo',source:'https://www.rockstargames.com/VI/music/dirty-south-classics'},
+ 'flash-fm-publisher-logo':{backplate:'light',logo:'/VI/_next/static/media/flash-logo.04o~oki.8dgm0.png',alt:'Official Flash FM station logo',source:'https://www.rockstargames.com/VI/music/flash-fm'},
+ 'the-chamber-publisher-logo':{logo:'/VI/_next/static/media/chamber-logo.039x21cy5jsiv.png',alt:'Official The Chamber 106.6 station logo',source:'https://www.rockstargames.com/VI/music/the-chamber'},
  'vice-city-dreamin-official':{newswire:'/tina-uploads/posts/o3953831k8932o/6dda740680d818e4e66f5cf06d2e7cf964d1b2a2.jpg',alt:'Official Vice City Dreamin’ announcement artwork with the CircoLoco name and a palm-lined sunset',source:'https://www.rockstargames.com/newswire/article/o3953831k8932o/circoloco-records-presents-vice-city-dreamin'},
  'circoloco-radio-logo':{logo:'/VI/_next/static/media/circoloco-logo.0q9buq04b~df0.svg',alt:'Official CircoLoco Records Radio station logo',source:'https://www.rockstargames.com/VI/music/circoloco'},
  'american-alligator-rockstar':{file:'/VI/_next/static/media/Grassrivers_01.1096rw4lbjur_.jpg',alt:'Broad-snouted alligator in the foreground of Rockstar’s Grassrivers screenshot'},

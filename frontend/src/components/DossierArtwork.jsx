@@ -58,10 +58,10 @@ export function DossierArtwork({entry:e}) {
  if(plan)return <MapArtwork plan={plan} title={e.title} onFail={()=>setMapFailed(true)}/>;
  const chosen=subject||(!failed.includes(fallback.props.src)?fallback:null);
  const mode=chosen?.mode||'missing';
- const label={context:'Context image, not the exact subject','official-subject':'Image of this subject',portrait:'Image of this character',item:'Image of this item',faction:'In-game faction reference',missing:'Image unavailable'}[mode];
+ const label=chosen?.stationLogo?'Official station logo':{context:'Context image, not the exact subject','official-subject':'Image of this subject',portrait:'Image of this character',item:'Image of this item',faction:'In-game faction reference',missing:'Image unavailable'}[mode];
  return <>
-  {chosen&&<img key={chosen.props.src} {...chosen.props} alt={chosen.alt} className={`dossier-cover-art dossier-cover-${mode}${e.dossier_subject_still==='circoloco-radio-logo'?' dossier-station-logo':''}`}
-    referrerPolicy="strict-origin-when-cross-origin" loading="eager" fetchPriority="high" decoding="async"
+  {chosen&&<img key={chosen.props.src} {...chosen.props} alt={chosen.alt} className={`dossier-cover-art dossier-cover-${mode}${chosen.stationLogo?' dossier-station-logo':''}`}
+    data-logo-backplate={chosen.logoBackplate} referrerPolicy="strict-origin-when-cross-origin" loading="eager" fetchPriority="high" decoding="async"
     onError={()=>setFailed(previous=>[...previous,chosen.props.src])}/>}
   <figcaption data-testid="dossier-art-caption" data-image-scope={mode} data-official-subject={mode==='official-subject'?e.dossier_subject_still:undefined}>
    {label}{chosen&&<> · {chosen.source?<a href={chosen.source} target="_blank" rel="noreferrer">{chosen.credit}</a>:chosen.credit}</>}
