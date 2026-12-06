@@ -6,6 +6,7 @@ import App from "@/App";
 // Shared navigation is loaded after route styles.
 import "@/guideSystem.css";
 import "@/components/unifiedNavigation.css";
+import "@/glassSurfaces.css";
 import "@/visualContrast.css";
 import "@/designRules.css";
 
