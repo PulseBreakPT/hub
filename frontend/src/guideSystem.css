@@ -186,3 +186,24 @@
 .hub-page-frame :is(.dossier-section,.vd-section,.wd-section)>:is(p,ul,ol):not(.muted):not(.vd-muted):not(.wd-muted):not(.source-date):not(.catalogue-attribution) {color:var(--ui-text)}
 .hub-page-frame :is(.search-result-row,.page-search-result)>div>strong {color:var(--ui-text)}
 .hub-page-frame :is(.search-result-row,.page-search-result)>div>span {color:var(--ui-text)}
+
+/* Browse by sight; work through dense checklists without opening unnecessary pages. */
+.hub-page-frame .directory-card.is-list.directory-card-no-art {grid-template-columns:minmax(0,1fr)}
+.hub-page-frame .directory-card-no-art .directory-card-copy {min-width:0}
+.entry-title-static:hover {color:var(--ui-text)}
+.catalogue-row-disclosure {margin-block:var(--space-2);max-width:78ch}
+.catalogue-row-disclosure summary {min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);color:var(--pink);cursor:pointer;list-style:none}
+.catalogue-row-disclosure summary::-webkit-details-marker {display:none}
+.catalogue-row-disclosure[open] summary svg {rotate:180deg}
+.catalogue-row-disclosure dl {display:grid;gap:var(--space-2);margin-bottom:var(--space-3)}
+.catalogue-row-disclosure dl>div {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--space-3)}
+.catalogue-row-disclosure dt,.catalogue-row-location {color:var(--ui-muted)}
+.catalogue-row-disclosure dd {min-width:0;overflow-wrap:anywhere}
+.catalogue-row-disclosure ul {padding-inline-start:var(--space-5);margin-bottom:var(--space-3)}
+.faction-monogram {height:100%;display:grid;place-items:center;background:linear-gradient(145deg in oklch,var(--surface-raised),var(--navy));color:var(--cream);font:var(--weight-display) var(--type-display)/1 var(--font-display)}
+.catalogue-group {margin-bottom:var(--space-5)}
+.catalogue-group h2 {margin-bottom:var(--space-3)}
+.collection-family-grid>a {display:block;min-width:0;overflow:hidden;border:1px solid var(--edge);background:var(--surface);border-radius:var(--radius-control)}
+.collection-family-grid img {width:100%;aspect-ratio:16/9;object-fit:cover}
+.collection-family-grid span {display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);padding:var(--space-3);color:var(--ui-text)}
+.media-video-frame {width:100%;aspect-ratio:16/9;border:0;background:var(--navy)}

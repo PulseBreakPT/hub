@@ -9,7 +9,7 @@ import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useCatalogueWindow, useRouteViewState } from '../hooks/useFrontendPolicy';
 import { FRONTEND_POLICY } from '../lib/frontendPolicy.mjs';
-import { ArrowUpRight, Eye, Info, Check } from 'lucide-react';
+import { ArrowUpRight, Eye, Info, Check, ChevronDown, MapPin } from 'lucide-react';
 import { recordStill, still, stillProps } from '../lib/images';
 import { VehiclePhoto, VehicleStats } from './VehicleMedia';
 import { WeaponPhoto } from './WeaponMedia';
@@ -17,6 +17,7 @@ import { CharacterPhoto } from './CharacterMedia';
 import { PAGES, CANONICAL_PAGES, PAGE_BY_PATH, GROUPS, groupLinks, pathId, LABELS } from '../lib/site';
 import { HUB_DESTINATIONS, factValue, uniqueRecords } from '../lib/routeProfiles.mjs';
 import { cardAttributeRows } from '../lib/cardAttributes.mjs';
+import { inlineFacts, markerUrl } from '../lib/catalogueSurfaces.mjs';
 import { entryPath } from '../lib/api';
 import { useStore } from '../lib/store';
 import { Skeleton, Counter, FavButton, VerifiedTag } from './kit';
@@ -68,21 +69,44 @@ function CardAttributes({e, gear, spoilers}) {
  </dl>;
 }
 
-export function EntryCard({ e, list = false, checkable = false, compact = false, textOnly = false, showAttributes = false, rankPurpose = 'Overall', checkKey, checkLabels = ['Mark done','Done'] }) {
+const namedCatalogueStill = {
+ 'green-iguana':'wild',
+ 'stock-305':'shops',
+ 'jasons-safehouse':'property',
+};
+export function EntryCard({ e, list = false, checkable = false, compact = false, textOnly = false, showAttributes = false, rankPurpose = 'Overall', checkKey, checkLabels = ['Mark done','Done'], surface }) {
  const st=useStore();
  const hidden=e.spoiler&&!st.spoilers;
  const vehicle=e.kind==='vehicles';
  const character=e.category==='personagens';
  const gear=vehicle||e.kind==='weapons';
  const attributes=showAttributes&&!hidden;
- return <article className={`directory-card ${compact?'sss-card':''} ${textOnly?'sss-text-row':''} ${list?'is-list':''} ${vehicle?'vehicle-directory-card':character?'character-directory-card':''}`} data-testid={`entry-card-${e.slug}`}>
-  {!textOnly&&<Link to={entryPath(e)} aria-label={hidden ? "Open hidden story entry" : e.title} className="directory-card-image rb-card-art" data-testid={`entry-image-${e.slug}`}>{vehicle?<VehiclePhoto e={e} hidden={hidden}/>:!hidden&&e.kind==='weapons'?<WeaponPhoto e={e} compact/>:character?<CharacterPhoto e={e} hidden={hidden}/>:hidden?<div className="sss-hidden-art" aria-label="Spoiler-protected image"><Eye size={26}/></div>:<img {...stillProps(recordStill(e),"(max-width: 700px) 52vw, 34vw")} alt="" loading="lazy"/>}<span className="round-arrow"><ArrowUpRight size={19}/></span></Link>}
+ const action=surface?.action||'detail';
+ const media=surface?.media||(textOnly?'none':'context');
+ const canOpen=action==='detail';
+ const namedStill=Object.hasOwn(namedCatalogueStill,e.slug)?namedCatalogueStill[e.slug]:undefined;
+ const exact=namedStill|| (vehicle?!!e.vehicle_photo?.path:character?!!(e.character_photo||e.character_photo_candidates?.length):e.kind==='weapons'?!!(e.weapon_photo?.path||e.weapon_photo):false);
+ const art=media==='initials'||media==='context'||media==='verified'&&exact;
+ const factRows=action==='inline'&&!hidden?inlineFacts(e):[];
+ const map=hidden?null:markerUrl(e);
+ const place=[e.source_area,e.source_county].filter(Boolean).join(' · ');
+ const image=media==='initials'&&!hidden?<div className="faction-monogram" aria-hidden="true">{e.title.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('')}</div>:vehicle?<VehiclePhoto e={e} hidden={hidden}/>:!hidden&&e.kind==='weapons'?<WeaponPhoto e={e} compact/>:character?<CharacterPhoto e={e} hidden={hidden}/>:hidden?<div className="sss-hidden-art" aria-label="Spoiler-protected image"><Eye size={26}/></div>:<img {...stillProps(namedStill||recordStill(e),"(max-width: 700px) 52vw, 34vw")} alt="" loading="lazy"/>;
+ return <article className={`directory-card ${compact?'sss-card':''} ${!art&&list?'sss-text-row':''} ${!art?'directory-card-no-art':''} ${list?'is-list':''} ${vehicle?'vehicle-directory-card':character?'character-directory-card':''}`} data-testid={`entry-card-${e.slug}`} data-record-action={action}>
+  {art&&(canOpen?<Link to={entryPath(e)} aria-label={hidden?"Open hidden story entry":e.title} className="directory-card-image rb-card-art" data-testid={`entry-image-${e.slug}`}>{image}<span className="round-arrow"><ArrowUpRight size={19}/></span></Link>:<div className="directory-card-image rb-card-art" data-testid={`entry-image-${e.slug}`}>{image}</div>)}
   <div className="directory-card-copy">
    <div className="entry-topline"><span>{hidden?'Spoiler-protected':e.subtitle || LABELS[e.category]}{!hidden&&vehicle&&e.manufacturer?` · ${e.manufacturer}`:""}</span><FavButton slug={e.slug} size={15}/></div>
-   <Link to={entryPath(e)} className="entry-title" data-testid={`entry-link-${e.slug}`}><SafeTitle e={e}/></Link>
+   {canOpen?<Link to={entryPath(e)} className="entry-title" data-testid={`entry-link-${e.slug}`}><SafeTitle e={e}/></Link>:<h3 className="entry-title entry-title-static" data-testid={`entry-title-${e.slug}`}><SafeTitle e={e}/></h3>}
+   {!hidden&&media==='context'&&e.category==='propriedades'&&!namedStill&&<small className="muted">Contextual GTA VI artwork</small>}
    {!hidden&&<TierBadge e={e} purpose={rankPurpose}/>}
-   {attributes&&gear?<><CardAttributes e={e} gear spoilers={st.spoilers}/>{e.vehicle_source&&<a className="vehicle-data-link" href={e.vehicle_source} target="_blank" rel="noreferrer">Data: GTA Town</a>}</>:compact&&!hidden&&vehicle?<p className="sss-card-meta">{[e.sub_group, factValue(e,'Purchase price')||factValue(e,'Price')].filter(Boolean).join(' · ')}</p>:vehicle&&!hidden?<><VehicleStats e={e} compact/>{e.vehicle_source&&<a className="vehicle-data-link" href={e.vehicle_source} target="_blank" rel="noreferrer">Data: GTA Town</a>}</>:(!compact||list)&&<p data-testid={`entry-summary-${e.slug}`} >{hidden?'Spoiler-protected research entry. Open to choose whether to reveal the details.':e.summary}</p>}
+   {attributes&&gear?<><CardAttributes e={e} gear spoilers={st.spoilers}/>{e.vehicle_source&&<a className="vehicle-data-link" href={e.vehicle_source} target="_blank" rel="noreferrer">Data: GTA Town</a>}</>:compact&&!hidden&&vehicle?<p className="sss-card-meta">{[e.sub_group, factValue(e,'Purchase price')||factValue(e,'Price')].filter(Boolean).join(' · ')}</p>:vehicle&&!hidden?<><VehicleStats e={e} compact/>{e.vehicle_source&&<a className="vehicle-data-link" href={e.vehicle_source} target="_blank" rel="noreferrer">Data: GTA Town</a>}</>:(!compact||list||!art)&&<p data-testid={`entry-summary-${e.slug}`}>{hidden?'Story details stay hidden until spoilers are enabled.':e.summary}</p>}
    {attributes&&!gear&&<CardAttributes e={e} gear={false} spoilers={st.spoilers}/>}
+   {action==='inline'&&!hidden&&(factRows.length>0||e.items?.length>0)&&<details className="catalogue-row-disclosure" data-testid={`entry-inline-${e.slug}`}>
+    <summary>Show details <ChevronDown size={16} aria-hidden="true"/></summary>
+    {factRows.length>0&&<dl>{factRows.map(([k,v],i)=><div key={k+i}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+    {e.items?.length>0&&<ul>{e.items.slice(0,5).map((x,i)=><li key={i}>{x}</li>)}</ul>}
+   </details>}
+   {action==='guide'&&!hidden&&<Link className="text-link-row" to={entryPath(e)} data-testid={`entry-guide-${e.slug}`}>Open challenge guide <ArrowUpRight size={14} aria-hidden="true"/></Link>}
+   {(action==='map'||action==='inline')&&!hidden&&(map?<a href={map} target="_blank" rel="noreferrer" className="text-link-row" data-testid={`entry-map-${e.slug}`}>Open on source map <MapPin size={15} aria-hidden="true"/></a>:place&&<p className="catalogue-row-location">{place}</p>)}
    <div className="entry-bottom"><VerifiedTag v={e.verified} testid={`entry-status-${e.slug}`}/>{checkable&&<button className={`check-pill ${st.checks[checkKey||e.slug]?'checked':''}`} aria-pressed={!!st.checks[checkKey||e.slug]} onClick={()=>st.toggleCheck(checkKey||e.slug)} data-testid={`entry-check-${e.slug}`}><Check size={14}/>{checkLabels[st.checks[checkKey||e.slug]?1:0]}</button>}</div>
    {e.total>0&&<div className="entry-counter"><Counter slug={e.slug} total={e.total} required={e.required}/></div>}
   </div>

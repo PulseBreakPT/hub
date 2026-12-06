@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { readdirSync,readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { CANONICAL_PAGES,groupLinks } from '../src/lib/site.js';
+import { CANONICAL_PAGES,groupLinks,PAGE_BY_PATH } from '../src/lib/site.js';
+import { COLLECTION_FAMILIES, markerUrl, missionChapter, recordSurface } from '../src/lib/catalogueSurfaces.mjs';
 const source=new URL('../src/',import.meta.url);
 function scan(folder){for(const item of readdirSync(folder,{withFileTypes:true})){const path=resolve(folder,item.name);if(item.isDirectory())scan(path);else if(/\.(jsx?|mjs|css)$/.test(item.name)){const text=readFileSync(path,'utf8');assert.ok(!/\bSectionNav\b|section-ribbon|data-testid="section-navigation"/.test(text),path+' still renders the removed horizontal section menu');}}}
 scan(decodeURIComponent(source.pathname));
@@ -11,9 +12,23 @@ const app=readFileSync(new URL('../src/App.js',import.meta.url),'utf8');
 assert.ok(!app.includes('pageSystem.css'),'Do not load the global inner-page override that regressed Locations and specialized layouts');
 console.log('Shared horizontal menus removed; routes remain accessible; original page-specific styles preserved.');
 
-const gangs=CANONICAL_PAGES.find(page=>page.path==='/gangs');
-assert.ok(gangs,'Gangs catalogue route missing');
-assert.deepEqual(gangs.presentation,{format:'list',view:'list',locked:true,compact:true,columns:1},'Gangs must stay in compact list mode on all devices');
+const gangs=PAGE_BY_PATH['/gangs'];
+assert.equal(gangs.presentation.view,'grid','Faction overview is a visual directory; its operations remain compact.');
+for(const path of ['/vehicles','/weapons','/characters','/properties','/activities','/collectibles/cards/sets','/style/clothes','/guides'])assert.equal(PAGE_BY_PATH[path].presentation.view,'grid',path);
+for(const path of ['/missions/all','/side-missions','/encounters','/trophies','/challenges','/collectibles/flamingos','/collectibles/playlists','/activities/racing','/vehicles/scans','/wildlife/study','/shops','/patches','/fixes'])assert.equal(PAGE_BY_PATH[path].presentation.view,'list',path);
+const mission={category:'story-missions',chapter:2};
+assert.deepEqual(recordSurface('/missions/all',mission,'list'),{media:'none',action:'static'});
+assert.equal(missionChapter(mission),'Chapter 2');
+assert.equal(recordSurface('/trophies',{category:'trofeus'},'list').action,'inline');
+assert.equal(recordSurface('/challenges',{category:'challenges'},'list').action,'guide');
+assert.equal(recordSurface('/collectibles/diving',{category:'collectibles',diving_kind:'Kenton sets'},'list').action,'detail');
+assert.equal(recordSurface('/collectibles/flamingos',{category:'collectibles',flamingo_slot:3},'list').action,'inline');
+assert.equal(recordSurface('/locations',{category:'locations'},'list').action,'map');
+assert.equal(recordSurface('/locations',{category:'mapa'},'grid').action,'detail');
+assert.equal(markerUrl({source_id:'example',source_map:{url:'https://gtatown.com/locations/example',x:'24000',y:'39000'}}),'https://gtatown.com/map?m=example');
+assert.equal(markerUrl({source_id:'example',source_map:{url:'https://example.com/locations/example',x:1,y:2}}),null);
+assert.ok(COLLECTION_FAMILIES.every(path=>PAGE_BY_PATH[path]));
+console.log('Catalogue surface contracts verified: visual browse, compact checklists, no mission or trophy click-through.');
 
 const searchCss=readFileSync(new URL('../src/components/fullscreenSearch.css',import.meta.url),'utf8');
 const searchOverlay=readFileSync(new URL('../src/components/SearchOverlay.jsx',import.meta.url),'utf8');
