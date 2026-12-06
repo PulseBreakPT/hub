@@ -39,10 +39,10 @@ const thumbnailLists=new Set(['/shops','/style/stores','/style/brands','/brands'
 const locationLists=new Set(['/locations','/locations/vice-dale','/locations/mariana']);
 export function catalogueView(path) {
  if(isMissionIndex(path)||path==='/encounters'||collectionLists.has(path)||fieldLists.has(path)||studyLists.has(path)||['/vehicles/scans','/weapons/standard-issue','/trophies','/challenges','/garage/collections'].includes(path))return {view:'list',lock:true,format:'checklist'};
- if(['/style/tattoos','/style/accessory-shops','/shops/street-food-and-drinks','/style/appearance-shops','/shops/convenience','/shops/dining','/shops/vehicle-services','/shops/ev-chargers','/locations/transport','/locations/transport/bus-stops','/locations/transport/parking-rentals','/locations/transport/aviation','/locations/transport/waterfront','/locations/transport/bridges-tunnels'].includes(path)||referenceLists.has(path)||thumbnailLists.has(path)||locationLists.has(path))return {view:'list',lock:true,format:path==='/patches'?'timeline':'list'};
+ if(['/activities/fitness','/style/tattoos','/style/accessory-shops','/shops/street-food-and-drinks','/style/appearance-shops','/shops/convenience','/shops/dining','/shops/vehicle-services','/shops/ev-chargers','/locations/transport','/locations/transport/bus-stops','/locations/transport/parking-rentals','/locations/transport/aviation','/locations/transport/waterfront','/locations/transport/bridges-tunnels'].includes(path)||referenceLists.has(path)||thumbnailLists.has(path)||locationLists.has(path))return {view:'list',lock:true,format:path==='/patches'?'timeline':'list'};
  return null;
 }
-export const activityHasGuide=e=>!!(e.sub_group==='Overview'||e.racing_kind==='Venue and access'||e.minigame_kind==='Video games'||e.items?.length);
+export const activityHasGuide=e=>!!(e.fitness_crosslink||e.sub_group==='Overview'||e.racing_kind==='Venue and access'||e.minigame_kind==='Video games'||e.items?.length);
 const hasPracticalDetail=e=>!!(e.items?.length||e.facts?.some(([key])=>/trigger|how to|steps|unlock|eligib|walkthrough/i.test(key)));
 export function recordSurface(path,e,view) {
  if(path==='/encounters'||e.category==='encounters')return {media:'none',action:'inline'};
@@ -50,6 +50,7 @@ export function recordSurface(path,e,view) {
  if(e.category==='trofeus'||path==='/trophies')return {media:'none',action:'inline'};
  if(e.category==='challenges'||path==='/challenges')return {media:'none',action:hasPracticalDetail(e)?'guide':'inline'};
  if(path==='/gangs')return {media:'initials',action:'detail'};
+ if(path==='/activities/fitness')return {media:'none',action:'map',inlineDetails:true};
  if(path==='/style/accessory-shops')return {media:'none',action:'map'};
  if(path==='/style/appearance-shops')return e.appearance_ultimate?{media:'verified',action:'detail',mapShortcut:true}:{media:'none',action:'map'};
  if(path==='/shops/street-food-and-drinks')return e.dossier_subject_still?{media:'verified',action:'detail',mapShortcut:true}:{media:'none',action:'map'};
@@ -110,6 +111,6 @@ export function markerUrl(e) {
  return null;
 }
 export function inlineFacts(e) {
- const allow=/^(how to|unlock|finding|where|local landmark|game target|reported price|purchase price|vehicle registration slots|property type|stock family|100%|setting|area in walkthrough|scan$|location|region|area$|county$|chapter$|platform|gamerscore|grade|requirement|quick win|missable|hidden|console|what it unlocks|use after discovery|required|medal|target|reward|venue|game|playlist|guide slot|reference slot|map scope|separate vault)/i;
+ const allow=/^(how to|unlock|finding|where|local landmark|game target|reported price|purchase price|vehicle registration slots|property type|stock family|100%|setting|area in walkthrough|scan$|location|region|area$|county$|chapter$|platform|gamerscore|grade|planning note|reported membership|requirement|quick win|missable|hidden|console|what it unlocks|use after discovery|required|medal|target|reward|venue|game|playlist|guide slot|reference slot|map scope|separate vault)/i;
  return (e.facts||[]).filter(row=>Array.isArray(row)&&typeof row[0]==='string'&&allow.test(row[0])&&typeof row[1]==='string').slice(0,8);
 }

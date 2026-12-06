@@ -3,6 +3,10 @@ from mission_guides import add_evidence
 
 GALLERY = "https://www.rockstargames.com/VI/media/screenshots"
 REVIEWED_STILLS = {
+    "activity-gym-working-out": ("jason-strength-training-rockstar", "Rockstar’s named Jason Duval gameplay capture shows him strength training with a barbell. It does not identify a particular gym address."),
+    "gym-memberships-and-training-guide": ("lucia-training-rockstar", "Rockstar’s Lucia Caminos 09 capture shows Lucia wearing training gear at a workout bench. It illustrates the activity and does not identify any one gym in this directory."),
+    "lucia-caminos": ("lucia-training-rockstar", "Rockstar’s named Lucia Caminos 09 capture gives a centred portrait of Lucia in training gear. The earlier boxing image remains a portrait reference."),
+
     "ocean-view-hotel": ("ocean-view-hotel-rockstar", "Rockstar’s first Vintage Vice City Pack capture shows the distinctive neon Ocean View Hotel sign above Jason and Lucia. It does not confirm hotel access."),
     "vice-city-sign": ("vice-city-sign-rockstar", "Rockstar’s Vice City 01 capture clearly shows the giant airport sign and an aircraft overhead. The picture does not establish a map coordinate."),
     "jason-duval": ("jason-portrait-rockstar", "Rockstar’s second named Jason Duval capture is a closer character portrait. The motorcycle capture remains an earlier portrait reference."),
