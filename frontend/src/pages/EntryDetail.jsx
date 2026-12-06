@@ -6,7 +6,7 @@ import WeaponDossier from './WeaponDossier';
 import { ArrowUpRight, MapPin, FilePenLine, Check, Copy } from 'lucide-react';
 import { toast } from 'sonner';
 import { useStore } from '../lib/store';
-import { entryPath, CAT_LABEL, CAT_ROUTES } from '../lib/api';
+import { entryPath, CAT_LABEL, CAT_ROUTES, formatDate } from '../lib/api';
 import { recordStill, still, stillProps } from '../lib/images';
 import { CharacterPhoto } from '../components/CharacterMedia';
 import { VehicleStats } from '../components/VehicleMedia';
@@ -132,6 +132,7 @@ function Dossier({ e, entries }) {
  const region=entries.find(x=>x.category==='mapa'&&x.slug===e.region);
  const chapters=entries.filter(x=>x.category==='missoes');
  const previous=e.category==='missoes'?chapters.find(x=>x.chapter===e.chapter-1):null, next=e.category==='missoes'?chapters.find(x=>x.chapter===e.chapter+1):null;
+ const references=e.challenge_references?.length ? e.challenge_references.map(slug=>entries.find(record=>record.slug===slug&&record.published&&!record.retired)).filter(record=>record&&(!record.spoiler||st.spoilers)) : [];
  const editorial=['noticias','guias','patches','fixes','reviews','sales','answers'].includes(e.category);
  const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);toast.success('Link copied');}catch{toast.error('Copy the link from your address bar.');}};
  return <article className={`dossier sss-dossier ${editorial?'editorial-dossier':''}`} data-testid={`entry-page-${e.slug}`}>
@@ -147,8 +148,12 @@ function Dossier({ e, entries }) {
     {e.retired&&<ContentNotice text="This earlier record has been withdrawn from public listings because its claims were not verified. Your bookmark is preserved; it is not a published game fact."/>}
     <p className="dossier-summary" data-testid="entry-summary">{e.summary}</p>
     {e.radio_source&&<RadioTracklist entry={e}/>}
+    {references.length>0&&<section className="dossier-section" data-testid="challenge-cross-references">
+     <h2>Challenge links</h2>
+     {references.map(record=><Link className="text-link-row" key={record.slug} to={entryPath(record)}>{record.title}<ArrowUpRight size={16} aria-hidden="true"/></Link>)}
+    </section>}
     {e.category==='gangues'&&<GangDetails entry={e} entries={entries}/>}
-    {e.checked_at&&<p className="source-date" data-testid="source-checked-date">Sources reviewed December 3, 2026 · {e.verified==='official'?'Primary-source reference':e.verified==='editorial'?'Original companion guidance':'Attributed community report'}</p>}
+    {e.checked_at&&<p className="source-date" data-testid="source-checked-date">Sources reviewed {formatDate(e.checked_at)} · {e.verified==='official'?'Primary-source reference':e.verified==='editorial'?'Original companion guidance':'Attributed community report'}</p>}
     {e.code&&<section className="dossier-section"><h2>Source-reported input</h2><div className="cheat-sequence" data-testid="cheat-sequence">{e.code.map((key,i)=><kbd key={i}>{({U:'↑',D:'↓',L:'←',R:'→'})[key]}</kbd>)}</div><p className="muted">Read the source and platform instructions. These codes have not been independently tested by this companion.</p></section>}
     {e.items?.length>0&&<section className="dossier-section"><h2>{e.category==='guias'?'Step by step':'Notes & objectives'}</h2><ol className="objective-list">{e.items.map((item,i)=><li key={i}><span>{String(i+1).padStart(2,'0')}</span><p>{item}</p><button data-testid={`objective-check-${i}`} aria-pressed={!!st.checks[`${e.slug}:${i}`]} aria-label={`Mark objective ${i+1} complete`} onClick={()=>st.toggleCheck(`${e.slug}:${i}`)} className={`check-pill ${st.checks[`${e.slug}:${i}`]?'checked':''}`}><Check size={17}/></button></li>)}</ol></section>}
     {e.category==='missoes'&&<section className="dossier-section"><h2>Mission dossiers</h2>{entries.filter(x=>x.category==='story-missions'&&x.chapter===e.chapter).map(x=><Link className="text-link-row" key={x.slug} to={entryPath(x)} data-testid={`chapter-mission-${x.slug}`}><SafeTitle e={x}/><ArrowUpRight size={18}/></Link>)}<p className="muted">Only missions supported by the checked sources receive individual dossiers. The linked walkthrough contains the wider chapter guide.</p></section>}
