@@ -1,12 +1,12 @@
 /* Leonida glass. Opaque defaults first, then small decorative optical layers only. */
 :root {
  --glass-chrome-solid: var(--indigo);
- --glass-content-solid: var(--ui-panel);
+ --glass-content-solid: var(--indigo);
  --glass-overlay-solid: var(--ui-bg);
  --glass-chrome-tint: color-mix(in srgb, var(--indigo) 88%, transparent);
  --glass-overlay-tint: color-mix(in srgb, var(--indigo) 95%, transparent);
- --glass-edge: color-mix(in srgb, var(--lav) 30%, var(--indigo));
- --glass-highlight: color-mix(in srgb, var(--lav) 14%, transparent);
+ --glass-edge: var(--line);
+ --glass-highlight: var(--line);
  --glass-depth: color-mix(in srgb, var(--navy) 54%, transparent);
  --glass-wash: linear-gradient(145deg, var(--glass-highlight), transparent 60%);
  --glass-ambient: radial-gradient(ellipse at 18% 0%, color-mix(in srgb, var(--violet) 36%, transparent), transparent 68%);
@@ -15,6 +15,13 @@
  --glass-lift: 0 8px 24px var(--glass-depth);
 }
 
+@supports (color: color-mix(in srgb, white, black)) {
+ :root {
+  --glass-content-solid: var(--ui-panel);
+  --glass-edge: color-mix(in srgb, var(--lav) 30%, var(--indigo));
+  --glass-highlight: color-mix(in srgb, var(--lav) 14%, transparent);
+ }
+}
 @supports (background: linear-gradient(145deg in oklch, white, black)) {
  :root {
   --glass-wash: linear-gradient(145deg in oklch, var(--glass-highlight), transparent 60%);
@@ -87,7 +94,7 @@
 :is(.catalogue-filter-overlay,.vehicle-filter-overlay)[data-state] { backdrop-filter: none; }
 
 /* Do not allocate a glass filter per card, above the map tiles or over whole-screen dialogs. */
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+@supports (color: color-mix(in srgb, white, black)) and ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
  .page-bg .site-header.unified-header,
  .page-bg .mobile-dock.unified-dock > div,
  .page-bg .hub-menu-bubble,
