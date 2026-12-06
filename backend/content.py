@@ -218,4 +218,6 @@ def build_entries():
     from challenge_guides import enrich_challenge_guides
     mission_guides = enrich_mission_guides(enrich_regions(styled, record, slugify), record)
     from fishing_catalogue import enrich_fishing
-    return enrich_fishing(enrich_challenge_guides(mission_guides, record), record, slugify)
+    from wildlife_compendium import enrich_compendium
+    fishing = enrich_fishing(enrich_challenge_guides(mission_guides, record), record, slugify)
+    return enrich_compendium(fishing, record, slugify)
