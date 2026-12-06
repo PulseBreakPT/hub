@@ -19,6 +19,9 @@ export default function Category({ page, entries }) {
  const gear=page.kind==='weapons'||page.kind==='vehicles',tier=params.get('tier')||'All',purpose=purposes(page.kind).includes(params.get('purpose'))?params.get('purpose'):'Overall';
  const factionCatalogue=page.path==='/gangs';
  const challengeCatalogue=page.path==='/challenges';
+ const fishingCatalogue=page.path==='/wildlife/fishing';
+ const fishSpecies=fishingCatalogue?all.filter(e=>e.fish_species):[];
+ const fishCaught=fishSpecies.filter(e=>st.checks[e.slug]).length;
  const inGameChallenges=challengeCatalogue?all.filter(e=>e.source_dataset==='challenges'):[];
  const challengesDone=inGameChallenges.filter(e=>st.checks[e.slug]).length;
  const gangGroups=factionCatalogue?all.filter(e=>Number.isInteger(e.gang_standard_operations)):[];
@@ -54,6 +57,12 @@ export default function Category({ page, entries }) {
     <dl><div><dt>One Last Thing</dt><dd>{Math.min(challengesDone,50)} / 50</dd></div><div><dt>Challenge goal for 100%</dt><dd>{Math.min(challengesDone,70)} / 70</dd></div></dl>
     <p className="muted">Personal checklist. Check Progress → Challenges in GTA VI to confirm awards and completion.</p>
     <Link className="text-link-row" to="/guides/challenge-roadmap">View the challenge roadmap <ArrowUpRight size={16} aria-hidden="true"/></Link>
+   </section>}
+   {fishingCatalogue&&fishSpecies.length>0&&<section className="dossier-factcard" aria-label="Local fishing checklist" data-testid="fishing-species-progress">
+    <div className="entry-topline"><span>FISHING COMPENDIUM</span><strong aria-live="polite">{fishCaught} / {fishSpecies.length} species marked</strong></div>
+    <p className="muted">Mark a species after landing it. This checklist is saved on this device and does not read your GTA VI save.</p>
+    <Link className="text-link-row" to="/activities/fishing">Fishing activity guide <ArrowUpRight size={16} aria-hidden="true"/></Link>
+    <Link className="text-link-row" to="/guides/fishing-tackle-guide">Rods and lures <ArrowUpRight size={16} aria-hidden="true"/></Link>
    </section>}
    <div className="catalogue-toolbar">
     <label className="field search-field">Search this collection<input data-testid="catalogue-search" value={q} onChange={e=>update('q',e.target.value)} placeholder="Find a name, category or detail…"/></label>

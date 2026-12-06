@@ -132,7 +132,9 @@ function Dossier({ e, entries }) {
  const region=entries.find(x=>x.category==='mapa'&&x.slug===e.region);
  const chapters=entries.filter(x=>x.category==='missoes');
  const previous=e.category==='missoes'?chapters.find(x=>x.chapter===e.chapter-1):null, next=e.category==='missoes'?chapters.find(x=>x.chapter===e.chapter+1):null;
- const references=e.challenge_references?.length ? e.challenge_references.map(slug=>entries.find(record=>record.slug===slug&&record.published&&!record.retired)).filter(record=>record&&(!record.spoiler||st.spoilers)) : [];
+ const resolveReferences=keys=>keys?.length ? keys.map(slug=>entries.find(record=>record.slug===slug&&record.published&&!record.retired)).filter(record=>record&&(!record.spoiler||st.spoilers)) : [];
+ const references=resolveReferences(e.challenge_references);
+ const fishingReferences=resolveReferences(e.fishing_references);
  const editorial=['noticias','guias','patches','fixes','reviews','sales','answers'].includes(e.category);
  const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);toast.success('Link copied');}catch{toast.error('Copy the link from your address bar.');}};
  return <article className={`dossier sss-dossier ${editorial?'editorial-dossier':''}`} data-testid={`entry-page-${e.slug}`}>
@@ -151,6 +153,11 @@ function Dossier({ e, entries }) {
     {references.length>0&&<section className="dossier-section" data-testid="challenge-cross-references">
      <h2>Challenge links</h2>
      {references.map(record=><Link className="text-link-row" key={record.slug} to={entryPath(record)}>{record.title}<ArrowUpRight size={16} aria-hidden="true"/></Link>)}
+    </section>}
+    {(fishingReferences.length>0||e.fishing_index_link)&&<section className="dossier-section" data-testid="fishing-cross-references">
+     <h2>Fishing links</h2>
+     {e.fishing_index_link&&<Link className="text-link-row" to="/wildlife/fishing">See all fishing species <ArrowUpRight size={16} aria-hidden="true"/></Link>}
+     {fishingReferences.map(record=><Link className="text-link-row" key={record.slug} to={entryPath(record)}>{record.title}<ArrowUpRight size={16} aria-hidden="true"/></Link>)}
     </section>}
     {e.category==='gangues'&&<GangDetails entry={e} entries={entries}/>}
     {e.checked_at&&<p className="source-date" data-testid="source-checked-date">Sources reviewed {formatDate(e.checked_at)} · {e.verified==='official'?'Primary-source reference':e.verified==='editorial'?'Original companion guidance':'Attributed community report'}</p>}
