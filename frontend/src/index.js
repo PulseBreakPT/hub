@@ -12,6 +12,7 @@ import "@/designRules.css";
 import "@/glassMaterials.css";
 import "@/glassComponents.css";
 import "@/liquidGlassUI.css";
+import "@/cinematicRebuild.css";
 
 const queryClient = new QueryClient({
   defaultOptions: {

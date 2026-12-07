@@ -46,7 +46,7 @@ export default function VehicleCatalogue({ page, entries }) {
  const deferredQuery=useDeferredValue(query);
  const sort=[...SORTS,'Score'].includes(params.get('sort'))?params.get('sort'):'Featured';
  const tier=params.get('tier')||'All',purpose=purposes('vehicles').includes(params.get('purpose'))?params.get('purpose'):'Overall';
- const view=page.presentation.view;
+ const view="list";
  const matched=filterVehicleRows(rows,filters,deferredQuery,sort==='Score'?'Featured':sort,st.favorites).filter(e=>tier==='All'||rankGear(e,purpose).tier===tier);
  const shown=sort==='Score'?[...matched].sort((a,b)=>compareRanks(a,b,purpose)):matched;
  const update=(key,value)=>{resetWindow();setParams(previous=>{

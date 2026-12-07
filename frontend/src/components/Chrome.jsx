@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { still, stillProps } from "../lib/images";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Dialog, DialogPortal, DialogTitle } from "./ui/dialog";
-import { X, Search, ChevronRight, ArrowLeft, Globe, UserRound, Eye, EyeOff, Map as MapIcon, CheckCircle2, Crosshair, CarFront, Flag } from "lucide-react";
+import { Menu, Home as HomeIcon, MoreHorizontal, X, Search, ChevronRight, ArrowLeft, Globe, UserRound, Eye, EyeOff, Map as MapIcon, CheckCircle2, Crosshair, CarFront, Flag } from "lucide-react";
 import { useStore, computeProgress } from "../lib/store";
 import { useApi } from "../lib/api";
 import { buildMenuCounts } from "../lib/menuCounts.mjs";
@@ -36,42 +36,31 @@ export const PromoBanner = () => (
 );
 
 // One shared header for every route, including individual dossiers.
-export function Header({ onSearch, compact=false, menuOpen:open, setMenuOpen:setOpen }) {
-  const trigger = useRef(null);
-  const bubble = useRef(null);
-  const { spoilers, update } = useStore();
-  const loc = useLocation();
-  const context = navigationContext(canonicalPath(loc.pathname.replace(/\/$/,'')||'/'), PAGES);
-  useEffect(() => setOpen(false), [loc.pathname,setOpen]);
-  const restoreFocus=()=>{if(!document.querySelector('.hub-fullscreen-search[data-state="open"]'))(compact?bubble.current:trigger.current)?.focus({preventScroll:true});};
-  useEffect(()=>{
-   if(!open&&compact&&trigger.current?.closest("header")?.contains(document.activeElement))bubble.current?.focus({preventScroll:true});
-   if(!open&&!compact&&document.activeElement===bubble.current)trigger.current?.focus({preventScroll:true});
-  },[compact,open]);
-  return (
-    <>
-      <header className="site-header unified-header" data-testid="site-header" data-glass-host="" data-hub-liquid="chrome">
-        <HubGlass kind="chrome" />
-        <div className="header-inner">
-          <div className="unified-identity">
-            <Link to="/" aria-label="Leonida Companion home" data-testid="logo-link"><span className="brand-lockup"><span className="brand-monogram" aria-hidden="true">VI</span><span className="guide-wordmark">Leonida<small>Companion</small></span></span></Link>
-            <Link className="unified-header-context" to={context.to} data-testid="header-context">{context.label}</Link>
-          </div>
-          <nav className="header-sections" aria-label="Main sections">
-            {['Explore','Story','Garage','Media'].map(label => <Link key={label} to={hubPaths[label]} aria-current={context.label === label ? 'location' : undefined}>{label}</Link>)}
-          </nav>
-          <div className="header-actions">
-            <button type="button" className="header-icon unified-spoilers" data-testid="header-spoilers" aria-label="Toggle spoilers" aria-pressed={spoilers} onClick={()=>update("spoilers",!spoilers)}>{spoilers?<Eye size={21}/>:<EyeOff size={21}/>}<small>{spoilers?"On":"Off"}</small></button>
-            <button type="button" onClick={onSearch} className="header-icon header-search" aria-keyshortcuts="Control+K Meta+K" aria-label="Search" data-testid="search-open-btn"><Search size={20} /><span>Search</span></button>
-            <Link to="/workspace" className="header-icon" aria-label="Your profile" data-testid="header-profile"><UserRound size={22}/></Link>
-            <button type="button" ref={trigger} className="header-icon menu-trigger" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} aria-controls="site-menu" data-testid="menu-open-btn"><span /><span /></button>
-          </div>
-        </div>
-      </header>
-      <button ref={bubble} type="button" data-glass-host="" data-hub-liquid="chrome" className="hub-menu-bubble" aria-label="Open navigation menu" aria-expanded={open} aria-controls="site-menu" data-testid="menu-bubble" onClick={()=>setOpen(true)}><HubGlass kind="chrome" /><span className="hub-bubble-lines" aria-hidden="true"><i/><i/></span></button>
-      <FullMenu open={open} onClose={() => setOpen(false)} restoreFocus={restoreFocus} onSearch={onSearch} />
-    </>
-  );
+export function Header({ onSearch, menuOpen:open, setMenuOpen:setOpen }) {
+ const { pathname }=useLocation();
+ const path=canonicalPath(pathname.replace(/\/$/,'')||'/');
+ const isHome=path==='/';
+ const context=navigationContext(path,PAGES);
+ const {spoilers,update}=useStore();
+ const trigger=useRef(null);
+ useEffect(()=>setOpen(false),[pathname,setOpen]);
+ return <>
+  <header className="site-header unified-header cr-header" data-testid="site-header" data-glass-host="" data-hub-liquid="chrome">
+   <HubGlass kind="chrome"/>
+   <div className="cr-header-inner">
+    <button ref={trigger} type="button" className="cr-icon" onClick={()=>setOpen(true)} aria-label="Open menu" aria-expanded={open} aria-controls="site-menu" data-testid="menu-open-btn"><Menu size={23}/></button>
+    <Link to="/" className="cr-brand" aria-label="Leonida Companion home" data-testid="logo-link"><strong>LEONIDA</strong><small>GTA VI COMPANION</small></Link>
+    <nav className="cr-desktop-nav" aria-label="Main sections">{[['/','Home'],['/map','Map'],['/explore','Explore'],['/progress','Progress']].map(([to,label])=><Link key={to} to={to} aria-current={path===to?'page':undefined}>{label}</Link>)}</nav>
+    <span className="cr-header-title" data-testid="header-context">{isHome?'':PAGE_BY_PATH[path]?.title||context.label}</span>
+    <div className="cr-header-actions">
+     <button type="button" className="cr-icon cr-spoilers" data-testid="header-spoilers" aria-label="Toggle spoilers" aria-pressed={spoilers} onClick={()=>update('spoilers',!spoilers)}>{spoilers?<Eye size={21}/>:<EyeOff size={21}/>}</button>
+     <button type="button" onClick={onSearch} className="cr-icon" aria-keyshortcuts="Control+K Meta+K" aria-label="Search" data-testid="search-open-btn"><Search size={22}/></button>
+     <Link to="/workspace" className="cr-icon cr-profile" aria-label="Your profile" data-testid="header-profile"><UserRound size={21}/></Link>
+    </div>
+   </div>
+  </header>
+  <FullMenu open={open} onClose={()=>setOpen(false)} restoreFocus={()=>trigger.current?.focus({preventScroll:true})} onSearch={onSearch}/>
+ </>;
 }
 
 const formatCount = new Intl.NumberFormat("en-US");
@@ -156,25 +145,20 @@ function FullMenu({ open, onClose, restoreFocus, onSearch }) {
   );
 }
 
-const TABS = [
+const TABS=[
+ {to:'/',label:'Home',icon:HomeIcon},
  {to:'/map',label:'Map',icon:MapIcon},
- {to:'/vehicles',label:'Vehicles',icon:CarFront},
- {to:'/weapons',label:'Weapons',icon:Crosshair},
- {to:'/missions',label:'Missions',icon:Flag},
- {to:'/progress',label:'Progress',icon:CheckCircle2}
+ {to:'/explore',label:'Explore',icon:Search},
+ {to:'/progress',label:'Progress',icon:CheckCircle2},
+ {to:'/workspace',label:'More',icon:MoreHorizontal}
 ];
-export const MobileTabBar = () => {
- const {motion: preference}=useStore();
- const reduced=useReducedMotion();
- const animated=preference!=='off'&&!reduced;
+export const MobileTabBar=()=>{
  const {pathname}=useLocation();
  const path=canonicalPath(pathname.replace(/\/$/,'')||'/');
- const selected=playerDockTab(path,PAGES);
- return <nav className="mobile-dock unified-dock" aria-label="Player shortcuts" data-testid="mobile-tab-bar">
-  <div data-glass-host="" data-hub-liquid="chrome"><HubGlass kind="chrome" />{TABS.map(({to,label,icon:Icon})=>{
-   const active=selected===to;
-   return <Link key={to} to={to} className={active?'active':''} aria-current={path===to?'page':active?'location':undefined} data-testid={'tab-'+label.toLowerCase()}>{active&&animated&&<motion.span aria-hidden="true" className="hub-dock-indicator" layoutId="hub-dock-indicator" initial={false} transition={{type:'spring',stiffness:460,damping:39,mass:.7}}/>}<Icon size={24} strokeWidth={2.25} aria-hidden="true"/><span className="dock-label">{label}</span></Link>;
-  })}</div>
+ const ctx=navigationContext(path,PAGES);
+ const selected=path==='/'?'/':path.startsWith('/map')?'/map':path.startsWith('/progress')||path.startsWith('/checklist')?'/progress':ctx.label==='You'||path.startsWith('/workspace')?'/workspace':'/explore';
+ return <nav className="mobile-dock unified-dock cr-dock" aria-label="Player shortcuts" data-testid="mobile-tab-bar">
+  <div data-glass-host="" data-hub-liquid="chrome"><HubGlass kind="chrome"/>{TABS.map(({to,label,icon:Icon})=><Link key={to} to={to} className={selected===to?'active':''} aria-current={path===to?'page':selected===to?'location':undefined} data-testid={'tab-'+label.toLowerCase()}><Icon size={23} strokeWidth={1.9}/><span>{label}</span></Link>)}</div>
  </nav>;
 };
 
