@@ -1,18 +1,20 @@
-import { useRouteViewState } from '../hooks/useFrontendPolicy';
+import { useCatalogueWindow } from '../hooks/useFrontendPolicy';
 import { Input } from '../components/ui/input';
 import { Empty,EmptyDescription } from '../components/ui/empty';
 import { NumberTicker } from '../components/premium/NumberTicker';
 import { SiteSelectField } from '../components/SiteSelect';
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useDeferredValue, useRef, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { RotateCcw } from "lucide-react";
-import { CAT_ROUTES, CAT_LABEL } from "../lib/api";
+import { CAT_LABEL } from "../lib/api";
 import { EntryCard, PageHeading, ContentNotice } from '../components/Directory';
 import { ConfirmDialog, BackupTools } from './Workspace';
-import { computeProgress, useStore } from "../lib/store";
+import { computeProgress, PROGRESS_GROUPS, useStore } from "../lib/store";
 import { Bar } from "../components/kit";
+import { normalize } from '../lib/searchRank.mjs';
 import { recordSurface } from '../lib/catalogueSurfaces.mjs';
+import './progressPage.css';
 
 function Ring({ pct }) {
   const r = 88, c = 2 * Math.PI * r;
@@ -31,15 +33,59 @@ function Ring({ pct }) {
   );
 }
 
+const CHECKLIST_CATEGORIES=['missoes','trofeus','mapa','wildlife','side-missions','story-missions','collectibles','secrets','challenges'];
+const PROGRESS_STATES=['All','Incomplete','Complete'];
 export function Checklist({ entries }) {
- const st=useStore();const [q,setQ]=useRouteViewState('checklist:q',''),[category,setCategory]=useRouteViewState('checklist:category','All'),[state,setState]=useRouteViewState('checklist:state','All');
- const [limit,setLimit]=useState(48);
- const pool=entries.filter(e=>['missoes','trofeus','mapa','wildlife','side-missions','story-missions','collectibles','secrets','challenges'].includes(e.category));
+ const st=useStore();
+ const [params,setParams]=useSearchParams();
+ const track=PROGRESS_GROUPS.find(([key])=>key===params.get('track'));
+ const categories=track?track[2]:CHECKLIST_CATEGORIES;
+ const category=categories.includes(params.get('category'))?params.get('category'):'All';
+ const state=PROGRESS_STATES.find(label=>label.toLowerCase()===params.get('progress'))||'All';
+ const q=params.get('q')||'';
+ const deferred=useDeferredValue(q), term=normalize(deferred);
+ const input=useRef(null);
+ const [limit,showMore,resetWindow]=useCatalogueWindow('checklist',48);
+ const update=(key,value)=>{
+  resetWindow();
+  setParams(previous=>{
+   const next=new URLSearchParams(previous);
+   if(value&&(key==='q'||value!=='All'))next.set(key,value);else next.delete(key);
+   return next;
+  },{replace:true});
+ };
+ const clear=()=>{update('q','');input.current?.focus();};
+ const pool=entries.filter(e=>categories.includes(e.category));
  const done=e=>e.total>0?(st.counts[e.slug]||0)>=e.total:!!st.checks[e.slug];
- const shown=pool.filter(e=>(category==='All'||e.category===category)&&(state==='All'||done(e)===(state==='Complete'))&&(!q||`${e.spoiler&&!st.spoilers?'':e.title} ${e.subtitle}`.toLowerCase().includes(q.toLowerCase())));
- return <section data-testid="checklist"><div className="catalogue-toolbar"><label className="field search-field">Search your checklist<Input data-testid="checklist-search" value={q} onChange={e=>setQ(e.target.value)}/></label><SiteSelectField label="Category" testId="checklist-category" value={category} onValueChange={setCategory} options={['All',...[...new Set(pool.map(e=>e.category))].map(c=>({value:c,label:CAT_LABEL[c]||c}))]}/><SiteSelectField label="Progress" testId="checklist-state" value={state} onValueChange={setState} options={['All','Incomplete','Complete']}/></div><p className="muted mb-5" data-testid="checklist-count">{shown.length} records · {pool.filter(done).length} complete</p><div className="entry-collection list-view">{shown.slice(0,limit).map(e=><EntryCard key={e.slug} e={e} list surface={recordSurface('/checklist',e,'list')} checkable={!e.total}/>)}</div>{shown.length>limit&&<button type="button" className="btn btn-ghost" onClick={()=>setLimit(n=>n+48)}>Show more ({shown.length-limit} remaining)</button>}{!shown.length&&<Empty className="empty-directory" data-testid="checklist-empty"><EmptyDescription>No records match this view.</EmptyDescription></Empty>}</section>;
+ const visibleCategory=pool.filter(e=>category==='All'||e.category===category);
+ const shown=visibleCategory.filter(e=>(state==='All'||done(e)===(state==='Complete'))&&
+  (!term||(!e.spoiler||st.spoilers)&&normalize(`${e.title} ${e.subtitle||''}`).includes(term)));
+ const completed=visibleCategory.filter(done).length;
+ return <section data-testid="checklist">
+  {track&&<div className="section-heading">
+   <h2>{track[1]}</h2><Link to="/checklist" className="btn btn-ghost">All tracker groups</Link>
+  </div>}
+  <div className="catalogue-toolbar">
+   <label className="field search-field">Search your checklist<Input ref={input} type="search" data-testid="checklist-search"
+    value={q} maxLength={100} onChange={event=>update('q',event.target.value)} placeholder="Find an objective…"/></label>
+   {categories.length>1&&<SiteSelectField label="Category" testId="checklist-category" value={category}
+    onValueChange={value=>update('category',value)} options={['All',...[...new Set(pool.map(e=>e.category))].map(c=>({value:c,label:CAT_LABEL[c]||c}))]}/>}
+   <SiteSelectField label="Progress" testId="checklist-state" value={state}
+    onValueChange={value=>update('progress',value==='All'?value:value.toLowerCase())} options={PROGRESS_STATES}/>
+  </div>
+  <p className="muted mb-5" data-testid="checklist-count" role="status">{shown.length} shown · {completed} of {visibleCategory.length} records complete in this scope</p>
+  <div aria-busy={deferred!==q} className="entry-collection list-view">
+   {shown.slice(0,limit).map(e=><EntryCard key={e.slug} e={e} list surface={recordSurface('/checklist',e,'list')} checkable={!e.total}/>)}
+  </div>
+  {shown.length>limit&&<button type="button" className="btn btn-ghost" onClick={showMore}>Show more ({shown.length-limit} remaining)</button>}
+  {!shown.length&&<Empty className="empty-directory" data-testid="checklist-empty">
+   <EmptyDescription>{term?'No records match this search.':state==='Incomplete'?'Nothing left to complete here.':'No records match this view.'}</EmptyDescription>
+   {term?<button type="button" className="btn btn-ghost" onClick={clear}>Clear checklist search</button>:
+    state!=='All'&&<button type="button" className="btn btn-ghost" onClick={()=>update('progress','All')}>Show all progress states</button>}
+  </Empty>}
+ </section>;
 }
 export default function ProgressPage({ page, entries }) {
  const st=useStore();const [confirm,setConfirm]=useState(false);const progress=computeProgress(entries,st);
- return <div data-testid="progress-page"><PageHeading page={page} compact/><div className="directory-body"><div className="progress-overview"><Ring pct={progress.overall}/><div><span className="eyebrow">YOUR OWN PACE</span><h2>Small discoveries. A bigger story.</h2><p>The average of your five tracker groups, saved in this browser. It is not the official game percentage and does not sync with your console.</p><Link to="/checklist" className="btn btn-peach" data-testid="progress-open-checklist">Open your checklist</Link><Link to="/progress/100-percent" className="text-link-row" data-testid="progress-open-game-checklist">GTA VI’s 35 milestones for 100%</Link></div></div><div className="progress-tracks">{progress.tracks.map((t,i)=><Link key={t.key} to={CAT_ROUTES[t.key]||'/'+t.key} className="progress-track" data-testid={`track-${t.key}`}><span>{t.label}</span><strong data-testid={`track-count-${t.key}`}>{t.done}<small> / {t.total}</small></strong><Bar testid={`track-bar-${t.key}`} pct={t.done/t.total*100} tone={i%2?'var(--cream)':'var(--pink)'}/></Link>)}</div><BackupTools/><div className="reset-section"><button className="btn btn-ghost" data-testid="reset-progress-btn" onClick={()=>setConfirm(true)}><RotateCcw size={15}/>Reset checklist progress</button><p>Notes, favorites, waypoints and personal plans will be kept.</p></div><ConfirmDialog open={confirm} onClose={()=>setConfirm(false)} title="Reset checklist progress?" description="This removes your completion ticks and counters on this device, but keeps your notes, favorites, pins and plans." onConfirm={()=>{st.reset();setConfirm(false);}}/><ContentNotice text="Completion is calculated from the source-backed records currently in this companion. Adding or correcting records can change the denominator; existing saved keys are preserved."/></div></div>;
+ return <div data-testid="progress-page"><PageHeading page={page} compact/><div className="directory-body"><div className="progress-overview"><Ring pct={progress.overall}/><div><span className="eyebrow">YOUR OWN PACE</span><h2>Small discoveries. A bigger story.</h2><p>The average of your five tracker groups, saved in this browser. It is not the official game percentage and does not sync with your console.</p><Link to="/checklist" className="btn btn-peach" data-testid="progress-open-checklist">Open your checklist</Link><Link to="/progress/100-percent" className="text-link-row" data-testid="progress-open-game-checklist">GTA VI’s 35 milestones for 100%</Link></div></div><div className="progress-tracks">{progress.tracks.map((t,i)=><Link key={t.key} to={'/checklist?track='+encodeURIComponent(t.key)+(t.done<t.total?'&progress=incomplete':'')} className="progress-track" data-testid={`track-${t.key}`}><span>{t.label}<span className="progress-track-hint">{t.done<t.total?'Open unfinished checklist':'Review checklist'}</span></span><strong data-testid={`track-count-${t.key}`}>{t.done}<small> / {t.total}</small></strong><Bar testid={`track-bar-${t.key}`} pct={t.done/t.total*100} tone={i%2?'var(--cream)':'var(--pink)'}/></Link>)}</div><BackupTools/><div className="reset-section"><button className="btn btn-ghost" data-testid="reset-progress-btn" onClick={()=>setConfirm(true)}><RotateCcw size={15}/>Reset checklist progress</button><p>Notes, favorites, waypoints and personal plans will be kept.</p></div><ConfirmDialog open={confirm} onClose={()=>setConfirm(false)} title="Reset checklist progress?" description="This removes your completion ticks and counters on this device, but keeps your notes, favorites, pins and plans." onConfirm={()=>{st.reset();setConfirm(false);}}/><ContentNotice text="Completion is calculated from the source-backed records currently in this companion. Adding or correcting records can change the denominator; existing saved keys are preserved."/></div></div>;
 }

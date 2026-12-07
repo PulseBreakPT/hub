@@ -40,9 +40,10 @@ export function StoreProvider({ children }) {
 
 export const useStore = () => useContext(Ctx);
 
+export const PROGRESS_GROUPS=[['missoes','Story chapters',['missoes']],['trofeus','Trophies',['trofeus']],['mapa','Places & wildlife',['mapa','wildlife']],['side-missions','Side stories',['side-missions','story-missions']],['collectibles','Discoveries',['collectibles','secrets']]];
+
 export function computeProgress(entries, st) {
- const groups=[['missoes','Story chapters',['missoes']],['trofeus','Trophies',['trofeus']],['mapa','Places & wildlife',['mapa','wildlife']],['side-missions','Side stories',['side-missions','story-missions']],['collectibles','Discoveries',['collectibles','secrets']]];
- const tracks=groups.map(([key,label,categories])=>{
+ const tracks=PROGRESS_GROUPS.map(([key,label,categories])=>{
   const list=entries.filter(e=>categories.includes(e.category));
   return {key,label,done:list.reduce((n,e)=>n+(e.total>0?Math.min(e.total,st.counts[e.slug]||0):(st.checks[e.slug]?1:0)),0),total:list.reduce((n,e)=>n+(e.total>0?e.total:1),0)};
  }).filter(t=>t.total>0);
