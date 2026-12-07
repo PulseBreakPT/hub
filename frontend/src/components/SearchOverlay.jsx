@@ -111,6 +111,7 @@ export function SearchOverlay({ open, onClose }) {
  const cheatResults=findCheats(q);
  const visibleRecords=res;
  const hasQuery=term.length>=2;
+ const resultCount=pages.length+cheatResults.length+visibleRecords.length;
  const bestRecord=records[0],bestPage=pageMatches[0];
  const best=hasQuery&&!loading&&Math.max(bestRecord?.score||0,bestPage?.score||0)>=82
   ? (bestRecord?.score||0)>=(bestPage?.score||0)?{record:bestRecord.row}:{page:bestPage.row}:null;
@@ -166,6 +167,13 @@ export function SearchOverlay({ open, onClose }) {
        <Search size={23} aria-hidden="true"/><input ref={input} aria-label="Search the companion" data-testid="search-input" placeholder="Search vehicles, weapons, places…" value={q} maxLength={80} onChange={event=>setQ(event.target.value)} autoComplete="off" autoCorrect="off" enterKeyHint="search"/>
        {q&&<button type="button" className="fs-search-reset" aria-label="Clear search" onClick={()=>{setQ('');input.current?.focus();}}><X size={17}/></button>}
       </form>
+      {hasQuery&&<div className="fs-search-summary" role="group" aria-label="Search results">
+       <p className="fs-search-total" role="status" data-testid={loading?'search-loading':undefined}>{loading?'Searching records…':`${resultCount} ${resultCount===1?'result':'results'}`}</p>
+       {(resultCount>0||loading)&&<Link className="fs-search-all" data-testid="search-all-results"
+        to={'/search?q='+encodeURIComponent(q.trim())} onClick={select}>
+        View all results <ArrowUpRight size={16} aria-hidden="true"/>
+       </Link>}
+      </div>}
      </div>
      <div className={`fs-search-scroll ${hasQuery ? '' : 'fs-search-discovery'}`} ref={scroll}>
       {!hasQuery?<>{q.trim()&&<p className="fs-search-message">Enter at least two characters to search.</p>}
@@ -174,15 +182,12 @@ export function SearchOverlay({ open, onClose }) {
        {history.length>0&&<section aria-label="Recent visits"><div className="fs-search-section-head">{heading('Recently viewed',recent.length)}<button type="button" data-testid="search-clear-recent" onClick={()=>{clearVisits();setHistory([]);}}>Clear</button></div>{recent.map(item=><SearchLink key={item.to} item={item} scope="recent" onClick={onClose}/>)}{!recent.length&&<p className="fs-search-message">No available recent pages.</p>}</section>}
        <section aria-label="Suggested searches">{heading('Suggested searches',SUGGESTED.length)}{SUGGESTED.map(item=>renderQuery(item.query,item.icon,'suggestion'))}</section>
       </>:<>
-       <section aria-label="Search results" className="fs-search-summary"><div role="status" aria-live="polite">{heading('Results',pages.length+cheatResults.length+visibleRecords.length)}{loading&&<p data-testid="search-loading" className="fs-search-message">Searching records…</p>}</div>
        {error&&<p role="alert" data-testid="search-error" className="fs-search-message">Records could not be loaded. Page and cheat results are still available.</p>}
        {!loading&&!error&&!visibleRecords.length&&!pages.length&&!cheatResults.length&&<p data-testid="search-no-results" className="fs-search-message">No results for “{q}”. Try a shorter name or another term.</p>}
-       </section>
        {best&&<section aria-label="Best match" className="fs-search-best">{heading('Best match',1)}{best.record?renderRecord(best.record):renderPage(best.page)}</section>}
        {Array.from(groups,([name,items])=><section key={name} aria-label={name}>{heading(name,items.length)}{items.slice(0,4).map(renderRecord)}</section>)}
        {pageRows.length>0&&<section aria-label="Matching pages">{heading('Pages',pageRows.length)}{pageRows.slice(0,4).map(renderPage)}</section>}
        {cheatResults.length>0&&<section aria-label="Matching cheats">{heading('Cheats',cheatResults.length)}{cheatResults.slice(0,4).map(item=><SearchLink key={item.to} item={item} query={q} onClick={select}/>)}</section>}
-       <Link className="fs-search-all" data-testid="search-all-results" to={'/search?q='+encodeURIComponent(q.trim())} onClick={select}>View all results <ArrowUpRight size={17}/></Link>
       </>}
      </div>
     </div>
