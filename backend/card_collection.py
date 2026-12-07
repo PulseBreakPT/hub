@@ -86,7 +86,57 @@ Officer XXX (Jason)|Delights, Port Gellhorn, on the Chapter 3 return
 Mario|Southside
 Lance|Ocean Beach
 Chip|Watson Bay"""
-DETAILED = {"vice-city-flamingos":FLAMINGOS,"backyard-wrestling":WRESTLING,"delights-dancers":DELIGHTS}
+# In-game menu order, cross-checked against two independently documented playthroughs.
+JACK_KEY = "jack-of-hearts-dancers"
+JACK_WALKTHROUGH = "https://vifieldguide.com/collectibles/collectible-cards/jack-of-hearts/"
+JACK_OF_HEARTS = """Kadisha (Red)|Breakwater Quarry: search the railcar on the south side.
+Kadisha (Purple)|Gellhorn: check the garage window to the west of the Starlet Motel.
+Kadisha (Pink)|Salton: look on a mattress in the house beneath the freeway.
+Kelly (Red)|Port Gellhorn: check the bedroom drawers in the pink trailer.
+Kelly (Purple)|Tequesta: climb onto the container stack near the freeway.
+Kelly (Pink)|Belville: check the staff restroom at Xero.
+Christel (Red)|La Perle: head up to the apartment roof and find the lawn chairs.
+Christel (Purple)|Ocean Beach: at the Sixth & Harper Food Court, go up from parking level 4 to the roof.
+Christel (Pink)|Salton: search the staff restroom at Ron Stop’n’Snack.
+Brianna Blue (Red)|Western Pelican Valley, Grassrivers: search the shelf in the small island building.
+Brianna Blue (Purple)|Capri: check the noticeboard in the staff area at the south-side Xero.
+Brianna Blue (Pink)|North of Moreau: enter Outlaw’s Hut from the basement.
+Malena (Red)|Belville: find the bedroom desk in the house with mannequins.
+Malena (Purple)|Buckskin Swamp: follow the spiral stairs to the top of the eastern radio tower.
+Malena (Pink)|Lummox County: climb to the top of the fire lookout tower.
+Jemila (Red)|Rockridge: use the back stairs at Lisette’s Food Store to reach the roof.
+Jemila (Purple)|Ocean Beach: use the outside stairs at Fairbanks Pharmacy to reach the rear room upstairs.
+Jemila (Pink)|Peacock Bay: look beside the chair on the roof of the three-storey apartment block.
+Zaria “RI RI” Luckett (Bronze)|Balsero: climb both ladders on the billboard.
+Zaria “RI RI” Luckett (Silver)|Port Gellhorn: search the railway carriage to the north of Moses’s shop.
+Zaria “RI RI” Luckett (Gold)|Little Hardin Island: check the beach at the southwest end.
+MonaLi$a (Bronze)|Southern Kelly County: look inside the men’s roadside restroom.
+MonaLi$a (Silver)|Featherstone Islands: get aboard the offshore wreck and climb above its control room.
+MonaLi$a (Gold)|Off Abismo Key: look by the lounger on the small island to the south.
+Lexi Campbell (Bronze)|Northern Leonard County: look on the mattress inside the bunker near the treehouse.
+Lexi Campbell (Silver)|Buckskin Swamp: check the back office at the closed Cougar’s Cave store.
+Lexi Campbell (Gold)|Port Gellhorn: the storage building by the drive-in holds the in-game safe with this card.
+Vanessa (Bronze)|Northern Leonard County: check the shelf in the outhouse.
+Vanessa (Silver)|Salton: check the apartment roof west of Tequesta. Use the ground-floor lift.
+Vanessa (Gold)|Bayside: look in the back-office safe at Uncle Jack’s Liquor.
+Pricilla Pace (Bronze)|Dawson Dam: find the back porch of the house north of the dam.
+Pricilla Pace (Silver)|Permit Keys: search near the small pier on a central island.
+Pricilla Pace (Gold)|Capri: climb the water tower behind the building north of Tortoise Lake.
+Jada Watts (Bronze)|Western Port Gellhorn: check the bedroom side table in the alarmed house.
+Jada Watts (Silver)|Bobcat Key: find the garden gnome on the southern beach.
+Jada Watts (Gold)|Gellhorn: look on the uppermost platform of the radio tower south of the Starlet Motel."""
+# The retained source calls these six variants Deep Red; the menu guides use Red.
+# Resolve only these reviewed pins, not every future use of that color label.
+JACK_RED_PINS = {
+    "jack-of-hearts-card-kelly-deep-red-port-gellhorn",
+    "jack-of-hearts-card-christel-deep-red-vice-city",
+    "jack-of-hearts-card-brianna-blue-deep-red",
+    "jack-of-hearts-card-malena-deep-red",
+    "jack-of-hearts-dancers-04-jemila-rockridge",
+    "jack-of-hearts-dancers-15-kadisha-breakwater-quarry",
+}
+DETAILED = {"vice-city-flamingos":FLAMINGOS,"backyard-wrestling":WRESTLING,"delights-dancers":DELIGHTS,
+            JACK_KEY:JACK_OF_HEARTS}
 AREA_VARIANTS = {
  ("Angel Cienfuegos","Belville"):"Angel Cienfuegos (Silver)",
  ("Angel Cienfuegos","Abismo Key & Maroon Key"):"Angel Cienfuegos (Pink)",
@@ -128,11 +178,12 @@ def enrich_cards(entries, record, slugify):
         local=[e for e in markers if (e.get("source_set") or "").lower() in aliases.lower().split("|")]
         detailed=key in DETAILED
         source=BASE+key+"-collectible-card-set-locations/" if detailed else OVERVIEW
+        evidence=[source,JACK_WALKTHROUGH] if key==JACK_KEY else [source]
         e=create("collectibles",slug,name,f"{total} distinct cards in the game. Confirm completion in the game’s Collectible Cards menu.",
                  "Card sets",card_set_total=total,card_set_detailed=detailed)
         for pin in local:
             update(pin,[("Card set",name),("Map versus collection","This is a map record; separate copies do not increase the set’s total.")],
-                   [source],[slug],card_collection=name,card_set_slug=slug)
+                   evidence,[slug],card_collection=name,card_set_slug=slug)
 
         used=set()
         members=[]
@@ -149,6 +200,8 @@ def enrich_cards(entries, record, slugify):
                     tag=re.sub(r" \(White\)$","",tag,flags=re.I)
                 elif key=="delights-dancers":
                     tag=LABEL_FIXES.get(tag,tag)
+                elif key==JACK_KEY and pin["slug"] in JACK_RED_PINS:
+                    tag=re.sub(r" \(Deep Red\)$"," (Red)",tag,flags=re.I)
                 elif tag=="BAM Shovel":
                     tag="Shovel"
                 elif tag=="Danny McLean" and pin.get("source_area")=="Watson Bay":
@@ -165,12 +218,16 @@ def enrich_cards(entries, record, slugify):
             facts=[("Variant in progress",label),("In-game card number",str(number)),("Gameplay location",where)]
             if p.get("source_map") and p.get("source_area"):
                 facts.append(("Location note","The imported pin is retained. Where area labels differ, compare the gameplay location with the in-game map."))
-            update(p,facts,[source],[slug],card_collection=name,card_set_slug=slug,card_unique=True)
+            if key==JACK_KEY and p["slug"] in JACK_RED_PINS:
+                facts.append(("Source label","Deep Red on the imported map; Red in the in-game checklist guides."))
+            update(p,facts,evidence,[slug],card_collection=name,card_set_slug=slug,card_unique=True)
+            if key==JACK_KEY: p["checked_at"]="2026-12-07"
         assert not detailed or len(members)==total,(key,members)
         update(e,[("Game total",str(total)),("Hub map records",str(len(local))),
                   ("Progress","This set supports individually matched cards and a manual in-game confirmation." if detailed else
                    "Confirm this set manually after checking the game. Map records are not a complete list of distinct variants.")],
-               [source,OVERVIEW],[DECK,LONG],card_members=members)
+               [*evidence,OVERVIEW],[DECK,LONG],card_members=members)
+        if key==JACK_KEY: e["checked_at"]="2026-12-07"
         totals[key]=total
     assert len(totals)==18 and sum(totals.values())==480
     for p in markers:
@@ -187,6 +244,7 @@ def enrich_cards(entries, record, slugify):
     update(e,[("Game roster","480 unique cards across 18 sets."),("Trophies","Three complete sets for Don’t Touch My Deck; 15 complete sets for the card requirement of A Long Road."),
               ("Variant rule","Different colors count separately; two copies of the exact same version count once."),
               ("Sale rule","Selling a card does not erase it from your collection."),
-              ("Hub coverage","Flamingos, Backyard Wrestling and Delights have individual matches. Confirm the other sets after checking the in-game menu.")],
-           [OVERVIEW,COMPLETE],[DECK,LONG])
+              ("Hub coverage","Flamingos, Backyard Wrestling, Delights and Jack of Hearts have individual checklists. Confirm the other sets after checking the in-game menu.")],
+           [OVERVIEW,COMPLETE,JACK_WALKTHROUGH],[DECK,LONG,"card-set-"+JACK_KEY])
+    e["checked_at"]="2026-12-07"
     return entries
