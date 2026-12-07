@@ -43,7 +43,7 @@ const pressAssignments={
  'gta-vi-album-deluxe-press-art':['178ok8411a55o5','grand-theft-auto-vi-the-album-deluxe-edition'],
 };
 for(const [id,subject] of Object.entries(OFFICIAL_SUBJECTS)){
- const forms=[subject.file,subject.logo,subject.newswire].filter(Boolean);
+ const forms=[subject.file,subject.logo,subject.newswire,subject.xboxWire].filter(Boolean);
  assert.equal(forms.length,1,`Single reviewed artwork source required for ${id}`);
  assert.ok(subject.alt,`Missing artwork description for ${id}`);
  if(subject.file)assert.match(subject.file,/^\/VI\/_next\/static\/media\/[\w.~-]+\.jpg$/,'Unreviewed named screenshot');
@@ -53,6 +53,11 @@ for(const [id,subject] of Object.entries(OFFICIAL_SUBJECTS)){
   assert.match(subject.logo,/^\/VI\/_next\/static\/media\/[\w.~-]+\.(png|svg)$/);
   assert(subject.logo.startsWith('/VI/_next/static/media/'+prefix+'-logo.')&&subject.logo.endsWith('.'+ext),id);
   assert.equal(subject.source,'https://www.rockstargames.com/VI/music/'+key);
+ }
+ if(subject.xboxWire){
+  assert.equal(id,'gta-vi-cloud-xbox-wire');
+  assert.equal(subject.xboxWire,'/sites/2/2026/11/image-cefeee2ea6d9116d6da5.jpeg');
+  assert.equal(subject.source,'https://news.xbox.com/en-us/2026/11/23/grand-theft-auto-vi-xbox-cloud-and-remote-play/');
  }
  if(subject.newswire){
   assert.ok(Object.hasOwn(pressAssignments,id),'Only visually reviewed Newswire assets are registered');
@@ -76,6 +81,9 @@ const press=officialSubject(coverKey,'52vw');
 assert.equal(new URL(press.props.src).hostname,'media-rockstargames-com.akamaized.net');
 assert.equal(press.props.src,officialSubject(coverKey,'100vw').props.src);
 assert.match(press.props.srcSet,/Resize,width=360/);
+const cloud=officialSubject({dossier_subject_still:'gta-vi-cloud-xbox-wire'},'52vw');
+assert.equal(new URL(cloud.props.src).hostname,'xboxwire.thesourcemediaassets.com');
+assert.equal(cloud.credit,'Xbox Wire');
 const logoKey={dossier_subject_still:'circoloco-radio-logo'};
 const logo=officialSubject(logoKey,'112px');
 assert.equal(new URL(logo.props.src).hostname,'www.rockstargames.com');

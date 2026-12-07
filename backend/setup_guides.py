@@ -9,6 +9,14 @@ ERRORS = "https://support.rockstargames.com/articles/28kSeQ3zMV0PtXdGOoD8Jo/gran
 PS5 = "https://www.playstation.com/support/games/troubleshoot-downloaded-playstation-game/"
 XBOX = "https://support.xbox.com/help/games-apps/troubleshooting/troubleshoot-game-or-app-installation-problems-on-xbox-one"
 INSTALL_ID = "install-gta-vi-on-console"
+REMOTE_ID = "gta-vi-remote-play-and-cloud"
+PLATFORMS = "https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions"
+PS_GAME = "https://www.playstation.com/pt-pt/games/grand-theft-auto-vi/"
+PS_PORTAL = "https://www.playstation.com/pt-pt/support/hardware/playstation-remote-play-on-psportal/"
+PS_PORTAL_DEVICE = "https://www.playstation.com/pt-pt/accessories/playstation-portal-remote-player/"
+PS_CLOUD = "https://www.playstation.com/en-us/support/subscriptions/psportal-cloud-game-streaming/"
+XBOX_STREAM = "https://news.xbox.com/en-us/2026/11/23/grand-theft-auto-vi-xbox-cloud-and-remote-play/"
+
 
 
 def enrich_setup_guides(entries, record):
@@ -68,5 +76,35 @@ def enrich_setup_guides(entries, record):
             ("If the game installs but will not play", "Use the platform’s error-code guide linked from Rockstar’s troubleshooting page. The Hub’s Bugs & fixes page is a separate reference for issues that Rockstar has already addressed in a game update."),
         ],
         setup_refs=["troubleshooting-checklist", "best-settings", "controls"],
+    ))
+    for key in ("best-settings", "troubleshooting-checklist"):
+        row = public[key]
+        row["setup_refs"] = [*row["setup_refs"], REMOTE_ID]
+        add_evidence(row, sources=[PLATFORMS, PS_PORTAL, XBOX_STREAM])
+        row["checked_at"] = "2026-12-07"
+    install = entries[-1]
+    assert install["slug"] == INSTALL_ID
+    install["setup_refs"].append(REMOTE_ID)
+    install["setup_sections"].append((
+        "Not installing locally?",
+        "Remote Play still needs the game installed on the console you connect to. Cloud streaming runs the game on the provider’s hardware and is a separate option; check the platform-specific guide first.",
+    ))
+    add_evidence(install, sources=[PLATFORMS, PS_GAME, XBOX_STREAM])
+    install["checked_at"] = "2026-12-07"
+    assert REMOTE_ID not in {e["slug"] for e in entries}
+    entries.append(record(
+        "guias", REMOTE_ID, "Play GTA VI on PlayStation Portal, Remote Play or the cloud",
+        "Your own PS5 or Xbox Series X|S can stream GTA VI to another device. Cloud streaming is different: it runs on the provider’s hardware, with separate access requirements.",
+        "guide", "Console setup", "official", path="/guides/" + REMOTE_ID, published=True, order=1394,
+        spoiler=False, checked_at="2026-12-07",
+        sources=[PLATFORMS, PS_GAME, PS_PORTAL, PS_PORTAL_DEVICE, PS_CLOUD, XBOX_STREAM],
+        dossier_subject_still="gta-vi-cloud-xbox-wire", setup_label="Choose how to stream",
+        setup_sections=[
+            ("PlayStation Portal connected to your PS5", "Install GTA VI on your PS5. In Settings → System → Remote Play, enable Remote Play, then use the same PlayStation account on the Portal. To connect in rest mode, enable internet access and network wake in the PS5’s rest-mode settings. PlayStation Plus is not required for Remote Play itself."),
+            ("PlayStation Cloud Streaming without your PS5", "PlayStation’s Portuguese GTA VI listing confirms cloud streaming on PS5 and PS Portal with PlayStation Plus Premium. Open the Cloud Streaming tab on a supported account and look for the eligible digital game. Check that the eligible digital game is listed for the account you are using. The Portal is a streaming device, not a local install target."),
+            ("Xbox cloud on Xbox One or Series X|S", "Xbox Wire confirms cloud play from Xbox One as well as Series X|S; that is not an Xbox One installation. Sign in with an eligible Game Pass plan and a GTA VI copy from the Xbox Store, then open the owned game’s listing and choose Play With Cloud. Cloud sessions use Series S graphics settings. The Xbox screenshot is an example, not a price quote or a playtime allowance for every account."),
+            ("Xbox Remote Play from your own Series X|S", "Install GTA VI on your Series X or S, enable remote features under Devices & connections in Xbox Settings, then connect to that console. Xbox Wire documents play.xbox.com/remoteplay for phones and the Xbox app for PC or ROG Ally. Run Test remote play on the console before relying on it away from home."),
+            ("If streaming looks worse than playing on the TV", "For Remote Play, start by testing on your home network. Try Ethernet for the console if possible and reduce other heavy network traffic. If only cloud streaming fails, check the service, region and account eligibility before changing the console’s install."),
+        ], setup_refs=[INSTALL_ID, "best-settings", "troubleshooting-checklist"],
     ))
     return entries
