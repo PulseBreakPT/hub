@@ -362,9 +362,66 @@ PENETRATORS_LEADS = {
     24: "liberty-city-penetrators-card-noah-marcus",
 }
 
+WRATH_KEY = "liberty-city-wrath"
+WRATH_FIELD_GUIDE = "https://vifieldguide.com/collectibles/collectible-cards/liberty-city-wrath/"
+WRATH_LEONIDA_GUIDE = "https://leonidaguide.com/guides/gta-6-liberty-city-wrath-card-locations"
+WRATH_FOCUS = "https://gta6focus.com/en/guides/collectibles/cards-liberty-city-wrath"
+WRATH = """Atonga Alaalatoa|Belville: uppermost rows of the field's stands.
+Alvin Orlowski|La Perle: top-floor flat east of Drip Drops.
+Dartanyon Pearson|Key Lento: living room of a house; guides place it on or around the shelf by the TV.
+Armando Ibarra Jr.|Gloriana Key: lifeguard station desk.
+Bruce Goosen|Port Vice City: station changing room.
+Tayson Briggs|Salton: outdoor terrace; another guide describes the terrace using Little Cuba landmarks.
+Christian Yee (Silver)|Bleachers: PowerPyx and VI Field Guide report Ocean Beach; GTA6 Focus and Leonida Guide identify Capri.
+Christian Yee (Red)|Hamlet: board in the back of the 247 shop in multiple guides; PowerPyx lists an Ocean Beach grocer.
+Christian Yee (Blue)|Ocean Beach: external steps off an alley; check the landing and the area below the next flight.
+Anthony Poke II (Silver)|Washington Beach: inside the lifeguard hut.
+Anthony Poke II (Red)|Oldby Island: upstairs noticeboard at Ajax Gym.
+Anthony Poke II (Blue)|Peacock Bay: steps beside a driveway; another guide labels a similar stop Southside.
+James Bowery (Silver)|Ocean Beach: upper level reached by stairs; look in the area by the glass door.
+James Bowery (Deep Red)|Southside: at the bench in the park.
+James Bowery (Navy Blue)|Waning Sands: on the garden hot tub.
+B'ryan Barnett (Bronze)|Crosstown: chair on the upper roof.
+B'ryan Barnett (Silver)|Bobcat area: around the food truck or trailer.
+B'ryan Barnett (Gold)|Rockridge: top of the Alpha Sports sign.
+Robbie Stine (Bronze)|Catalan Key: garage table; another walkthrough calls the area Peacock Bay.
+Robbie Stine (Silver)|West Kalaga: ladder to the office in a building with a smokestack. The older Domed Hills marker is unverified for this exact stop.
+Robbie Stine (Gold)|Crosstown: bedroom safe; read the in-game note near the kitchen. An alternative walkthrough uses a Bayside trailer.
+Thien Trinh (Bronze)|Grayson: a grave near a football. The anonymous Grayson pin is an unverified lead.
+Thien Trinh (Silver)|South Gellhorn: terrace; further walkthroughs describe a farmhouse porch.
+Thien Trinh (Gold)|Watson Bay: the tower on the roof of The Bitehouse."""
+WRATH_MATCHES = {
+    1: "liberty-city-wrath-card-atonga-alaalatoa-standard",
+    2: "liberty-city-wrath-card-alvin-orlowski",
+    3: "liberty-city-wrath-card-dartanyon-pearson-key-lento",
+    4: "liberty-city-wrath-card-armando-ibarra-jr-gloriana-key",
+    5: "liberty-city-wrath-card-bruce-goosen",
+    6: "liberty-city-wrath-card-tayson-briggs-standard",
+    8: "liberty-city-wrath-card-christian-yee",
+    11: "liberty-city-wrath-card-anthony-poke-ii",
+    13: "liberty-city-wrath-card-james-bowery-silver",
+    14: "liberty-city-wrath-card-james-bowery-deep-red",
+    15: "liberty-city-wrath-card-james-bowery-navy-blue",
+    16: "liberty-city-wrath-card-bryan-barnett-bronze",
+    17: "liberty-city-wrath-card-bryan-barnett-silver",
+    18: "liberty-city-wrath-card-bryan-barnett-gold",
+    19: "liberty-city-wrath-card-robbie-stine",
+    23: "liberty-city-wrath-card-thien-trinh-silver",
+}
+WRATH_LEADS = {
+    20: "robbie-stine-silver",
+    21: "liberty-city-wrath-card-robbie-stine-vice-city",
+    22: "liberty-city-wrath-card",
+}
+
+# Only these explicitly corroborated imports count toward the numbered checklists.
+PIN_MATCHES = {RATFACE_KEY:RATFACE_MATCHES,SWINGERS_KEY:SWINGERS_MATCHES,
+               PENETRATORS_KEY:PENETRATORS_MATCHES,WRATH_KEY:WRATH_MATCHES}
+LEGACY_LEADS = {PENETRATORS_KEY:PENETRATORS_LEADS,WRATH_KEY:WRATH_LEADS}
+
 DETAILED = {"vice-city-flamingos":FLAMINGOS,"backyard-wrestling":WRESTLING,"delights-dancers":DELIGHTS,
             JACK_KEY:JACK_OF_HEARTS,NINE_KEY:NINE1NINE,MANATEES_KEY:MANATEES,RATFACE_KEY:RATFACE,SWINGERS_KEY:SWINGERS,
-            PENETRATORS_KEY:PENETRATORS}
+            PENETRATORS_KEY:PENETRATORS,WRATH_KEY:WRATH}
 AREA_VARIANTS = {
  ("Angel Cienfuegos","Belville"):"Angel Cienfuegos (Silver)",
  ("Angel Cienfuegos","Abismo Key & Maroon Key"):"Angel Cienfuegos (Pink)",
@@ -412,6 +469,7 @@ def enrich_cards(entries, record, slugify):
         if key==RATFACE_KEY: evidence=[source,RATFACE_FIELD_GUIDE]
         if key==SWINGERS_KEY: evidence=[source,SWINGERS_FIELD_GUIDE]
         if key==PENETRATORS_KEY: evidence=[source,PENETRATORS_FIELD_GUIDE]
+        if key==WRATH_KEY: evidence=[source,WRATH_FIELD_GUIDE,WRATH_LEONIDA_GUIDE,WRATH_FOCUS]
         e=create("collectibles",slug,name,f"{total} distinct cards in the game. Confirm completion in the game’s Collectible Cards menu.",
                  "Card sets",card_set_total=total,card_set_detailed=detailed)
         for pin in local:
@@ -425,16 +483,8 @@ def enrich_cards(entries, record, slugify):
             same=[]
             base_label=re.sub(r" \(White\)$","",label) if key=="vice-city-flamingos" else label
             for pin in local:
-                if key==PENETRATORS_KEY:
-                    if pin["slug"]==PENETRATORS_MATCHES.get(number):
-                        same.append(pin)
-                    continue
-                if key==SWINGERS_KEY:
-                    if pin["slug"]==SWINGERS_MATCHES.get(number):
-                        same.append(pin)
-                    continue
-                if key==RATFACE_KEY:
-                    if pin["slug"]==RATFACE_MATCHES.get(number):
+                if key in PIN_MATCHES:
+                    if pin["slug"]==PIN_MATCHES[key].get(number):
                         same.append(pin)
                     continue
                 raw=re.split(r"\bcard(?: #\d+)?:\s*",pin["title"],maxsplit=1,flags=re.I)
@@ -464,9 +514,7 @@ def enrich_cards(entries, record, slugify):
             new="collectible-card-"+key+"-"+str(number)
             assert len(same)<=1,(key,label,[p["slug"] for p in same])
             if key==MANATEES_KEY and number in MANATEES_MATCHES: assert same,(key,number)
-            if key==RATFACE_KEY and number in RATFACE_MATCHES: assert same,(key,number)
-            if key==SWINGERS_KEY and number in SWINGERS_MATCHES: assert same,(key,number)
-            if key==PENETRATORS_KEY and number in PENETRATORS_MATCHES: assert same,(key,number)
+            if number in PIN_MATCHES.get(key,{}): assert same,(key,number)
             p=same[0] if same else create("collectibles",new,label,
                  f"Unique card from {name}. The source describes its location; the Hub does not infer a map pin.","Cards")
             assert p["slug"] not in used
@@ -507,15 +555,22 @@ def enrich_cards(entries, record, slugify):
                     refs.extend(SWINGERS_GARTH_LEADS)
                 if number==17:
                     refs.append("liberty-city-swingers-card-blake-balls-purple")
+            if number in LEGACY_LEADS.get(key,{}):
+                refs.append(LEGACY_LEADS[key][number])
             if key==PENETRATORS_KEY:
-                if number in PENETRATORS_LEADS:
-                    refs.append(PENETRATORS_LEADS[number])
                 if number==6:
                     facts.append(("Area labels", "Both walkthroughs identify the Southside station office; the county labels differ."))
                 if number==11:
                     facts.append(("Colour labels", "The retained Capri pin says Navy Blue. The same gym garage is listed as Blue."))
+            if key==WRATH_KEY:
+                if number==7:
+                    facts.append(("Area disagreement","PowerPyx and VI Field Guide give Ocean Beach; Leonida Guide and GTA6 Focus report Capri."))
+                if number==8:
+                    facts.append(("Area disagreement","Three guides place the board in Hamlet, agreeing with the imported marker; PowerPyx gives Ocean Beach."))
+                if number in {14,15,17}:
+                    facts.append(("Source label","The source may use a shorter colour name or a neighbouring area label for this same pickup."))
             update(p,facts,evidence,refs,card_collection=name,card_set_slug=slug,card_unique=True)
-            if key in (JACK_KEY,NINE_KEY,MANATEES_KEY,RATFACE_KEY,SWINGERS_KEY,PENETRATORS_KEY): p["checked_at"]="2026-12-07"
+            if key in (JACK_KEY,NINE_KEY,MANATEES_KEY,RATFACE_KEY,SWINGERS_KEY,PENETRATORS_KEY,WRATH_KEY): p["checked_at"]="2026-12-07"
         assert not detailed or len(members)==total,(key,members)
         update(e,[("Game total",str(total)),("Hub map records",str(len(local))),
                   ("Progress","This set supports individually matched cards and a manual in-game confirmation." if detailed else
@@ -528,8 +583,8 @@ def enrich_cards(entries, record, slugify):
                 number=17 if lead.endswith("-purple") else 2
                 reason="The Capri pin is labelled Purple; two gameplay sources identify the menu slot as Silver. The map label is not a second slot." if number==17 else "A reported Garth Buxton pickup; sources differ on repeatability. Do not count this map report as a second slot."
                 update(pin,[("Progress scope",reason)],evidence,[slug,members[number-1]])
-        if key==PENETRATORS_KEY:
-            for number,lead in PENETRATORS_LEADS.items():
+        if key in LEGACY_LEADS:
+            for number,lead in LEGACY_LEADS[key].items():
                 pin=public[lead]
                 assert pin in local and lead not in members
                 update(pin,[("Progress scope","Older map report. The location or colour does not establish a match to the documented pickup.")],
@@ -542,7 +597,7 @@ def enrich_cards(entries, record, slugify):
         if key==NINE_KEY and "nine1nine" in public:
             e["card_refs"].append("nine1nine")
             add_evidence(e,facts=[("Venue connection","The series is named for the nightclub; use the individual fichas for pickups across Leonida.")])
-        if key in (JACK_KEY,NINE_KEY,MANATEES_KEY,RATFACE_KEY,SWINGERS_KEY,PENETRATORS_KEY): e["checked_at"]="2026-12-07"
+        if key in (JACK_KEY,NINE_KEY,MANATEES_KEY,RATFACE_KEY,SWINGERS_KEY,PENETRATORS_KEY,WRATH_KEY): e["checked_at"]="2026-12-07"
         totals[key]=total
     assert len(totals)==18 and sum(totals.values())==480
     for p in markers:
@@ -559,7 +614,7 @@ def enrich_cards(entries, record, slugify):
     update(e,[("Game roster","480 unique cards across 18 sets."),("Trophies","Three complete sets for Don’t Touch My Deck; 15 complete sets for the card requirement of A Long Road."),
               ("Variant rule","Different colors count separately; two copies of the exact same version count once."),
               ("Sale rule","Selling a card does not erase it from your collection."),
-              ("Hub coverage","Flamingos, Backyard Wrestling, Delights, Jack of Hearts, Nine1Nine, Vice City Manatees, The Legends of Ratface, Liberty City Swingers and Liberty City Penetrators have individual checklists. Confirm the other sets after checking the in-game menu.")],
-           [OVERVIEW,COMPLETE,JACK_WALKTHROUGH,NINE_FIELD_GUIDE,MANATEES_FIELD_GUIDE,RATFACE_FIELD_GUIDE,SWINGERS_FIELD_GUIDE,PENETRATORS_FIELD_GUIDE],[DECK,LONG,"card-set-"+JACK_KEY,"card-set-"+NINE_KEY,"card-set-"+MANATEES_KEY,"card-set-"+RATFACE_KEY,"card-set-"+SWINGERS_KEY,"card-set-"+PENETRATORS_KEY])
+              ("Hub coverage","Flamingos, Backyard Wrestling, Delights, Jack of Hearts, Nine1Nine, Vice City Manatees, The Legends of Ratface, Liberty City Swingers, Liberty City Penetrators and Liberty City Wrath have individual checklists. Confirm the other sets after checking the in-game menu.")],
+           [OVERVIEW,COMPLETE,JACK_WALKTHROUGH,NINE_FIELD_GUIDE,MANATEES_FIELD_GUIDE,RATFACE_FIELD_GUIDE,SWINGERS_FIELD_GUIDE,PENETRATORS_FIELD_GUIDE,WRATH_FIELD_GUIDE],[DECK,LONG,"card-set-"+JACK_KEY,"card-set-"+NINE_KEY,"card-set-"+MANATEES_KEY,"card-set-"+RATFACE_KEY,"card-set-"+SWINGERS_KEY,"card-set-"+PENETRATORS_KEY,"card-set-"+WRATH_KEY])
     e["checked_at"]="2026-12-07"
     return entries
