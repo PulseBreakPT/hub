@@ -8,6 +8,7 @@ import { toast } from 'sonner';
 import { useStore } from '../lib/store';
 import { entryPath, CAT_LABEL, CAT_ROUTES, formatDate } from '../lib/api';
 import { DossierArtwork } from '../components/DossierArtwork';
+import CharacterStory from './CharacterStory';
 import { CharacterPhoto } from '../components/CharacterMedia';
 import { VehicleStats } from '../components/VehicleMedia';
 import GuideHeading from '../components/GuideHeading';
@@ -338,6 +339,7 @@ class DossierBoundary extends Component {
 }
 export default function EntryDetail({ entry, entries }) {
  const detail=entry.kind==='vehicles'&&!entry.retired?<VehicleDossier key={entry.slug} e={entry} entries={entries}/>:entry.kind==='weapons'&&!entry.retired?<WeaponDossier key={entry.slug} e={entry} entries={entries}/>:entry.category==='radio'&&entry.radio_source&&!entry.retired?<RadioStory key={entry.slug} entry={entry} entries={entries}/>:<Dossier e={entry} entries={entries}/>;
- const protectedDetail=<DossierBoundary key={entry.slug} entry={entry}>{detail}</DossierBoundary>;
+ const article=entry.category==='personagens'&&!entry.retired?<CharacterStory key={entry.slug} entry={entry} entries={entries}/>:detail;
+ const protectedDetail=<DossierBoundary key={entry.slug} entry={entry}>{article}</DossierBoundary>;
  return entry.spoiler?<div className="directory-body"><SpoilerGate>{protectedDetail}</SpoilerGate></div>:protectedDetail;
 }
