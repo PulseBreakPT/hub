@@ -65,6 +65,7 @@ export function recordSurface(path,e,view) {
  if(locationLists.has(path)){
   if(e.category==='mapa')return {media:'context',action:'detail'};
   if(e.category==='districts')return {media:view==='grid'?'verified':'none',action:'detail'};
+  if(e.verified_landmark_preview&&e.dossier_subject_still)return {media:'verified',action:'detail',mapShortcut:true};
   return {media:'none',action:'map'};
  }
  if(['/shops/convenience','/shops/dining','/shops/vehicle-services','/shops/ev-chargers','/locations/transport','/locations/transport/bus-stops','/locations/transport/parking-rentals','/locations/transport/aviation','/locations/transport/waterfront','/locations/transport/bridges-tunnels'].includes(path))return {media:'none',action:'map'};
