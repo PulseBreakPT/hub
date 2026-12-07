@@ -108,3 +108,27 @@ def test_swingers_deck_preserves_existing_pins_and_disputed_leads():
     assert "random yellow-box loot" in dict(cards[1]["facts"])["Gameplay location"]
     assert "Silver" in dict(cards[16]["facts"])["Variant in progress"] and not cards[16].get("source_map")
     assert len([row for row in cards if row.get("editorial_article")]) == 10
+
+
+def test_penetrators_menu_order_preserves_pins_without_promoting_ambiguous_leads():
+    from card_collection import PENETRATORS_FIELD_GUIDE, PENETRATORS_KEY, PENETRATORS_LEADS, PENETRATORS_MATCHES
+
+    index = {e["slug"]: e for e in build_entries() if e.get("published") and not e.get("retired")}
+    deck = index["card-set-" + PENETRATORS_KEY]
+    cards = [index[slug] for slug in deck["card_members"]]
+    facts = [dict(card["facts"]) for card in cards]
+    assert deck["card_set_detailed"] and len({row["slug"] for row in cards}) == deck["card_set_total"] == 24
+    assert {i: row["slug"] for i, row in enumerate(cards, 1) if row.get("source_map")} == PENETRATORS_MATCHES
+    assert len(PENETRATORS_MATCHES) == 16
+    assert [int(fact["In-game card number"]) for fact in facts] == list(range(1, 25))
+    assert facts[10]["Variant in progress"] == "Remy Herbert (Blue)" and "Navy Blue" in facts[10]["Colour labels"]
+    assert facts[16]["Variant in progress"] == "Lev Volkov (Silver)"
+    assert len({fact["Variant in progress"] for fact in facts}) == 24
+    for card in cards:
+        assert card["card_unique"] and PENETRATORS_FIELD_GUIDE in card["sources"] and card["editorial_article"]
+    for number, slug in PENETRATORS_LEADS.items():
+        member = cards[number - 1]
+        assert not member.get("source_map") and slug in member["card_refs"]
+        assert index[slug]["source_map"] and not index[slug].get("card_unique") and member["slug"] in index[slug]["card_refs"]
+    assert deck["slug"] in index[GUIDE]["card_refs"]
+    assert sum(row.get("card_set_total") or 0 for row in index.values()) == 480
