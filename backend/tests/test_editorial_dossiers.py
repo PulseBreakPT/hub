@@ -1,11 +1,11 @@
 from content import build_entries
-from editorial_dossiers import DIVING_ARTICLES, PLACE_ARTICLES
+from editorial_dossiers import CHALLENGE_ARTICLES, CHALLENGE_SOURCE, DIVING_ARTICLES, PLACE_ARTICLES
 
 
 def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     rows = [e for e in build_entries() if e.get("published") and not e.get("retired")]
     written = [e for e in rows if e.get("editorial_article")]
-    assert len(written) == 142
+    assert len(written) == 164
     assert sum(bool(e.get("fish_species")) for e in written) == 35
     assert sum(e.get("racing_kind") == "Gold challenges" for e in written) == 13
     assert sum(e.get("category") == "propriedades" for e in written) == 14
@@ -23,7 +23,7 @@ def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     assert sum(bool(e.get("card_members")) for e in card_sets) == 7
     assert all(len(e["card_members"]) == e["card_set_total"] for e in card_sets if e.get("card_set_detailed"))
     blocks = [e["editorial_article"] for e in written]
-    assert len({b["lede"] for b in blocks}) == len({b["sections"][0][1] for b in blocks}) == 142
+    assert len({b["lede"] for b in blocks}) == len({b["sections"][0][1] for b in blocks}) == 164
     assert all("**" in b["lede"] and b["lede"].count("**") == 2 for b in blocks)
     assert all(not e.get("spoiler") and e.get("facts") and e.get("sources") for e in written)
     assert all(e.get("fishing_references") for e in written if e.get("fish_species") or e["slug"].startswith("lure-"))
@@ -62,3 +62,11 @@ def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
         assert len(links) == (0 if wreck["slug"].endswith("-ocio") else 1)
         for link in links:
             assert wreck["slug"] in index[link]["diving_refs"]
+
+    assert len(CHALLENGE_ARTICLES) == 22
+    challenges = [index[slug] for slug in CHALLENGE_ARTICLES]
+    assert all(row["category"] == "challenges" and row.get("challenge_mode") and CHALLENGE_SOURCE in row["sources"] for row in challenges)
+    assert len(index["rail-tour"]["challenge_references"]) == 3
+    assert "aviation-map-guide" in index["helipad-flyovers"]["challenge_references"]
+    assert "diving-roadmap" in index["underwater-treasures"]["challenge_references"]
+    assert "independently verified" in str(dict(index["catch-of-the-day"]["facts"])["Reported lure categories"])

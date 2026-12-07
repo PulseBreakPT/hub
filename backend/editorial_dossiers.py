@@ -43,6 +43,43 @@ DIVING_ARTICLES = {
     'underwater-discovery-nuestra-se-ora-del-ocio',
 }
 
+CHALLENGE_SOURCE = "https://www.powerpyx.com/gta-6-all-challenges-guide/"
+CHALLENGE_REFS = {
+    'rail-tour': ('port-gellhorn-train-station', 'train-station-waning-sands'),
+    'underwater-discoveries': ('diving-roadmap',),
+    'underwater-treasures': ('diving-roadmap',),
+    'black-hole-wrecks': ('diving-roadmap',),
+    'road-trip': ('mariana-capri',),
+    'helipad-flyovers': ('aviation-map-guide',),
+    'foot-travel': ('waning-sands-run',),
+    'pro-cyclist': ('southwind-cycle',),
+    'pro-swimmer': ('tequesta-swim',),
+}
+CHALLENGE_ARTICLES = {
+    'waink-locations',
+    'collectible-cards',
+    'encyclopedia',
+    'underwater-discoveries',
+    'rail-tour',
+    'underwater-treasures',
+    'black-hole-wrecks',
+    'road-trip',
+    'helipad-flyovers',
+    'foot-travel',
+    'pro-cyclist',
+    'pro-swimmer',
+    'basketball-streak',
+    'pool-streak',
+    'basketball-tour',
+    'golf-pro',
+    'basketball-pro',
+    'double-hole-in-one',
+    'big-fish',
+    'catch-of-the-day',
+    'angler',
+    'pro-angler',
+}
+
 COPY = """largemouth-bass|A freshwater stop at Tallaloko|Tallaloko is the Hub’s marked stop for this bass. If you’re working inland rather than along the Keys, put the **Small Freshwater Lure** on before casting.|Think of the mark as a place to try, not a reason to wait indefinitely. A landed bass is what advances the catch list.
 atlantic-spanish-mackerel|A first cast from Jason’s dock|Of the fish documented around Key Lento, this one has an unusually convenient starting point: Jason’s own dock. A launch-week catch was recorded there with the **Small Saltwater Lure**.|You can try it before making a shopping trip for larger tackle. Look at the name on the catch screen before counting it toward Pro Angler.
 american-eel|Freshwater tackle, despite the Keys label|The imported map places the American Eel near Abismo and Maroon Keys; another guide points to Cottonmouth Lake. The point both agree on is the **Medium Freshwater Lure**.|Those references aren’t the same spot. Start with the guide location that fits your route, and use the fishing cues in the game to decide where to cast.
@@ -184,7 +221,29 @@ underwater-discovery-nuestra-se-ora-de-la-noche|Log the wreck first; check the s
 underwater-discovery-nuestra-se-ora-lujuriosa|Use the ship name, not the number of items|**Lujuriosa** and Cinco Torres are two nearby Mariana wrecks per GTA Guide. Each can register as its own discovery, even though each associated treasure set happens to have six items.|If you are visiting both, confirm that both names appear in Exploration. Later, the separate chest counts will tell you which location still needs a detector sweep.
 underwater-discovery-urca-de-cinco-torres|The discovery doesn’t wait for the Golden Glove|Dive to **Cinco Torres** to register the named wreck. The Golden Glove and the other items belong to the separate Kenton roster rather than to the sighting itself.|Check the discovery under Exploration before leaving. If the one you just logged was Lujuriosa, you visited a different vessel and still need to reach Cinco Torres.
 underwater-discovery-urca-de-santa-sierra|Use the farther wreck to finish this exploration stop|**Santa Sierra** has its own discovery entry. GTA Guide puts it farther east of Key Lento than Lujuriosa and Cinco Torres; use the ship name to distinguish it from the two closer searches.|If the wreck is already in Exploration and Kenton’s site is unfinished, you do not need to discover it again. Go to the linked set and check which pieces remain.
-underwater-discovery-nuestra-se-ora-del-ocio|The tutorial wreck still has an exploration entry|GTA Guide identifies **Nuestra Señora del Ocio** as the wreck from Island Dreams. PowerPyx lists it in Mariana County’s underwater discoveries, separately from the seven treasure sets.|Treat the wreck as a visit in Exploration. The tutorial is where you learn the dive routine, not a way to claim one of Kenton’s seven site clears."""
+underwater-discovery-nuestra-se-ora-del-ocio|The tutorial wreck still has an exploration entry|GTA Guide identifies **Nuestra Señora del Ocio** as the wreck from Island Dreams. PowerPyx lists it in Mariana County’s underwater discoveries, separately from the seven treasure sets.|Treat the wreck as a visit in Exploration. The tutorial is where you learn the dive routine, not a way to claim one of Kenton’s seven site clears.
+waink-locations|A short challenge on the way to a much longer collection|Scan **four landmarks, curiosities or sculptures** with WAiNK. Vehicle scans and outfit scans do not replace them; turn to the WAiNK Locations collection if you are unsure which kind you have logged.|This is an early stop on the longer location-scan route. If you have four marks but no challenge credit, check that they are four location scans rather than entries from a different WAiNK list.
+collectible-cards|Spread the first fifteen cards across the map|Choose **three cards in each county**, not any fifteen cards. Finishing a set can move the total up quickly, but a pile of pickups in Vice City still leaves the other county requirements untouched.|Plan a few stops on later trips to Mariana, Kelly, Leonard and Lummox as well as Vice-Dale. If the total looks right and the challenge is still open, check where you found the cards rather than which series they belong to.
+encyclopedia|Three collections feed one total|Encyclopedia needs **100 discoveries in total** across animals, vehicles and weapons. It does not ask for a hundred in each category, nor does it mean you need to finish a particular collection first.|Mix a few vehicle discoveries with wildlife and weapon entries as you travel. The progress menu is a better check than counting every animal sighting or rechecking a vehicle that is already in your collection.
+underwater-discoveries|Stop at 25 only if you are doing the challenge alone|The Exploration challenge finishes at **25 registered sites**. The completion checklist needs all 33, so you can keep following the same list after this challenge clears.|A wreck visit and a Kenton treasure set are different jobs. For this counter, dive close enough to register the discovery instead of spending time searching for loot at every stop.
+rail-tour|Take the long Amloco ride and let it run|Rail Tour needs **one mile by train in each of the five counties**, all on the same in-game day. PowerPyx reports that the Amloco loop boarded at Port Gellhorn or Waning Sands can cover them in one continuous ride.|Sit down and do not use Skip Journey. PowerPyx estimates eight in-game hours for the loop, so start with time left before the day rolls over. The city metro is useful for local travel but is not the documented five-county route.
+underwater-treasures|Kenton’s seven sites will not get you to 85 alone|This challenge counts **85 recovered treasures**, not 85 dives or five cleared sites. PowerPyx reports 51 finds from the seven sets and introductory wreck combined.|On that route you need at least 34 more doubloons from other underwater locations. Sweep with the detector after logging a discovery if you need treasure too; a site visit by itself only helps the exploration counter.
+black-hole-wrecks|Save your deep dives for the eleven that matter|The **eleven black hole wrecks** are a subset of the 33 underwater discoveries. PowerPyx describes them as wrecks at the bottom of deep seabed holes; take scuba gear rather than treating them as shallow swims.|This is not a request for eleven pieces of treasure. Use the discovery checklist to organize the dives, and check the challenge in the game rather than assuming every ordinary wreck belongs to this subset.
+road-trip|A town can count before you reach its centre|PowerPyx reports **14 city and town check-ins** for the one-day drive. At Capri, passing along the main road to the east can register the town without turning into its centre.|Stay in the same vehicle and use the petrol pump’s Services interaction if you need fuel rather than stepping out. Check the source’s town list before retracing the map: a missed region is more likely to cost time than a skipped side street.
+helipad-flyovers|Plan for the route, not a landing at every H|The target is **41 low flyovers in ten minutes**, at or below 100 feet in the game. PowerPyx mapped 43 candidate pads between Vice City and Vice Beach but did not identify which two can be skipped.|Use the route as a set of candidates rather than treating the extra two pads as bad pins. Pass close enough to register a flyover and keep moving; the objective does not ask you to land at each pad.
+foot-travel|Use the timed run to start the distance tally|The **five-mile** target adds up all foot travel in one in-game day. PowerPyx estimates that the Waning Sands Run gives you about half, so one timed run can make useful progress on both goals.|Keep travelling on foot after the run. A time on the route board is not proof of five miles; check the distance challenge before the day changes or you switch to a vehicle.
+pro-cyclist|Keep pedalling after the Southwind time trial|The goal is **15 miles on a pedal bike** in one in-game day. PowerPyx estimates that completing Southwind Cycle gets you roughly three quarters of the way there.|Stay on the bicycle and add the remaining distance after the timed part is over. The route finish and the daily mileage challenge register separately.
+pro-swimmer|The first swim is a head start, not the whole distance|Set aside part of one in-game day for **three miles of swimming**. PowerPyx estimates the timed Tequesta Swim covers a little under half the required distance.|If you already plan to do that course, finish the rest of the swim before taking a boat back. Completing the timed route alone will not settle the longer distance goal.
+basketball-streak|Pick a marked court before you start the clock|You need **ten consecutive baskets** inside two minutes. PowerPyx suggests using a court with a marked free-throw area so you can return to the same spot and aim consistently.|Watch the timing rings at the release instead of moving closer after every shot. A rebound can cost time without ending the streak, but a missed basket resets it.
+pool-streak|Leave each venue with a win before moving on|Choose **three different places** and win at each within one in-game day. The streak survives a trip between venues, but not a loss, quitting a game or reloading a save between wins, according to PowerPyx.|Use the linked pool guide to pick tables with opponents ahead of time. Winning three frames at the same bar does not replace the two trips.
+basketball-tour|An easy hoop in each county beats five in one park|Basketball Tour is a **five-county route**. A scored shot in each county is what matters, even if you have already made dozens of baskets around Vice City.|When planning a 90-hoop completion route, mark the first score in each county as you go. That distinguishes this challenge from the Rookie and Pro objectives, which count individual hoops.
+golf-pro|Two full courses before the game day ends|Play **18 holes each at King Gator and Frontier Adventure Golf** in one in-game day. Each scorecard needs par or better; one great round cannot make up for going over par at the other course.|Attempt the Rookie score at the course you know better first, then move to the second. Dino Golf can count as a played mini-golf venue for other goals, but it does not replace either named course here.
+basketball-pro|There are ten stops after the completion counter clears|The Pro challenge needs a score at **all 100 distinct hoops**. The main 100% checklist accepts any 90, so the two counters will stop at different times.|Keep track of exactly which hoops you scored on, including when a court has more than one. A repeat basket at a completed hoop will not move the counter.
+double-hole-in-one|Two perfect holes must be neighbours on the scorecard|A hole in one near the start and another near the end do not satisfy the challenge. Aim for **two consecutive holes in one** during the same round at King Gator or Frontier Adventure Golf.|Use the course where you already know two adjacent holes well. The timing can come together on a normal round, but a pair split between courses or attempted at Dino Golf does not count.
+big-fish|A single fish has to carry the whole weight|Land **one fish weighing at least 20 lb**. The combined weight of smaller catches, and the lighter early parrotfish from Cal’s dare, do not meet that requirement.|If you are working through Cal’s later fishing assignments, the heavier targets can cover this challenge as you go. Check the weight on the catch screen before counting it.
+catch-of-the-day|Keep a lure tally, but verify the game’s finish|The menu requires **three catches per lure type in one in-game day**. PowerPyx describes four categories, while the Hub’s earlier checklist separates five standard lure entries. That disagreement means neither 12 nor 15 should be treated as a guaranteed finish.|Use the lure menu and log freshwater and saltwater separately during the attempt. Check Challenges after each group of catches, and do not assume the special Candy Cane lure is required.
+angler|Count names, not the number of fish on the line|Land **four different species in six real-time minutes**. PowerPyx recommends trying a smaller freshwater spot: there is less distance to reel in and you can switch lure sizes if the same species keeps biting.|Count a fish only after it has landed, and keep the names in mind between casts. Four catches of one species will not complete the run.
+pro-angler|A sighting does not fill the catch list|For Pro Angler, **all 35 fish species must be caught**. A sighting or study without a landed fish can help other progress, but does not check off this collection.|Keep a separate tally for what you have actually landed. Advance Cal’s fishing tasks to open up lure choices, then use the species directory to decide which lure and water type to try next."""
 
 def add_editorial_dossiers(entries):
     public = {row["slug"]: row for row in entries if row.get("published") and not row.get("retired") and not row.get("spoiler")}
@@ -198,8 +257,18 @@ def add_editorial_dossiers(entries):
         assert (row.get("fish_species") or row.get("racing_kind") == "Gold challenges"
                 or row.get("category") == "propriedades" or row.get("sub_group") == "Fishing tackle"
                 or slug.startswith("top-fun-") or row.get("minigame_kind") in ("Video games", "Mini golf")
-                or slug == "activity-mini-golf" or row.get("card_set_total") or slug in PLACE_ARTICLES or slug in DIVING_ARTICLES), slug
+                or slug == "activity-mini-golf" or row.get("card_set_total") or slug in PLACE_ARTICLES or slug in DIVING_ARTICLES or slug in CHALLENGE_ARTICLES), slug
         row["editorial_article"] = {"lede": lede, "sections": [[headline, paragraph]]}
+        if slug in CHALLENGE_ARTICLES:
+            assert row["category"] == "challenges" and row.get("challenge_mode"), slug
+            row["sources"] = list(dict.fromkeys([*row["sources"], CHALLENGE_SOURCE]))
+            if slug in CHALLENGE_REFS:
+                links = CHALLENGE_REFS[slug]
+                assert all(ref in public for ref in links), (slug, links)
+                row["challenge_references"] = list(dict.fromkeys([*row["challenge_references"], *links]))
+            if slug == "catch-of-the-day":
+                # Keep the original tracking model; unfixed source disagreement is not a new game rule.
+                row["facts"].append(("Reported lure categories", "PowerPyx describes four; the earlier Hub plan separates five. Neither total is independently verified."))
         if slug in DIVING_ARTICLES and (slug.startswith(("kenton-set-", "underwater-discovery-")) or slug == "kenton-s-shop"):
             source = "https://gta.guide/gta-6/guides/underwater-discoveries"
             row["sources"] = list(dict.fromkeys([*row["sources"], source]))
