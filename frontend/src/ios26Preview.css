@@ -1,0 +1,91 @@
+
+/* iOS 26 inspired review-only redesign. Existing palette and data retained.
+   Optical material belongs to navigation and controls, not reading surfaces. */
+.page-bg {
+  --preview-radius: 20px;
+  --preview-control: 999px;
+  --preview-glass: color-mix(in srgb,var(--indigo) 83%,transparent);
+  --preview-edge: color-mix(in srgb,var(--lav) 35%,transparent);
+  --preview-rim: inset 0 1px 0 color-mix(in srgb,var(--cream) 26%,transparent);
+  --preview-shadow: 0 8px 24px color-mix(in srgb,var(--navy) 50%,transparent);
+}
+.page-bg .site-header.unified-header {
+  inset:calc(8px + env(safe-area-inset-top,0px)) 12px auto;
+  max-width:var(--guide-width);margin-inline:auto;padding-top:0;
+  border:1px solid var(--preview-edge);border-radius:var(--preview-radius);
+  background-color:var(--indigo);box-shadow:var(--preview-rim),var(--preview-shadow);
+}
+.page-bg #conteudo {padding-top:calc(var(--chrome-height) + env(safe-area-inset-top,0px) + 20px)}
+.page-bg .unified-header .header-actions .header-icon {border-radius:var(--preview-control);}
+.page-bg .mobile-dock.unified-dock {bottom:max(12px,env(safe-area-inset-bottom,0px));left:12px;right:12px}
+.page-bg .mobile-dock.unified-dock > div {
+  padding:4px;gap:4px;border-radius:32px;border:1px solid var(--preview-edge);
+  background-color:var(--indigo);box-shadow:var(--preview-rim),var(--preview-shadow);
+}
+.page-bg .mobile-dock.unified-dock a {
+  border-radius:28px;border-inline-start:0;min-height:56px;
+  text-transform:none;font-family:var(--font-body);font-size:12px;font-weight:600;letter-spacing:0;
+}
+.page-bg .mobile-dock.unified-dock a > svg {width:22px;height:22px;stroke-width:1.9}
+.page-bg .mobile-dock.unified-dock a.active {
+  background:var(--liquid-light),var(--ui-hover);
+  box-shadow:var(--preview-rim);color:var(--ui-accent);
+}
+.page-bg .mobile-dock.unified-dock a .dock-label {background-color:transparent;color:inherit}
+.page-bg .mobile-dock.unified-dock a .hub-dock-indicator {border-radius:28px}
+.page-bg .hub-page-frame :is(.field-index,.home-progress-panel,.home-editorial-tile,.directory-card,.hub-destination,.glass-card,.glass-media-card,.glass-feature-card,.glass-profile-card,.dossier-factcard,.atlas-sidebar,.catalogue-desktop-filters,.vehicle-desktop-filters) {
+  border-radius:var(--preview-radius);border-color:var(--preview-edge);
+  box-shadow:var(--preview-rim);background-color:var(--ui-panel);
+}
+.page-bg .hub-page-frame :is(.directory-card.is-list,.entry-collection.list-view .directory-card) {
+  border-radius:16px;box-shadow:none;
+}
+.page-bg .home-opening {gap:16px}
+.page-bg .home-opening .hub-film-hero {border-radius:24px;overflow:hidden}
+.page-bg .home-opening .hub-film-story h1 {font-family:var(--font-body);font-weight:750;letter-spacing:-.045em;text-transform:none;font-size:clamp(36px,6vw,76px);line-height:1.04}
+.page-bg .home-opening .hub-film-cta {border-radius:var(--preview-control);padding-inline:20px}
+.page-bg .home-opening .hub-film-region {border-radius:12px;overflow:hidden}
+.page-bg .home-compact .home-main-menu {padding:16px}
+.page-bg .home-compact .home-main-menu .field-index-heading {border-bottom:0;margin-bottom:8px}
+.page-bg .home-compact .home-main-menu .field-index-heading h2 {font-family:var(--font-body);text-transform:none;font-size:20px;font-weight:700}
+.page-bg .home-compact .home-main-menu .field-index-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.page-bg .home-compact .home-main-menu .field-index-links a {
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;
+  min-height:104px;min-width:0;padding:12px;border:1px solid var(--preview-edge);
+  border-radius:16px;background:var(--liquid-reading),var(--ui-bg);box-shadow:var(--preview-rim)
+}
+.page-bg .home-compact .home-main-menu .field-index-links [data-slot=item-media] {
+  display:grid;place-items:center;width:36px;height:36px;border-radius:12px;
+  background:var(--ui-hover);color:var(--ui-accent)
+}
+.page-bg .home-compact .home-main-menu .field-index-links [data-slot=item-content] {min-width:0;width:100%;gap:4px}
+.page-bg .home-compact .home-main-menu .field-index-links [data-slot=item-title] strong {font:650 16px/1.2 var(--font-body);text-transform:none;letter-spacing:0}
+.page-bg .home-compact .home-main-menu .field-index-links [data-slot=item-description] {font:400 12px/1.35 var(--font-body)}
+.page-bg .home-compact .home-main-menu .field-index-links [data-slot=item-actions] {align-self:flex-end;margin-top:auto}
+.page-bg .home-compact .home-main-menu .field-index-links a:hover {background-color:var(--ui-raised)}
+.page-bg .home-section-head h2 {font-family:var(--font-body);font-weight:700;text-transform:none;letter-spacing:-.02em}
+.page-bg :is(.glass-tabs,.glass-button-group,.glass-select,.hub-select-trigger,.glass-input,.glass-search,.glass-filter-chip,.seg) {border-radius:var(--preview-control)}
+.page-bg :is(.glass-dialog,.glass-sheet,.glass-drawer,.glass-popover,.glass-dropdown,.glass-command,.hub-select-menu.hub-select-menu) {border-radius:var(--preview-radius)}
+@supports ((backdrop-filter:blur(16px)) or (-webkit-backdrop-filter:blur(16px))) {
+  @media (prefers-contrast:no-preference) and (forced-colors:none) {
+    .page-bg :is(.site-header.unified-header,.hub-menu-bubble),
+    .page-bg .mobile-dock.unified-dock > div {
+      background-color:var(--preview-glass);
+      -webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);
+    }
+  }
+}
+@media (max-width: 700px) {
+  .page-bg .home-opening .hub-film-hero {min-height:340px}
+  .page-bg .home-compact .home-main-menu {padding:12px}
+  .page-bg .home-compact .home-main-menu .field-index-links a {min-height:96px}
+  .page-bg .mobile-dock.unified-dock a {min-height:52px;font-size:11px}
+  .page-bg .home-compact .home-jump-grid {gap:12px}
+}
+@media (min-width: 850px) {
+  .page-bg .mobile-dock.unified-dock a {font-size:14px;min-height:48px}
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active),print {
+  .page-bg :is(.site-header.unified-header,.hub-menu-bubble),
+  .page-bg .mobile-dock.unified-dock > div {background:var(--ui-bg);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+}

@@ -1,0 +1,3 @@
+# iOS 26 review-only preview
+
+Requested exception to the approved chrome and radius conventions: floating navigation, rounded control capsules, and a two-column home shortcut grid. Preserve all existing routes, data, real artwork, search, spoiler state, and accessibility behavior. Only navigation has optical blur; reading surfaces remain opaque. No dependency added. This is a draft preview, not production approval. Existing browser matrix and screenshots must be reviewed before any merge. No automatic baseline updates.
