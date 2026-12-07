@@ -7,16 +7,81 @@ import { useStore } from '../lib/store';
 import { EntryCard } from '../components/Directory';
 import { ResultRow, PageResult, useSearch, findCheats, SearchLink } from '../components/SearchOverlay';
 import { SiteSelectField } from '../components/SiteSelect';
-import { recordGroup } from '../lib/searchRank.mjs';
+import { normalize, recordGroup } from '../lib/searchRank.mjs';
 import { rememberSearch } from '../lib/recentSearches';
 import './searchResults.css';
 
+const FAVORITE_SURFACE = { action:'detail', media:'verified' };
+const FAVORITE_BATCH = 24;
 export function FavoritesPage({ entries }) {
- const {favorites}=useStore();const [q,setQ]=useRouteViewState('favorites:q','');const saved=entries.filter(e=>favorites.includes(e.slug));
- const shown=saved.filter(e=>e.title.toLowerCase().includes(q.toLowerCase()));
- const groups=[...new Set(shown.map(e=>e.category))];
- const archived=favorites.filter(s=>!entries.some(e=>e.slug===s));
- return <section data-testid="favorites-page"><div className="catalogue-toolbar"><label className="field search-field">Search your favorites<input data-testid="favorites-search" value={q} onChange={e=>setQ(e.target.value)} placeholder="Find a saved record…"/></label><span data-testid="favorites-count">{saved.length} saved records</span></div>{groups.map(c=><section key={c} className="favorite-section"><h2>{CAT_LABEL[c]||c}</h2><div className="entry-collection">{shown.filter(e=>e.category===c).map(e=><EntryCard key={e.slug} e={e}/>)}</div></section>)}{!shown.length&&<div className="empty-directory" data-testid="favorites-empty"><h2>{q?'No favorites match.':'Keep the good stuff.'}</h2><p>Tap the heart on a dossier to save it here. Favorites stay on this device.</p><Link to="/characters" className="btn btn-peach" data-testid="favorites-empty-cta">Meet the characters</Link></div>}{archived.length>0&&<section className="archived-saves"><h2>Earlier saved references</h2><p>These records were withdrawn from public listings while their claims are reviewed. Your bookmarks have not been deleted.</p>{archived.map(s=><Link key={s} data-testid={`archived-favorite-${s}`} to={`/archive/${s}`}>{s.replace(/-/g,' ')} →</Link>)}</section>}</section>;
+ const {favorites,spoilers}=useStore();
+ const [q,setQ]=useRouteViewState('favorites:q','');
+ const [limit,showMore,resetWindow]=useCatalogueWindow('favorites',FAVORITE_BATCH);
+ const input=useRef(null), nextFocus=useRef(null), root=useRef(null);
+ const bySlug=useMemo(()=>new Map(entries.map(e=>[e.slug,e])),[entries]);
+ const {visible,protectedCount,archived}=useMemo(()=>{
+  const visible=[],archived=[];
+  let protectedCount=0;
+  for(const slug of [...new Set(favorites)].reverse()){
+   const e=bySlug.get(slug);
+   if(e?.spoiler&&!spoilers){protectedCount++;continue;}
+   if(!e||e.retired||e.published===false){archived.push(slug);continue;}
+   visible.push(e);
+  }
+  return {visible,protectedCount,archived};
+ },[favorites,bySlug,spoilers]);
+ const term=normalize(q);
+ const shown=visible.filter(e=>!term||normalize(e.title).includes(term));
+ const grouped=new Map();
+ for(const e of shown.slice(0,limit)){
+  if(!grouped.has(e.category))grouped.set(e.category,[]);
+  grouped.get(e.category).push(e);
+ }
+ const change=value=>{setQ(value);resetWindow();};
+ const clear=()=>{change('');input.current?.focus();};
+ useLayoutEffect(()=>{
+  if(!nextFocus.current)return;
+  const target=nextFocus.current;
+  Array.from(root.current?.querySelectorAll('a[data-testid^="entry-link-"]')||[])
+    .find(el=>el.getAttribute('data-testid')==='entry-link-'+target)?.focus();
+  nextFocus.current=null;
+ },[limit]);
+ return <section ref={root} className="search-workspace favorite-workspace" data-testid="favorites-page">
+  {visible.length>0&&<form className="global-search-form search-workspace-form" role="search" aria-label="Favorites"
+    onSubmit={event=>event.preventDefault()}>
+   <Search size={20} aria-hidden="true"/>
+   <input ref={input} type="search" aria-label="Search your favorites" data-testid="favorites-search" value={q}
+     onChange={event=>change(event.target.value)} placeholder="Find a saved record…" autoComplete="off" maxLength={100}/>
+   {q&&<button type="button" className="search-workspace-clear" aria-label="Clear favorites search" onClick={clear}><X size={18} aria-hidden="true"/></button>}
+  </form>}
+  <p className="search-workspace-status" data-testid="favorites-count" role="status">
+   {term&&visible.length?shown.length+' of ':''}{visible.length} saved {visible.length===1?'record':'records'}
+   {protectedCount>0&&' · '+protectedCount+' hidden by spoiler settings'}
+  </p>
+  {[...grouped].map(([category,records])=><section key={category} className="favorite-section" aria-label={CAT_LABEL[category]||category}>
+   <h2>{CAT_LABEL[category]||category}</h2>
+   <div className="entry-collection list-view">{records.map(e=><EntryCard key={e.slug} e={e} list compact surface={FAVORITE_SURFACE}/>)}</div>
+  </section>)}
+  {shown.length>limit&&<button type="button" className="btn btn-ghost search-more" onClick={event=>{
+   if(event.detail===0)nextFocus.current=shown[limit]?.slug;
+   showMore();
+  }}>Show {Math.min(FAVORITE_BATCH,shown.length-limit)} more <ChevronDown size={16} aria-hidden="true"/></button>}
+  {!shown.length&&<div className="empty-directory" data-testid="favorites-empty">
+   <h2>{term&&visible.length?'No favorites match.':protectedCount?'Your story saves are protected.':'Keep the good stuff.'}</h2>
+   {term&&visible.length?<><p>Try a shorter name or clear the search to see your saves again.</p>
+    <button className="btn btn-ghost" type="button" onClick={clear}>Clear search</button></>:protectedCount?
+    <p>Your saves are still here. Turn on spoilers in the site menu to see the story entries.</p>:<>
+     <p>Tap the heart on a dossier to save it here. Favorites stay on this device.</p>
+     <Link to="/characters" className="btn btn-peach" data-testid="favorites-empty-cta">Meet the characters</Link>
+    </>}
+  </div>}
+  {archived.length>0&&<section className="archived-saves"><h2>Earlier saved references</h2>
+   <p>These bookmarks are kept separately because their records aren’t in the public catalogue.</p>
+   {archived.map((slug,i)=><Link key={slug} data-testid={`archived-favorite-${slug}`} to={`/archive/${encodeURIComponent(slug)}`}>
+    {spoilers?slug.replace(/-/g,' '):`Earlier bookmark ${i+1}`} →
+   </Link>)}
+  </section>}
+ </section>;
 }
 
 const SCOPES = ['All','Pages','Records'];
