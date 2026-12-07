@@ -273,4 +273,6 @@ def build_entries():
     from television_catalogue import enrich_television
     geography = enrich_poster_geography(enrich_parks(enrich_lodging(enrich_radio_release(enrich_atm_directory(enrich_range_medals(enrich_fitness(enrich_clothing_branches(retail, record), record)), record), record), record), record))
     from setup_guides import enrich_setup_guides
-    return assign_dossier_artwork(enrich_setup_guides(enrich_television(geography, record), record))
+    from console_benefits import enrich_console_benefits
+    setup = enrich_setup_guides(enrich_television(geography, record), record)
+    return assign_dossier_artwork(enrich_console_benefits(setup, record))

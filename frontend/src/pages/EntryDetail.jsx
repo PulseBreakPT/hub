@@ -178,7 +178,7 @@ function Dossier({ e, entries }) {
     {e.kind==='vehicles'&&e.vehicle_source&&<a href="#dossier-performance">Performance &amp; acquisition</a>}
     {branches.length>0&&<a href="#dossier-branches">Store locations</a>}
     {!!e.source_map&&<a href="#dossier-location">Map location</a>}
-    {e.setup_sections?.length>0&&<a href="#dossier-console-setup">Console setup</a>}
+    {e.setup_sections?.length>0&&<a href="#dossier-console-setup">{e.setup_label||"Console setup"}</a>}
     {televisionReferences.length>0&&<a href="#dossier-television">Television</a>}
     <a href="#dossier-facts">Details</a>
     {related.length>0&&<a href="#dossier-related">Related</a>}<a href="#dossier-sources">Sources</a>
@@ -205,7 +205,7 @@ function Dossier({ e, entries }) {
      <button type="button" className="check-pill" aria-pressed={!!st.checks['study:'+e.slug]} onClick={()=>st.toggleCheck('study:'+e.slug)}>{st.checks['study:'+e.slug]?'Study marked':'Mark study'}</button>
     </section>}
     {e.setup_sections?.length>0&&<section className="dossier-section" id="dossier-console-setup" tabIndex={-1} data-testid="console-setup">
-     <h2>Console setup</h2>
+     <h2>{e.setup_label||"Console setup"}</h2>
      {e.setup_sections.map(([heading,paragraph])=><div key={heading} className="setup-guide-chapter"><h3>{heading}</h3><p>{paragraph}</p></div>)}
      {setupReferences.length>0&&<div aria-label="Related setup guides" data-testid="setup-cross-references">
       {setupReferences.map(record=><Link className="text-link-row" key={record.slug} to={entryPath(record)}>{record.title}<ArrowUpRight size={16} aria-hidden="true"/></Link>)}
