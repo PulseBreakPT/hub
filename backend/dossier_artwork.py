@@ -56,6 +56,7 @@ OUTDOORS_STILLS = {
     "leonida-panther": ("leonida-panther-rockstar", "The ordinary tawny panther in Mount Kalaga 05 is identified by its long, heavy tail and rounded ears. This is not the black variant or Bret’s unique target."),
     "whitetail-deer": ("whitetail-deer-rockstar", "The deer on the right bank of Mount Kalaga 05 illustrate the general Whitetail Deer study entry, not a particular buck, doe or piebald variant."),
     "study-hunting-tab": ("leonida-panther-rockstar", "Mount Kalaga 05 shows an ordinary panther and several deer, examples from this roster. The screenshot does not record a study or prove a spawn."),
+    "activity-pool": ("pool-activity-rockstar", "Rockstar’s Cal Hampton 02 capture shows Jason lining up a pool shot while Cal watches. The photograph shows the activity, not a confirmed opponent marker, venue or result."),
     "activity-mini-golf": ("mini-golf-activity-rockstar", "Cal Hampton 01 shows putting on a miniature green with a large gator sculpture. The picture does not establish a course address, score or unlock."),
     "completion-goal-mini-golf": ("mini-golf-activity-rockstar", "A miniature green is the activity to look for. The screenshot is a visual example, not a completed round or a progress count."),
     "activity-fishing": ("fishing-activity-rockstar", "Jason Duval 03 shows a rod being cast from a boat. No landed fish, specific lure or map spot is established by this view."),

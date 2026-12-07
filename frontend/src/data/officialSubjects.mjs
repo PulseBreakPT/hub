@@ -4,6 +4,7 @@ export const OFFICIAL_SUBJECTS={
  'only-raw-studio-rockstar':{focal:'71% 64%',file:'/VI/_next/static/media/DreQuan_Priest_04.0n~kj~px_fn8t.jpg',alt:'Only Raw Records plaque beside the studio mixing desk in Rockstar’s Dre’Quan Priest 04 screenshot'},
  'leonida-panther-rockstar':{focal:'25% 63%',file:'/VI/_next/static/media/Mount_Kalaga_National_Park_05.0_~vto-o2zxok.jpg',alt:'Tawny panther with a long tail wading in the left foreground of the Mount Kalaga screenshot'},
  'whitetail-deer-rockstar':{focal:'78% 53%',file:'/VI/_next/static/media/Mount_Kalaga_National_Park_05.0_~vto-o2zxok.jpg',alt:'Whitetail deer drinking and standing on the right bank of the Mount Kalaga screenshot'},
+ 'pool-activity-rockstar':{focal:'36% 72%',file:'/VI/_next/static/media/Cal_Hampton_02.05r2t_mck65fe.jpg',alt:'Jason leans over a billiards table to line up a shot while Cal Hampton watches'},
  'mini-golf-activity-rockstar':{focal:'56% 61%',file:'/VI/_next/static/media/Cal_Hampton_01.0xlil231_osh4.jpg',alt:'Cal Hampton holding a putter beside a player on a miniature golf green'},
  'fishing-activity-rockstar':{focal:'45% 59%',file:'/VI/_next/static/media/Jason_Duval_03.0-1vum7x-3vtp.jpg',alt:'A person casting a fishing rod from the deck of a boat in GTA VI'},
  'gta-vi-cloud-xbox-wire':{xboxWire:'/sites/2/2026/11/image-cefeee2ea6d9116d6da5.jpeg',alt:'Xbox Wire example of the Play With Cloud button on an Xbox Store GTA VI listing',source:'https://news.xbox.com/en-us/2026/11/23/grand-theft-auto-vi-xbox-cloud-and-remote-play/'},
