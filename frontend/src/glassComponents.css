@@ -419,10 +419,12 @@
   background:transparent;
 }
 .page-bg .mobile-dock.unified-dock a+a {border-inline-start-color:transparent;}
+/* Keep the optical gradient on the capsule, not directly behind its tiny labels. */
 .page-bg .mobile-dock.unified-dock .dock-label,
 .page-bg .mobile-dock.unified-dock a:is(:hover,:active,:focus-visible,.active) .dock-label {
-  background:transparent;
-  padding-inline:0;
+  background:var(--chrome-capsule-solid);
+  border-radius:var(--chrome-capsule-radius);
+  padding-inline:calc(var(--space-1) / 2);
 }
 .page-bg .mobile-dock.unified-dock a:is(:hover,:focus-visible,.active),
 .page-bg .mobile-dock.unified-dock .hub-dock-indicator {
