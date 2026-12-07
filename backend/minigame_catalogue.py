@@ -21,6 +21,20 @@ OPPONENTS = {
     "pool-table-port-gellhorn-opool005": ("Delights Cabaret", "The table is inside. If the premises are closed, try later when the venue reopens."),
     "pool-table-buckskin-swamp-opool006": ("Kowaachobee Cafe & Bar", "Look on the west side of the café."),
 }
+# These are separate, named venue and table pins. Match by venue label and
+# proximity in the same source coordinate space, not by a guessed neighborhood.
+POOL_VENUES = {
+    "pool-table-key-lento-opool015": "restaurant-key-lento-ofoodanddrink002",
+    "pool-table-hamlet-opool014": "bar-hamlet-obar012",
+    "pool-table-tisha-wocka-opool008": "bar-tisha-wocka-obar021",
+    "pool-table-east-ambrosia-opool004": "bar-east-ambrosia-obar110",
+    "pool-table-millport-opool002": "jacob-s-tavern-bar",
+    "pool-table-port-gellhorn-opool005": "delights",
+    "pool-table-buckskin-swamp-opool006": "cafe-buckskin-swamp-ocafetakeout014",
+}
+BARGAIN_WORLD = "clothing-gellhorn-oclothing070"
+ARCADE_NEAR_BARGAIN_WORLD = "arcade-gellhorn-oarcade009"
+
 MINI = {
     "mini-golf-buckskin-ominigolf003": "King Gator Adventure Golf",
     "mini-golf-waning-sands-ominigolf002": "Frontier Adventure Golf",
@@ -146,4 +160,46 @@ def enrich_minigames(entries, record, slugify):
     for slug,facts,sources,refs in related:
         update(by_id[slug],facts,sources,[ROAD,*refs])
     assert all(k in by_id for e in entries for k in e.get("minigame_references", ()))
+    return entries
+
+
+def link_documented_minigame_venues(entries):
+    """Match existing destination records without changing pins or progress IDs."""
+    by_slug = {e["slug"]: e for e in entries if e.get("published")}
+
+    def supplement(slug, fact, links=(), *, source=None):
+        row = by_slug[slug]
+        row["minigame_references"] = list(dict.fromkeys([*links, *row.get("minigame_references", ())]))
+        add_evidence(row, facts=[fact], sources=[source] if source else [])
+        row["checked_at"] = "2026-12-07"
+        assert set(row["minigame_references"]) <= by_slug.keys(), slug
+
+    for table, venue in POOL_VENUES.items():
+        p, q = (by_slug[k]["source_map"] for k in (table, venue))
+        assert p["coordinate_system"] == q["coordinate_system"], (table, venue)
+        assert sum((float(p[k]) - float(q[k])) ** 2 for k in ("x", "y")) < 40**2, (table, venue)
+        name, _ = OPPONENTS[table]
+        supplement(table, ("Venue entry", f"Open {name} via the venue link for the building's map pin. Track the win here, on the opponent entry."), (venue,))
+        supplement(venue, ("Pool opponent", f"To count a win at {name}, open the linked opponent entry. The building pin and the match are tracked separately."), (table,), source=POOL)
+    supplement("activity-pool", ("Choose a venue", "Open a table from the seven opponent markers below. The separate venue entry identifies the building; practice tables do not count."), tuple(POOL_VENUES), source=POOL)
+    by_slug["activity-pool"]["items"] = [
+        "Pick one of the seven opponent tables below, then check for the opponent at the table before starting.",
+        "Win against five different opponents. To check how many wins counted, open Progress → Activities → Sports → Pool in the game.",
+    ]
+
+    for slug, note in (
+        ("video-game-tenebrae-lux", "You can launch it during Chapter 1, including during Feng Shui. If the home console is unavailable in Chapter 2, try again from Chapter 3."),
+        ("video-game-street-trash-iii", "The home version appears during Feng Shui in Chapter 1. Come back from Chapter 3 if the home console is unavailable during Chapter 2."),
+        ("video-game-time-jackers-rewind", "You can play at home in Chapter 1 or from Chapter 3 onwards. If you're working through the Chapter 1 home games, select this one explicitly."),
+    ):
+        supplement(slug, ("Story access", note), source=GAMES)
+    supplement("video-game-bang-for-your-buck",
+               ("Port Gellhorn example", "The gameplay guide uses Bargain World as a landmark. The Hub's nearby cabinet pin uses Eager Beaver Gas as its landmark; the shop and cabinet have separate pins."),
+               (ARCADE_NEAR_BARGAIN_WORLD, BARGAIN_WORLD), source=GAMES)
+    supplement(BARGAIN_WORLD,
+               ("Nearby arcade game", "The gameplay guide points to this shop when looking for Bang For Your Buck. Open the separate cabinet marker for the map pin; playing does not require entering the clothing shop."),
+               (ARCADE_NEAR_BARGAIN_WORLD, "video-game-bang-for-your-buck"), source=GAMES)
+    supplement(ARCADE_NEAR_BARGAIN_WORLD,
+               ("Nearby landmark", "This arcade marker uses Eager Beaver Gas for orientation. The nearby Bargain World shop is a separate map entry reported in the gameplay guide."),
+               (BARGAIN_WORLD, "video-game-bang-for-your-buck"), source=GAMES)
     return entries
