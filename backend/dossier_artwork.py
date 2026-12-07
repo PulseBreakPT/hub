@@ -40,6 +40,17 @@ REVIEWED_STILLS = {
     "raul-bautista": ("raul-bautista-rockstar", "The named gameplay capture shows Raul Bautista speaking on a phone."),
 }
 
+# A skyline image does not establish access, pin positions or scan outcomes.
+# A place and its WAiNK objective may share a recognition image of the same visible object.
+DOWNTOWN_STILLS = {
+    "megamundo": ("megamundo-rockstar", "Rockstar's Vice City 11 shows the tower's MEGAMUNDO sign below the multicoloured rooftop emblem.", ("waink-landmark-downtown-periscope",)),
+    "dock-ring": ("dock-ring-rockstar", "The lit observation wheel stands over the waterfront behind Sahara Arena in Vice City 08.", ("waink-landmark-dock-ring",)),
+    "sahara-arena": ("sahara-arena-rockstar", "The angular facade and arena sign are shown in Vice City 08, with the Dock Ring behind it.", ("waink-landmark-sahara-arena",)),
+    "waink-landmark-dock-ring": ("dock-ring-rockstar", "Use the waterfront wheel in Vice City 08 to recognise this landmark. The image is not the WAiNK viewfinder or a new pin.", ("dock-ring",)),
+    "waink-landmark-sahara-arena": ("sahara-arena-rockstar", "Vice City 08 shows the arena, not the WAiNK scan indicator. Use the existing scan instructions rather than the screenshot's elevated angle.", ("sahara-arena",)),
+    "waink-landmark-downtown-periscope": ("downtown-periscope-rockstar", "In Vice City 11 the oversized white periscope is in the lower right, next to the outdoor seating bowl. The screenshot does not show the scan indicator.", ("megamundo",)),
+}
+
 REGION_ART = {
     "vice-city":"vice-city","port-gellhorn":"west-coast","leonida-keys":"map",
     "grassrivers":"grassrivers","ambrosia":"ambrosia","mount-kalaga":"mount-kalaga",
@@ -125,6 +136,15 @@ def assign_dossier_artwork(entries):
             assert not e.get("spoiler") and not e.get("dossier_subject_still")
             e["dossier_subject_still"] = image_key
             add_evidence(e, facts=[("Official image reference", reason)], sources=[LAUNCH_GALLERY])
+            e["checked_at"] = "2026-12-07"
+        if e["slug"] in DOWNTOWN_STILLS:
+            image_key, reason, links = DOWNTOWN_STILLS[e["slug"]]
+            assert e.get("published") and not e.get("spoiler") and not e.get("dossier_subject_still")
+            e["dossier_subject_still"] = image_key
+            if e["category"] == "locations":
+                e["verified_landmark_preview"] = True
+            e["waink_links"] = list(dict.fromkeys([*(e.get("waink_links") or ()), *links]))
+            add_evidence(e, facts=[("Official image reference", reason)], sources=[GALLERY])
             e["checked_at"] = "2026-12-07"
         if e["slug"] in REVIEWED_STILLS:
             image_key, reason = REVIEWED_STILLS[e["slug"]]

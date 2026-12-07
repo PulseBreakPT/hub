@@ -1,5 +1,9 @@
 // Links to the exact named Rockstar capture, not reused on another person/model.
 export const OFFICIAL_SUBJECTS={
+ 'megamundo-rockstar':{focal:'27% 62%',file:'/VI/_next/static/media/Vice_City_11.09paum3g942sc.jpg',alt:'Megamundo sign on the tower with a rainbow emblem above it in Rockstar’s Vice City 11 screenshot'},
+ 'downtown-periscope-rockstar':{focal:'80% 92%',file:'/VI/_next/static/media/Vice_City_11.09paum3g942sc.jpg',alt:'The large white Downtown Periscope beside the waterfront amphitheatre in Rockstar’s Vice City 11 screenshot'},
+ 'dock-ring-rockstar':{focal:'44% 25%',file:'/VI/_next/static/media/Vice_City_08.0bbg_xp4hqdvz.jpg',alt:'The illuminated Dock Ring observation wheel on the waterfront behind Sahara Arena in Rockstar’s Vice City 08 screenshot'},
+ 'sahara-arena-rockstar':{focal:'55% 40%',file:'/VI/_next/static/media/Vice_City_08.0bbg_xp4hqdvz.jpg',alt:'Sahara Arena’s angular illuminated facade in Rockstar’s Vice City 08 screenshot'},
  'san4san-rockstar':{focal:'68% 90%',factionInsignia:true,file:'/VI/_next/static/media/Vice_City_19.01ow62.xq.64i.jpg',alt:'Gold S4S chain worn by a man holding a dog’s leash in a GTA VI screenshot',source:'https://www.rockstargames.com/VI/launch-gallery'},
  'm7-rockstar':{focal:'50% 63%',factionInsignia:true,file:'/VI/_next/static/media/Vice_City_21.0m5vh15h178-e.jpg',alt:'Two people with M7 tattoos in the foreground of a GTA VI group portrait',source:'https://www.rockstargames.com/VI/launch-gallery'},
  'official-leonida-map-poster':{file:'/VI/_next/static/media/Leonida_Map_Poster.08ir77j-.26ny.jpg',alt:'Official printable map of Leonida with an A–M and 1–9 grid',source:'https://www.rockstargames.com/VI/media/artwork-wallpapers'},
