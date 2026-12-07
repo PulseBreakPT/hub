@@ -1,11 +1,11 @@
 from content import build_entries
-from editorial_dossiers import PLACE_ARTICLES
+from editorial_dossiers import DIVING_ARTICLES, PLACE_ARTICLES
 
 
 def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     rows = [e for e in build_entries() if e.get("published") and not e.get("retired")]
     written = [e for e in rows if e.get("editorial_article")]
-    assert len(written) == 125
+    assert len(written) == 142
     assert sum(bool(e.get("fish_species")) for e in written) == 35
     assert sum(e.get("racing_kind") == "Gold challenges" for e in written) == 13
     assert sum(e.get("category") == "propriedades" for e in written) == 14
@@ -23,7 +23,7 @@ def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     assert sum(bool(e.get("card_members")) for e in card_sets) == 7
     assert all(len(e["card_members"]) == e["card_set_total"] for e in card_sets if e.get("card_set_detailed"))
     blocks = [e["editorial_article"] for e in written]
-    assert len({b["lede"] for b in blocks}) == len({b["sections"][0][1] for b in blocks}) == 125
+    assert len({b["lede"] for b in blocks}) == len({b["sections"][0][1] for b in blocks}) == 142
     assert all("**" in b["lede"] and b["lede"].count("**") == 2 for b in blocks)
     assert all(not e.get("spoiler") and e.get("facts") and e.get("sources") for e in written)
     assert all(e.get("fishing_references") for e in written if e.get("fish_species") or e["slug"].startswith("lure-"))
@@ -48,3 +48,17 @@ def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     canyon = index["manifest-canyon"]
     assert "top-fun-port-gellhorn" in canyon["racing_references"]
     assert any("powerpyx.com/" in url for url in canyon["sources"])
+
+    assert len(DIVING_ARTICLES) == 17
+    dives = [index[slug] for slug in DIVING_ARTICLES]
+    dive_sets = [e for e in dives if e.get("diving_kind") == "Kenton sets"]
+    discoveries = [e for e in dives if e.get("diving_kind") == "Underwater discoveries"]
+    assert len(dive_sets) == 7 and len(discoveries) == 6
+    assert sum(int(dict(e["facts"])["Items in this set"]) for e in dive_sets) == 41
+    assert all(e.get("diving_refs") for e in dives)
+    assert all(not e.get("source_map") for e in discoveries + dive_sets)
+    for wreck in discoveries:
+        links = [key for key in wreck["diving_refs"] if key.startswith("kenton-set-")]
+        assert len(links) == (0 if wreck["slug"].endswith("-ocio") else 1)
+        for link in links:
+            assert wreck["slug"] in index[link]["diving_refs"]
