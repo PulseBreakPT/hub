@@ -5,7 +5,7 @@ from editorial_dossiers import CHALLENGE_ARTICLES, CHALLENGE_SOURCE, DIVING_ARTI
 def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     rows = [e for e in build_entries() if e.get("published") and not e.get("retired")]
     written = [e for e in rows if e.get("editorial_article")]
-    assert len(written) == 164
+    assert len(written) == 179
     assert sum(bool(e.get("fish_species")) for e in written) == 35
     assert sum(e.get("racing_kind") == "Gold challenges" for e in written) == 13
     assert sum(e.get("category") == "propriedades" for e in written) == 14
@@ -23,7 +23,7 @@ def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     assert sum(bool(e.get("card_members")) for e in card_sets) == 7
     assert all(len(e["card_members"]) == e["card_set_total"] for e in card_sets if e.get("card_set_detailed"))
     blocks = [e["editorial_article"] for e in written]
-    assert len({b["lede"] for b in blocks}) == len({b["sections"][0][1] for b in blocks}) == 164
+    assert len({b["lede"] for b in blocks}) == len({b["sections"][0][1] for b in blocks}) == 179
     assert all("**" in b["lede"] and b["lede"].count("**") == 2 for b in blocks)
     assert all(not e.get("spoiler") and e.get("facts") and e.get("sources") for e in written)
     assert all(e.get("fishing_references") for e in written if e.get("fish_species") or e["slug"].startswith("lure-"))
@@ -70,3 +70,16 @@ def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     assert "aviation-map-guide" in index["helipad-flyovers"]["challenge_references"]
     assert "diving-roadmap" in index["underwater-treasures"]["challenge_references"]
     assert "independently verified" in str(dict(index["catch-of-the-day"]["facts"])["Reported lure categories"])
+
+    transit = [row for row in written if row.get("transport_kind")]
+    assert len(transit) == 13
+    assert sum(row["transport_kind"] == "Train stations" for row in transit) == 11
+    assert all(row.get("source_map", {}).get("url") for row in transit)
+    for row in (e for e in transit if e["transport_kind"] == "Ferry terminals"):
+        assert index[row["transport_peer"]]["transport_peer"] == row["slug"]
+        article = row["editorial_article"]
+        assert "$50" in article["lede"] or "$50" in article["sections"][0][1]
+    guide = index["public-transport-guide"]
+    assert sum(len(row.get("transport_reference_only", ())) for row in written) == 14
+    assert sum(group["total"] for group in guide["transport_coverage"]) == 27
+    assert index["taxi"]["transport_guide"]
