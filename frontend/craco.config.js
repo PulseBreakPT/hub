@@ -109,6 +109,12 @@ let webpackConfig = {
       '@': path.resolve(__dirname, 'src'),
     },
     configure: (webpackConfig) => {
+      // CRA already strips TS/TSX with babel-preset-react-app. Resolve the pinned
+      // upstream TypeScript modules without migrating the rest of the JS application.
+      webpackConfig.resolve.extensions = [...new Set([...webpackConfig.resolve.extensions, '.ts', '.tsx'])];
+      // Vendored MIT sources are preserved verbatim; lint the local adapters instead.
+      const lint = webpackConfig.plugins.find(plugin => plugin.constructor.name === 'ESLintWebpackPlugin');
+      if (lint && lint.options) lint.options.exclude = [...(Array.isArray(lint.options.exclude) ? lint.options.exclude : [lint.options.exclude || 'node_modules']), '**/vendor/liquid-glass/**'];
 
       // Add ignored patterns to reduce watched directories
         webpackConfig.watchOptions = {

@@ -11,6 +11,7 @@ import "@/visualContrast.css";
 import "@/designRules.css";
 import "@/glassMaterials.css";
 import "@/glassComponents.css";
+import "@/liquidGlassUI.css";
 
 const queryClient = new QueryClient({
   defaultOptions: {
