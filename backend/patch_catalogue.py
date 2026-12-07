@@ -64,3 +64,24 @@ def contextual_updates(entries):
                 sources=("https://gtatown.com/collectibles",))
             row["title"]=title
     return entries
+
+
+def apply_reference_fixes(entries):
+    """Show the official fix on the relevant reference, without changing its game quota."""
+    notes = {
+        "stunt-roadmap": ("If a completed ramp jump did not register or its reward stayed locked on an older build, update first and compare the in-game Stunt Jumps count. Rockstar addressed incorrect registration in 930.087.001; the notes do not promise to restore earlier progress."),
+        "diving-roadmap": ("Rockstar addressed an issue that drained oxygen even with scuba gear in 930.087.001. Check your installed version if your oxygen runs out despite having the equipment on."),
+        "activity-scuba-diving": ("On older versions, equipped scuba gear could still leave you short of oxygen. Rockstar includes a fix for this in 930.087.001."),
+        "wardrobe-and-outfits": ("If bought clothes disappeared from your wardrobe, check the installed version. Rockstar addressed that issue in 930.087.001. The notes do not say that every missing item will be restored."),
+        "animal-study-roadmap": ("If an animal stays frozen or a fish floats above the water and then vanishes, check your game version before treating it as normal habitat behavior. Rockstar addressed these wildlife issues in 930.087.001."),
+        "activity-fishing": ("If the character falls out of the fishing boat during the activity on an older build, update first. Rockstar addressed that issue in 930.087.001."),
+        "street-food-and-drinks-map-guide": ("Rockstar addressed some bars and clubs being inaccessible or empty in 930.087.001. The fix is not a guarantee that every map marker has an enterable interior."),
+        "activity-pool": ("Rockstar addressed inconsistent aiming during Pool in 930.087.001. Update first if aiming behaves unexpectedly on an older build."),
+    }
+    by_slug = {entry["slug"]: entry for entry in entries if entry.get("published")}
+    for slug, note in notes.items():
+        row = by_slug[slug]
+        row["facts"] = [*row["facts"], ["Rockstar update · 930.087.001", note]]
+        row["sources"] = list(dict.fromkeys([*row["sources"], NOV30]))
+        row["checked_at"] = "2026-12-07"
+    return entries
