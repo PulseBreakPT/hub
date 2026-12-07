@@ -108,6 +108,7 @@ export function EntryCard({ e, list = false, checkable = false, compact = false,
   <div className="directory-card-copy">
    <div className="entry-topline"><span>{hidden?'Spoiler-protected':e.subtitle || LABELS[e.category]}{!hidden&&vehicle&&e.manufacturer?` · ${e.manufacturer}`:""}</span><FavButton slug={e.slug} size={15}/></div>
    {canOpen?<Link ref={resultTitle} state={returnState} onClick={captureResultScroll} to={entryPath(e)} className="entry-title" data-testid={`entry-link-${e.slug}`}><SafeTitle e={e}/></Link>:<h3 className="entry-title entry-title-static" data-testid={`entry-title-${e.slug}`}><SafeTitle e={e}/></h3>}
+   {!hidden&&surface?.posterGrid&&e.poster_grid&&<p data-testid={`poster-grid-${e.slug}`}>Poster grid · <strong>{e.poster_grid.cells}</strong></p>}
    {art&&exactOfficial&&<a href={exactOfficial.source} target="_blank" rel="noreferrer" className="vehicle-data-link">Image: {exactOfficial.credit}</a>}
    {!hidden&&media==='context'&&e.category==='propriedades'&&!exactOfficial&&<small className="muted">Contextual GTA VI artwork</small>}
    {!hidden&&<TierBadge e={e} purpose={rankPurpose}/>}
