@@ -1,5 +1,5 @@
-"""Capture the actual built app with WebGL enabled; do not use reduced-motion
-screenshots as evidence of the optical renderer. This job never deploys."""
+"""Verify the selected build mode. The production check requires the published
+CSS material, while an explicit preview must render the optical effect. This job never deploys."""
 import functools
 import http.server
 import json
@@ -22,6 +22,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.path = PREFIX + "/index.html"
         return super().do_GET()
 
+preview_expected = os.environ.get("REACT_APP_LIQUID_GLASS_PREVIEW") == "true"
 results = []
 with tempfile.TemporaryDirectory() as tmp:
     pathlib.Path(tmp, PREFIX.lstrip("/")).symlink_to(BUILD, target_is_directory=True)
@@ -45,10 +46,24 @@ with tempfile.TemporaryDirectory() as tmp:
                         page.locator("[data-testid=hub-page-frame]").wait_for(timeout=15000)
                         page.locator("[data-testid=home-hero], [data-testid=directory-heading]").first.wait_for(timeout=15000)
                         page.evaluate("document.fonts.ready")
-                        page.wait_for_function("""() => ['.site-header.unified-header', '.mobile-dock.unified-dock > div'].every(s => {
-                            const e = document.querySelector(s);
-                            return e?.hasAttribute('data-glass-ready') && [...e.querySelectorAll(':scope > canvas')].some(c => c.width > 0 && c.height > 0);
-                        })""", timeout=20000)
+                        expected_mode = "enabled" if preview_expected else "disabled"
+                        assert page.locator(".page-bg").get_attribute("data-liquid-preview") == expected_mode
+                        if preview_expected:
+                            page.wait_for_function("""() => ['.site-header.unified-header', '.mobile-dock.unified-dock > div'].every(s => {
+                                const e = document.querySelector(s);
+                                return e?.hasAttribute('data-glass-ready') && [...e.querySelectorAll(':scope > canvas')].some(c => c.width > 0 && c.height > 0);
+                            })""", timeout=20000)
+                        else:
+                            # Production must retain the existing readable material
+                            # without either mounting optics or loading preview CSS.
+                            page.wait_for_function("""() => {
+                                const dock = document.querySelector('.unified-dock > div');
+                                const header = document.querySelector('.site-header.unified-header');
+                                return dock && header && !document.querySelector('[data-glass-ready]')
+                                  && !document.querySelector('[data-hub-liquid] > canvas')
+                                  && !getComputedStyle(document.documentElement).getPropertyValue('--liquid-body').trim()
+                                  && getComputedStyle(dock).backdropFilter.includes('blur(');
+                            }""", timeout=10000)
                         row["ready"] = True
                     except Exception as exc:
                         row["ready"] = False
@@ -67,4 +82,4 @@ with tempfile.TemporaryDirectory() as tmp:
         server.shutdown()
 print(json.dumps(results, indent=2))
 if not all(row["ready"] and not row["pageErrors"] for row in results):
-    raise SystemExit("Live Liquid Glass renderer failed; inspect screenshots and evidence before approval.")
+    raise SystemExit("Glass material did not match the selected release mode; inspect browser evidence.")

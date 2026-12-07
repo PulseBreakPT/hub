@@ -1,0 +1,14 @@
+.hub-page-frame .compare-tool {min-inline-size:0}
+.hub-page-frame .compare-tool > .tool-toolbar {gap:var(--space-3);margin-block-end:var(--space-4)}
+.hub-page-frame .compare-tool-scopes {display:flex;flex-wrap:wrap;gap:var(--space-1);max-inline-size:100%}
+.hub-page-frame .compare-tool-scopes button {display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-inline-size:0;min-block-size:44px}
+.hub-page-frame .compare-tool-count {font-variant-numeric:tabular-nums;font-size:var(--type-meta,.75rem)}
+.hub-page-frame .compare-tool :is(.compare-tool-share,.compare-tool-return) {min-block-size:44px;white-space:normal}
+.hub-page-frame .compare-tool-return {margin-block-end:var(--space-3)}
+.hub-page-frame .compare-tool .compare-picker {margin-block-end:var(--space-2)}
+.hub-page-frame .compare-tool-status {color:var(--ui-muted);font-size:var(--type-meta,.75rem);margin-block:0 var(--space-5)}
+.hub-page-frame .compare-tool button:disabled {opacity:.55}
+@media (max-width:767px) {
+ .hub-page-frame .compare-tool-scopes {inline-size:100%}
+ .hub-page-frame .compare-tool-scopes button {flex:1}
+}

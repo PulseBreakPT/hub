@@ -1,11 +1,21 @@
 import { createContext, lazy, Suspense, useContext, useSyncExternalStore } from 'react';
 
 // Original bilalgursen renderer, pinned and loaded separately from the app shell.
-const OriginalLayer = lazy(() => import('../vendor/liquid-glass/glass-layer'));
-const GlassContext = createContext(true);
+// The public build keeps the published CSS materials. An explicit local build opt-in
+// is required to load either the experimental stylesheet or its renderer.
+export const LIQUID_PREVIEW_ENABLED = process.env.REACT_APP_LIQUID_GLASS_PREVIEW === 'true';
+const OriginalLayer = LIQUID_PREVIEW_ENABLED ? lazy(async () => {
+  const [layer] = await Promise.all([
+    import('../vendor/liquid-glass/glass-layer'),
+    import('../liquidGlassUI.css'),
+  ]);
+  return layer;
+}) : null;
+const GlassContext = createContext(false);
 const preference = '(prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)';
-const supportsGlass = () => typeof window !== 'undefined' && !!window.WebGL2RenderingContext && !!window.IntersectionObserver && !!window.ResizeObserver && !window.matchMedia(preference).matches;
+const supportsGlass = () => LIQUID_PREVIEW_ENABLED && typeof window !== 'undefined' && !!window.WebGL2RenderingContext && !!window.IntersectionObserver && !!window.ResizeObserver && !window.matchMedia(preference).matches;
 function subscribe(callback) {
+  if (!LIQUID_PREVIEW_ENABLED) return () => {};
   const media = window.matchMedia(preference);
   media.addEventListener('change', callback);
   return () => media.removeEventListener('change', callback);
@@ -35,7 +45,7 @@ const controlOptics = {
 };
 export function HubGlass({ kind = 'control', disabled = false }) {
   const enabled = useContext(GlassContext);
-  if (!enabled || disabled) return null;
+  if (!OriginalLayer || !enabled || disabled) return null;
   const chrome = kind === 'chrome', panel = kind === 'panel', small = kind === 'small';
   return <Suspense fallback={null}><OriginalLayer
     material={kind === 'tinted' || small ? 'tinted' : 'clear'}

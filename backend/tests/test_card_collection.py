@@ -90,3 +90,67 @@ def test_ratface_uses_menu_numbers_with_a_distinct_mark_for_each_variant():
         assert pin["card_set_slug"] == deck["slug"] and not pin.get("card_unique")
     assert deck["slug"] in index[GUIDE]["card_refs"]
     assert sum(row.get("card_set_total") or 0 for row in index.values()) == 480
+
+
+def test_swingers_deck_preserves_existing_pins_and_disputed_leads():
+    from card_collection import SWINGERS_FIELD_GUIDE, SWINGERS_GARTH_LEADS, SWINGERS_KEY, SWINGERS_MATCHES
+    index = {e["slug"]:e for e in build_entries() if e.get("published") and not e.get("retired")}
+    deck = index["card-set-" + SWINGERS_KEY]
+    cards = [index[slug] for slug in deck["card_members"]]
+    assert deck["card_set_detailed"] and len({row["slug"] for row in cards}) == deck["card_set_total"] == 24
+    assert {i: row["slug"] for i, row in enumerate(cards, 1) if row.get("source_map")} == SWINGERS_MATCHES
+    for i, row in enumerate(cards, 1):
+        assert str(i) == dict(row["facts"])["In-game card number"]
+        assert row["card_unique"] and SWINGERS_FIELD_GUIDE in row["sources"]
+    bad_pins = [index[slug] for slug in (*SWINGERS_GARTH_LEADS, "liberty-city-swingers-card-blake-balls-purple")]
+    assert all(not row.get("card_unique") and row["source_map"] for row in bad_pins)
+    assert set(SWINGERS_GARTH_LEADS) <= set(cards[1]["card_refs"])
+    assert "random yellow-box loot" in dict(cards[1]["facts"])["Gameplay location"]
+    assert "Silver" in dict(cards[16]["facts"])["Variant in progress"] and not cards[16].get("source_map")
+    assert len([row for row in cards if row.get("editorial_article")]) == 10
+
+
+def test_penetrators_menu_order_preserves_pins_without_promoting_ambiguous_leads():
+    from card_collection import PENETRATORS_FIELD_GUIDE, PENETRATORS_KEY, PENETRATORS_LEADS, PENETRATORS_MATCHES
+
+    index = {e["slug"]: e for e in build_entries() if e.get("published") and not e.get("retired")}
+    deck = index["card-set-" + PENETRATORS_KEY]
+    cards = [index[slug] for slug in deck["card_members"]]
+    facts = [dict(card["facts"]) for card in cards]
+    assert deck["card_set_detailed"] and len({row["slug"] for row in cards}) == deck["card_set_total"] == 24
+    assert {i: row["slug"] for i, row in enumerate(cards, 1) if row.get("source_map")} == PENETRATORS_MATCHES
+    assert len(PENETRATORS_MATCHES) == 16
+    assert [int(fact["In-game card number"]) for fact in facts] == list(range(1, 25))
+    assert facts[10]["Variant in progress"] == "Remy Herbert (Blue)" and "Navy Blue" in facts[10]["Colour labels"]
+    assert facts[16]["Variant in progress"] == "Lev Volkov (Silver)"
+    assert len({fact["Variant in progress"] for fact in facts}) == 24
+    for card in cards:
+        assert card["card_unique"] and PENETRATORS_FIELD_GUIDE in card["sources"] and card["editorial_article"]
+    for number, slug in PENETRATORS_LEADS.items():
+        member = cards[number - 1]
+        assert not member.get("source_map") and slug in member["card_refs"]
+        assert index[slug]["source_map"] and not index[slug].get("card_unique") and member["slug"] in index[slug]["card_refs"]
+    assert deck["slug"] in index[GUIDE]["card_refs"]
+    assert sum(row.get("card_set_total") or 0 for row in index.values()) == 480
+
+
+def test_wrath_distinguishes_contested_routes_from_unique_cards_and_old_pins():
+    from card_collection import WRATH_FIELD_GUIDE, WRATH_FOCUS, WRATH_KEY, WRATH_LEADS, WRATH_LEONIDA_GUIDE, WRATH_MATCHES
+    index = {e["slug"]: e for e in build_entries() if e.get("published") and not e.get("retired")}
+    deck = index["card-set-" + WRATH_KEY]
+    cards = [index[slug] for slug in deck["card_members"]]
+    facts = [dict(card["facts"]) for card in cards]
+    assert deck["card_set_detailed"] and len({row["slug"] for row in cards}) == deck["card_set_total"] == 24
+    assert {i: row["slug"] for i, row in enumerate(cards, 1) if row.get("source_map")} == WRATH_MATCHES
+    assert len(WRATH_MATCHES) == 16
+    assert [int(fact["In-game card number"]) for fact in facts] == list(range(1, 25))
+    assert len({fact["Variant in progress"] for fact in facts}) == 24
+    assert "Capri" in facts[6]["Area disagreement"] and "Ocean Beach" in facts[6]["Area disagreement"]
+    assert not cards[6].get("source_map") and "Hamlet" in facts[7]["Area disagreement"]
+    assert all(card["card_unique"] and {WRATH_FIELD_GUIDE, WRATH_LEONIDA_GUIDE, WRATH_FOCUS} <= set(card["sources"]) and card["editorial_article"] for card in cards)
+    for n, slug in WRATH_LEADS.items():
+        member = cards[n-1]
+        assert not member.get("source_map") and slug in member["card_refs"]
+        assert index[slug]["source_map"] and not index[slug].get("card_unique") and member["slug"] in index[slug]["card_refs"]
+    assert deck["slug"] in index[GUIDE]["card_refs"]
+    assert sum(row.get("card_set_total") or 0 for row in index.values()) == 480
