@@ -48,6 +48,23 @@ DIVING_ARTICLES = {
     'underwater-discovery-nuestra-se-ora-del-ocio',
 }
 
+MURAL_CAPTURE = "https://www.vice.com/en/article/gta-6-1010-murals-locations/"
+BILLBOARD_WALKTHROUGH = "https://games.gg/grand-theft-auto-vi/guides/all-peewees-billboard-locations-gta-6/"
+PHONE_ARTICLE_SOURCES = {
+    '1010-mural-1-loophole-architecture-rockridge': MURAL_CAPTURE,
+    '1010-mural-2-compliance-theater-downtown': MURAL_CAPTURE,
+    '1010-mural-3-extraction-service-downtown': MURAL_CAPTURE,
+    '1010-mural-4-terms-and-conditions-crosstown-overpass': MURAL_CAPTURE,
+    '1010-mural-5-privatized-pains-vice-beach-garage': MURAL_CAPTURE,
+    '1010-murals-reward-cheetah-southside-storage-garage': MURAL_CAPTURE,
+    '1010-cheetah': MURAL_CAPTURE,
+    'pee-wees-billboard-leonard-county': BILLBOARD_WALKTHROUGH,
+    'pee-wees-billboard-lummox-county': BILLBOARD_WALKTHROUGH,
+    'pee-wees-billboard-mariana-county': BILLBOARD_WALKTHROUGH,
+    'pee-wees-billboard-vice-dale': BILLBOARD_WALKTHROUGH,
+    'peewees-belville': BILLBOARD_WALKTHROUGH,
+}
+
 GOLF_LOCATION_ARTICLES = {*COURSES, SHORELINE_GOLF, LEAF_CLUB}
 
 POOL_GUIDES = {"activity-pool", ROAD}
@@ -578,7 +595,19 @@ golf-course-leaf-links-ogolf001|Take the short course if you want to practise fu
 golf-course-mount-hailes-country-club-ogolf003|This is the eighteen-hole course, not Frontier|**Mount Hailes Country Club** is the long traditional course near Waning Sands. Both it and Frontier are in the same part of Leonida, but their tee markers and scorecards are different.|Use the hole numbers to keep your place if you play out of sequence. Check your best score under this course's own Sports entry. For the 100% mini-golf requirement, take the Frontier link instead.
 leaf-links-golf-club|Open the course entry for the playable layout|The **Leaf Links club marker** and the Leaf Links Golf Challenge point to different places on the same property. The club name is useful for finding the site, but this location entry is not a second course.|Follow the golf challenge link for the course pin and the nine-hole format. Neither pin represents the start of every hole or a second scorecard.
 golf-course-shoreline-ogolf002|Use the Buckskin pin if you want to play King Gator|This older map label says **King Gator in Shoreline**. The in-game Help identifies the named course in Kelly County, and the documented entrance is east of the Kowaachobee casino, at the Buckskin location.|The source marker remains available for existing bookmarks. It is not a separate scorecard or a second mini-golf slot, and its location has not been reassigned.
-golf-rookie|Choose one paid course and aim three strokes below par|Play **all eighteen holes in under 30 minutes** at King Gator or Frontier. The in-game challenge capture shows the 30-minute threshold; a conflicting line in a written walkthrough is not the target to follow.|Finish on 39 strokes or fewer at King Gator, or 40 at Frontier. Get to know one complete course first, since jumping to the other course won't rescue a timed attempt that has already gone wrong."""
+golf-rookie|Choose one paid course and aim three strokes below par|Play **all eighteen holes in under 30 minutes** at King Gator or Frontier. The in-game challenge capture shows the 30-minute threshold; a conflicting line in a written walkthrough is not the target to follow.|Finish on 39 strokes or fewer at King Gator, or 40 at Frontier. Get to know one complete course first, since jumping to the other course won't rescue a timed attempt that has already gone wrong.
+1010-mural-1-loophole-architecture-rockridge|Look across the street, not at your own roof|The lift inside **Parlor Apartments** gets you above Rockridge. The black-and-white mark is near the northwest edge, but the art you're after is on the round building on the other side of the road.|From the mark, angle the phone camera down and west until the rings on the other roof line up. If the photo worked, check for the game's message before leaving.
+1010-mural-2-compliance-theater-downtown|The antenna is the viewing platform|The Downtown building is labelled **Piker Financial Center** in the photographed walkthrough. Reaching the rooftop is only half the climb; the painted view is from the antenna platform on the south side.|Look down for the pink-and-blue roof near the helipad. Use the regular Camera from the mark; taking a picture from the main roof can show the same colours without registering the discovery.
+1010-mural-3-extraction-service-downtown|Take the stairs after the lift|**New Quay Plaza** puts the right viewpoint a little higher than the lift goes. Ride up, take the stairs to the roof, and head to the northwest corner.|Look west to a lower neighbouring rooftop. The green-and-teal design is the subject; the little mark underfoot tells you where its shapes line up.
+1010-mural-4-terms-and-conditions-crosstown-overpass|Wait for the mural to arrive|This one's painted on a **Mule City Line carriage**, not on the station. Look for the mark by the chain-link fence on the pavement south of the Crosstown stop.|Keep your camera aimed at the tracks and wait for the painted carriage to stop. If you got the platform but no message, wait for the train rather than looking for another wall.
+1010-mural-5-privatized-pains-vice-beach-garage|Frame the lower level from outside the bar|Use **Effluvia** as your landmark in Ocean Beach. The photo is taken from the pavement; you don't need to climb onto the bar or into the parking garage.|Look across the road and aim low at the painted part of the garage. Standing on the artist's mark puts the work in perspective, even if the paint looks like disconnected shapes from nearer the building.
+1010-murals-reward-cheetah-southside-storage-garage|The fifth photo sends you to Salton|Once the five photos register, **WhatUp** gives you a new lead. Follow it to Southside Storage, just north of Slator Towing; this is a reward stop, not a sixth photo location.|If the keypad isn't available, look at the in-game collection and check that the final message arrived. A photo saved to your phone but not added to the challenge won't unlock the garage.
+1010-cheetah|The livery marks a separate reward variant|This **'95 Grotti Cheetah** wears the pink-and-purple 1010 artwork from the Snapmatic post. The documented pickup is at Southside Storage after the five photos, not a normal Cheetah spawn.|Unlocking the garage and adding the car to your personal list are separate steps. Register the prize if you want to keep it. Seeing a standard Cheetah in traffic is not evidence that the hunt is active.
+pee-wees-billboard-leonard-county|Approach from the north at Mount Hailes|Find this Peewees sign on the **east side of SR-27**, near the northwest corner of the Mount Hailes club property at Waning Sands. The golf entrance is a landmark, not where the scan happens.|Aim WAiNK at the north face. This approach doesn't rely on an Ultimate Edition shop being visible. Wait for the clue in the phone thread before setting off.
+pee-wees-billboard-lummox-county|Stay on the highway southeast of Grayson|Head southeast from Grayson toward the **western edge of Mount Kalaga National Park**. The billboard stands on the west side of US-628, so there's no reason to follow the park's interior trails.|Read the sign from its north face with WAiNK. If you're at the right advertising sign but can't scan it, check the sponsored Snapmatic post is active before crossing to look for something else.
+pee-wees-billboard-mariana-county|The sign sits between the two carriageways|At the Grassrivers and North Mariana boundary, use **Richardson Hunting Supplies** as the nearby landmark. Look in the median of US-82 rather than around the shop itself.|The scanner reads the west face of the billboard. A matching photo in Mr Enigma's message thread is your confirmation that this county's sign has counted.
+pee-wees-billboard-vice-dale|Use the Balsero ramp, not the nearby petrol pumps|Take the highway toward **Balsero** and find the billboard south of the ramp. The Ron Stop'n'Snack is southeast of the sign and helps you narrow down which junction to use.|Scan the west face with WAiNK and keep the resulting message. You can finish the letter puzzle from the photos on the phone without retracing the entire road trip.
+peewees-belville|Four scans lead to one visit to the manager|The photographs in Mr Enigma's message thread point to **Belville**. After logging the four roadside adverts, go to this Peewees and speak to the manager rather than scanning the restaurant.|Choose the prize option to unlock the cap and T-shirt. The outfit is shared by Jason and Lucia, so there is no need to run the puzzle or collect the reward twice."""
 
 def add_editorial_dossiers(entries):
     catalogue = {row["slug"]: row for row in entries if row.get("published") and not row.get("retired")}
@@ -586,11 +615,11 @@ def add_editorial_dossiers(entries):
     seen, sentences = set(), set()
     for line in COPY.splitlines():
         slug, headline, lede, paragraph = line.split("|")
-        assert (slug in public or (slug in WILDLIFE_SPOILERS and slug in catalogue)) and slug not in seen and lede not in sentences and paragraph not in sentences
+        assert (slug in public or (slug in WILDLIFE_SPOILERS and slug in catalogue)) and slug not in seen and lede not in sentences and paragraph not in sentences, slug
         seen.add(slug)
         sentences.update([lede, paragraph])
         row = catalogue[slug]
-        assert (slug in GOLF_LOCATION_ARTICLES or slug in POOL_GUIDES or (slug in OPPONENTS and row.get("minigame_kind") == "Pool opponents")
+        assert (slug in PHONE_ARTICLE_SOURCES or slug in GOLF_LOCATION_ARTICLES or slug in POOL_GUIDES or (slug in OPPONENTS and row.get("minigame_kind") == "Pool opponents")
                 or slug in WILDLIFE_ARTICLES or row.get("fish_species") or row.get("racing_kind") == "Gold challenges"
                 or row.get("category") == "propriedades" or row.get("sub_group") == "Fishing tackle"
                 or slug.startswith("top-fun-") or row.get("minigame_kind") in ("Video games", "Mini golf")
@@ -602,6 +631,8 @@ def add_editorial_dossiers(entries):
                 or (row.get("card_unique") and row.get("card_set_slug") in FOOTBALL_AND_BASKETBALL_DECKS)
                 or slug == "activity-mini-golf" or row.get("card_set_total") or slug in PLACE_ARTICLES or slug in DIVING_ARTICLES or slug in CHALLENGE_ARTICLES), slug
         row["editorial_article"] = {"lede": lede, "sections": [[headline, paragraph]]}
+        if slug in PHONE_ARTICLE_SOURCES:
+            row["sources"] = list(dict.fromkeys([*row["sources"], PHONE_ARTICLE_SOURCES[slug]]))
         if slug in WILDLIFE_ARTICLES:
             link_wildlife_article(row, catalogue)
         if slug == "helipad-flyovers":

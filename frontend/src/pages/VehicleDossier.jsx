@@ -10,6 +10,7 @@ import { PAGE_BY_PATH, vehicleScanKey } from '../lib/site';
 import { fact, safeExternal, vehicleDossierData } from '../lib/vehicleDossier.mjs';
 import { VehiclePhoto, VehicleStats } from '../components/VehicleMedia';
 import GuideHeading from '../components/GuideHeading';
+import DossierEditorial from '../components/DossierEditorial';
 import { DossierArtwork } from '../components/DossierArtwork';
 import { FavButton, Sources, VerifiedTag } from '../components/kit';
 import { SpoilerGate } from '../components/Directory';
@@ -51,7 +52,7 @@ export default function VehicleDossier({e,entries}) {
  const saveNote=event=>{event.preventDefault();if(!note.trim())return;st.saveItem('notes',{title:e.title+' · Field note',entry:e.slug,body:note.trim(),updatedAt:new Date().toISOString()});setNote('');toast.success('Saved on this device');};
  return <article className="vehicle-dossier" data-testid={'entry-page-'+e.slug}>
   <GuideHeading catalogueReturn crumbs={[{label:'Home',to:'/'},{label:'Garage',to:'/garage'},{label:'Vehicles',to:'/vehicles'}]}
-    title={e.title} description={e.summary} summaryId="entry-summary" meta={<VerifiedTag v={e.verified}/>}
+    title={e.title} description={e.summary} summaryId={e.editorial_article?'vehicle-catalogue-summary':'entry-summary'} meta={<VerifiedTag v={e.verified}/>}
     media={<DossierArtwork entry={e}/>}>
     <div className="vd-quickfacts">{[['Manufacturer',e.manufacturer],['Class',e.sub_group],['Drivetrain',fact(e,'Drivetrain')],['Seats',fact(e,'Seats')]].filter(([,v])=>v).map(([k,v])=><div key={k}><small>{k}</small><strong>{v}</strong></div>)}</div>
     <div className="vd-actions"><button type="button" className={'btn '+(collected?'btn-lime':'btn-pink')} data-testid="detail-complete" aria-pressed={collected} onClick={()=>st.toggleCheck(e.slug)}><Check size={17}/>{collected?'Collected':'Mark collected'}</button><FavButton slug={e.slug}/><button type="button" className="btn btn-ghost" onClick={copy} data-testid="detail-copy-link"><Copy size={16}/>Share</button><Link className="btn btn-ghost" to={'/garage/compare?kind=vehicles&ids='+encodeURIComponent(e.slug)} data-testid="detail-compare">Compare <ArrowUpRight size={15}/></Link></div>
@@ -61,6 +62,7 @@ export default function VehicleDossier({e,entries}) {
    <nav className="vd-jumps" id="vehicle-sections" tabIndex={-1} aria-label="Vehicle sections">
     <span>On this vehicle</span>
     <div className="vd-jump-links">
+     {e.editorial_article&&<a href="#vehicle-about">Story</a>}
      <a className="vd-jump-primary" href="#vehicle-acquisition">How to get</a>
      <a href="#vehicle-performance">Stats</a>
      <a href="#vehicle-specifications">Specs</a>
@@ -69,6 +71,7 @@ export default function VehicleDossier({e,entries}) {
      <a href="#dossier-sources">Sources</a>
     </div>
    </nav>
+   {e.editorial_article&&<Block id="vehicle-about" title={'About the '+e.title}><DossierEditorial article={e.editorial_article}/>{e.vehicle_notes?.length>0&&<ul className="vd-notes">{e.vehicle_notes.map((n,i)=><li key={i}>{n}</li>)}</ul>}</Block>}
    <TierPanel e={e} entries={entries}/>
    <div className="vd-overview">
     <div className="vd-map-card">
@@ -104,7 +107,7 @@ export default function VehicleDossier({e,entries}) {
    </Block>
    <Block id="vehicle-inspiration" title="Real-life inspiration">{inspiration?<><p>{inspiration}</p>{image&&<a href={image} target="_blank" rel="noreferrer">View source image <ExternalLink size={14}/></a>}</>:<p className="vd-muted">No real-life model documented.</p>}</Block>
    {video&&<Block id="vehicle-media" title="Watch"><a className="vd-media-link" href={video} target="_blank" rel="noreferrer"><Play size={24}/>Watch the referenced video <ArrowUpRight size={16}/></a></Block>}
-   <Block id="vehicle-about" title={'About the '+e.title}><p>{e.summary}</p>{e.vehicle_notes?.length>0&&<ul className="vd-notes">{e.vehicle_notes.map((n,i)=><li key={i}>{n}</li>)}</ul>}</Block>
+   {!e.editorial_article&&<Block id="vehicle-about" title={'About the '+e.title}><p>{e.summary}</p>{e.vehicle_notes?.length>0&&<ul className="vd-notes">{e.vehicle_notes.map((n,i)=><li key={i}>{n}</li>)}</ul>}</Block>}
    <Block id="vehicle-notes" title="Your notes" aside={<span>Private · local</span>}><form className="vd-note-form" onSubmit={saveNote}><textarea aria-label="Your vehicle note" maxLength={6000} rows={2} placeholder="Add your observations…" value={note} onChange={event=>setNote(event.target.value)}/><button type="submit" className="btn btn-pink" disabled={!note.trim()}><Plus size={16}/>Save</button></form>{localNotes.map(n=><div className="vd-local-item" key={n.id}><p>{n.body}</p></div>)}<Link to={'/notes?entry='+encodeURIComponent(e.slug)} className="vd-text-link" data-testid="detail-note"><FilePenLine size={16}/>Manage linked notes</Link></Block>
    <Block id="vehicle-related" title="More vehicles like this">{related.length?<VehicleRows rows={related}/>:<p className="vd-muted">No matching related records.</p>}<TextLink to={'/vehicles?group='+encodeURIComponent(e.sub_group||'All')}>Browse this class</TextLink></Block>
    {d.sameMaker.length>0&&<Block id="vehicle-manufacturer" title={'More from '+e.manufacturer}><VehicleRows rows={d.sameMaker.slice(0,6)}/><TextLink to={'/vehicles?maker='+encodeURIComponent(e.manufacturer)}>View all manufacturer vehicles</TextLink></Block>}

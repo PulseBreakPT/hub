@@ -125,7 +125,7 @@ BILLBOARD_HINTS = {
 }
 MURAL_HINTS = {
  "1010-mural-1-loophole-architecture-rockridge": "Take the Parlor Apartments elevator and shoot the round structure from the west side of the roof.",
- "1010-mural-2-compliance-theater-downtown": "Reach the theater roof, then use the southern antenna as a viewpoint.",
+ "1010-mural-2-compliance-theater-downtown": "Reach the Piker Financial Center roof, then use the antenna platform on the south side.",
  "1010-mural-3-extraction-service-downtown": "Take the lobby elevator to the roof and look down to the west from the northwest corner.",
  "1010-mural-4-terms-and-conditions-crosstown-overpass": "Wait south of the Crosstown Mule City Line stop until the painted train stops in frame.",
  "1010-mural-5-privatized-pains-vice-beach-garage": "From the sidewalk northwest of Effluvia Bar, aim at the underside of the parking garage.",

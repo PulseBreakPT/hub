@@ -5,7 +5,7 @@ from editorial_dossiers import APPEARANCE_GUIDES, CHALLENGE_ARTICLES, CHALLENGE_
 def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     rows = [e for e in build_entries() if e.get("published") and not e.get("retired")]
     written = [e for e in rows if e.get("editorial_article")]
-    assert len(written) == 374
+    assert len(written) == 386
     assert sum(bool(e.get("fish_species")) for e in written) == 35
     assert sum(e.get("racing_kind") == "Gold challenges" for e in written) == 13
     assert sum(e.get("category") == "propriedades" for e in written) == 14
@@ -23,7 +23,7 @@ def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     assert sum(bool(e.get("card_members")) for e in card_sets) == 10
     assert all(len(e["card_members"]) == e["card_set_total"] for e in card_sets if e.get("card_set_detailed"))
     blocks = [e["editorial_article"] for e in written]
-    assert len({b["lede"] for b in blocks}) == len({b["sections"][0][1] for b in blocks}) == 374
+    assert len({b["lede"] for b in blocks}) == len({b["sections"][0][1] for b in blocks}) == 386
     assert all("**" in b["lede"] and b["lede"].count("**") == 2 for b in blocks)
     from editorial_dossiers import WILDLIFE_SPOILERS
     assert {e["slug"] for e in written if e.get("spoiler")} == WILDLIFE_SPOILERS
@@ -204,3 +204,17 @@ def test_golf_articles_separate_gameplay_formats_and_keep_existing_pins():
     assert "39" in rows[KING]["editorial_article"]["sections"][0][1]
     assert "forty" in rows[FRONTIER]["editorial_article"]["sections"][0][1]
     assert not any(rows[slug].get("dossier_subject_still") for slug in (*MINI, *COURSES))
+
+
+def test_phone_articles_keep_the_camera_and_scanner_collections_separate():
+    from editorial_dossiers import PHONE_ARTICLE_SOURCES
+    entries = {row["slug"]: row for row in build_entries() if row.get("published")}
+    targets = [entries[slug] for slug in PHONE_ARTICLE_SOURCES]
+    assert len(targets) == 12
+    assert all(PHONE_ARTICLE_SOURCES[row["slug"]] in row["sources"] for row in targets)
+    murals = [row for row in targets if row.get("waink_other") == "1010"]
+    assert len(murals) == 5
+    assert all("1010-cheetah" in row["waink_links"] for row in murals)
+    billboards = [row for row in targets if row["slug"].startswith("pee-wees-billboard-")]
+    assert len(billboards) == 4
+    assert all("peewees-belville" in row["waink_links"] for row in billboards)
