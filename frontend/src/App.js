@@ -18,6 +18,7 @@ import { canonicalPath } from "./lib/site";
 import { recordVisit } from "./lib/recentVisits";
 import { DataError, PageLoading } from './components/Directory';
 
+import { HubGlassProvider } from "./components/HubGlass";
 import { Toaster } from './components/ui/sonner';
 
 const loadRoutePage = () => import('./pages/RoutePage');
@@ -70,6 +71,7 @@ function Shell() {
   }, [openSearch,overlay]);
   return (
     <MotionConfig reducedMotion={mo === "off" ? "always" : "user"}>
+      <HubGlassProvider motion={mo}>
       <div className="page-bg" data-site-motion={mo} data-scroll-chrome={chrome.top?"top":"compact"} data-scroll-dock={chrome.dock?"shown":"hidden"}>
         <a href="#conteudo" data-testid="skip-to-content" onClick={event=>{const main=document.querySelector("main");if(main){event.preventDefault();main.focus();}}} className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[80] btn btn-peach">Skip to content</a>
         <Header onSearch={openSearch} menuOpen={overlay==="menu"} setMenuOpen={setMenu} compact={!chrome.top} />
@@ -80,6 +82,7 @@ function Shell() {
         <MobileTabBar />
         <SearchOverlay open={overlay==="search"} onClose={closeSearch} />
       </div>
+      </HubGlassProvider>
     </MotionConfig>
   );
 }

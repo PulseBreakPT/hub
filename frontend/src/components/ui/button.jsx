@@ -1,3 +1,4 @@
+import { HubGlass } from "@/components/HubGlass";
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { cva } from "class-variance-authority";
@@ -36,13 +37,19 @@ const buttonVariants = cva(
 
 const Button = React.forwardRef(({ className, variant, size, asChild = false, ...props }, ref) => {
   const Comp = asChild ? Slot : "button"
+  const { children, ...rest } = props;
+  const optical = !asChild && variant !== "link" && variant !== "ghost";
   return (
     <Comp
       className={cn("glass-button", buttonVariants({ variant, size, className }))}
       data-glass-variant={variant || "default"}
       data-glass-size={size || "default"}
       ref={ref}
-      {...props} />
+      {...(optical ? { "data-glass-host": "", "data-hub-liquid": "button" } : {})}
+      {...rest}>
+      {optical && <HubGlass kind={variant === "destructive" || !variant || variant === "default" ? "tinted" : "control"} disabled={rest.disabled} />}
+      {children}
+    </Comp>
   );
 })
 Button.displayName = "Button"

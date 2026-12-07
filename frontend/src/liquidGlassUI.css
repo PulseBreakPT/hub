@@ -1,0 +1,88 @@
+/* Liquid Glass UI v3.1 adapter. The original WebGL layer is in vendor/liquid-glass.
+   All visual colors below resolve to the existing Leonida palette. */
+:root {
+  --liquid-body: var(--ui-panel);
+  --liquid-edge: color-mix(in srgb, var(--lav) 36%, var(--indigo));
+  --liquid-rim: inset 0 1px 1px color-mix(in srgb,var(--cream) 26%,transparent), inset 0 -1px 0 color-mix(in srgb,var(--pink) 12%,transparent);
+  --liquid-depth: 0 6px 24px color-mix(in srgb,var(--navy) 62%,transparent);
+  --liquid-light: linear-gradient(155deg,color-mix(in srgb,var(--lav) 13%,transparent),transparent 42%,color-mix(in srgb,var(--pink) 7%,transparent));
+  --liquid-reading: linear-gradient(150deg,color-mix(in srgb,var(--lav) 6%,transparent),transparent 58%);
+  --liquid-selection: color-mix(in srgb,var(--plum) 78%,var(--pink));
+  --chrome-capsule-solid: color-mix(in srgb,var(--indigo) 92%,var(--plum));
+  --chrome-capsule-border: var(--liquid-edge);
+  --chrome-capsule-wash: var(--liquid-light);
+  --chrome-capsule-active: var(--liquid-light);
+  --sss-gallery-light: var(--liquid-reading);
+  --sss-floating-light: var(--liquid-light);
+  --sss-floating-rim: var(--liquid-rim);
+  --sss-gallery-rim: var(--liquid-rim);
+}
+[data-hub-liquid] { --glass-tint: var(--indigo); isolation:isolate; }
+[data-hub-liquid]:not([data-glass-ready]) { background-clip:padding-box; }
+[data-hub-liquid] > canvas[aria-hidden] { pointer-events:none; }
+.page-bg .site-header.unified-header,
+.page-bg .mobile-dock.unified-dock > div,
+.page-bg .hub-menu-bubble {
+  background-image:var(--liquid-light);
+  border-color:var(--liquid-edge);
+  box-shadow:var(--liquid-rim),var(--liquid-depth);
+}
+.page-bg .unified-header .header-icon svg,
+.page-bg .mobile-dock.unified-dock a > svg { filter:none; }
+.page-bg .mobile-dock.unified-dock .dock-label,
+.page-bg .mobile-dock.unified-dock a:is(:hover,:active,:focus-visible,.active) .dock-label {
+  background:transparent;
+}
+.page-bg .mobile-dock.unified-dock a.active {
+  background:var(--liquid-light),var(--ui-hover);
+  box-shadow:var(--liquid-rim);
+  border-color:var(--liquid-edge);
+}
+.page-bg .mobile-dock.unified-dock a.active .dock-label {color:var(--ui-accent);}
+.page-bg .mobile-dock.unified-dock .hub-dock-indicator {
+  background:var(--liquid-light),var(--ui-hover);box-shadow:var(--liquid-rim);
+}
+.page-bg [data-testid=hub-page-frame] {
+  background-image:radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--pink) 8%,transparent),transparent 40%),radial-gradient(ellipse at 92% 10%,color-mix(in srgb,var(--lav) 8%,transparent),transparent 42%);
+}
+/* Solid reading surfaces: no optical blur over catalogue text, photography, maps or tables. */
+.page-bg .hub-page-frame :is(.directory-card:not(.is-list),.sss-catalogue .sss-card,.home-editorial-tile,.hub-destination,.glass-card,.glass-feature-card,.glass-stat-card,.glass-profile-card,.glass-media-card,.guide-heading,.dossier-factcard,.workspace-form,.catalogue-desktop-filters,.vehicle-desktop-filters,.route-directory-links a) {
+  border-color:var(--liquid-edge);background-color:var(--liquid-body);
+  box-shadow:var(--liquid-rim);background-image:var(--liquid-reading);
+}
+.page-bg .hub-page-frame .guide-heading:has(.guide-heading-media) {background-image:none;}
+.page-bg .hub-page-frame :is(.directory-card.is-list,.entry-collection.list-view .directory-card,.sss-catalogue .list-view .directory-card) {background-image:none;box-shadow:none;}
+:is(.glass-button,.glass-icon-button,.glass-filter-chip,.glass-input,.glass-search,.glass-select,.glass-combobox,.hub-select-trigger,.glass-tabs,.glass-button-group,.glass-pagination,.glass-breadcrumb) {
+  border-radius:var(--chrome-capsule-radius);
+}
+:is(.glass-button,.glass-icon-button,.glass-filter-chip,.glass-select,.hub-select-trigger):not([data-glass-ready]):not([data-glass-variant=link]):not([data-glass-variant=ghost]) {
+  background-image:var(--liquid-light);box-shadow:var(--liquid-rim);
+}
+:is(.glass-input,.glass-search,.glass-combobox,.hub-ui-input-group) {
+  border-color:var(--ui-control-border);background-color:var(--ui-bg);
+  box-shadow:inset 0 1px 3px color-mix(in srgb,var(--navy) 40%,transparent);
+}
+:is(.glass-tabs,.glass-button-group) {background-color:var(--ui-bg);border:1px solid var(--liquid-edge);}
+.glass-tabs [role=tab] {border-radius:var(--chrome-capsule-radius);}
+.glass-tabs [role=tab][data-state=active] {background:var(--liquid-light),var(--ui-hover);color:var(--ui-text);box-shadow:var(--liquid-rim);}
+:is(.glass-dialog,.glass-alert-dialog,.glass-drawer,.glass-sheet,.glass-popover,.glass-dropdown,.glass-context-menu,.glass-hover-card,.hub-select-menu.hub-select-menu,.glass-command,.glass-toast,.glass-lightbox) {
+  border-color:var(--liquid-edge);background-color:var(--ui-panel);background-image:var(--liquid-light);
+  box-shadow:var(--liquid-rim),var(--liquid-depth);
+}
+:is(.glass-dialog,.glass-alert-dialog,.glass-popover,.glass-dropdown,.glass-context-menu,.glass-hover-card,.hub-select-menu.hub-select-menu,.glass-command,.glass-toast) {border-radius:var(--radius-sheet);}
+:is(.glass-checkbox,.glass-radio,.glass-switch,.glass-slider [role=slider]) {box-shadow:var(--liquid-rim);}
+:is(.glass-badge,.glass-progress,.glass-circular-progress,.glass-alert,.glass-empty-state,.glass-chart,.glass-date-picker,.glass-accordion,.glass-timeline,.glass-stepper,.glass-skeleton) {border-color:var(--liquid-edge);}
+:is(.glass-button,.glass-icon-button,.glass-filter-chip,.glass-select,.hub-select-trigger,.glass-tabs [role=tab]):focus-visible,
+[data-hub-liquid]:focus-visible {outline:var(--ui-focus);outline-offset:2px;}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  :is(.glass-button,.glass-icon-button,.glass-filter-chip,.hub-select-trigger):not([data-glass-ready]) {transition:background-color var(--duration-ui) var(--ease-ui),box-shadow var(--duration-ui) var(--ease-ui),transform var(--duration-ui) var(--ease-ui);}
+  :is(.glass-button,.glass-icon-button,.glass-filter-chip,.hub-select-trigger):not([data-glass-ready]):not(:disabled):active {transform:scale(.98);}
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active),print {
+  :root {--liquid-light:none;--liquid-reading:none;--liquid-rim:none;--liquid-depth:none;--liquid-edge:var(--ui-control-border);}
+  .page-bg [data-testid=hub-page-frame] {background-image:none;}
+  [data-hub-liquid] {backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+}
+@media (forced-colors:active) {
+  :root {--liquid-body:Canvas;--liquid-edge:CanvasText;}
+}

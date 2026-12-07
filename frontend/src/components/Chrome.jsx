@@ -1,3 +1,4 @@
+import { HubGlass } from "@/components/HubGlass";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
@@ -49,7 +50,8 @@ export function Header({ onSearch, compact=false, menuOpen:open, setMenuOpen:set
   },[compact,open]);
   return (
     <>
-      <header className="site-header unified-header" data-testid="site-header">
+      <header className="site-header unified-header" data-testid="site-header" data-glass-host="" data-hub-liquid="chrome">
+        <HubGlass kind="chrome" />
         <div className="header-inner">
           <div className="unified-identity">
             <Link to="/" aria-label="Leonida Companion home" data-testid="logo-link"><span className="brand-lockup"><span className="brand-monogram" aria-hidden="true">VI</span><span className="guide-wordmark">Leonida<small>Companion</small></span></span></Link>
@@ -66,7 +68,7 @@ export function Header({ onSearch, compact=false, menuOpen:open, setMenuOpen:set
           </div>
         </div>
       </header>
-      <button ref={bubble} type="button" className="hub-menu-bubble" aria-label="Open navigation menu" aria-expanded={open} aria-controls="site-menu" data-testid="menu-bubble" onClick={()=>setOpen(true)}><span className="hub-bubble-lines" aria-hidden="true"><i/><i/></span></button>
+      <button ref={bubble} type="button" data-glass-host="" data-hub-liquid="chrome" className="hub-menu-bubble" aria-label="Open navigation menu" aria-expanded={open} aria-controls="site-menu" data-testid="menu-bubble" onClick={()=>setOpen(true)}><HubGlass kind="chrome" /><span className="hub-bubble-lines" aria-hidden="true"><i/><i/></span></button>
       <FullMenu open={open} onClose={() => setOpen(false)} restoreFocus={restoreFocus} onSearch={onSearch} />
     </>
   );
@@ -169,7 +171,7 @@ export const MobileTabBar = () => {
  const path=canonicalPath(pathname.replace(/\/$/,'')||'/');
  const selected=playerDockTab(path,PAGES);
  return <nav className="mobile-dock unified-dock" aria-label="Player shortcuts" data-testid="mobile-tab-bar">
-  <div>{TABS.map(({to,label,icon:Icon})=>{
+  <div data-glass-host="" data-hub-liquid="chrome"><HubGlass kind="chrome" />{TABS.map(({to,label,icon:Icon})=>{
    const active=selected===to;
    return <Link key={to} to={to} className={active?'active':''} aria-current={path===to?'page':active?'location':undefined} data-testid={'tab-'+label.toLowerCase()}>{active&&animated&&<motion.span aria-hidden="true" className="hub-dock-indicator" layoutId="hub-dock-indicator" initial={false} transition={{type:'spring',stiffness:460,damping:39,mass:.7}}/>}<Icon size={24} strokeWidth={2.25} aria-hidden="true"/><span className="dock-label">{label}</span></Link>;
   })}</div>

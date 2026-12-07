@@ -1,3 +1,4 @@
+import { HubGlass } from "@/components/HubGlass";
 import { useId, useRef, useState } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
@@ -20,8 +21,8 @@ function SearchableSelect({ id, label, options, value, onValueChange, placeholde
  const changeOpen = next => {setOpen(next);if(!next)setQuery('');};
  return <Popover open={open} onOpenChange={changeOpen}>
   <PopoverTrigger asChild>
-   <button id={id} type="button" className="hub-select-trigger" aria-label={label} disabled={disabled} data-testid={testId}>
-    <span>{selected?.label || placeholder}</span><ChevronDown size={16} aria-hidden="true"/>
+   <button id={id} type="button" className="hub-select-trigger" data-glass-host="" data-hub-liquid="control" aria-label={label} disabled={disabled} data-testid={testId}>
+    <HubGlass kind="control" disabled={disabled}/><span>{selected?.label || placeholder}</span><ChevronDown size={16} aria-hidden="true"/>
    </button>
   </PopoverTrigger>
   <PopoverContent align="start" collisionPadding={12} className="hub-select-menu hub-select-search" aria-label={label}
