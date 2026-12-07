@@ -91,11 +91,11 @@
 .hub-page-frame :is(.sss-dossier-nav,.vd-jumps) {gap:6px;margin-block:12px}
 .hub-page-frame :is(.sss-dossier-nav,.vd-jumps) a {display:inline-flex;align-items:center;min-height:40px;padding:5px 10px;border-radius:var(--radius-control);border:1px solid var(--edge);background:var(--surface);color:var(--ink);font-size:13px}
 .hub-page-frame :is(.dossier-section,.vd-section,.wd-section)>h2,.hub-page-frame .vd-section>header>h2 {font:var(--weight-display) var(--type-section)/1.04 var(--font-display);color:var(--ui-heading);text-transform:uppercase;letter-spacing:-.01em}
-.home-editorial .home-progress-panel {grid-template-columns:minmax(0,1fr) minmax(96px,.45fr);gap:16px;background:var(--surface);border-color:var(--edge);border-radius:var(--radius-panel);padding:clamp(14px,2vw,24px)}
+.home-editorial .home-progress-panel {background:var(--surface);border-color:var(--edge);border-radius:var(--radius-panel)}
 .home-progress-info h2,.home-progress-meter strong {font-size:clamp(28px,3.8vw,52px);margin:4px 0}
 .home-editorial .home-progress-meter>div:first-child {margin-bottom:6px;flex-wrap:wrap;gap:3px 8px}
 .home-progress-info>p:not(.home-mini-label) {color:var(--ui-text)}
-.home-progress-link {min-height:38px;margin-top:2px}
+.home-progress-link {min-height:var(--control-touch)}
 .home-section-head h2 {font:var(--weight-display) var(--type-section)/1.04 var(--font-display);color:var(--ui-heading);text-transform:uppercase}
 @media(hover:hover) {
   .page-bg .directory-card:has(.entry-title:hover),.page-bg .directory-card:has(.directory-card-image:hover) {border-color:var(--muted);box-shadow:none}

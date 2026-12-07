@@ -307,6 +307,21 @@ input,textarea {caret-color:var(--pink)}
   --glass-reflection: linear-gradient(145deg, rgba(255,191,208,.095), transparent 44%, rgba(204,194,245,.045));
   --glass-reading-reflection: linear-gradient(145deg, rgba(255,191,208,.045), transparent 52%, rgba(204,194,245,.025));
   --glass-atmosphere-v2: radial-gradient(ellipse at 10% 0%, rgba(166,93,163,.19), transparent 52%), radial-gradient(ellipse at 95% 16%, rgba(114,105,193,.12), transparent 55%);
+  /* The strong edge belongs to floating glass. In-flow panels catch a single
+     grazing reflection and do not sample the content behind them. */
+  --glass-divider: var(--plum);
+  --glass-lens-base: var(--indigo);
+  --glass-lens-light:
+    radial-gradient(ellipse at 16% -45%, rgba(255,255,255,.22), transparent 48%),
+    radial-gradient(ellipse at 93% 125%, rgba(173,218,237,.18), transparent 48%);
+  --glass-lens-edge: linear-gradient(155deg, rgba(255,255,255,.82), rgba(204,194,245,.18) 30%,
+    transparent 53%, rgba(255,191,208,.42) 80%, rgba(173,218,237,.66));
+  --glass-gallery-light: linear-gradient(145deg, rgba(204,194,245,.10), transparent 45%, rgba(255,191,208,.035));
+  --glass-gallery-rim: inset 0 1px 0 rgba(255,255,255,.13);
+  --glass-masthead-light:
+    linear-gradient(116deg, transparent 56%, rgba(204,194,245,.055) 76%, rgba(204,194,245,.15) 76.15%, transparent 76.45%),
+    radial-gradient(ellipse at 95% 120%, rgba(204,194,245,.13), transparent 53%),
+    linear-gradient(112deg, var(--navy), var(--indigo) 54%, var(--ui-panel));
   /* G0 */
   --glass-g0-background: var(--ui-panel);
   --glass-g0-foreground: var(--ui-text);
@@ -379,6 +394,12 @@ input,textarea {caret-color:var(--pink)}
   --glass-g5-elevation: var(--glass-elevation-focus);
   --glass-g5-radius: var(--radius-sheet);
   --glass-g5-fallback: var(--indigo);
+}
+@supports (color: color-mix(in srgb, white, transparent)) {
+  :root {
+    --glass-divider: color-mix(in srgb, var(--lav) 22%, var(--indigo));
+    --glass-lens-base: color-mix(in srgb, var(--navy) 92%, var(--lav));
+  }
 }
 @supports (background: linear-gradient(145deg in oklch, white, black)) {
   :root {

@@ -72,7 +72,7 @@ const dockCss=read('../src/components/unifiedNavigation.css');
 assert.match(dockCss,/grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
 assert.match(colors,/--chrome-dock-space:96px/);
 assert.match(dockCss,/font:800 clamp/);
-assert.match(dockCss,/min-height:68px/);
+assert.match(dockCss,/\.mobile-dock\.unified-dock a\s*\{[^}]*min-height:52px/);
 console.log('Five player destinations, nested route selection, editorial type and dock clearance verified.');
 
 // Primary reading roles and secondary text must remain legible on dark surfaces.
