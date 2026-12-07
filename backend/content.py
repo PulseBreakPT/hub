@@ -279,4 +279,5 @@ def build_entries():
     from car_meets_and_salon_choices import connect_car_meets_and_salon_choices
     activities = link_documented_minigame_venues(apply_reference_fixes(enrich_watercraft_launch(enrich_console_benefits(setup, record), record)))
     from standout_car_walkthrough import add_standout_walkthrough
-    return assign_dossier_artwork(add_standout_walkthrough(connect_car_meets_and_salon_choices(activities, record), record))
+    from garage_budget import apply_garage_budget
+    return assign_dossier_artwork(apply_garage_budget(add_standout_walkthrough(connect_car_meets_and_salon_choices(activities, record), record), record))

@@ -115,7 +115,7 @@ export function EntryCard({ e, list = false, checkable = false, compact = false,
    {attributes&&gear?<><CardAttributes e={e} gear spoilers={st.spoilers}/>{e.vehicle_source&&<a className="vehicle-data-link" href={e.vehicle_source} target="_blank" rel="noreferrer">Data: GTA Town</a>}</>:compact&&!hidden&&vehicle?<p className="sss-card-meta">{[e.sub_group, factValue(e,'Purchase price')||factValue(e,'Price')].filter(Boolean).join(' · ')}</p>:vehicle&&!hidden?<><VehicleStats e={e} compact/>{e.vehicle_source&&<a className="vehicle-data-link" href={e.vehicle_source} target="_blank" rel="noreferrer">Data: GTA Town</a>}</>:(!compact||list||!art)&&<p data-testid={`entry-summary-${e.slug}`}>{hidden?'Story details stay hidden until spoilers are enabled.':e.summary}</p>}
    {attributes&&!gear&&<CardAttributes e={e} gear={false} spoilers={st.spoilers}/>}
    {!hidden&&e.category==='propriedades'&&<dl className="card-attributes" aria-label="Property highlights">
-    {(e.facts||[]).filter(([k])=>['Location','Vehicle registration slots','GTA Base reported price'].includes(k)).map(([k,v])=><div className="card-attribute" key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+    {(e.facts||[]).filter(([k])=>['Location','Vehicle registration slots','Regular app price','With BuckMe Gold'].includes(k)).map(([k,v])=><div className="card-attribute" key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
    </dl>}
    {inline&&!hidden&&(factRows.length>0||e.items?.length>0)&&<details className="catalogue-row-disclosure" data-testid={`entry-inline-${e.slug}`}>
     <summary>Show details <ChevronDown size={16} aria-hidden="true"/></summary>
