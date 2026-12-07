@@ -1,5 +1,6 @@
 // Links to the exact named Rockstar capture, not reused on another person/model.
 export const OFFICIAL_SUBJECTS={
+ 'gta-vi-cloud-xbox-wire':{xboxWire:'/sites/2/2026/11/image-cefeee2ea6d9116d6da5.jpeg',alt:'Xbox Wire example of the Play With Cloud button on an Xbox Store GTA VI listing',source:'https://news.xbox.com/en-us/2026/11/23/grand-theft-auto-vi-xbox-cloud-and-remote-play/'},
  'venturas-elegy-gta-plus-rockstar':{file:'/VI/_next/static/media/benefit-car.018spofrgq78n.jpg',alt:'Rear of the official GTA+ 1990 Annis Venturas BLVD Elegy with its wide body and round tail lights',source:'https://www.rockstargames.com/VI/gta-plus'},
  'gta-plus-story-rockstar':{file:'/VI/_next/static/media/hero-desktop.0efzw_xttlnm7.jpg',alt:'Rockstar’s GTA VI GTA+ artwork of Lucia and Jason with the Venturas BLVD Elegy',source:'https://www.rockstargames.com/VI/gta-plus'},
  'gta-plus-transit-rockstar':{file:'/VI/_next/static/media/benefit-transit.00u.it-hx.clv.jpg',alt:'Rockstar’s GTA VI transit promo shows two scooters, a bus and an elevated metro train in Vice City',source:'https://www.rockstargames.com/VI/gta-plus'},
