@@ -154,6 +154,7 @@ function Dossier({ e, entries }) {
  const divingReferences=resolveReferences(e.diving_refs);
  const cardReferences=resolveReferences(e.card_refs);
  const televisionReferences=resolveReferences(e.television_refs);
+ const setupReferences=resolveReferences(e.setup_refs);
  const cardMembers=resolveReferences(e.card_members);
  const references=resolveReferences(e.challenge_references);
  const fishingReferences=resolveReferences(e.fishing_references);
@@ -177,6 +178,7 @@ function Dossier({ e, entries }) {
     {e.kind==='vehicles'&&e.vehicle_source&&<a href="#dossier-performance">Performance &amp; acquisition</a>}
     {branches.length>0&&<a href="#dossier-branches">Store locations</a>}
     {!!e.source_map&&<a href="#dossier-location">Map location</a>}
+    {e.setup_sections?.length>0&&<a href="#dossier-console-setup">Console setup</a>}
     {televisionReferences.length>0&&<a href="#dossier-television">Television</a>}
     <a href="#dossier-facts">Details</a>
     {related.length>0&&<a href="#dossier-related">Related</a>}<a href="#dossier-sources">Sources</a>
@@ -201,6 +203,13 @@ function Dossier({ e, entries }) {
     {(e.study_tab==='Fish'||e.study_tab==='Hunting')&&<section className="dossier-section" data-testid="animal-study-flag">
      <h2>Study this species</h2><p className="muted">The study log is separate from catches and Bret’s targets.</p>
      <button type="button" className="check-pill" aria-pressed={!!st.checks['study:'+e.slug]} onClick={()=>st.toggleCheck('study:'+e.slug)}>{st.checks['study:'+e.slug]?'Study marked':'Mark study'}</button>
+    </section>}
+    {e.setup_sections?.length>0&&<section className="dossier-section" id="dossier-console-setup" tabIndex={-1} data-testid="console-setup">
+     <h2>Console setup</h2>
+     {e.setup_sections.map(([heading,paragraph])=><div key={heading} className="setup-guide-chapter"><h3>{heading}</h3><p>{paragraph}</p></div>)}
+     {setupReferences.length>0&&<div aria-label="Related setup guides" data-testid="setup-cross-references">
+      {setupReferences.map(record=><Link className="text-link-row" key={record.slug} to={entryPath(record)}>{record.title}<ArrowUpRight size={16} aria-hidden="true"/></Link>)}
+     </div>}
     </section>}
     {televisionReferences.length>0&&<section className="dossier-section" data-testid="television-references" id="dossier-television" tabIndex={-1}>
      <h2>{e.television_refs.length===1?"On Leonida’s screens":"Explore the connections"}</h2>
