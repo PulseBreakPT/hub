@@ -215,8 +215,62 @@ MANATEES_MATCHES = {
     19:"dominic-brizzolato", 24:"maleek-rivers",
 }
 MANATEES_PRIMARY_AREA_DIFFERS = {6, 11, 15, 16}
+RATFACE_KEY = "the-legends-of-ratface"
+RATFACE_FIELD_GUIDE = "https://vifieldguide.com/collectibles/collectible-cards/ratface/"
+RATFACE = """Ratface (Purple)|Lake Tallaloko: check the cat furniture behind the house with the cats.
+Ratface (Maroon)|Northwest Capri: the backyard doghouse has a card on its roof.
+Ratface (Blue)|West of Hamlet: check the animal exhibits at Marshland Animal Park.
+Diddler (Purple)|Crosstown: take the ladder to the billboard catwalk behind Cell Phone Zone.
+Diddler (Maroon)|North of the Nehrling River: climb the cornfield lookout and inspect its low wall.
+Diddler (Blue)|Gloriana Key: look below the waterfront bleachers at the storage bay with the shutter up.
+iFred (Purple)|Balsero: look on the shelf opposite the head of the trailer’s bed.
+iFred (Maroon)|North Watson Bay: peer into the children’s play castle in the backyard.
+iFred (Blue)|Downtown: at Vice Dock, take the back ladder onto the roof near the Ferris wheel.
+Illuminaughty (Purple)|Northwest Belville: look at the pinboard in the garage of the house.
+Illuminaughty (Maroon)|Stockyard: use the alley ladder by Dr Froogal and scan the wall on the neighboring roof.
+Illuminaughty (Blue)|North of Hamlet: check the fridge in the westernmost two-storey apartment block.
+Captain Kreuks (Purple)|La Perle: the house with an outdoor table-tennis table has this on its back step.
+Captain Kreuks (Maroon)|Corsair Key: check above the soap dispenser in the roadside women’s restroom.
+Captain Kreuks (Blue)|La Perle: go to the uppermost level of the unfinished parking structure near TWA Ponya Tattoo. Check the low perimeter wall.
+Swallow (Purple)|West Port Gellhorn: go into the trailer and check by its TV.
+Swallow (Maroon)|Salton: upstairs at the metro station, check the fire alarm beside the lift.
+Swallow (Blue)|South Salton: search around the barbecue at Juliet Terrance Apartments.
+The Ratster (Purple)|Buckskin Swamp: climb the central lookout and inspect the railing by the binoculars.
+The Ratster (Maroon)|East of Lake Tallaloko: go up to the raised spot by the drainage outflow.
+The Ratster (Blue)|Capri: head to the LTD Food Mart staff room and inspect the microwave.
+Todd Lang (Purple)|Richard Barebone State Park: look beside the bench at the top of the tower south of the beach.
+Todd Lang (Maroon)|Waning Sands: the pool house has it at floor level beside the sofa.
+Todd Lang (Blue)|Tequesta: look in the far-left recess beyond the staff door at Xero Food Mart.
+Wokester (Purple)|La Perle: check the pallets under the shelves at the back of Ruth & Tamar’s Market.
+Wokester (Maroon)|Watson Bay: the open filing cabinet behind the public area of Randy’s Big Gas Mart holds this one.
+Wokester (Blue)|Key Lento: follow the outside wall of The Wonder Whale to the white bench.
+Death of Swallow (Purple)|Crosstown: look for drawers on the third floor of the block immediately north of the freeway.
+Death of Swallow (Maroon)|Southside: the green house has it on the cabinet opposite the rear entrance. This location has an in-game alarm.
+Death of Swallow (Blue)|East Key Lento: look on the beach-house floor by the fallen shelving. The house has an in-game alarm.
+Disastrous Duo (Purple)|North of the Nehrling River: walk around Cabin 2 at the campsite and check its balcony.
+Disastrous Duo (Maroon)|Capri Sound: look for the shoreline sofa north of Capri.
+Disastrous Duo (Blue)|Ambrosia: the collectible sits above ground level, on the Spaceship House’s lunar lander.
+Silver Age Betrayal (Purple)|East Watson Bay: inspect the top of the chest freezer in the house’s garage.
+Silver Age Betrayal (Maroon)|North Bobcat Bight: check the women’s stall in the public beach restrooms.
+Silver Age Betrayal (Blue)|Ocean Beach: look on the staff-room microwave at the LTD Food Mart. The similar pickup in Capri is another card."""
+# Retain known pickup IDs; bare labels and unusual area names need explicit review.
+# Gellhorn's uncolored Duo and Emerald Springs' uncolored Ratster are not exact matches.
+RATFACE_MATCHES = {
+    2:"legends-of-ratface-card-the-vermin-vigilante", 3:"the-legends-of-ratface-card-hamlet",
+    6:"legends-of-ratface-card-the-diddler-gloriana-key", 8:"legends-of-ratface-card-ifred",
+    10:"legends-of-ratface-card-illuminaughty", 12:"the-legends-of-ratface-card-illuminaughty-hamlet",
+    13:"the-legends-of-ratface-card-captain-krueks-purple", 14:"the-legends-of-ratface-card-captain-kreuks",
+    15:"legends-of-ratface-card-captain-kreuks-blue", 16:"the-legends-of-ratface-card-swallow-port-gellhorn",
+    19:"legends-of-ratface-card-ratster", 20:"legends-of-ratface-card-ratster-card-legends-of-ratface-008",
+    21:"legends-of-ratface-card-ratster-blue-capri",
+    22:"legends-of-ratface-card-todd-lang-card-legends-of-ratface-020", 24:"legends-of-ratface-card-todd-lang",
+    25:"legends-of-ratface-card-wokester-purple", 27:"the-legends-of-ratface-card-wokester-blue-key-lento",
+    28:"legends-of-ratface-card-death-of-swallow", 30:"the-legends-of-ratface-card-death-of-swallow-key-lento",
+    33:"legends-of-ratface-card-disastrous-duo-card-legends-of-ratface-018",
+    34:"legends-of-ratface-card-silver-age-betrayal-purple", 35:"legends-of-ratface-card-silver-age-betrayal",
+}
 DETAILED = {"vice-city-flamingos":FLAMINGOS,"backyard-wrestling":WRESTLING,"delights-dancers":DELIGHTS,
-            JACK_KEY:JACK_OF_HEARTS,NINE_KEY:NINE1NINE,MANATEES_KEY:MANATEES}
+            JACK_KEY:JACK_OF_HEARTS,NINE_KEY:NINE1NINE,MANATEES_KEY:MANATEES,RATFACE_KEY:RATFACE}
 AREA_VARIANTS = {
  ("Angel Cienfuegos","Belville"):"Angel Cienfuegos (Silver)",
  ("Angel Cienfuegos","Abismo Key & Maroon Key"):"Angel Cienfuegos (Pink)",
@@ -261,6 +315,7 @@ def enrich_cards(entries, record, slugify):
         evidence=[source,JACK_WALKTHROUGH] if key==JACK_KEY else [source]
         if key==NINE_KEY: evidence=[source,NINE_FIELD_GUIDE,NINE_GAMEPLAY]
         if key==MANATEES_KEY: evidence=[source,MANATEES_FIELD_GUIDE,MANATEES_MAP_ROSTER]
+        if key==RATFACE_KEY: evidence=[source,RATFACE_FIELD_GUIDE]
         e=create("collectibles",slug,name,f"{total} distinct cards in the game. Confirm completion in the game’s Collectible Cards menu.",
                  "Card sets",card_set_total=total,card_set_detailed=detailed)
         for pin in local:
@@ -274,6 +329,10 @@ def enrich_cards(entries, record, slugify):
             same=[]
             base_label=re.sub(r" \(White\)$","",label) if key=="vice-city-flamingos" else label
             for pin in local:
+                if key==RATFACE_KEY:
+                    if pin["slug"]==RATFACE_MATCHES.get(number):
+                        same.append(pin)
+                    continue
                 raw=re.split(r"\bcard(?: #\d+)?:\s*",pin["title"],maxsplit=1,flags=re.I)
                 if len(raw)<2: continue
                 tag=re.sub(r" \(Standard\)$","",raw[1],flags=re.I)
@@ -301,6 +360,7 @@ def enrich_cards(entries, record, slugify):
             new="collectible-card-"+key+"-"+str(number)
             assert len(same)<=1,(key,label,[p["slug"] for p in same])
             if key==MANATEES_KEY and number in MANATEES_MATCHES: assert same,(key,number)
+            if key==RATFACE_KEY and number in RATFACE_MATCHES: assert same,(key,number)
             p=same[0] if same else create("collectibles",new,label,
                  f"Unique card from {name}. The source describes its location; the Hub does not infer a map pin.","Cards")
             assert p["slug"] not in used
@@ -316,6 +376,13 @@ def enrich_cards(entries, record, slugify):
                     facts.append(("Alternate report","Port Gellhorn has a second reference for Reggie Pierce. It is not a second slot in the game collection."))
                 if number==8:
                     facts.append(("Name note","The imported Grayson pin says Junior Taufua. The collection guides identify its green variant as Tusi Taufua."))
+            if key==RATFACE_KEY:
+                if number==3:
+                    facts.append(("Area note","The imported map says Hamlet; the documented pickup is at the park in Gullet Marsh, west of town."))
+                if number in (13,15):
+                    facts.append(("Variant note","Two different Captain Kreuks cards are in La Perle. The purple pickup is at a house; the blue pickup is on an upper level."))
+                if number==35:
+                    facts.append(("Area note","Bobcat Key is the imported map label. The walkthroughs describe the northern restroom as Bobcat Bight."))
             if key==NINE_KEY:
                 source_number=next((x for k,x in p.get("facts",()) if k=="Number"),None)
                 if source_number and str(source_number)!=str(number):
@@ -327,7 +394,7 @@ def enrich_cards(entries, record, slugify):
             if key==JACK_KEY and p["slug"] in JACK_RED_PINS:
                 facts.append(("Source label","Deep Red on the imported map; Red in the in-game checklist guides."))
             update(p,facts,evidence,[slug],card_collection=name,card_set_slug=slug,card_unique=True)
-            if key in (JACK_KEY,NINE_KEY,MANATEES_KEY): p["checked_at"]="2026-12-07"
+            if key in (JACK_KEY,NINE_KEY,MANATEES_KEY,RATFACE_KEY): p["checked_at"]="2026-12-07"
         assert not detailed or len(members)==total,(key,members)
         update(e,[("Game total",str(total)),("Hub map records",str(len(local))),
                   ("Progress","This set supports individually matched cards and a manual in-game confirmation." if detailed else
@@ -341,7 +408,7 @@ def enrich_cards(entries, record, slugify):
         if key==NINE_KEY and "nine1nine" in public:
             e["card_refs"].append("nine1nine")
             add_evidence(e,facts=[("Venue connection","The series is named for the nightclub; use the individual fichas for pickups across Leonida.")])
-        if key in (JACK_KEY,NINE_KEY,MANATEES_KEY): e["checked_at"]="2026-12-07"
+        if key in (JACK_KEY,NINE_KEY,MANATEES_KEY,RATFACE_KEY): e["checked_at"]="2026-12-07"
         totals[key]=total
     assert len(totals)==18 and sum(totals.values())==480
     for p in markers:
@@ -358,7 +425,7 @@ def enrich_cards(entries, record, slugify):
     update(e,[("Game roster","480 unique cards across 18 sets."),("Trophies","Three complete sets for Don’t Touch My Deck; 15 complete sets for the card requirement of A Long Road."),
               ("Variant rule","Different colors count separately; two copies of the exact same version count once."),
               ("Sale rule","Selling a card does not erase it from your collection."),
-              ("Hub coverage","Flamingos, Backyard Wrestling, Delights, Jack of Hearts, Nine1Nine and Vice City Manatees have individual checklists. Confirm the other sets after checking the in-game menu.")],
-           [OVERVIEW,COMPLETE,JACK_WALKTHROUGH,NINE_FIELD_GUIDE,MANATEES_FIELD_GUIDE],[DECK,LONG,"card-set-"+JACK_KEY,"card-set-"+NINE_KEY,"card-set-"+MANATEES_KEY])
+              ("Hub coverage","Flamingos, Backyard Wrestling, Delights, Jack of Hearts, Nine1Nine, Vice City Manatees and The Legends of Ratface have individual checklists. Confirm the other sets after checking the in-game menu.")],
+           [OVERVIEW,COMPLETE,JACK_WALKTHROUGH,NINE_FIELD_GUIDE,MANATEES_FIELD_GUIDE,RATFACE_FIELD_GUIDE],[DECK,LONG,"card-set-"+JACK_KEY,"card-set-"+NINE_KEY,"card-set-"+MANATEES_KEY,"card-set-"+RATFACE_KEY])
     e["checked_at"]="2026-12-07"
     return entries

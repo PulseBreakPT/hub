@@ -66,3 +66,27 @@ def test_manatees_counts_distinct_variants_not_shared_or_alternate_pickups():
     assert deck["slug"] in index[GUIDE]["card_refs"]
     assert not index["vice-city-manatees-card-reggie-pierce-card-vice-city-manatees-020"].get("card_unique")
     assert not index["vice-city-manatees-card"].get("card_unique")
+
+
+def test_ratface_uses_menu_numbers_with_a_distinct_mark_for_each_variant():
+    from card_collection import RATFACE_FIELD_GUIDE, RATFACE_KEY, RATFACE_MATCHES
+
+    index = {row["slug"]: row for row in build_entries() if row.get("published") and not row.get("retired")}
+    deck = index["card-set-" + RATFACE_KEY]
+    cards = [index[slug] for slug in deck["card_members"]]
+    facts = [dict(card["facts"]) for card in cards]
+    assert deck["card_set_detailed"] and len(cards) == deck["card_set_total"] == 36
+    assert len({card["slug"] for card in cards}) == len({fact["Variant in progress"] for fact in facts}) == 36
+    assert [int(fact["In-game card number"]) for fact in facts] == list(range(1, 37))
+    assert all(fact["Gameplay location"] for fact in facts)
+    assert all(card["card_unique"] and RATFACE_FIELD_GUIDE in card["sources"] for card in cards)
+    assert {i: row["slug"] for i, row in enumerate(cards, 1) if row.get("source_map")} == RATFACE_MATCHES
+    assert facts[12]["Variant in progress"] == "Captain Kreuks (Purple)"
+    assert facts[14]["Variant in progress"] == "Captain Kreuks (Blue)"
+    assert facts[20]["Gameplay location"].startswith("Capri:")
+    assert facts[35]["Gameplay location"].startswith("Ocean Beach:")
+    for ambiguous in ("disastrous-duo", "ratster-card-legends-of-ratface-013"):
+        pin = index["legends-of-ratface-card-" + ambiguous]
+        assert pin["card_set_slug"] == deck["slug"] and not pin.get("card_unique")
+    assert deck["slug"] in index[GUIDE]["card_refs"]
+    assert sum(row.get("card_set_total") or 0 for row in index.values()) == 480
