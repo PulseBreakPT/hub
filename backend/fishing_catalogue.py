@@ -6,6 +6,10 @@ FISHING = "https://www.gtabase.com/gta-6/articles/how-to-fish-in-gta-6"
 CAL = "https://www.powerpyx.com/gta-6-catch-a-bigger-fish-walkthrough/"
 CHEATS = "https://www.powerpyx.com/gta-6-all-cheats/"
 CANDY = "https://www.youtube.com/watch?v=qj65TQo7cgQ"
+LURE_ROSTER = "https://gtatown.com/wildlife/fishing"
+GUIDE_COMPARISON = "https://www.gtavl.com/news/gta-6-fishing/"
+RECORDED_CATCHES = "https://gta6playertools.com/collectibles/fish"
+IGN_GAMEPLAY = "https://www.youtube.com/watch?v=E11Ic5s14-0"
 COMPLETE = "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
 ROD_SHOP = "gun-store-key-lento-oammunation006"
 GUIDE = "fishing-tackle-guide"
@@ -42,6 +46,38 @@ LURES = (
 )
 
 
+# Tackle labels are in-game terms. Match reported catches or two guide
+# classifications; do not treat lure recommendations as guaranteed spawns.
+FISH_BY_LURE = {
+    "small-freshwater": (
+        "Bluegill", "Lake Chubsucker", "Largemouth Bass", "Redbreast Sunfish", "Redfin Pickerel",
+    ),
+    "medium-freshwater": ("American Eel", "Channel Catfish", "Leonida Gar", "Salt Fish"),
+    "small-saltwater": (
+        "Atlantic Spanish Mackerel", "Bluestriped Grunt", "Greater Amberjack", "Littlehead Porgy",
+        "Rock Sea Bass", "Stoplight Parrotfish", "Yellowtail Snapper",
+    ),
+    "medium-saltwater": (
+        "Atlantic Spadefish", "Black Grouper", "Common Snook", "Hogfish", "Northern Red Snapper",
+        "Red Lionfish", "Spotted Moray Eel", "Striped Bass", "Tiger Grouper",
+    ),
+    "large-saltwater": (
+        "Atlantic Tarpon", "Atlantic Thread Herring", "Cobia", "Great Barracuda",
+        "Green Moray Eel", "Mahi-Mahi", "Permit", "Yellowfin Tuna",
+    ),
+    "candy-cane": ("Candy Fish",),
+}
+CATCH_EXAMPLES = {
+    "Atlantic Spanish Mackerel", "Black Grouper", "Bluestriped Grunt", "Common Snook",
+    "Littlehead Porgy", "Northern Red Snapper", "Red Lionfish", "Spotted Moray Eel",
+    "Stoplight Parrotfish", "Tiger Grouper", "Yellowtail Snapper",
+}
+TEXT_ONLY_WATERS = {
+    "Atlantic Tarpon": "The IGN guide summary suggests the sea northwest of Port Gellhorn. The community map lists a different area; neither is used as a new Hub pin.",
+    "Leonida Gar": "The IGN guide summary points to the Grassrivers west of Hamlet. The older Florida Gar marker remains separate.",
+}
+
+
 def enrich_fishing(entries, record, slugify):
     by_slug = {e["slug"]: e for e in entries if e.get("published")}
     archived = next(e for e in entries if e["slug"] == "largemouth-bass" and e.get("retired"))
@@ -56,6 +92,10 @@ def enrich_fishing(entries, record, slugify):
             assert label not in maps
             maps[label] = e
     assert len(NAMES) == len(set(NAMES)) == 35
+    lookup = {name: key for key, names in FISH_BY_LURE.items() for name in names}
+    lure_titles = {key: title for key, title, *_ in LURES}
+    assert set(lookup) == set(NAMES) - {"Black Drum"} and sum(map(len, FISH_BY_LURE.values())) == 34
+    assert set(FISH_BY_LURE) == set(lure_titles)
     new_ids = set(by_slug)
     def create(category, slug, path, title, summary, group, order, **kwargs):
         assert slug not in new_ids, slug
@@ -102,15 +142,27 @@ def enrich_fishing(entries, record, slugify):
             facts.append(("Map coverage", "The map calls a pin Florida Gar; the precise match to this game label has not been verified."))
         else:
             facts.append(("Map coverage", "Species confirmed; no matching hotspot in the Hub’s imported map snapshot."))
+        key = lookup.get(name)
+        if key:
+            facts.append(("Lure to try", lure_titles[key]))
+            refs.insert(0, "lure-" + key)
+        sources.extend([LURE_ROSTER, GUIDE_COMPARISON])
+        if name in CATCH_EXAMPLES:
+            facts.append(("Tackle evidence", "Documented in a launch-week catch. It does not establish a guaranteed bite."))
+            sources.append(RECORDED_CATCHES)
+        if name in TEXT_ONLY_WATERS:
+            facts.append(("Reported waters", TEXT_ONLY_WATERS[name]))
+        if name == "Atlantic Spanish Mackerel":
+            facts.append(("Early catch", "A launch-week catch was documented from Jason’s Key Lento dock using the Small Saltwater Lure."))
+        if name == "Black Drum":
+            facts.append(("Lure to try", "Saltwater lure. A particular size is not independently established."))
         if name == "Candy Fish":
-            facts.append(("Special lure", "Candy Cane Lure"))
-            refs.insert(0, "lure-candy-cane")
             sources.append(CANDY)
         if name == "Stoplight Parrotfish":
             facts.append(("Cal’s challenge", "Catch one over 2 lb at the Gambit Bay marker sent by Cal. Small Saltwater Lure is documented for this task."))
             refs.extend(["catch-a-bigger-fish", "lure-small-saltwater"])
             sources.append(CAL)
-        e["fishing_references"] = refs
+        e["fishing_references"] = list(dict.fromkeys(refs))
         add_evidence(e, facts=facts, sources=sources)
     assert len(matches) == 33, "Check the reviewed map snapshot before adding or dropping an association"
 
@@ -120,16 +172,16 @@ def enrich_fishing(entries, record, slugify):
         lure_ids.append(slug)
         e = create("guias", slug, f"/guides/fishing-lures/{key}", title, note, "Fishing tackle", 980+i)
         e["fishing_references"] = [GUIDE, ACTIVITY]
-        evidence = [FISHING]
+        evidence = [FISHING, LURE_ROSTER, GUIDE_COMPARISON]
         if key == "candy-cane":
-            e["fishing_references"].append("candy-fish")
             evidence.append(CANDY)
         elif key == "small-saltwater":
-            e["fishing_references"].append("stoplight-parrotfish")
-            evidence.append(CAL)
+            evidence.extend([CAL, RECORDED_CATCHES])
         elif key.startswith(("medium", "large")):
             e["fishing_references"].append(ROD_SHOP)
-        add_evidence(e, facts=[("Lure category", water), ("Availability", availability)], sources=evidence)
+        e["fishing_references"].extend(slugify(name) for name in FISH_BY_LURE[key])
+        add_evidence(e, facts=[("Lure category", water), ("Availability", availability),
+                              ("Species linked", str(len(FISH_BY_LURE[key])))], sources=evidence)
 
     overview = create("guias", GUIDE, f"/guides/{GUIDE}", "Fishing rods and lures",
                       "Choose between the standard freshwater and saltwater lures, and look for the separate Candy Cane pickup.",
@@ -139,22 +191,27 @@ def enrich_fishing(entries, record, slugify):
                           "Record the lure used for each catch if you are working on Catch of the Day. Do not mix the five standard lure types with the special Candy Cane pickup.",
                       ])
     overview["fishing_references"] = [ACTIVITY, *lure_ids, ROD_SHOP]
-    add_evidence(overview, facts=[("Standard lures", "Five, including two available at the start"), ("Special pickup", "Candy Cane Lure")], sources=[FISHING, CANDY])
+    add_evidence(overview, facts=[("Standard lures", "Five, including two available at the start"), ("Special pickup", "Candy Cane Lure"),
+                                  ("Species and tackle", "34 species have a named lure to try. For Black Drum, the references suggest saltwater tackle without agreeing on a size."),
+                                  ("Where to start", "Use each lure’s linked species list, then open a species for its reported hotspot. Lures narrow the search rather than guarantee a catch.")],
+                 sources=[FISHING, CANDY, LURE_ROSTER, GUIDE_COMPARISON, RECORDED_CATCHES])
 
     activity = by_slug[ACTIVITY]
     activity["summary"] = "Catch and release in GTA VI. Use the species checklist to track what you have actually landed, separately from underwater observations."
     activity["items"] = [
         "Choose a rod and a lure suited to the water. Start at a safe bank or stop the boat before casting.",
-        "Follow the fishing prompts. Ease off the reel while the fish fights; use the stick to counter its pull.",
+        "Use Focus to look for fish before casting. Ease off the reel while the fish fights; use the stick to counter its pull.",
         "Check the fish name and displayed weight once landed. Mark that species on the Hub if you want to track your catches.",
         "For Cal’s objective, submit the qualifying parrotfish to Cal. A similar-looking fish or a lower weight will not count.",
     ]
     activity["fishing_references"] = [GUIDE, "catch-a-bigger-fish", ROD_SHOP]
     activity["fishing_index_link"] = True
     add_evidence(activity, facts=[("Species catalogued", "35"), ("Hub map", "33 matched hotspot records. A hotspot is not a guarantee of a catch."),
-                                 ("In-game progress", "Use Progress → Activities for catches. Studying can contribute to the animal records, but does not land a fish."),
+                                 ("Species log", "Check Progress → Animals → Fishing for individual species and personal catch records."),
+                                 ("Activity progress", "Check Progress → Activities → Sports for activity tracking. Studying a fish is not a catch."),
+                                 ("Lure directory", "Start with the three relationships: a species to identify the lure, the lure guide for other fish, and any documented map marker."),
                                  ("Reported Fisheye cheat", "100 catches in total, not 100 distinct species.")],
-                 sources=[FISH, FISHING, CAL, CHEATS, COMPLETE])
+                 sources=[FISH, FISHING, CAL, CHEATS, COMPLETE, IGN_GAMEPLAY, RECORDED_CATCHES])
     targets = {
         "catch-a-bigger-fish": ([("How to start", "Finish Feng Shui as part of Chapter 1 and wait for Cal’s text."), ("Start in", "Gambit Bay"), ("Fish to submit", "Stoplight Parrotfish weighing over 2 lb")], [ACTIVITY, "stoplight-parrotfish", "lure-small-saltwater"], [CAL]),
         "trofeu-baited-my-tackle": ([("What counts", "Submit a qualifying stoplight parrotfish to Cal through his fishing challenge. An ordinary catch alone will not unlock it.")], ["catch-a-bigger-fish", "stoplight-parrotfish"], [CAL]),
@@ -162,7 +219,7 @@ def enrich_fishing(entries, record, slugify):
         "jasons-safehouse": ([("Fishing access", "A rod and a boat are reported near Jason’s home during Chapter 1.")], [ACTIVITY, GUIDE], [FISHING]),
         "cal-hampton": ([], ["catch-a-bigger-fish", "trofeu-baited-my-tackle"], [CAL]),
         "big-fish": ([("What counts", "A single landed fish of at least 20 lb. Cal’s smaller parrotfish objective is separate.")], [ACTIVITY], [CAL, FISH]),
-        "catch-of-the-day": ([], [GUIDE, ACTIVITY], [FISHING]),
+        "catch-of-the-day": ([("Tracking tip", "Set aside three catches each for small and medium freshwater plus small, medium and large saltwater. The special lure is not a standard category.")], [GUIDE, ACTIVITY], [FISHING]),
         "angler": ([], [ACTIVITY, GUIDE], [FISH, FISHING]),
         "pro-angler": ([("What counts", "Catch all 35 distinct species. Looking at or studying a fish alone does not count as catching it.")], [ACTIVITY], [FISH]),
     }
