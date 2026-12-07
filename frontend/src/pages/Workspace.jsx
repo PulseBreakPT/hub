@@ -7,8 +7,8 @@ import { Table,TableHeader,TableBody,TableRow,TableHead,TableCell } from '../com
 import { Textarea } from '../components/ui/textarea';
 import { Separator } from '../components/ui/separator';
 import { AutosizeTextarea } from '../components/premium/AutosizeTextarea';
-import { SiteSelectField, SiteSelect } from '../components/SiteSelect';
-import { useState } from 'react';
+import { fold, SiteSelectField, SiteSelect } from '../components/SiteSelect';
+import { useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Check, Plus, Pencil, Trash2, ArrowUpRight, Download, Copy } from 'lucide-react';
 import { toast } from 'sonner';
@@ -16,8 +16,9 @@ import { useStore } from '../lib/store';
 import { entryPath } from '../lib/api';
 import { img } from '../lib/images';
 import { VehiclePhoto } from '../components/VehicleMedia';
-import { SafeTitle, ContentNotice, EntryCard } from '../components/Directory';
+import { ContentNotice, EntryCard } from '../components/Directory';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../components/ui/dialog';
+import './recordsWorkspace.css';
 
 export function downloadText(name, content, type='application/json') {
  const url=URL.createObjectURL(new Blob([content],{type})); const a=document.createElement('a'); a.href=url; a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -26,30 +27,88 @@ export function ConfirmDialog({ open, onClose, onConfirm, title, description }) 
  return <AlertDialog open={open} onOpenChange={v=>!v&&onClose()}><AlertDialogContent className="companion-dialog" data-testid="confirm-dialog"><AlertDialogHeader><AlertDialogTitle>{title}</AlertDialogTitle><AlertDialogDescription>{description}</AlertDialogDescription></AlertDialogHeader><div className="dialog-actions"><AlertDialogCancel data-testid="confirm-cancel" className="btn btn-ghost">Cancel</AlertDialogCancel><AlertDialogAction data-testid="confirm-accept" className="btn btn-pink" onClick={onConfirm}>Confirm</AlertDialogAction></div></AlertDialogContent></AlertDialog>;
 }
 
+const RECORD_COPY={
+ notes:{title:'Saved notes',create:'New note',item:'note',body:'Your note',empty:'Capture a clue, a favourite spot or your next move.'},
+ builds:{title:'Saved builds',create:'New build',item:'build',body:'Modifications and plans',empty:'Keep vehicle ideas together before you head to the garage.'},
+ outfits:{title:'Saved outfits',create:'New outfit',item:'outfit',body:'Pieces, colours and inspiration',empty:'Save the pieces and colours you want to try next.'},
+};
+const RECORD_LIMIT=24;
+
 export function RecordsWorkspace({ type, entries }) {
- const st=useStore(); const [params]=useSearchParams();
- const key=type==='builds'?'builds':type==='outfits'?'outfits':'notes';
- const empty={title:'',body:'',entry:params.get('entry')||'',character:'Lucia',vehicle:entries.some(e=>e.slug===params.get('vehicle')&&e.kind==='vehicles'&&(!e.spoiler||st.spoilers))?params.get('vehicle'):''};
- const [draft,setDraft]=useState(empty),[editing,setEditing]=useState(false),[remove,setRemove]=useState(null),[q,setQ]=useState('');
- const records=st[key].filter(x=>`${x.title} ${x.body}`.toLowerCase().includes(q.toLowerCase()));
- const patch=(k,v)=>setDraft(d=>({...d,[k]:v}));
- const save=e=>{e.preventDefault();if(!draft.title.trim())return;st.saveItem(key,{...draft,title:draft.title.trim(),updatedAt:new Date().toISOString()});setDraft(empty);setEditing(false);toast.success('Saved on this device');};
- return <div className="workspace-layout" data-testid={`${key}-workspace`}>
-  <section className="workspace-editor"><div className="section-heading"><h2>{editing?'Edit your '+key.slice(0,-1):key==='outfits'?'Create a look':key==='builds'?'Plan a build':'Write a field note'}</h2><Pencil size={17}/></div>
-   <form onSubmit={save} className="workspace-form">
-    <Field><FieldLabel htmlFor="record-title-input">Title</FieldLabel><Input id="record-title-input" required maxLength={120} data-testid="record-title" value={draft.title} onChange={e=>patch('title',e.target.value)} placeholder={key==='notes'?'Something worth remembering…':'Give your plan a name…'}/></Field>
-    {key==='outfits'&&<SiteSelectField searchable label="Character" testId="record-character" value={draft.character} onValueChange={v=>patch('character',v)} options={['Lucia','Jason','Both']}/>}
-    {key==='builds'&&<SiteSelectField searchable label="Base vehicle" testId="record-vehicle" value={draft.vehicle} onValueChange={v=>patch('vehicle',v)} options={[{value:'',label:'Choose a vehicle'},...entries.filter(e=>e.kind==='vehicles'&&(!e.spoiler||st.spoilers)).map(e=>({value:e.slug,label:e.title}))]}/>}
-    {key==='notes'&&<SiteSelectField searchable label="Linked dossier (optional)" testId="record-entry" value={draft.entry} onValueChange={v=>patch('entry',v)} options={[{value:'',label:'No linked entry'},...entries.map(e=>({value:e.slug,label:e.spoiler&&!st.spoilers?'Hidden story entry':e.title}))]}/>}
-    <label className="field">{key==='outfits'?'Pieces, colours and inspiration':key==='builds'?'Modifications and plans':'Your note'}<AutosizeTextarea minHeight={140} maxHeight={360} rows={7} maxLength={6000} data-testid="record-body" value={draft.body} onChange={e=>patch('body',e.target.value)} placeholder="Keep your own observations here…"/></label>
-    <div className="form-actions"><button type="submit" className="btn btn-peach" data-testid="record-save"><Plus size={16}/>{editing?'Save changes':'Save locally'}</button>{editing&&<button type="button" data-testid="record-cancel-edit" className="btn btn-ghost" onClick={()=>{setDraft(empty);setEditing(false);}}>Cancel edit</button>}</div><p className="local-caption">Private, browser-only storage. Nothing is published or sent.</p>
-   </form>
-  </section>
-  <section><div className="section-heading"><h2>Your {key}</h2><span data-testid="record-count">{st[key].length} saved</span></div><label className="field mb-6">Find a saved record<Input data-testid="records-search" value={q} onChange={e=>setQ(e.target.value)} placeholder="Search your titles and notes…"/></label>
-   {!records.length&&<div className="empty-directory" data-testid="records-empty"><h2>{q?'No matching records.':'Start your own story.'}</h2><p>{q?'Try a different search.':'Your first saved record will appear here. It will still be here when you return in this browser.'}</p></div>}
-   <div className="saved-records">{records.map(r=>{const linked=entries.find(e=>e.slug===(r.entry||r.vehicle));return <article className="saved-record" key={r.id} data-testid={`saved-record-${r.id}`}><div className="entry-topline"><span>{r.character&&key==='outfits'?r.character:'SAVED LOCALLY'}</span><div className="record-actions"><button aria-label={`Edit ${r.title}`} data-testid={`record-edit-${r.id}`} onClick={()=>{setDraft({...empty,...r});setEditing(true);}}><Pencil size={16}/></button><button aria-label={`Delete ${r.title}`} data-testid={`record-delete-${r.id}`} onClick={()=>setRemove(r.id)}><Trash2 size={16}/></button></div></div><h3>{r.title}</h3><p>{r.body}</p>{linked&&<Link to={entryPath(linked)} data-testid={`record-linked-${r.id}`}><SafeTitle e={linked}/><ArrowUpRight size={14}/></Link>}</article>})}</div>
-  </section><ConfirmDialog open={!!remove} onClose={()=>setRemove(null)} title="Delete this saved record?" description="Only this record will be removed. This cannot be undone." onConfirm={()=>{st.removeItem(key,remove);if(draft.id===remove){setDraft(empty);setEditing(false);}setRemove(null);}}/>
- </div>;
+ const st=useStore(),[params]=useSearchParams();
+ const key=type==='builds'?'builds':type==='outfits'?'outfits':'notes',copy=RECORD_COPY[key];
+ const bySlug=useMemo(()=>new Map(entries.map(e=>[e.slug,e])),[entries]);
+ const mayShow=e=>e&&e.published&&!e.retired&&(!e.spoiler||st.spoilers);
+ const requestedEntry=bySlug.get(params.get('entry')),requestedVehicle=bySlug.get(params.get('vehicle'));
+ const fresh={title:'',body:'',entry:key==='notes'&&mayShow(requestedEntry)?requestedEntry.slug:'',character:'Lucia',
+  vehicle:key==='builds'&&mayShow(requestedVehicle)&&requestedVehicle.kind==='vehicles'?requestedVehicle.slug:''};
+ const [draft,setDraft]=useState(fresh),[open,setOpen]=useState(Boolean(fresh.entry||fresh.vehicle));
+ const [dirty,setDirty]=useState(false),[remove,setRemove]=useState(null),[q,setQ]=useState(''),[limit,setLimit]=useState(RECORD_LIMIT);
+ const trigger=useRef(null),backTo=useRef(null),titleInput=useRef(null);
+ const terms=fold(q).trim().split(/\s+/).filter(Boolean);
+ const records=st[key].filter(record=>{
+  const linked=bySlug.get(record.entry||record.vehicle);
+  const text=fold([record.title,record.body,mayShow(linked)?linked.title:''].join(' '));
+  return terms.every(term=>text.includes(term));
+ }).sort((a,b)=>(Date.parse(b.updatedAt)||0)-(Date.parse(a.updatedAt)||0));
+ const pickOptions=useMemo(()=>entries.filter(e=>e.published&&!e.retired&&(!e.spoiler||st.spoilers)),[entries,st.spoilers]);
+ const linkedOptions=(field,baseLabel,pool)=>[{value:'',label:baseLabel},...(draft[field]&&!pool.some(e=>e.slug===draft[field])?[{value:draft[field],label:'Keep existing link'}]:[]),...pool.map(e=>({value:e.slug,label:e.title}))];
+ const begin=(e,record)=>{
+  backTo.current=e.currentTarget;
+  if(dirty&&record&&record.id!==draft.id)toast.info('Save or discard this draft before editing another record.');
+  if(!dirty)setDraft(record?{...fresh,...record}:fresh);
+  setOpen(true);
+ };
+ const patch=(k,v)=>{setDraft(d=>({...d,[k]:v}));setDirty(true);};
+ const discard=()=>{setDraft(fresh);setDirty(false);setOpen(false);};
+ const save=e=>{
+  e.preventDefault();if(!draft.title.trim())return;
+  st.saveItem(key,{...draft,title:draft.title.trim(),updatedAt:new Date().toISOString()});
+  if(!draft.id){setQ('');setLimit(RECORD_LIMIT);}
+  discard();toast.success('Saved on this device');
+ };
+ return <section className="records-workspace" data-testid={`${key}-workspace`}>
+  <div className="workspace-list-bar">
+   <div><h2>{copy.title}</h2><p data-testid="record-count">{st[key].length} saved on this device</p></div>
+   <button ref={trigger} type="button" className="btn btn-peach" data-testid="record-new" onClick={e=>begin(e)}><Plus size={16} aria-hidden="true"/>{dirty?'Resume draft':copy.create}</button>
+  </div>
+  {st[key].length>0&&<div className="workspace-find">
+   <Field><FieldLabel htmlFor="saved-record-search">Find a saved {copy.item}</FieldLabel><Input id="saved-record-search" type="search" data-testid="records-search" value={q} onChange={e=>{setQ(e.target.value);setLimit(RECORD_LIMIT);}} placeholder="Search title, text or linked entry…"/></Field>
+   <p role="status">{q.trim()?`${records.length} ${records.length===1?'match':'matches'}`:records.length>limit?`Showing ${limit} of ${records.length}`:''}</p>
+  </div>}
+  {!records.length&&<div className="empty-directory" data-testid="records-empty"><h3>{q.trim()?'No matching records':'Nothing saved yet'}</h3><p>{q.trim()?'Try part of a title, a word in your text or the name of a linked entry.':copy.empty}</p></div>}
+  <div className="saved-records">
+   {records.slice(0,limit).map(r=>{
+    const linked=bySlug.get(r.entry||r.vehicle);
+    return <article className="saved-record" key={r.id} data-testid={`saved-record-${r.id}`}>
+     <div className="entry-topline"><span>{r.character&&key==='outfits'?r.character:'PRIVATE RECORD'}</span><div className="record-actions">
+      <button type="button" aria-label={`Edit ${r.title}`} data-testid={`record-edit-${r.id}`} onClick={e=>begin(e,r)}><Pencil size={16} aria-hidden="true"/></button>
+      <button type="button" aria-label={`Delete ${r.title}`} data-testid={`record-delete-${r.id}`} onClick={()=>setRemove(r.id)}><Trash2 size={16} aria-hidden="true"/></button>
+     </div></div>
+     <h3>{r.title}</h3>{r.body&&<p>{r.body}</p>}
+     {mayShow(linked)?<Link to={entryPath(linked)} data-testid={`record-linked-${r.id}`}>{linked.title}<ArrowUpRight size={14} aria-hidden="true"/></Link>:linked?.spoiler&&<p className="workspace-hidden-link">Linked story entry is hidden.</p>}
+    </article>;
+   })}
+  </div>
+  {records.length>limit&&<button type="button" className="btn btn-ghost sss-more" onClick={()=>setLimit(n=>n+RECORD_LIMIT)}>Show more saved {key}</button>}
+  <Dialog open={open} onOpenChange={setOpen}>
+   {open&&<DialogContent className="companion-dialog workspace-dialog" data-testid="record-composer"
+    onOpenAutoFocus={e=>{e.preventDefault();if(matchMedia('(pointer:fine)').matches)titleInput.current?.focus();else document.getElementById('record-dialog-title')?.focus();}}
+    onCloseAutoFocus={e=>{e.preventDefault();const node=backTo.current?.isConnected?backTo.current:trigger.current;node?.focus({preventScroll:true});}}
+    onInteractOutside={e=>e.preventDefault()}>
+    <DialogHeader><DialogTitle id="record-dialog-title" tabIndex={-1}>{draft.id?`Edit ${copy.item}`:copy.create}</DialogTitle><DialogDescription>Private to this browser. Nothing is published or sent.</DialogDescription></DialogHeader>
+    <form onSubmit={save} className="workspace-form">
+     <Field><FieldLabel htmlFor="record-title-input">Title</FieldLabel><Input ref={titleInput} id="record-title-input" required maxLength={120} data-testid="record-title" value={draft.title} onChange={e=>patch('title',e.target.value)} placeholder={key==='notes'?'Something worth remembering…':'Give your plan a name…'}/></Field>
+     {key==='outfits'&&<SiteSelectField searchable label="Character" testId="record-character" value={draft.character} onValueChange={v=>patch('character',v)} options={['Lucia','Jason','Both']}/>}
+     {key==='builds'&&<SiteSelectField searchable label="Base vehicle" testId="record-vehicle" value={draft.vehicle} onValueChange={v=>patch('vehicle',v)} options={linkedOptions('vehicle','No base vehicle',pickOptions.filter(e=>e.kind==='vehicles'))}/>}
+     {key==='notes'&&<SiteSelectField searchable label="Linked dossier (optional)" testId="record-entry" value={draft.entry} onValueChange={v=>patch('entry',v)} options={linkedOptions('entry','No linked entry',pickOptions)}/>}
+     <label className="field">{copy.body}<AutosizeTextarea minHeight={112} maxHeight={300} rows={5} maxLength={6000} data-testid="record-body" value={draft.body} onChange={e=>patch('body',e.target.value)} placeholder="Keep your own observations here…"/></label>
+     <div className="form-actions"><button type="submit" className="btn btn-peach" data-testid="record-save"><Check size={16} aria-hidden="true"/>{draft.id?'Save changes':'Save locally'}</button><button type="button" data-testid="record-cancel-edit" className="btn btn-ghost" onClick={discard}>{dirty?'Discard draft':'Cancel'}</button></div>
+    </form>
+   </DialogContent>}
+  </Dialog>
+  <ConfirmDialog open={!!remove} onClose={()=>setRemove(null)} title="Delete this saved record?" description="Only this record will be removed. This cannot be undone." onConfirm={()=>{st.removeItem(key,remove);if(draft.id===remove)discard();setRemove(null);requestAnimationFrame(()=>trigger.current?.focus({preventScroll:true}));}}/>
+ </section>;
 }
 
 export function CompareTool({ entries }) {

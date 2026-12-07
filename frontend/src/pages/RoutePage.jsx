@@ -41,7 +41,7 @@ function PageBody({ page, entries }) {
   case 'checklist': return <Checklist entries={entries}/>;
   case 'favorites': return <FavoritesPage entries={entries}/>;
   case 'search': return <SearchPage/>;
-  case 'notes': case 'builds': case 'outfits': return <RecordsWorkspace type={page.type} entries={entries}/>;
+  case 'notes': case 'builds': case 'outfits': return <RecordsWorkspace key={page.type} type={page.type} entries={entries}/>;
   case 'pins': return <PinsPage/>;
   case 'compare': return <CompareTool entries={entries}/>;
   case 'tiers': return <TierTool page={page} entries={entries}/>;
