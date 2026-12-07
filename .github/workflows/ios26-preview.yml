@@ -1,0 +1,137 @@
+name: iOS 26 preview screenshots only
+on:
+  push:
+    branches: [preview/ios26-liquid-glass-20261207]
+    paths: ['.github/workflows/ios26-preview.yml', 'scripts/capture_ios26_preview.py', 'frontend/**']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore generated vehicle catalogue and artwork
+        id: vehicle-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            backend/data/gtatown_vehicles_generated.json
+            frontend/public/vehicle-cards
+          key: vehicle-source-v2-${{ hashFiles('scripts/sync_vehicle_data.py', 'backend/data/gtatown_vehicles.json') }}-${{ github.run_id }}
+          restore-keys: |
+            vehicle-source-v2-${{ hashFiles('scripts/sync_vehicle_data.py', 'backend/data/gtatown_vehicles.json') }}-
+      - name: Import licensed vehicle data and artwork
+        if: steps.vehicle-cache.outputs.cache-matched-key == ''
+        run: python scripts/sync_vehicle_data.py
+      - name: Save refreshed vehicle source
+        if: (steps.vehicle-cache.outputs.cache-matched-key == '')
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            backend/data/gtatown_vehicles_generated.json
+            frontend/public/vehicle-cards
+          key: vehicle-source-v2-${{ hashFiles('scripts/sync_vehicle_data.py', 'backend/data/gtatown_vehicles.json') }}-${{ github.run_id }}
+      - name: Restore vehicle photo index
+        id: photo-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            backend/data/vehicle_photos_generated.json
+          key: vehicle-photos-v2-${{ hashFiles('scripts/sync_vehicle_photos.py', 'backend/data/gtatown_vehicles.json', 'backend/data/gtatown_vehicles_generated.json') }}-${{ github.run_id }}
+          restore-keys: |
+            vehicle-photos-v2-${{ hashFiles('scripts/sync_vehicle_photos.py', 'backend/data/gtatown_vehicles.json', 'backend/data/gtatown_vehicles_generated.json') }}-
+      - name: Match public vehicle photo references
+        if: steps.photo-cache.outputs.cache-matched-key == ''
+        run: python scripts/sync_vehicle_photos.py
+      - name: Save refreshed photo source
+        if: (steps.photo-cache.outputs.cache-matched-key == '')
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            backend/data/vehicle_photos_generated.json
+          key: vehicle-photos-v2-${{ hashFiles('scripts/sync_vehicle_photos.py', 'backend/data/gtatown_vehicles.json', 'backend/data/gtatown_vehicles_generated.json') }}-${{ github.run_id }}
+      - name: Restore character source index
+        id: character-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            backend/data/gtatown_characters_generated.json
+          key: character-source-v2-${{ hashFiles('scripts/sync_characters.py', 'backend/data/gtatown_characters.json') }}-${{ github.run_id }}
+          restore-keys: |
+            character-source-v2-${{ hashFiles('scripts/sync_characters.py', 'backend/data/gtatown_characters.json') }}-
+      - name: Discover character dossiers and portraits
+        if: steps.character-cache.outputs.cache-matched-key == ''
+        run: |
+          python -m pip install beautifulsoup4
+          python scripts/test_character_import.py
+          python scripts/sync_characters.py
+      - name: Save refreshed character source
+        if: (steps.character-cache.outputs.cache-matched-key == '')
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            backend/data/gtatown_characters_generated.json
+          key: character-source-v2-${{ hashFiles('scripts/sync_characters.py', 'backend/data/gtatown_characters.json') }}-${{ github.run_id }}
+      - name: Restore validated static catalogue
+        id: catalogue-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            frontend/public/catalogue.json
+            frontend/public/entries.json
+          key: catalogue-v1-${{ hashFiles('backend/*.py', 'backend/data/**/*.json', 'backend/data/**/*.csv', 'scripts/export_catalogue.py') }}
+      - name: Export and validate public catalogue
+        if: steps.catalogue-cache.outputs.cache-hit != 'true'
+        run: python scripts/export_catalogue.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Restore Yarn download cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/yarn
+          key: yarn-v2-${{ runner.os }}-${{ runner.arch }}-22-${{ hashFiles('frontend/yarn.lock', 'frontend/package.json') }}
+          restore-keys: |
+            yarn-v2-${{ runner.os }}-${{ runner.arch }}-22-
+      - name: Install dependencies
+        working-directory: frontend
+        run: |
+          export YARN_CACHE_FOLDER="$HOME/.cache/yarn"
+          corepack enable
+          if [ -f yarn.lock ]; then
+            yarn install --frozen-lockfile --non-interactive --prefer-offline
+          else
+            yarn install --non-interactive --prefer-offline
+          fi
+      - name: Restore compiler cache
+        uses: actions/cache@v4
+        with:
+          path: frontend/node_modules/.cache
+          key: webpack-v1-${{ runner.os }}-${{ hashFiles('frontend/yarn.lock', 'frontend/package.json', 'frontend/craco.config.js') }}-${{ github.sha }}
+          restore-keys: |
+            webpack-v1-${{ runner.os }}-${{ hashFiles('frontend/yarn.lock', 'frontend/package.json', 'frontend/craco.config.js') }}-
+      - name: Build preview (no test suite)
+        working-directory: frontend
+        env:
+          PUBLIC_URL: /hub
+          REACT_APP_STATIC_CATALOGUE: 'true'
+          CI: 'false'
+          GENERATE_SOURCEMAP: 'false'
+        run: yarn run craco build
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Capture actual frontend on local server
+        run: python scripts/capture_ios26_preview.py
+      - name: Upload six screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios26-preview-six-screenshots
+          path: preview-screenshots/
+          if-no-files-found: warn
