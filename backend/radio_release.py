@@ -4,6 +4,11 @@ from mission_guides import add_evidence
 NEWS = "https://www.rockstargames.com/newswire/article/o3953831k8932o/circoloco-records-presents-vice-city-dreamin"
 STATION = "https://www.rockstargames.com/VI/music/circoloco"
 CREDITS = "https://www.rockstargames.com/VI/credits"
+MUSIC = "https://www.rockstargames.com/VI/music"
+SCORE_NEWS = "https://www.rockstargames.com/newswire/article/39ak8a12395591/grand-theft-auto-vi-original-score-by-justice"
+ALBUM_NEWS = "https://www.rockstargames.com/newswire/article/k4a8955a93o747/grand-theft-auto-vi-the-album-now-available"
+DELUXE_NEWS = "https://www.rockstargames.com/newswire/article/178ok8411a55o5/grand-theft-auto-vi-the-album-deluxe-edition"
+
 ARTICLE = "vice-city-dreamin-circoloco"
 RADIO = "circoloco-records-radio"
 
@@ -43,6 +48,24 @@ def enrich_radio_release(entries,record):
         add_evidence(rows[key],facts=[
             ("Separate release","Vice City Dreamin’ is the announced CircoLoco Records Radio compilation; it is not this release."),
         ],sources=[NEWS])
+    # Published album cuts do not enter the in-game station credit totals.
+    score = rows["radio-original-score-justice"]
+    score["dossier_subject_still"] = "justice-score-press-art"
+    score["radio_commercial_release"] = {"label": "30 tracks on the score album", "tracks": 30, "date": "2026-12-11", "source": SCORE_NEWS}
+    add_evidence(score, facts=[
+        ("Announced release", "11 December 2026 on streaming, CD and vinyl."),
+        ("Official album length", "30 base tracks; digital bonuses are listed separately by Rockstar."),
+        ("Public singles", "Five singles appear in the official music preview; that is not the album length."),
+    ], sources=[SCORE_NEWS,MUSIC])
+    album = rows["radio-gta-vi-the-album"]
+    album["dossier_subject_still"] = "gta-vi-album-deluxe-press-art"
+    album["radio_commercial_release"] = {"label": "61 tracks on the Deluxe listing", "tracks": 61, "standard": 34, "bonus": 27, "announcement_bonus": 23, "source": DELUXE_NEWS}
+    add_evidence(album, facts=[
+        ("Standard edition", "34 tracks, per the original album announcement."),
+        ("Deluxe launch announcement", "Rockstar's announcement dated 23 November lists 23 bonus tracks."),
+        ("Current official Deluxe listing", "The Rockstar music page lists 61 tracks: 34 standard tracks and 27 bonuses."),
+    ], sources=[ALBUM_NEWS,DELUXE_NEWS,MUSIC])
+    assert not score["radio_tracks"] and not album["radio_tracks"]
     assert ARTICLE not in {e["slug"] for e in entries}
     article=record("noticias", ARTICLE, "Vice City Dreamin’ brings CircoLoco Radio to an album",
         "Rockstar announced a March 2027 compilation of music heard on CircoLoco Records Radio. Larry Latenight’s Addicted is the first single named in the announcement.",

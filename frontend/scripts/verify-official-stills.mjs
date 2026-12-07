@@ -37,6 +37,11 @@ const stationMarks = {
  'flash-fm-publisher-logo':['flash-fm','flash','png','flash-fm'],
  'the-chamber-publisher-logo':['the-chamber','chamber','png','radio-the-chamber-106-6'],
 };
+const pressAssignments={
+ 'vice-city-dreamin-official':['o3953831k8932o','circoloco-records-presents-vice-city-dreamin'],
+ 'justice-score-press-art':['39ak8a12395591','grand-theft-auto-vi-original-score-by-justice'],
+ 'gta-vi-album-deluxe-press-art':['178ok8411a55o5','grand-theft-auto-vi-the-album-deluxe-edition'],
+};
 for(const [id,subject] of Object.entries(OFFICIAL_SUBJECTS)){
  const forms=[subject.file,subject.logo,subject.newswire].filter(Boolean);
  assert.equal(forms.length,1,`Single reviewed artwork source required for ${id}`);
@@ -50,9 +55,11 @@ for(const [id,subject] of Object.entries(OFFICIAL_SUBJECTS)){
   assert.equal(subject.source,'https://www.rockstargames.com/VI/music/'+key);
  }
  if(subject.newswire){
-  assert.equal(id,'vice-city-dreamin-official','Only the named Newswire release artwork is registered');
-  assert.match(subject.newswire,/^\/tina-uploads\/posts\/o3953831k8932o\/[a-f0-9]+\.jpg$/);
-  assert.equal(subject.source,'https://www.rockstargames.com/newswire/article/o3953831k8932o/circoloco-records-presents-vice-city-dreamin');
+  assert.ok(Object.hasOwn(pressAssignments,id),'Only visually reviewed Newswire assets are registered');
+  const [post,slug]=pressAssignments[id];
+  assert.match(subject.newswire,/^\/tina-uploads\/posts\/[a-z0-9]+\/[a-f0-9]+\.jpg$/);
+  assert(subject.newswire.startsWith('/tina-uploads/posts/'+post+'/'));
+  assert.equal(subject.source,'https://www.rockstargames.com/newswire/article/'+post+'/'+slug);
  }
 }
 const { hasOfficialSubject, officialSubject }=await import('../src/lib/officialSubject.mjs');
