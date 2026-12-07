@@ -53,6 +53,8 @@ DOWNTOWN_STILLS = {
 
 # Species and activity shots verify appearance, not an individual, venue or progression result.
 OUTDOORS_STILLS = {
+    "activity-car-meets": ("car-meet-rockstar", "Rockstar’s Vice City 24 capture shows people posing among customized cars at a meet. It does not identify a vehicle model, Salton or the Capri pin."),
+    "hairstyle-directory": ("hair-styling-rockstar", "Vice City 20 shows someone working on a seated customer’s hair. It illustrates the activity without confirming a named salon, stylist or Signature Style."),
     "leonida-panther": ("leonida-panther-rockstar", "The ordinary tawny panther in Mount Kalaga 05 is identified by its long, heavy tail and rounded ears. This is not the black variant or Bret’s unique target."),
     "whitetail-deer": ("whitetail-deer-rockstar", "The deer on the right bank of Mount Kalaga 05 illustrate the general Whitetail Deer study entry, not a particular buck, doe or piebald variant."),
     "study-hunting-tab": ("leonida-panther-rockstar", "Mount Kalaga 05 shows an ordinary panther and several deer, examples from this roster. The screenshot does not record a study or prove a spawn."),

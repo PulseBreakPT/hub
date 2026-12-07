@@ -276,4 +276,6 @@ def build_entries():
     from console_benefits import enrich_console_benefits
     setup = enrich_setup_guides(enrich_television(geography, record), record)
     from watercraft_launch import enrich_watercraft_launch
-    return assign_dossier_artwork(link_documented_minigame_venues(apply_reference_fixes(enrich_watercraft_launch(enrich_console_benefits(setup, record), record))))
+    from car_meets_and_salon_choices import connect_car_meets_and_salon_choices
+    activities = link_documented_minigame_venues(apply_reference_fixes(enrich_watercraft_launch(enrich_console_benefits(setup, record), record)))
+    return assign_dossier_artwork(connect_car_meets_and_salon_choices(activities, record))
