@@ -32,6 +32,10 @@ export default function RadioStory({entry,entries}) {
  const thisRelease=entry.slug==='circoloco-records-radio';
  const source=entry.radio_source;
  const related=entries.filter(e=>e.category==='radio'&&e.slug!==entry.slug&&e.radio_source&&e.published&&!e.retired&&(!e.spoiler||st.spoilers));
+ const musicScene=(entry.music_scene_refs||[]).flatMap(slug=>{
+  const record=entries.find(e=>e.slug===slug&&e.published&&!e.retired&&(!e.spoiler||st.spoilers));
+  return record?[record]:[];
+ });
  const sameGenre=related.filter(e=>e.radio_filter===entry.radio_filter&&e.radio_group===entry.radio_group);
  const next=[...new Map([...sameGenre,...related.filter(e=>e.radio_group===entry.radio_group)].map(e=>[e.slug,e])).values()].slice(0,3);
  const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);toast.success('Link copied');}catch{toast.error('Copy the link from your address bar.');}};
@@ -54,6 +58,10 @@ export default function RadioStory({entry,entries}) {
    {thisRelease&&entry.radio_release_path&&<section className="radio-story-section">
     <h2>From the radio to a record</h2>
     <p>Rockstar announced Vice City Dreamin’ for March 2027, with “Addicted” by Larry Latenight as the first named single. <Link to={entry.radio_release_path}>Read what the announcement confirmed</Link>, including what it didn’t say about the album tracklist.</p>
+   </section>}
+   {musicScene.length>0&&<section className="radio-story-section" data-testid="music-scene-references">
+    <h2>The label in Vice City</h2>
+    <ul className="radio-story-related">{musicScene.map(record=><li key={record.slug}><Link to={entryPath(record)}>{record.title}<ArrowUpRight size={14} aria-hidden="true"/></Link></li>)}</ul>
    </section>}
    {trackCount>0&&<RadioTracklist entry={entry} editorial/>}
    <section id="dossier-sources" tabIndex={-1} className="radio-story-section radio-story-sources">
