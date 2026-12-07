@@ -21,6 +21,7 @@ const catalogue = [
  ['/weapons/standard-issue','Standard Issue checklist','Track all 66 game entries eligible for the goal of 50.','Garage','weapons',['veiculos-armas'],{kind:'weapons',weaponProgress:'standard'}],
  ['/weapons/verified-variants','Documented Variants','Browse 87 verified GTA VI Variant matches separately from the Standard Issue checklist.','Garage','weapons',['veiculos-armas'],{kind:'weapons',weaponProgress:'variant'}],
  ['/locations','Locations','A region-by-region guide to the state. Map positions are illustrative.','Explore','map',['mapa']],
+ ['/locations/hotels','Hotels & motels','Find named hotel references, unnamed buildings and nearby map pins in Leonida. A pin is not evidence that a room can be booked.','Explore','property',['locations'],{groups:['Hotels'],lodgingCatalogue:true}],
  ['/properties','Properties','Homes, businesses and garages to add to your research shortlist.','Explore','property',['propriedades','style-stores']],
  ['/shops','Shops','Explore business records. Prices and shop inventories remain unverified.','Explore','shops',['propriedades','style-stores'],{groups:['Style stores']}],
  ['/shops/atms','ATMs and BuckMe','Find existing GTA VI Story Mode ATM pins by county. See how the in-game account and location finder work.','Explore','shops',['collectibles'],{atmCatalogue:true}],

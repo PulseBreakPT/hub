@@ -12,19 +12,20 @@ const collectionLists=new Set([
  '/collectibles','/collectibles/cards','/collectibles/stashes','/collectibles/waink','/collectibles/stunts','/collectibles/reading',
  '/collectibles/flamingos','/collectibles/meditation','/collectibles/diving','/collectibles/discovered-styles','/collectibles/playlists','/collectibles/ahol','/collectibles/murals',
 ]);
-const groupedCatalogues=new Set(['/characters','/gangs','/properties','/activities','/wildlife','/brands','/style/brands','/style/stores','/shops']);
+const groupedCatalogues=new Set(['/locations/hotels','/characters','/gangs','/properties','/activities','/wildlife','/brands','/style/brands','/style/stores','/shops']);
 const characterOrder=['Protagonists','Main cast','Supporting cast','Minor characters','Full cast'];
 const factionOrder=['Gangs with tracked operations','Law enforcement','Government agencies','Emergency services','Story crews'];
 const propertyOrder=['Purchasable garages','Unlockable garages','Safehouses','Bonus garages'];
 const activityOrder=['Overview','Sports','Racing','Video games','Water','Air','Wildlife'];
+const lodgingOrder=['Named places','Unnamed buildings','Nearby references'];
 const shopOrder=['Style stores','Physical branches'];
 export function featuredSections(path,rows,view) {
  if(!groupedCatalogues.has(path))return null;
- const priority=path==='/characters'?characterOrder:path==='/gangs'?factionOrder:path==='/properties'?propertyOrder:path==='/activities'?activityOrder:path==='/shops'?shopOrder:[];
+ const priority=path==='/locations/hotels'?lodgingOrder:path==='/characters'?characterOrder:path==='/gangs'?factionOrder:path==='/properties'?propertyOrder:path==='/activities'?activityOrder:path==='/shops'?shopOrder:[];
  const groups=new Map();
  for(const e of rows){
   const subtype=e.facts?.find(([k])=>k==='Store type')?.[1];
-  const label=path==='/gangs'&&Number.isInteger(e.gang_standard_operations)?factionOrder[0]:path==='/style/stores'?subtype||'Other style stores':path==='/shops'?(e.category==='locations'?shopOrder[1]:shopOrder[0]):e.sub_group||'Other records';
+  const label=path==='/locations/hotels'?e.lodging_kind:path==='/gangs'&&Number.isInteger(e.gang_standard_operations)?factionOrder[0]:path==='/style/stores'?subtype||'Other style stores':path==='/shops'?(e.category==='locations'?shopOrder[1]:shopOrder[0]):e.sub_group||'Other records';
   if(!groups.has(label))groups.set(label,[]);
   groups.get(label).push(e);
  }
@@ -39,7 +40,7 @@ const thumbnailLists=new Set(['/shops','/style/stores','/style/brands','/brands'
 const locationLists=new Set(['/locations','/locations/vice-dale','/locations/mariana']);
 export function catalogueView(path) {
  if(isMissionIndex(path)||path==='/encounters'||collectionLists.has(path)||fieldLists.has(path)||studyLists.has(path)||['/vehicles/scans','/weapons/standard-issue','/trophies','/challenges','/garage/collections'].includes(path))return {view:'list',lock:true,format:'checklist'};
- if(['/activities/fitness','/style/tattoos','/style/clothing-branches','/shops/atms','/style/accessory-shops','/shops/street-food-and-drinks','/style/appearance-shops','/shops/convenience','/shops/dining','/shops/vehicle-services','/shops/ev-chargers','/locations/transport','/locations/transport/bus-stops','/locations/transport/parking-rentals','/locations/transport/aviation','/locations/transport/waterfront','/locations/transport/bridges-tunnels'].includes(path)||referenceLists.has(path)||thumbnailLists.has(path)||locationLists.has(path))return {view:'list',lock:true,format:path==='/patches'?'timeline':'list'};
+ if(['/locations/hotels','/activities/fitness','/style/tattoos','/style/clothing-branches','/shops/atms','/style/accessory-shops','/shops/street-food-and-drinks','/style/appearance-shops','/shops/convenience','/shops/dining','/shops/vehicle-services','/shops/ev-chargers','/locations/transport','/locations/transport/bus-stops','/locations/transport/parking-rentals','/locations/transport/aviation','/locations/transport/waterfront','/locations/transport/bridges-tunnels'].includes(path)||referenceLists.has(path)||thumbnailLists.has(path)||locationLists.has(path))return {view:'list',lock:true,format:path==='/patches'?'timeline':'list'};
  return null;
 }
 export const activityHasGuide=e=>!!(e.fitness_crosslink||e.sub_group==='Overview'||e.racing_kind==='Venue and access'||e.minigame_kind==='Video games'||e.items?.length);
@@ -52,6 +53,7 @@ export function recordSurface(path,e,view) {
  if(path==='/gangs')return {media:'initials',action:'detail'};
  if(path==='/activities/fitness')return {media:'none',action:'map',inlineDetails:true};
  if(path==='/style/clothing-branches')return e.dossier_subject_still?{media:'verified',action:'detail',mapShortcut:true}:{media:'none',action:'map'};
+ if(path==='/locations/hotels')return e.lodging_kind==='Named places'?{media:'verified',action:'detail',mapShortcut:true}:{media:'none',action:'map'};
  if(path==='/shops/atms')return {media:'none',action:'map'};
  if(path==='/style/accessory-shops')return {media:'none',action:'map'};
  if(path==='/style/appearance-shops')return e.appearance_ultimate?{media:'verified',action:'detail',mapShortcut:true}:{media:'none',action:'map'};
