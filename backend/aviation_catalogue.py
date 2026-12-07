@@ -19,6 +19,61 @@ NAMED_AIRFIELDS = {"airfield-port-gellhorn", "southpoint-airfield", "sundown-pri
 ADDITIONAL_HANGARS = {"hangars", "hangar", "autograph-hangar-1", "autograph-hangar-2"}
 TOWERS = {"wild-hog-airfield-atc-tower"}
 
+WAYPOINT = "https://leonidawaypoint.com/guides/helicopter-locations"
+AIRCRAFT_LOCATIONS = "https://www.powerpyx.com/gta-6-helicopter-plane-locations/"
+PAD_DIRECTORY = "https://www.wikigtavi.com/map/helipads"
+FLYOVERS = "helipad-flyovers"
+FLYOVER_GUIDE = "https://www.powerpyx.com/gta-6-all-challenges-guide/"
+SOUTHWIND = "helipad-goose-key-ohelipad010"
+PORT = "helipad-port-gellhorn-ohelipad008"
+MAP_PEERS = (
+    (SOUTHWIND, "helicopter"),
+    (PORT, "buzzard-helicopter"),
+    ("helipad-us-coast-guard-base-ohelipad009", "coast-guard-helicopter"),
+    ("helipad-abismo-key-and-maroon-key-ohelipad013", "military-helicopter-vehicle-spawn-058"),
+    ("helipad-gellhorn-ohelipad015", "coast-guard-helicopter-vehicle-spawn-088"),
+    ("helipad-tequesta-ohelipad004", "helipad-tequesta-ohelipad005"),
+    ("helipad-vice-city-international-airport-ohelipad011", "helipad-vice-city-international-airport-ohelipad012"),
+    ("helipad-dalton-island-ohelipad014", "helipad-dalton-island-ohelipad050"),
+)
+
+
+def link_known_aviation(active):
+    """Bridge retained location and aircraft references without turning reports into spawn claims."""
+    pad_index = {int(slug[-3:]): slug for slug,row in active.items() if row.get("aviation_kind") == "Helipads"}
+    assert set(pad_index) == set(range(1,51))
+    curated = [active[pad_index[n]] for n in range(1,17)]
+    for row in curated:
+        row["aviation_refs"] = [GUIDE]
+        add_evidence(row, sources=[PAD_DIRECTORY, WAYPOINT])
+        row["checked_at"] = "2026-12-07"
+    for first,second in MAP_PEERS:
+        a,b = active[first],active[second]
+        assert a.get("source_map") and b.get("source_map") and a["source_county"] == b["source_county"]
+        if not b.get("aviation_kind"):
+            # Nearby map marks in native units; not GPS and not a promise of availability.
+            assert a["source_area"] == b["source_area"]
+            assert max(abs(int(a["source_map"][k])-int(b["source_map"][k])) for k in ("x","y")) < 100
+            add_evidence(b,sources=[WAYPOINT])
+        for row,other in ((a,b),(b,a)):
+            row["aviation_refs"] = list(dict.fromkeys([GUIDE,*row.get("aviation_refs",()),other["slug"]]))
+    extra = {
+        pad_index[1]: (AIRCRAFT_LOCATIONS,),
+        pad_index[3]: (AIRCRAFT_LOCATIONS,),
+        pad_index[6]: (AIRCRAFT_LOCATIONS,),
+        pad_index[7]: (FLYOVER_GUIDE, WAYPOINT, AIRCRAFT_LOCATIONS),
+        pad_index[14]: (FLYOVER_GUIDE,),
+        pad_index[16]: (FLYOVER_GUIDE,),
+    }
+    for slug,sources in extra.items():
+        add_evidence(active[slug],sources=sources)
+    a=active["maverick-helicopter"]
+    a["aviation_refs"] = [GUIDE]
+    a["checked_at"] = "2026-12-07"
+    add_evidence(a,sources=[AIRCRAFT_LOCATIONS,WAYPOINT])
+    for n in (11,12):
+        active[pad_index[n]]["aviation_refs"].append("vice-dale-vice-city-international-airport")
+
 
 
 def enrich_aviation(entries, record):
@@ -63,6 +118,7 @@ def enrich_aviation(entries, record):
         if slug in NAMED_AIRFIELDS|ADDITIONAL_HANGARS|TOWERS:
             row["checked_at"] = "2026-12-07"
     assert counts == {"Helipads": 50, "Airfield and airport markers": 15, "Runways and hangars": 7, "Control towers": 1}
+    link_known_aviation(active)
     for slug in CROPS:
         row=active[slug]
         row["aviation_refs"] = [GUIDE]
@@ -71,7 +127,7 @@ def enrich_aviation(entries, record):
     guide = record("guias", GUIDE, "Aviation map: helipads and airfields",
                    "Distinguish mapped helipads, airports, airfields and their facilities in GTA VI.",
                    "map", "Transport guides", "community", path="/guides/" + GUIDE, order=1396,
-                   published=True, spoiler=False, aviation_refs=[*CROPS, "southpoint-airfield", "sundown-private-airfield", "official-leonida-map-parks"], aviation_coverage=[
+                   published=True, spoiler=False, aviation_refs=[SOUTHWIND, "maverick-helicopter", PORT, FLYOVERS, *CROPS, "southpoint-airfield", "sundown-private-airfield", "official-leonida-map-parks"], aviation_coverage=[
                        {"kind": "Helipads", "mapped": counts["Helipads"], "source": HELIPADS},
                        {"kind": "Airfield and airport markers", "mapped": counts["Airfield and airport markers"], "source": AIRFIELDS},
                        {"kind": "Runways and hangars", "mapped": counts["Runways and hangars"], "source": AVIATION},
@@ -83,6 +139,6 @@ def enrich_aviation(entries, record):
         ("Facilities", "Seven runway or hangar pins, plus the separate Wild Hog control tower. Treat facilities as landmarks inside a complex, not independent destinations."),
         ("Rockstar’s printable map", "Four names are visibly printed: " + "; ".join(f"{name} ({cells})" for name, cells in CROPS.values()) + ". The grid indicates the lettering, not the marker or approach."),
         ("Reference scope", "The community directory includes other kinds of airport-area points. This Hub view lists only the indexed aviation records and does not infer accessibility or spawns."),
-    ], sources=[HELIPADS, AIRFIELDS, AVIATION, POSTER])
+    ], sources=[HELIPADS, AIRFIELDS, AVIATION, POSTER, WAYPOINT, AIRCRAFT_LOCATIONS, FLYOVER_GUIDE])
     guide["checked_at"] = "2026-12-07"
     return [*entries, guide]

@@ -129,6 +129,30 @@ SWINGERS_ARTICLES = {
 
 
 FOOTBALL_AND_BASKETBALL_DECKS = {"card-set-liberty-city-penetrators", "card-set-liberty-city-wrath"}
+AVIATION_ARTICLES = {
+    "helipad-frogswater-ohelipad001",
+    "helipad-west-bluegrass-ohelipad002",
+    "helipad-key-lento-ohelipad003",
+    "helipad-tequesta-ohelipad004",
+    "helipad-tequesta-ohelipad005",
+    "helipad-ocean-beach-west-ohelipad006",
+    "helipad-rockridge-ohelipad007",
+    "helipad-port-gellhorn-ohelipad008",
+    "helipad-us-coast-guard-base-ohelipad009",
+    "helipad-goose-key-ohelipad010",
+    "helipad-vice-city-international-airport-ohelipad011",
+    "helipad-vice-city-international-airport-ohelipad012",
+    "helipad-abismo-key-and-maroon-key-ohelipad013",
+    "helipad-dalton-island-ohelipad014",
+    "helipad-gellhorn-ohelipad015",
+    "helipad-capri-ohelipad016",
+    "helicopter",
+    "maverick-helicopter",
+    "buzzard-helicopter",
+    "aviation-map-guide",
+}
+
+
 
 COPY = """largemouth-bass|A freshwater stop at Tallaloko|Tallaloko is the Hub’s marked stop for this bass. If you’re working inland rather than along the Keys, put the **Small Freshwater Lure** on before casting.|Think of the mark as a place to try, not a reason to wait indefinitely. A landed bass is what advances the catch list.
 atlantic-spanish-mackerel|A first cast from Jason’s dock|Of the fish documented around Key Lento, this one has an unusually convenient starting point: Jason’s own dock. A launch-week catch was recorded there with the **Small Saltwater Lure**.|You can try it before making a shopping trip for larger tackle. Look at the name on the catch screen before counting it toward Pro Angler.
@@ -328,7 +352,27 @@ rail-tour|Take the long Amloco ride and let it run|Rail Tour needs **one mile by
 underwater-treasures|Kenton’s seven sites will not get you to 85 alone|This challenge counts **85 recovered treasures**, not 85 dives or five cleared sites. PowerPyx reports 51 finds from the seven sets and introductory wreck combined.|On that route you need at least 34 more doubloons from other underwater locations. Sweep with the detector after logging a discovery if you need treasure too; a site visit by itself only helps the exploration counter.
 black-hole-wrecks|Save your deep dives for the eleven that matter|The **eleven black hole wrecks** are a subset of the 33 underwater discoveries. PowerPyx describes them as wrecks at the bottom of deep seabed holes; take scuba gear rather than treating them as shallow swims.|This is not a request for eleven pieces of treasure. Use the discovery checklist to organize the dives, and check the challenge in the game rather than assuming every ordinary wreck belongs to this subset.
 road-trip|A town can count before you reach its centre|PowerPyx reports **14 city and town check-ins** for the one-day drive. At Capri, passing along the main road to the east can register the town without turning into its centre.|Stay in the same vehicle and use the petrol pump’s Services interaction if you need fuel rather than stepping out. Check the source’s town list before retracing the map: a missed region is more likely to cost time than a skipped side street.
-helipad-flyovers|Plan for the route, not a landing at every H|The target is **41 low flyovers in ten minutes**, at or below 100 feet in the game. PowerPyx mapped 43 candidate pads between Vice City and Vice Beach but did not identify which two can be skipped.|Use the route as a set of candidates rather than treating the extra two pads as bad pins. Pass close enough to register a flyover and keep moving; the objective does not ask you to land at each pad.
+helipad-flyovers|Plan for the route, not a landing at every H|The target is **41 low flyovers in ten minutes**, at or below 100 feet in the game. PowerPyx mapped 43 candidate pads between Vice City and Vice Beach but did not identify which two can be skipped.|If the counter is short, check the denser Tequesta and Downtown blocks before assuming a countryside pad counts. The local attempt tracker is a planning aid; the game's counter decides completion.
+helipad-frogswater-ohelipad001|The hospital name is the better landmark|The regional map files this pad under **Frogswater**; its facility name points to Ambrosia Medical Center. Both labels describe the same map record.|Use the hospital name to confirm the landmark. The separate helicopter report north of Ambrosia does not identify this exact pad.
+helipad-west-bluegrass-ohelipad002|Look for the sheriff station, not an aircraft icon|The **Mariana sheriff station** is the named facility on this pad. The Hub’s source places the marker in West Bluegrass, while one guide groups the station by Watson Bay.|Those labels help orient a player, but the reliable pointer here is the retained marker and the station name. This is not a verified spawn.
+helipad-key-lento-ohelipad003|A landing marker, not the nearby airstrip|The **Key Lento fire station** has a pad of its own. PowerPyx’s Key Lento plane report refers instead to an airstrip near Jason’s house.|Follow the helipad marker only for the fire station. If you’re after the early documented helicopter rather than a plane, the Southwind guide points to Goose Key.
+helipad-tequesta-ohelipad004|The first map marker at one police station|Tequesta’s police station has **two pad references**. This fiche holds the first source marker, not the only place to check over the station.|Use the linked second marker to distinguish the two positions on the map. The map suffix is not the in-game flyover counter.
+helipad-tequesta-ohelipad005|A second pass at Tequesta|This is **Tequesta police station’s second marker**. The first map marker shares the building name but points to a different position.|Keep the two links handy when checking the block. The published route counts the Tequesta area as a whole; it does not identify the two optional candidates by number.
+helipad-ocean-beach-west-ohelipad006|The station on Shorefront Avenue|The **Vice Beach police station** gives this Ocean Beach West pin a better name than the district alone. Leonida Waypoint locates the station on Shorefront Avenue.|The separate Ocean Beach hotel report is a rooftop helicopter sighting, not evidence that a helicopter waits at this police station.
+helipad-rockridge-ohelipad007|The hospital marker in Rockridge|For this **Rockridge hospital** pad, start from the hospital label, not a generic city rooftop. PowerPyx’s flyover route lists one Rockridge candidate.|Don't confuse it with the hospital helicopter reported on the Vice Beach side. The two hospitals are separate, and the Rockridge pad has no model attached here.
+helipad-port-gellhorn-ohelipad008|A pad and an aircraft report on the same spot|The **Port Gellhorn pad** and the local Buzzard report are two community records clustered at the same in-game location. The aircraft is a reported sighting, not a permanent fixture.|Use this marker to find the pad and the linked sighting to check what has appeared there. The Coast Guard compound further south is a separate stop.
+helipad-us-coast-guard-base-ohelipad009|Use the county to pick the right Coast Guard pad|This is the **Vice-Dale Coast Guard base**, not the compound in Kelly County. The Hub keeps each location as a separate record.|There's an aircraft report for the same base. Follow that separate mark for the sighting rather than assuming it sits on the precise pad marker or always appears.
+helipad-goose-key-ohelipad010|The Southwind pad has a nearby Maverick report|**Southwind** on Goose Key is the early helicopter lead from Leonida Waypoint. The pad and the parked Maverick’s sighting are marked separately at the same dock.|The guide reports an unlocked aircraft after free roam opens in Chapter 1. Treat the sighting as a better starting point than assuming a helicopter spawns at any H.
+helipad-vice-city-international-airport-ohelipad011|Start with the airport's first pad reference|The sourced map shows **two pads** atop Vice City International Airport. This is the first reference, retained at its own position in the airport complex.|The airport fiche is the place to orient yourself. The rooftop pins are separate from the runway and hangar records.
+helipad-vice-city-international-airport-ohelipad012|The other airport rooftop point|Follow this marker for **VCIA pad 2**. It shares an airport with pad 1 but not a coordinate.|The Rockstar poster establishes the airport’s name, not the placement of these pads. The two rooftop positions come from the sourced map layer.
+helipad-abismo-key-and-maroon-key-ohelipad013|Use Maroon Key, not the broad area label|The district field groups Abismo and Maroon together, while the actual pad label says **Maroon Key**. That is the useful distinction when navigating the in-game map.|A nearby aircraft marker records a reported military helicopter without establishing a permanent model or spawn. Both records retain their original positions.
+helipad-dalton-island-ohelipad014|The resort-side reference on Dalton|This is the **resort-side Dalton Island** pad. A separate numbered pad reference is retained for the island.|The timed route guide lists only one Dalton candidate. It does not say that both Hub map pins count, so confirm using the in-game counter.
+helipad-gellhorn-ohelipad015|The Kelly County Coast Guard compound|This marker belongs to the **Port Gellhorn Coast Guard compound**, not the similarly named Vice-Dale base. The map places it in the wider Gellhorn area.|The nearby Coast Guard aircraft sighting has its own marker. Keep it separate from the reported Buzzard at the other Port Gellhorn pad.
+helipad-capri-ohelipad016|A local pad outside the timed route|**Capri’s pad** is useful to locate on the Mariana County map, but the published Helipad Flyovers route concerns Vice City and Vice Beach.|Use this record as a local orientation point. There is no evidence here that the Capri pad offers a fixed helicopter spawn.
+helicopter|The aircraft marker beside Southwind's H|The separate **Southwind aircraft marker** is almost on top of the helipad marker on Goose Key. Leonida Waypoint identifies the reported civilian helicopter as a Buckingham Maverick.|Open the pad fiche to orient yourself at the dock. The two map icons describe the location and an aircraft sighting, not two helipads.
+maverick-helicopter|The reported hospital rooftop aircraft|This marker is for the **Vice Beach hospital Maverick** reported on Penmarch Isle. PowerPyx and Leonida Waypoint both warn that it isn't present every time.|Keep the hospital as a fallback sighting, not a guaranteed start. It's a different facility from the Rockridge hospital pad.
+buzzard-helicopter|The Port Gellhorn sighting and the pad|This **Port Gellhorn Buzzard** is a community aircraft report nearly coincident with the local helipad pin. That does not establish a guaranteed appearance.|For the location itself, use the linked Port Gellhorn pad. The other nearby Coast Guard listing is not the same aircraft record.
+aviation-map-guide|Plan by the icon you need|The Hub has **50 helipad markers**. That's a directory total, not a list of guaranteed helicopter spawns or the target for Helipad Flyovers.|Start with Southwind if you're looking for an early reported aircraft. Use the airport and airfield fichas for fixed landmarks, and the timed challenge separately for the route across the city and beach.
 foot-travel|Use the timed run to start the distance tally|The **five-mile** target adds up all foot travel in one in-game day. PowerPyx estimates that the Waning Sands Run gives you about half, so one timed run can make useful progress on both goals.|Keep travelling on foot after the run. A time on the route board is not proof of five miles; check the distance challenge before the day changes or you switch to a vehicle.
 pro-cyclist|Keep pedalling after the Southwind time trial|The goal is **15 miles on a pedal bike** in one in-game day. PowerPyx estimates that completing Southwind Cycle gets you roughly three quarters of the way there.|Stay on the bicycle and add the remaining distance after the timed part is over. The route finish and the daily mileage challenge register separately.
 pro-swimmer|The first swim is a head start, not the whole distance|Set aside part of one in-game day for **three miles of swimming**. PowerPyx estimates the timed Tequesta Swim covers a little under half the required distance.|If you already plan to do that course, finish the rest of the swim before taking a boat back. Completing the timed route alone will not settle the longer distance goal.
@@ -454,12 +498,18 @@ def add_editorial_dossiers(entries):
                 or row.get("category") == "propriedades" or row.get("sub_group") == "Fishing tackle"
                 or slug.startswith("top-fun-") or row.get("minigame_kind") in ("Video games", "Mini golf")
                 or row.get("transport_kind") in TRANSIT_GROUPS or row.get("transport_coverage")
+                or (slug in AVIATION_ARTICLES and row.get("aviation_refs"))
                 or row.get("appearance_venue") or slug in APPEARANCE_GUIDES
                 or row.get("reading_set") or row.get("meditation_slots") or slug in EXPLORATION_GUIDES
                 or (slug in SWINGERS_ARTICLES and row.get("card_unique") and row.get("card_set_slug") == "card-set-liberty-city-swingers")
                 or (row.get("card_unique") and row.get("card_set_slug") in FOOTBALL_AND_BASKETBALL_DECKS)
                 or slug == "activity-mini-golf" or row.get("card_set_total") or slug in PLACE_ARTICLES or slug in DIVING_ARTICLES or slug in CHALLENGE_ARTICLES), slug
         row["editorial_article"] = {"lede": lede, "sections": [[headline, paragraph]]}
+        if slug == "helipad-flyovers":
+            row["editorial_article"]["sections"].extend([
+                ["Work through the city in clusters", "From Southside, PowerPyx groups the pads through Peacock Bay, Tequesta and Tequesta Retreat, then Downtown, Rockridge and Crosstown. Tequesta and Downtown each account for twelve candidates in that guide. Do not mix in the airport or inland markers merely because they share the H icon."],
+                ["Finish on the beach side", "The walkthrough lists five candidates in Washington Beach, two in Ocean Beach and one on Dalton Island. Check the in-game count after each cluster. The route is a guide, not proof that any specific marker is optional."],
+            ])
         if slug in READING_RACK_PEERS:
             peers = READING_RACK_PEERS[slug]
             assert all(public[peer].get("reading_set") == row.get("reading_set") for peer in peers)

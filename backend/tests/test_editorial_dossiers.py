@@ -5,7 +5,7 @@ from editorial_dossiers import APPEARANCE_GUIDES, CHALLENGE_ARTICLES, CHALLENGE_
 def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     rows = [e for e in build_entries() if e.get("published") and not e.get("retired")]
     written = [e for e in rows if e.get("editorial_article")]
-    assert len(written) == 310
+    assert len(written) == 330
     assert sum(bool(e.get("fish_species")) for e in written) == 35
     assert sum(e.get("racing_kind") == "Gold challenges" for e in written) == 13
     assert sum(e.get("category") == "propriedades" for e in written) == 14
@@ -23,7 +23,7 @@ def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     assert sum(bool(e.get("card_members")) for e in card_sets) == 10
     assert all(len(e["card_members"]) == e["card_set_total"] for e in card_sets if e.get("card_set_detailed"))
     blocks = [e["editorial_article"] for e in written]
-    assert len({b["lede"] for b in blocks}) == len({b["sections"][0][1] for b in blocks}) == 310
+    assert len({b["lede"] for b in blocks}) == len({b["sections"][0][1] for b in blocks}) == 330
     assert all("**" in b["lede"] and b["lede"].count("**") == 2 for b in blocks)
     assert all(not e.get("spoiler") and e.get("facts") and e.get("sources") for e in written)
     assert all(e.get("fishing_references") for e in written if e.get("fish_species") or e["slug"].startswith("lure-"))
@@ -111,3 +111,27 @@ def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     assert sum(map(len, READING_RACK_PEERS.values())) == 12
     for slug, peers in READING_RACK_PEERS.items():
         assert all(peer in index[slug]["exploration_refs"] and slug in index[peer]["exploration_refs"] for peer in peers)
+
+
+def test_aviation_articles_keep_hub_pins_separate_from_aircraft_and_flyovers():
+    from aviation_catalogue import AIRCRAFT_LOCATIONS, GUIDE, MAP_PEERS, SOUTHWIND, WAYPOINT
+    from editorial_dossiers import AVIATION_ARTICLES
+
+    index = {e["slug"]: e for e in build_entries() if e.get("published") and not e.get("retired")}
+    guide, challenge = index[GUIDE], index["helipad-flyovers"]
+    assert guide["aviation_coverage"][0]["mapped"] == 50
+    assert sum(row.get("aviation_kind") == "Helipads" for row in index.values()) == 50
+    assert dict(challenge["facts"])["Target"] == "41" and challenge["challenge_mode"]
+    assert len(challenge["editorial_article"]["sections"]) == 3
+    assert "43 candidate pads" in challenge["editorial_article"]["lede"]
+    assert len(AVIATION_ARTICLES) == 20
+    assert all(index[slug]["editorial_article"] for slug in AVIATION_ARTICLES)
+    assert SOUTHWIND in guide["aviation_refs"] and challenge["slug"] in guide["aviation_refs"]
+    assert GUIDE in challenge["challenge_references"]
+    for first,second in MAP_PEERS:
+        a,b = index[first],index[second]
+        assert a["source_map"] and b["source_map"] and a["source_map"] != b["source_map"]
+        assert first in b["aviation_refs"] and second in a["aviation_refs"]
+        assert a["aviation_kind"] == "Helipads" and GUIDE in a["aviation_refs"]
+    assert {AIRCRAFT_LOCATIONS, WAYPOINT} <= set(index["maverick-helicopter"]["sources"])
+    assert "isn't present every time" in index["maverick-helicopter"]["editorial_article"]["lede"]

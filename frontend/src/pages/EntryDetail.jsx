@@ -286,7 +286,7 @@ function Dossier({ e, entries }) {
      {resolveReferences(e.music_scene_refs).map(ref=><Link className="text-link-row" key={ref.slug} to={entryPath(ref)}>{ref.title}<ArrowUpRight size={16} aria-hidden="true"/></Link>)}
     </section>}
     {e.aviation_refs?.length>0&&<section className="dossier-section" data-testid="aviation-cross-references">
-     <h2>{e.aviation_coverage?'Airfields and airport references':'Related aviation guide'}</h2>
+     <h2>{e.aviation_coverage?'Aviation routes and landmarks':'Related aviation references'}</h2>
      {resolveReferences(e.aviation_refs).map(ref=><Link className="text-link-row" key={ref.slug} to={entryPath(ref)}>{ref.title}<ArrowUpRight size={16} aria-hidden="true"/></Link>)}
     </section>}
     {(e.transport_kind||e.transport_guide||e.transport_coverage)&&<Link className="text-link-row" to="/locations/transport">Browse the train and ferry directory <ArrowUpRight size={16} aria-hidden="true"/></Link>}
