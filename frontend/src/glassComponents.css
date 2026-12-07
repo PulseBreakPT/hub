@@ -349,3 +349,141 @@
   :is(.glass-tabs,.glass-pagination) :is([data-state=active],[aria-current=page]),
   .glass-filter-chip[aria-pressed=true],.home-opening .hub-film-chapters button[aria-pressed=true] { color:HighlightText; outline:1px solid Highlight; }
 }
+
+
+/* User-approved capsule chrome reference: smoked neutral glass, soft ice-blue
+   reflection, continuous rounded perimeter. Optical exception to panel radii;
+   preserve actual navigation, labels, touch targets, stacking and scroll state.
+   The reference's faint text/icons are deliberately not reproduced. */
+:root {
+  --chrome-capsule-radius: 999px;
+  --chrome-capsule-solid: color-mix(in srgb, var(--navy) 85%, var(--cream));
+  --chrome-capsule-border: color-mix(in srgb, var(--cream) 36%, var(--navy));
+  --chrome-capsule-wash:
+    radial-gradient(ellipse at 74% 100%, rgba(147,205,216,.23), transparent 49%),
+    linear-gradient(110deg, rgba(255,255,255,.055), transparent 48%, rgba(209,235,239,.06));
+  --chrome-capsule-rim: inset 0 1px 1px rgba(255,255,255,.24),
+    inset 0 -1px 1px rgba(255,255,255,.09);
+  --chrome-capsule-depth: 0 6px 24px rgba(11,13,26,.42);
+  --chrome-capsule-active:
+    radial-gradient(ellipse at 65% 100%, rgba(147,205,216,.19), transparent 75%),
+    linear-gradient(145deg, rgba(255,255,255,.09), transparent);
+}
+.page-bg .site-header.unified-header {
+  inset: calc(4px + env(safe-area-inset-top,0px)) 8px auto;
+  max-width: var(--guide-width);
+  margin-inline:auto;
+  padding-top:0;
+  border:1px solid var(--chrome-capsule-border);
+  border-radius:var(--chrome-capsule-radius);
+  background-color:var(--chrome-capsule-solid);
+  background-image:var(--chrome-capsule-wash);
+  box-shadow:var(--chrome-capsule-rim),var(--chrome-capsule-depth);
+}
+.page-bg .site-header.unified-header .header-inner {
+  height:calc(var(--chrome-height) - 10px);
+  padding-inline:8px;
+  gap:4px;
+}
+.page-bg .unified-header .header-actions .header-icon {
+  border-radius:var(--chrome-capsule-radius);
+  color:var(--ui-text);
+  box-shadow:none;
+  background:transparent;
+}
+.page-bg .unified-header .header-actions .header-icon:is(:hover,:focus-visible,[aria-expanded=true]) {
+  background:var(--chrome-capsule-active),var(--ui-raised);
+  box-shadow:var(--chrome-capsule-rim);
+}
+.page-bg .unified-header .header-actions .unified-spoilers[aria-pressed=true] {
+  color:var(--ui-accent);
+}
+.page-bg .unified-header .header-icon svg,
+.page-bg .mobile-dock.unified-dock a>svg {
+  filter:drop-shadow(0 1px 2px rgba(147,205,216,.28));
+}
+.page-bg .unified-header .menu-trigger span {height:2px;border-radius:var(--chrome-capsule-radius);}
+.page-bg .mobile-dock.unified-dock {bottom:max(8px,env(safe-area-inset-bottom,0px));}
+.page-bg .mobile-dock.unified-dock > div {
+  padding:4px;
+  border-radius:var(--chrome-capsule-radius);
+  border-color:var(--chrome-capsule-border);
+  background-color:var(--chrome-capsule-solid);
+  background-image:var(--chrome-capsule-wash);
+  box-shadow:var(--chrome-capsule-rim),var(--chrome-capsule-depth);
+}
+.page-bg .mobile-dock.unified-dock a {
+  border:1px solid transparent;
+  border-radius:var(--chrome-capsule-radius);
+  color:var(--ui-text);
+  background:transparent;
+}
+.page-bg .mobile-dock.unified-dock a+a {border-inline-start-color:transparent;}
+.page-bg .mobile-dock.unified-dock .dock-label,
+.page-bg .mobile-dock.unified-dock a:is(:hover,:active,:focus-visible,.active) .dock-label {
+  background:transparent;
+  padding-inline:0;
+}
+.page-bg .mobile-dock.unified-dock a:is(:hover,:focus-visible,.active),
+.page-bg .mobile-dock.unified-dock .hub-dock-indicator {
+  background:var(--chrome-capsule-active),var(--chrome-capsule-solid);
+  border-radius:var(--chrome-capsule-radius);
+  box-shadow:var(--chrome-capsule-rim);
+}
+.page-bg .mobile-dock.unified-dock a.active {
+  border-color:var(--chrome-capsule-border);
+  box-shadow:inset 0 -2px 0 var(--ui-accent);
+}
+.page-bg .mobile-dock.unified-dock a.active .dock-label {color:var(--ui-accent);}
+.page-bg .hub-menu-bubble {
+  background-color:var(--chrome-capsule-solid);
+  background-image:var(--chrome-capsule-wash);
+  border-color:var(--chrome-capsule-border);
+  box-shadow:var(--chrome-capsule-rim),var(--chrome-capsule-depth);
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .page-bg .site-header.unified-header,
+  .page-bg .mobile-dock.unified-dock > div,
+  .page-bg .hub-menu-bubble {
+    background-color:color-mix(in srgb,var(--chrome-capsule-solid) 94%,transparent);
+    backdrop-filter:var(--glass-optical);
+    -webkit-backdrop-filter:var(--glass-optical);
+  }
+}
+@media(min-width:850px) {
+  .page-bg .site-header.unified-header .header-inner {padding-inline:16px;gap:12px;}
+  .page-bg .unified-header .header-actions .header-search {
+    border:1px solid var(--chrome-capsule-border);
+    background-image:var(--chrome-capsule-active);
+  }
+  .page-bg .unified-header .header-sections {gap:clamp(12px,1.5vw,24px);}
+}
+@media(max-width:359px) {
+  .page-bg .site-header.unified-header {inset-inline:4px;}
+  .page-bg .site-header.unified-header .header-inner {padding-inline:6px;}
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active),print {
+  :root {
+    --chrome-capsule-wash:none;
+    --chrome-capsule-active:none;
+    --chrome-capsule-rim:none;
+    --chrome-capsule-depth:none;
+    --chrome-capsule-border:var(--ui-control-border);
+    --chrome-capsule-solid:var(--ui-bg);
+  }
+  .page-bg .site-header.unified-header,
+  .page-bg .mobile-dock.unified-dock > div,
+  .page-bg .hub-menu-bubble {
+    background-color:var(--chrome-capsule-solid);
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+    box-shadow:none;
+  }
+  .page-bg .unified-header .header-icon svg,
+  .page-bg .mobile-dock.unified-dock a>svg {filter:none;}
+}
+@media(forced-colors:active) {
+  :root {--chrome-capsule-solid:Canvas;--chrome-capsule-border:CanvasText;}
+  .page-bg .mobile-dock.unified-dock a.active {outline:2px solid Highlight;}
+  .page-bg .mobile-dock.unified-dock a.active .dock-label {color:HighlightText;background-color:Highlight;}
+}
