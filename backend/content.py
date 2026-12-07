@@ -223,7 +223,7 @@ def build_entries():
     from stunt_catalogue import enrich_stunts
     from racing_catalogue import enrich_racing
     stunts = enrich_stunts(enrich_compendium(fishing, record, slugify), record)
-    from minigame_catalogue import enrich_minigames
+    from minigame_catalogue import enrich_minigames, link_documented_minigame_venues
     racing = enrich_racing(stunts, record, slugify)
     from waink_catalogue import enrich_waink
     from exploration_catalogue import enrich_exploration
@@ -276,4 +276,4 @@ def build_entries():
     from console_benefits import enrich_console_benefits
     setup = enrich_setup_guides(enrich_television(geography, record), record)
     from watercraft_launch import enrich_watercraft_launch
-    return assign_dossier_artwork(apply_reference_fixes(enrich_watercraft_launch(enrich_console_benefits(setup, record), record)))
+    return assign_dossier_artwork(link_documented_minigame_venues(apply_reference_fixes(enrich_watercraft_launch(enrich_console_benefits(setup, record), record))))
