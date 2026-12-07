@@ -230,6 +230,12 @@ jobs:
           python -m playwright install chromium
           python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); b=p.chromium.launch(); b.close(); p.stop()' || python -m playwright install-deps chromium
           python scripts/test_dossier_browser.py
+      - name: Verify live Liquid Glass and capture screenshots
+        if: always() && steps.production_build.outcome == 'success' && needs.changes.outputs.full_matrix == 'true'
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install chromium
+          python scripts/test_liquid_glass_browser.py
       - name: Run global design browser matrix
         if: always() && steps.production_build.outcome == 'success' && needs.changes.outputs.full_matrix == 'true'
         run: python scripts/design_browser.py
