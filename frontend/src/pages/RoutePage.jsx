@@ -1,3 +1,4 @@
+import { validDossierReturn } from '../lib/dossierReturn.mjs';
 import { lazy, useEffect } from 'react';
 import { Navigate, useLocation, Link } from 'react-router-dom';
 import { useApi } from '../lib/api';
@@ -63,7 +64,9 @@ export default function RoutePage() {
  const {data:entries,error,loading}=useApi(path==='/cheats' ? null : '/entries');const st=useStore();const page=PAGE_BY_PATH[path];
  const entry=entries?.find(e=>e.path===path);
  useEffect(()=>{document.title=`${page?.title||((entry?.spoiler&&!st.spoilers)?'Story dossier':entry?.title)||'Explore'} · Leonida Companion`;},[page,entry,st.spoilers]);
- if(path!==loc.pathname)return <Navigate to={path+loc.search+loc.hash} replace/>;
+ // Keep the static URL during a dossier chain so a reload keeps its same-tab history.
+ const inDossierChain=!page&&loc.pathname===path+'/'&&validDossierReturn(loc,PAGE_BY_PATH);
+ if(path!==loc.pathname&&!inDossierChain)return <Navigate to={path+loc.search+loc.hash} replace/>;
  if(page?.type==='cheats')return <div data-testid="route-page-cheats"><PageHeading page={page} compact/><div className="directory-body"><CheatsPage/></div></div>;
  if(error)return <DataError/>;
  if(loading||!entries)return <PageLoading/>;
