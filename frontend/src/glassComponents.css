@@ -489,3 +489,64 @@
   .page-bg .mobile-dock.unified-dock a.active {outline:2px solid Highlight;}
   .page-bg .mobile-dock.unified-dock a.active .dock-label {color:HighlightText;background-color:Highlight;}
 }
+
+/* SSS optical refinement: distinct reading, gallery and floating materials.
+   No geometry changes to navigation or catalogue layouts. */
+@media screen and (prefers-contrast:no-preference) and (not (prefers-reduced-transparency:reduce)) {
+ :root {
+  --sss-gallery-light: linear-gradient(155deg,rgba(170,195,255,.15),transparent 36%,rgba(255,132,185,.09) 100%);
+  --sss-gallery-rim: inset 0 1px 0 rgba(255,255,255,.22), inset 1px 0 0 rgba(180,200,255,.09);
+  --sss-gallery-depth: 0 3px 8px rgba(11,13,26,.14),0 12px 30px rgba(11,13,26,.12);
+  --sss-floating-rim: inset 0 1px 1px rgba(255,255,255,.38),inset 0 -1px 0 rgba(173,218,237,.18);
+  --sss-floating-light: radial-gradient(ellipse at 18% 0%,rgba(220,237,255,.17),transparent 45%),radial-gradient(ellipse at 82% 100%,rgba(147,205,216,.20),transparent 55%);
+ }
+ .page-bg [data-testid=hub-page-frame] {
+  background-image:radial-gradient(ellipse at 12% 0%,rgba(255,87,181,.12),transparent 38%),radial-gradient(ellipse at 92% 10%,rgba(99,185,255,.12),transparent 42%),var(--glass-atmosphere-v2);
+ }
+ .page-bg .hub-page-frame :is(.directory-card:not(.is-list),.sss-catalogue .sss-card,.home-editorial-tile,.hub-destination,.glass-feature-card,.glass-media-card,.glass-profile-card) {
+  background-image:var(--sss-gallery-light);
+  box-shadow:var(--sss-gallery-rim),var(--sss-gallery-depth);
+  border-color:var(--component-glass-edge);
+ }
+ .page-bg .hub-page-frame :is(.entry-collection.list-view .directory-card,.sss-catalogue .list-view .directory-card,.directory-card.is-list) {
+  background-image:none;box-shadow:none;
+ }
+ .page-bg .home-opening .hub-film-hero {
+  box-shadow:var(--sss-gallery-rim),0 16px 44px rgba(11,13,26,.26);
+ }
+ .page-bg .site-header.unified-header,.page-bg .mobile-dock.unified-dock > div,.page-bg .hub-menu-bubble {
+  background-image:var(--sss-floating-light),var(--chrome-capsule-wash);
+  box-shadow:var(--sss-floating-rim),var(--chrome-capsule-depth);
+ }
+ .page-bg .hub-page-frame :is(.catalogue-desktop-filters,.vehicle-desktop-filters,.workspace-form,.compare-picker,.backup-panel,.home-progress-panel,.field-index),
+ :is(.glass-stat-card,.glass-chart,.glass-empty-state,.glass-command) {
+  background-image:var(--component-glass-soft);
+  box-shadow:var(--sss-gallery-rim);
+ }
+ :is(.glass-dialog,.glass-alert-dialog,.glass-drawer,.glass-sheet,.glass-popover,.glass-dropdown,.glass-context-menu,.glass-hover-card,.hub-select-menu.hub-select-menu) {
+  background-image:var(--sss-floating-light),var(--component-glass-soft);
+  box-shadow:var(--sss-floating-rim),var(--component-glass-depth);
+ }
+ :is(.glass-input,.glass-search,.glass-select,.glass-combobox,.hub-select-trigger,.hub-ui-input-group) {
+  box-shadow:inset 0 1px 3px rgba(11,13,26,.16),var(--component-glass-rim);
+ }
+ :is(.glass-input,.glass-search,.glass-select,.glass-combobox,.hub-select-trigger,.hub-ui-input-group):focus-within {
+  box-shadow:inset 0 1px 3px rgba(11,13,26,.16),0 0 0 2px var(--ui-focus-ring);
+ }
+ @media (hover:hover) and (pointer:fine) {
+  .page-bg .hub-page-frame :is(.directory-card:not(.is-list),.glass-feature-card,.glass-media-card,.glass-profile-card):is(:hover,:focus-within) {
+   border-color:var(--ui-control-border);
+   box-shadow:var(--sss-gallery-rim),0 8px 24px rgba(11,13,26,.25);
+  }
+ }
+ @media (max-width:700px),(pointer:coarse) {
+  :root {--sss-gallery-depth:0 3px 10px rgba(11,13,26,.13);}
+ }
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
+ .page-bg .hub-page-frame :is(.directory-card:not(.is-list),.glass-feature-card,.glass-media-card,.glass-profile-card) {
+  transition-property:border-color,box-shadow,background-color;
+  transition-duration:180ms;
+  transition-timing-function:ease-out;
+ }
+}
