@@ -55,6 +55,7 @@ export default function CharacterStory({entry,entries}) {
  }
  const missionRows=(entry.character_missions||[]).filter(row=>row.name);
  const linkedGuides=(entry.diving_refs||[]).map(slug=>entries.find(record=>record.slug===slug)).filter(record=>record&&visible(record));
+ const television=(entry.television_refs||[]).map(slug=>entries.find(record=>record.slug===slug)).filter(record=>record&&visible(record));
  const sources=[...new Set([...(entry.sources||[]),original?.[4],entry.character_source].filter(Boolean))];
  const where=fact(entry,'Location')||fact(entry,'Region')||fact(entry,'First documented location');
  const alias=fact(entry,'Full name');
@@ -72,6 +73,7 @@ export default function CharacterStory({entry,entries}) {
    <nav id="dossier-sections" className="character-story-tools" aria-label="Profile navigation" tabIndex={-1}>
     <a href="#dossier-overview">Read the profile</a>
     {(connections.length>0||places.length>0||missionRows.length>0||linkedGuides.length>0)&&<a href="#dossier-connections">In the story</a>}
+    {television.length>0&&<a href="#dossier-television">Television</a>}
     <a href="#dossier-sources">Sources</a><FavButton slug={entry.slug}/>
    </nav>
    <div id="dossier-overview" tabIndex={-1} className="character-story-copy">
@@ -100,6 +102,10 @@ export default function CharacterStory({entry,entries}) {
     {missionRows.length>0&&<SpoilerGate label={`Mission appearances for ${entry.title} may reveal story details.`}>
      <p>The character sources list {asList(missionRows.map(x=>({key:x.name,element:x.name})))} among {entry.title}’s appearances.</p>
     </SpoilerGate>}
+   </section>}
+   {television.length>0&&<section id="dossier-television" tabIndex={-1} className="character-story-section" data-testid="television-references">
+    <h2>On Leonida’s screens</h2>
+    <p>For more of the voices behind GTA VI’s shows, read {asList(television.map(row=>({key:row.slug,element:<Link to={entryPath(row)}>{row.title}</Link>})))}.</p>
    </section>}
    <section id="dossier-sources" tabIndex={-1} className="character-story-section">
     <h2>Sources and credits</h2>

@@ -270,4 +270,6 @@ def build_entries():
     from parks_catalogue import enrich_parks
     from poster_geography import enrich_poster_geography
     retail = enrich_accessory_shops(enrich_food_drink_map(appearance, record), record)
-    return assign_dossier_artwork(enrich_poster_geography(enrich_parks(enrich_lodging(enrich_radio_release(enrich_atm_directory(enrich_range_medals(enrich_fitness(enrich_clothing_branches(retail, record), record)), record), record), record), record)))
+    from television_catalogue import enrich_television
+    geography = enrich_poster_geography(enrich_parks(enrich_lodging(enrich_radio_release(enrich_atm_directory(enrich_range_medals(enrich_fitness(enrich_clothing_branches(retail, record), record)), record), record), record), record))
+    return assign_dossier_artwork(enrich_television(geography, record))
