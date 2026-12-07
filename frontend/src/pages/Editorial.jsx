@@ -1,9 +1,10 @@
 import { useRouteViewState } from '../hooks/useFrontendPolicy';
 import { catalogueUrl } from "../lib/api";
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import './mediaGallery.css';
 import { useStore } from '../lib/store';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowUpRight, ChevronDown, Download, ExternalLink, Check } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Download, ExternalLink, Check } from 'lucide-react';
 import { still, stillProps } from '../lib/images';
 import { FEATURED_STILLS, OFFICIAL_STILLS, ROCKSTAR_ARTWORK, ROCKSTAR_SCREENSHOTS, ROCKSTAR_VIDEOS } from '../data/officialStills.mjs';
 import { entryPath } from '../lib/api';
@@ -134,6 +135,14 @@ export function MediaPage({ page }) {
  const keys=tab==='artwork'?FEATURED_STILLS:Object.keys(OFFICIAL_STILLS);
  const [active,setActive]=useState(null);
  const activeKey=active===null?null:keys[active];
+ const opener=useRef(null);
+ const move=(step)=>setActive(i=>i===null?null:(i+step+keys.length)%keys.length);
+ const onGalleryKeyDown=(event)=>{
+  if(event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+  if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;
+  event.preventDefault();
+  move(event.key==='ArrowRight'?1:-1);
+ };
  return <section data-testid="media-page">
   {tab==='videos'?<OfficialVideos/>:<>
    <div className="still-gallery-sources"><p>Official Grand Theft Auto VI promotional screenshots. Images © Rockstar Games.</p>
@@ -141,20 +150,41 @@ export function MediaPage({ page }) {
     <Ext href={ROCKSTAR_ARTWORK} id="media-official-artwork">Official artwork downloads</Ext>
     <Ext href={PS} id="media-official-playstation">PlayStation media</Ext>
    </div>
-   <div className="media-gallery">{keys.map((key,i)=><button key={key} type="button" data-testid={`gallery-open-${key}`} onClick={()=>setActive(i)}>
+   <div className="media-gallery">{keys.map((key,i)=><button key={key} type="button" data-testid={`gallery-open-${key}`} onClick={event=>{opener.current=event.currentTarget;setActive(i);}}>
     <img {...stillProps(key,"(max-width: 700px) 48vw, 29vw")} alt={still(key).alt} loading="lazy"/>
     <span>{still(key).title}<ArrowUpRight size={17} aria-hidden="true"/></span>
    </button>)}</div>
   </>}
   <Dialog open={active!==null} onOpenChange={v=>!v&&setActive(null)}>
-   <DialogContent className="companion-dialog media-lightbox glass-lightbox" data-testid="media-lightbox">
-    {activeKey&&<><DialogTitle>{still(activeKey).title}</DialogTitle><DialogDescription>Official GTA VI screenshot © Rockstar Games.</DialogDescription>
-     <img {...stillProps(activeKey,"(max-width: 700px) 94vw, 820px")} alt={still(activeKey).alt}/>
+   <DialogContent className="companion-dialog media-lightbox glass-lightbox screenshot-lightbox" data-testid="media-lightbox"
+    onKeyDown={onGalleryKeyDown}
+    onOpenAutoFocus={event=>{
+     const close=event.currentTarget?.querySelector('[data-testid="media-lightbox-close"]');
+     if(close){event.preventDefault();close.focus({preventScroll:true});}
+    }}
+    onCloseAutoFocus={event=>{
+     if(opener.current?.isConnected){event.preventDefault();opener.current.focus({preventScroll:true});}
+    }}>
+    {activeKey&&<>
+     <header className="screenshot-lightbox-heading">
+      <span className="eyebrow">Official screenshot</span>
+      <DialogTitle>{still(activeKey).title}</DialogTitle>
+      <DialogDescription className="sr-only">Official GTA VI screenshot © Rockstar Games.</DialogDescription>
+     </header>
+     <figure className="screenshot-lightbox-stage">
+      <img {...stillProps(activeKey,"(max-width: 700px) 94vw, 820px")} alt={still(activeKey).alt}/>
+     </figure>
+     <div className="screenshot-lightbox-controls">
+      <button data-testid="gallery-previous" type="button" className="btn btn-ghost" aria-keyshortcuts="ArrowLeft" onClick={()=>move(-1)}>
+       <ChevronLeft size={18} aria-hidden="true"/> Previous
+      </button>
+      <span className="screenshot-lightbox-count" aria-hidden="true">{active+1} / {keys.length}</span>
+      <span className="sr-only" role="status">{`Image ${active+1} of ${keys.length}: ${still(activeKey).title}`}</span>
+      <button data-testid="gallery-next" type="button" className="btn btn-ghost" aria-keyshortcuts="ArrowRight" onClick={()=>move(1)}>
+       Next <ChevronRight size={18} aria-hidden="true"/>
+      </button>
+     </div>
     </>}
-    <div className="dialog-actions">
-     <button data-testid="gallery-previous" type="button" className="btn btn-ghost" onClick={()=>setActive(i=>(i-1+keys.length)%keys.length)}>Previous</button>
-     <button data-testid="gallery-next" type="button" className="btn btn-peach" onClick={()=>setActive(i=>(i+1)%keys.length)}>Next</button>
-    </div>
    </DialogContent>
   </Dialog>
  </section>;

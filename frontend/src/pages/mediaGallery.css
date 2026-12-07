@@ -1,0 +1,88 @@
+/* Image viewer only. Video dialogs keep their original layout and player. */
+.companion-dialog.screenshot-lightbox {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  width: min(60rem, calc(100% - var(--space-6))) !important;
+  max-height: calc(100vh - var(--space-6));
+  max-height: calc(100dvh - var(--space-6) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow: auto;
+  padding: clamp(var(--space-4), 2vw, var(--space-7)) !important;
+}
+
+.screenshot-lightbox-heading {
+  min-width: 0;
+  padding-inline-end: calc(var(--control-touch) + var(--space-3));
+  overflow-wrap: anywhere;
+}
+
+.screenshot-lightbox-heading .eyebrow {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--ui-accent);
+}
+
+.screenshot-lightbox-heading h2 {
+  color: var(--ui-heading);
+  font-size: clamp(1.125rem, 3vw, 1.5rem);
+  line-height: 1.25;
+}
+
+.screenshot-lightbox-stage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-panel, 8px);
+  background: var(--ui-bg);
+}
+
+.screenshot-lightbox-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 66vh;
+  max-height: min(66dvh, calc(100dvh - 11rem));
+  object-fit: contain;
+}
+
+.screenshot-lightbox-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.screenshot-lightbox-controls .btn {
+  gap: var(--space-1);
+  min-height: var(--control-touch);
+  min-width: var(--control-touch);
+  padding-inline: var(--space-3);
+  white-space: normal;
+}
+
+.screenshot-lightbox-controls [data-testid="gallery-previous"] { justify-self: start; }
+.screenshot-lightbox-controls [data-testid="gallery-next"] { justify-self: end; }
+
+.screenshot-lightbox-count {
+  color: var(--ui-text);
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.screenshot-lightbox [data-testid="media-lightbox-close"] {
+  display: grid;
+  place-items: center;
+  min-width: var(--control-touch);
+  min-height: var(--control-touch);
+  inset: var(--space-3) var(--space-3) auto auto;
+  color: var(--ui-icon);
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .companion-dialog.screenshot-lightbox { gap: var(--space-2); }
+  .screenshot-lightbox-heading .eyebrow { display: none; }
+  .screenshot-lightbox-stage img { max-height: calc(100dvh - 8rem); }
+}
