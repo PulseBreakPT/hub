@@ -51,6 +51,17 @@ DOWNTOWN_STILLS = {
     "waink-landmark-downtown-periscope": ("downtown-periscope-rockstar", "In Vice City 11 the oversized white periscope is in the lower right, next to the outdoor seating bowl. The screenshot does not show the scan indicator.", ("megamundo",)),
 }
 
+# Species and activity shots verify appearance, not an individual, venue or progression result.
+OUTDOORS_STILLS = {
+    "leonida-panther": ("leonida-panther-rockstar", "The ordinary tawny panther in Mount Kalaga 05 is identified by its long, heavy tail and rounded ears. This is not the black variant or Bret’s unique target."),
+    "whitetail-deer": ("whitetail-deer-rockstar", "The deer on the right bank of Mount Kalaga 05 illustrate the general Whitetail Deer study entry, not a particular buck, doe or piebald variant."),
+    "study-hunting-tab": ("leonida-panther-rockstar", "Mount Kalaga 05 shows an ordinary panther and several deer, examples from this roster. The screenshot does not record a study or prove a spawn."),
+    "activity-mini-golf": ("mini-golf-activity-rockstar", "Cal Hampton 01 shows putting on a miniature green with a large gator sculpture. The picture does not establish a course address, score or unlock."),
+    "completion-goal-mini-golf": ("mini-golf-activity-rockstar", "A miniature green is the activity to look for. The screenshot is a visual example, not a completed round or a progress count."),
+    "activity-fishing": ("fishing-activity-rockstar", "Jason Duval 03 shows a rod being cast from a boat. No landed fish, specific lure or map spot is established by this view."),
+    "fishing-tackle-guide": ("fishing-activity-rockstar", "The boat-fishing screenshot shows the activity, not the tackle selection screen. Use the named in-game lure rather than inferring a type from this photograph."),
+}
+
 REGION_ART = {
     "vice-city":"vice-city","port-gellhorn":"west-coast","leonida-keys":"map",
     "grassrivers":"grassrivers","ambrosia":"ambrosia","mount-kalaga":"mount-kalaga",
@@ -146,6 +157,20 @@ def assign_dossier_artwork(entries):
             e["waink_links"] = list(dict.fromkeys([*(e.get("waink_links") or ()), *links]))
             add_evidence(e, facts=[("Official image reference", reason)], sources=[GALLERY])
             e["checked_at"] = "2026-12-07"
+        if e["slug"] in OUTDOORS_STILLS:
+            image_key, reason = OUTDOORS_STILLS[e["slug"]]
+            assert e.get("published") and not e.get("spoiler") and not e.get("dossier_subject_still")
+            e["dossier_subject_still"] = image_key
+            add_evidence(e, facts=[("Official image reference", reason)], sources=[GALLERY])
+            e["checked_at"] = "2026-12-07"
+            if e["slug"] == "activity-mini-golf":
+                e["items"] = [
+                    "Choose a miniature course from the linked locations. Full-size golf courses are a separate activity.",
+                    "For the 100% milestone, play at two different miniature courses rather than repeating the same one.",
+                ]
+            if e["slug"] == "study-hunting-tab":
+                links = ["leonida-panther", "whitetail-deer"]
+                e["wildlife_references"] = list(dict.fromkeys([*e["wildlife_references"], *links]))
         if e["slug"] in REVIEWED_STILLS:
             image_key, reason = REVIEWED_STILLS[e["slug"]]
             e["dossier_subject_still"] = image_key
