@@ -17,7 +17,7 @@ import './vehicleDossier.css';
 
 const moneyLabels=['Purchase price','Registration cost','Sell value'];
 function Block({id,title,children,aside}) {
- return <section className="vd-section" id={id} data-testid={id}><header><h2>{title}</h2>{aside}</header>{children}</section>;
+ return <section className="vd-section" id={id} data-testid={id} tabIndex={-1} aria-labelledby={id+'-heading'}><header><h2 id={id+'-heading'}>{title}</h2>{aside}</header>{children}</section>;
 }
 const TextLink=({to,children})=><Link className="vd-text-link" to={to}>{children}<ArrowUpRight size={16}/></Link>;
 const External=({href,children})=>href&&<a className="vd-text-link" href={href} target="_blank" rel="noreferrer">{children}<ExternalLink size={15}/></a>;
@@ -58,6 +58,17 @@ export default function VehicleDossier({e,entries}) {
     <div className="vd-mini-meta"><span>{e.vehicle_detail_level==='index'?'Catalogue reference':'Source-attributed record'}</span>{e.checked_at&&<span data-testid="source-checked-date">Reviewed {e.checked_at}</span>}</div>
   </GuideHeading>
   <div className="vd-container vd-body">
+   <nav className="vd-jumps" id="vehicle-sections" tabIndex={-1} aria-label="Vehicle sections">
+    <span>On this vehicle</span>
+    <div className="vd-jump-links">
+     <a className="vd-jump-primary" href="#vehicle-acquisition">How to get</a>
+     <a href="#vehicle-performance">Stats</a>
+     <a href="#vehicle-specifications">Specs</a>
+     {e.scan_status&&<a href="#vehicle-scan">Scan</a>}
+     <a href="#vehicle-related">Related</a>
+     <a href="#dossier-sources">Sources</a>
+    </div>
+   </nav>
    <TierPanel e={e} entries={entries}/>
    <div className="vd-overview">
     <div className="vd-map-card">
@@ -65,7 +76,6 @@ export default function VehicleDossier({e,entries}) {
      {map?<a href={map} target="_blank" rel="noreferrer" className="btn btn-pink"><MapPin size={16}/>Open the full map <ArrowUpRight size={15}/></a>:<Link to="/map" className="btn btn-ghost">Explore the Hub atlas <MapPin size={15}/></Link>}
     </div>
    </div>
-   <nav className="vd-jumps" aria-label="Vehicle sections"><a href="#vehicle-specifications">Specs</a><a href="#vehicle-performance">Stats</a><a href="#vehicle-acquisition">How to get</a>{e.scan_status&&<a href="#vehicle-scan">Scan</a>}<a href="#vehicle-related">Related</a></nav>
    {e.scan_status&&<Block id="vehicle-scan" title="Progress Database">
     <p>{e.scan_status==='base'?`Base model · ${e.sub_group} · slot ${e.scan_slot}. Counts towards the 200-vehicle goal.`:e.scan_status==='standout'?'Standout variant. This does not add a base-model scan.':'No confirmed base slot. This fiche is not included in the scan counter.'}</p>
     {e.scan_status==='base'&&<button type="button" className={'btn '+(scanned?'btn-lime':'btn-ghost')} data-testid="vehicle-scan-toggle" aria-pressed={scanned} onClick={()=>st.toggleCheck(vehicleScanKey(e))}><Check size={17}/>{scanned?'Scanned':'Mark scanned'}</button>}
@@ -85,6 +95,7 @@ export default function VehicleDossier({e,entries}) {
     {!st.spoilers&&d.locations.some(p=>p.spoiler)&&<SpoilerGate label="Acquisition details may contain story spoilers."><PlaceList places={d.locations.filter(p=>p.spoiler)}/></SpoilerGate>}
     {!d.locations.length&&<p className="vd-muted">No documented acquisition method for this vehicle.</p>}
     {d.gangLoot.length>0&&<><h3 className="vd-subtitle">Gang operations</h3>{d.gangLoot.map(p=><article className="vd-place" key={p.path+p.name}><span className="vd-place-icon"><Trophy size={18}/></span><div><h3>{p.name}</h3><p>{p.gang}{p.bonus?' · Ultimate Edition':''}</p><TextLink to={p.path}>View operation dossier</TextLink><External href={p.map}>Open on map</External></div></article>)}</>}
+    <a className="vd-text-link vd-jump-return" href="#vehicle-sections">Back to vehicle sections</a>
    </Block>
    <Block id="vehicle-customization" title="Customization & player builds" aside={<span>{localBuilds.length} saved</span>}>
     {customFacts.length>0?<dl className="vd-facts">{customFacts.map(([k,v],i)=><div key={k+i}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>:<p className="vd-muted">Vehicle-specific upgrades and prices are not documented in this record.</p>}
