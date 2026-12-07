@@ -20,3 +20,15 @@
  .workspace-dialog.companion-dialog{max-block-size:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 2 * var(--space-3))}
  .workspace-dialog :is(input,textarea){font-size:16px}
 }
+
+/* Backup transfer is local; keep the two paths equally reachable on narrow screens. */
+.backup-file-panel{grid-template-columns:repeat(2,minmax(0,1fr))}
+.backup-restore-stack{display:grid;min-width:0;gap:12px;justify-items:start;align-content:start}
+.backup-restore-stack h3,.backup-restore-stack p{margin:0}
+.backup-file-panel .btn,.backup-paste summary{min-height:44px}
+.backup-file-status{max-width:100%;overflow-wrap:anywhere}
+.backup-file-status:empty{position:absolute}
+.backup-paste{width:100%;min-width:0}
+.backup-paste summary{cursor:pointer;align-content:center;color:var(--ui-text);width:fit-content}
+.backup-paste[open] summary{margin-bottom:8px}
+@media(max-width:767px){.backup-file-panel{grid-template-columns:minmax(0,1fr)}}

@@ -10,9 +10,9 @@ import { AutosizeTextarea } from '../components/premium/AutosizeTextarea';
 import { fold, SiteSelectField, SiteSelect } from '../components/SiteSelect';
 import { useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, Check, Plus, Pencil, Trash2, ArrowUpRight, Download, Copy } from 'lucide-react';
+import { ArrowLeft, Check, Plus, Pencil, Trash2, ArrowUpRight, Download, Upload, Copy } from 'lucide-react';
 import { toast } from 'sonner';
-import { useStore } from '../lib/store';
+import { useStore, validateBackup } from '../lib/store';
 import { entryPath } from '../lib/api';
 import { ContentNotice, EntryCard } from '../components/Directory';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../components/ui/dialog';
@@ -146,7 +146,67 @@ export function CarFinder({ entries }) {
  const [purpose,setPurpose]=useState('Road driving');const classes={'Road driving':['Sports','Super','Muscle','Sports Cars','Sport Cars','Supercars','Muscle Cars'],'Off-road':['Off-road','Off-Road Vehicles'],'Two wheels':['Motorcycle','Bikes'],'On the water':['Boat','Watercraft']};
  return <section><SiteSelectField className="max-w-sm" label="What is your plan?" testId="car-purpose" value={purpose} onValueChange={setPurpose} options={Object.keys(classes)}/><p className="muted my-6">Class-based matches, not tested recommendations or performance rankings.</p><div className="entry-collection">{entries.filter(e=>e.kind==='vehicles'&&classes[purpose].includes(e.sub_group)).map(e=><EntryCard key={e.slug} e={e}/>)}</div></section>;
 }
+const MAX_BACKUP_FILE_BYTES=8_000_000;
+
+function parseBackup(text) {
+ let data;
+ try {data=JSON.parse(text);}
+ catch {throw new Error('This is not readable JSON. Choose the original Hub backup or check the pasted text.');}
+ return {version:1,save:validateBackup(data)};
+}
+
 export function BackupTools() {
- const st=useStore();const [text,setText]=useState(''),[open,setOpen]=useState(false),[error,setError]=useState('');
- return <section className="backup-panel" data-testid="backup-tools"><div><h2>Keep a copy of your discoveries.</h2><p>Export your local save before switching browsers. To restore, paste the contents of a companion JSON backup below.</p><button className="btn btn-peach" data-testid="backup-export" onClick={()=>downloadText('leonida-companion-backup.json',st.backup())}><Download size={16}/>Export your save</button></div><div><label className="field">Paste a backup<Textarea data-testid="backup-input" value={text} onChange={e=>{setText(e.target.value);setError('');}} maxLength={2000000} rows={4} placeholder='{"version": 1, "save": …}'/></label>{error&&<FieldError data-testid="backup-error">{error}</FieldError>}<button disabled={!text.trim()} className="btn btn-ghost mt-3" data-testid="backup-restore" onClick={()=>setOpen(true)}>Restore backup</button></div><ConfirmDialog open={open} onClose={()=>setOpen(false)} title="Replace this device's save?" description="The backup replaces your current progress, notes, pins, favorites and plans. Export first if you want to keep them." onConfirm={()=>{try{st.restore(JSON.parse(text));setText('');toast.success('Backup restored');}catch(e){setError(e.message);}setOpen(false);}}/></section>;
+ const st=useStore();
+ const [text,setText]=useState(''),[file,setFile]=useState(null),[pending,setPending]=useState(null);
+ const [busy,setBusy]=useState(false),[error,setError]=useState('');
+ const input=useRef(null),restore=useRef(null),choice=useRef(null),selection=useRef(0);
+ async function readFile(event) {
+  const selected=event.currentTarget.files?.[0];
+  event.currentTarget.value='';
+  if(!selected)return;
+  const revision=++selection.current;
+  setFile(null);setText('');setError('');setBusy(true);
+  try {
+   if(selected.size>MAX_BACKUP_FILE_BYTES)throw new Error('Choose a Hub backup smaller than 8 MB.');
+   const data=parseBackup(await selected.text());
+   if(selection.current===revision)setFile({name:selected.name,data});
+  } catch(e) {
+   if(selection.current===revision)setError(e.message);
+  } finally {
+   if(selection.current===revision)setBusy(false);
+  }
+ }
+ function editPaste(event) {
+  selection.current+=1;setBusy(false);setFile(null);setError('');setText(event.target.value);
+ }
+ function review() {
+  setError('');
+  try {setPending(file?.data||parseBackup(text));}
+  catch(e){setError(e.message);}
+ }
+ function close() {
+  setPending(null);
+  requestAnimationFrame(()=>restore.current?.focus({preventScroll:true}));
+ }
+ function applyBackup() {
+  try {
+   st.restore(pending);setFile(null);setText('');
+   toast.success('Backup restored');
+   requestAnimationFrame(()=>choice.current?.focus({preventScroll:true}));
+  } catch(e) {setError(e.message);requestAnimationFrame(()=>restore.current?.focus({preventScroll:true}));}
+  setPending(null);
+ }
+ return <section className="backup-panel backup-file-panel" data-testid="backup-tools">
+  <div><h2>Keep a copy of your discoveries.</h2><p>Export your local save before switching browsers or devices.</p><button className="btn btn-peach" data-testid="backup-export" onClick={()=>downloadText('leonida-companion-backup.json',st.backup())}><Download size={16} aria-hidden="true"/>Export your save</button></div>
+  <div className="backup-restore-stack">
+   <h3>Restore a backup</h3><p>Choose the JSON file you exported. The file stays in this browser.</p>
+   <input ref={input} hidden type="file" accept=".json,application/json" onChange={readFile} data-testid="backup-file"/>
+   <button ref={choice} type="button" className="btn btn-ghost" onClick={()=>input.current?.click()} data-testid="backup-choose"><Upload size={16} aria-hidden="true"/>Choose backup file</button>
+   <p role="status" className="backup-file-status">{busy?'Checking backup…':file?`Ready: ${file.name}`:''}</p>
+   <details className="backup-paste"><summary>Paste backup text instead</summary><label className="field">Paste a backup<Textarea data-testid="backup-input" value={text} onChange={editPaste} maxLength={2000000} rows={4} placeholder='{"version": 1, "save": …}'/></label></details>
+   {error&&<FieldError role="alert" data-testid="backup-error">{error}</FieldError>}
+   <button ref={restore} type="button" disabled={busy||(!file&&!text.trim())} className="btn btn-ghost" data-testid="backup-restore" onClick={review}>Restore backup</button>
+  </div>
+  <ConfirmDialog open={!!pending} onClose={close} title="Replace this device’s save?" description="The backup replaces your current progress, notes, pins, favorites and plans. Export first if you want to keep them." onConfirm={applyBackup}/>
+ </section>;
 }
