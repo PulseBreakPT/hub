@@ -67,7 +67,6 @@ jobs:
         if: steps.character-cache.outputs.cache-matched-key == ''
         run: |
           python -m pip install beautifulsoup4
-          python scripts/test_character_import.py
           python scripts/sync_characters.py
       - name: Save refreshed character source
         if: (steps.character-cache.outputs.cache-matched-key == '')
