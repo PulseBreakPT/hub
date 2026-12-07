@@ -269,8 +269,50 @@ RATFACE_MATCHES = {
     33:"legends-of-ratface-card-disastrous-duo-card-legends-of-ratface-018",
     34:"legends-of-ratface-card-silver-age-betrayal-purple", 35:"legends-of-ratface-card-silver-age-betrayal",
 }
+SWINGERS_KEY = "liberty-city-swingers"
+SWINGERS_FIELD_GUIDE = "https://vifieldguide.com/collectibles/collectible-cards/liberty-city-swingers/"
+SWINGERS = """Juan Carlos Garcia|Mariana County: the loose card is by the seat at a bus stop; confirm the stop against the source guide.
+Garth Buxton|No confirmed repeatable position. PowerPyx reports a phone box behind Cellerica in Belville; VI Field Guide treats the find as random yellow-box loot. Retained map reports are leads, not guarantees.
+Ricardo Zamudio|Balsero: look for the radio on the desk just inside the market.
+Seo-Jun Kim|Ocean Beach: go to the park’s northwest baseball bleachers and take the long stairs.
+Christian Delgado|Shoeless Keys: check the lockers at the Grassrivers Visitor Center.
+Steven Kendricks|Ocean Beach: look inside the small tower on the roof.
+Mario Rugama (Silver)|Millport: the table outside the service station.
+Mario Rugama (Deep Red)|Washington Beach: go up to the roof and check by the chair.
+Mario Rugama (Navy Blue)|Belville: search the garage, not the nearby outdoor tables.
+Duke King (Silver)|Breakwater Quarry: use the smallest structure as the landmark.
+Duke King (Deep Red)|Ambrosia: find the card in the garage rather than at the quarry or restaurant.
+Duke King (Navy Blue)|Hamlet: climb Pollo Diablo and look by the roof seating and air conditioning unit.
+Christian Freeman (Silver)|Port Gellhorn: go to the top of the Gellhorn sign.
+Christian Freeman (Deep Red)|Downtown: at the top level of the metro station, look on the seating.
+Christian Freeman (Navy Blue)|Watson Bay: take the lane at the rear of the houses.
+Blake Balls (Bronze)|Tallaloko: check the base of the hoop in the front yard.
+Blake Balls (Silver)|Capri: look along the shelving in the garage; the legacy Purple marker is not assigned to this variant.
+Blake Balls (Gold)|Ambrosia: the blue house with Buddy Krever advertising; check its second bedroom on the right.
+Lalo Velasco (Bronze)|Ambrosia: check beside the television.
+Lalo Velasco (Silver)|Atlantis Hotel, Ocean Beach: the upper outdoor corridor by the low wall, reached from the back alley.
+Lalo Velasco (Gold)|East of Capri’s beach: check the garage shelving at the first house.
+Ichiro Yamada (Bronze)|Vespucci Island: look for the bag in the garage.
+Ichiro Yamada (Silver)|Port Vice City: the table in the baggage building.
+Ichiro Yamada (Gold)|Waning Sands: the couch in the garage."""
+# Retain a coordinate only when the name/variant and the documented area agree.
+SWINGERS_MATCHES = {
+    4: "liberty-city-swingers-card-seo-jun-kim-capri",
+    6: "liberty-city-swingers-card-steven-kendricks-card-liberty-city-swingers-016",
+    7: "liberty-city-swingers-card-mario-rugama",
+    11: "liberty-city-swingers-card-duke-king",
+    13: "liberty-city-swingers-card-christian-freeman",
+    18: "liberty-city-swingers-card-blake-balls",
+    19: "liberty-city-swingers-card-lalo-velasco",
+    21: "liberty-city-swingers-card-lalo-velasco-gold",
+    23: "ichiro-yamada",
+}
+SWINGERS_GARTH_LEADS = (
+    "garth-buxton", "liberty-city-swingers-card", "liberty-city-swingers-card-garth-buxton-card-liberty-city-swingers-019",
+)
+
 DETAILED = {"vice-city-flamingos":FLAMINGOS,"backyard-wrestling":WRESTLING,"delights-dancers":DELIGHTS,
-            JACK_KEY:JACK_OF_HEARTS,NINE_KEY:NINE1NINE,MANATEES_KEY:MANATEES,RATFACE_KEY:RATFACE}
+            JACK_KEY:JACK_OF_HEARTS,NINE_KEY:NINE1NINE,MANATEES_KEY:MANATEES,RATFACE_KEY:RATFACE,SWINGERS_KEY:SWINGERS}
 AREA_VARIANTS = {
  ("Angel Cienfuegos","Belville"):"Angel Cienfuegos (Silver)",
  ("Angel Cienfuegos","Abismo Key & Maroon Key"):"Angel Cienfuegos (Pink)",
@@ -316,6 +358,7 @@ def enrich_cards(entries, record, slugify):
         if key==NINE_KEY: evidence=[source,NINE_FIELD_GUIDE,NINE_GAMEPLAY]
         if key==MANATEES_KEY: evidence=[source,MANATEES_FIELD_GUIDE,MANATEES_MAP_ROSTER]
         if key==RATFACE_KEY: evidence=[source,RATFACE_FIELD_GUIDE]
+        if key==SWINGERS_KEY: evidence=[source,SWINGERS_FIELD_GUIDE]
         e=create("collectibles",slug,name,f"{total} distinct cards in the game. Confirm completion in the game’s Collectible Cards menu.",
                  "Card sets",card_set_total=total,card_set_detailed=detailed)
         for pin in local:
@@ -329,6 +372,10 @@ def enrich_cards(entries, record, slugify):
             same=[]
             base_label=re.sub(r" \(White\)$","",label) if key=="vice-city-flamingos" else label
             for pin in local:
+                if key==SWINGERS_KEY:
+                    if pin["slug"]==SWINGERS_MATCHES.get(number):
+                        same.append(pin)
+                    continue
                 if key==RATFACE_KEY:
                     if pin["slug"]==RATFACE_MATCHES.get(number):
                         same.append(pin)
@@ -361,6 +408,7 @@ def enrich_cards(entries, record, slugify):
             assert len(same)<=1,(key,label,[p["slug"] for p in same])
             if key==MANATEES_KEY and number in MANATEES_MATCHES: assert same,(key,number)
             if key==RATFACE_KEY and number in RATFACE_MATCHES: assert same,(key,number)
+            if key==SWINGERS_KEY and number in SWINGERS_MATCHES: assert same,(key,number)
             p=same[0] if same else create("collectibles",new,label,
                  f"Unique card from {name}. The source describes its location; the Hub does not infer a map pin.","Cards")
             assert p["slug"] not in used
@@ -393,13 +441,28 @@ def enrich_cards(entries, record, slugify):
                     facts.append(("Name note","Listed as Georgia in the gameplay recording; the PowerPyx walkthrough labels the same pickup Georgina."))
             if key==JACK_KEY and p["slug"] in JACK_RED_PINS:
                 facts.append(("Source label","Deep Red on the imported map; Red in the in-game checklist guides."))
-            update(p,facts,evidence,[slug],card_collection=name,card_set_slug=slug,card_unique=True)
-            if key in (JACK_KEY,NINE_KEY,MANATEES_KEY,RATFACE_KEY): p["checked_at"]="2026-12-07"
+            refs=[slug]
+            if key==SWINGERS_KEY:
+                if number in {8,9,11,12,14,15}:
+                    facts.append(("Colour labels", "The two guides use Red/Deep Red and Blue/Navy Blue for the same numbered variants."))
+                if number==2:
+                    refs.extend(SWINGERS_GARTH_LEADS)
+                if number==17:
+                    refs.append("liberty-city-swingers-card-blake-balls-purple")
+            update(p,facts,evidence,refs,card_collection=name,card_set_slug=slug,card_unique=True)
+            if key in (JACK_KEY,NINE_KEY,MANATEES_KEY,RATFACE_KEY,SWINGERS_KEY): p["checked_at"]="2026-12-07"
         assert not detailed or len(members)==total,(key,members)
         update(e,[("Game total",str(total)),("Hub map records",str(len(local))),
                   ("Progress","This set supports individually matched cards and a manual in-game confirmation." if detailed else
                    "Confirm this set manually after checking the game. Map records are not a complete list of distinct variants.")],
                [*evidence,OVERVIEW],[DECK,LONG],card_members=members)
+        if key==SWINGERS_KEY:
+            for lead in (*SWINGERS_GARTH_LEADS, "liberty-city-swingers-card-blake-balls-purple"):
+                pin=public[lead]
+                assert pin in local and lead not in members
+                number=17 if lead.endswith("-purple") else 2
+                reason="The Capri pin is labelled Purple; two gameplay sources identify the menu slot as Silver. The map label is not a second slot." if number==17 else "A reported Garth Buxton pickup; sources differ on repeatability. Do not count this map report as a second slot."
+                update(pin,[("Progress scope",reason)],evidence,[slug,members[number-1]])
         if key==MANATEES_KEY:
             alternate=next(pin for pin in local if pin["slug"]==MANATEES_KEY+"-card-reggie-pierce-card-vice-city-manatees-020")
             update(alternate,[("Progress scope","An alternate report for Reggie Pierce, not an additional card slot.")],
@@ -408,7 +471,7 @@ def enrich_cards(entries, record, slugify):
         if key==NINE_KEY and "nine1nine" in public:
             e["card_refs"].append("nine1nine")
             add_evidence(e,facts=[("Venue connection","The series is named for the nightclub; use the individual fichas for pickups across Leonida.")])
-        if key in (JACK_KEY,NINE_KEY,MANATEES_KEY,RATFACE_KEY): e["checked_at"]="2026-12-07"
+        if key in (JACK_KEY,NINE_KEY,MANATEES_KEY,RATFACE_KEY,SWINGERS_KEY): e["checked_at"]="2026-12-07"
         totals[key]=total
     assert len(totals)==18 and sum(totals.values())==480
     for p in markers:
@@ -425,7 +488,7 @@ def enrich_cards(entries, record, slugify):
     update(e,[("Game roster","480 unique cards across 18 sets."),("Trophies","Three complete sets for Don’t Touch My Deck; 15 complete sets for the card requirement of A Long Road."),
               ("Variant rule","Different colors count separately; two copies of the exact same version count once."),
               ("Sale rule","Selling a card does not erase it from your collection."),
-              ("Hub coverage","Flamingos, Backyard Wrestling, Delights, Jack of Hearts, Nine1Nine, Vice City Manatees and The Legends of Ratface have individual checklists. Confirm the other sets after checking the in-game menu.")],
-           [OVERVIEW,COMPLETE,JACK_WALKTHROUGH,NINE_FIELD_GUIDE,MANATEES_FIELD_GUIDE,RATFACE_FIELD_GUIDE],[DECK,LONG,"card-set-"+JACK_KEY,"card-set-"+NINE_KEY,"card-set-"+MANATEES_KEY,"card-set-"+RATFACE_KEY])
+              ("Hub coverage","Flamingos, Backyard Wrestling, Delights, Jack of Hearts, Nine1Nine, Vice City Manatees, The Legends of Ratface and Liberty City Swingers have individual checklists. Confirm the other sets after checking the in-game menu.")],
+           [OVERVIEW,COMPLETE,JACK_WALKTHROUGH,NINE_FIELD_GUIDE,MANATEES_FIELD_GUIDE,RATFACE_FIELD_GUIDE,SWINGERS_FIELD_GUIDE],[DECK,LONG,"card-set-"+JACK_KEY,"card-set-"+NINE_KEY,"card-set-"+MANATEES_KEY,"card-set-"+RATFACE_KEY,"card-set-"+SWINGERS_KEY])
     e["checked_at"]="2026-12-07"
     return entries

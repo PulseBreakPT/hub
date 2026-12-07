@@ -90,3 +90,21 @@ def test_ratface_uses_menu_numbers_with_a_distinct_mark_for_each_variant():
         assert pin["card_set_slug"] == deck["slug"] and not pin.get("card_unique")
     assert deck["slug"] in index[GUIDE]["card_refs"]
     assert sum(row.get("card_set_total") or 0 for row in index.values()) == 480
+
+
+def test_swingers_deck_preserves_existing_pins_and_disputed_leads():
+    from card_collection import SWINGERS_FIELD_GUIDE, SWINGERS_GARTH_LEADS, SWINGERS_KEY, SWINGERS_MATCHES
+    index = {e["slug"]:e for e in build_entries() if e.get("published") and not e.get("retired")}
+    deck = index["card-set-" + SWINGERS_KEY]
+    cards = [index[slug] for slug in deck["card_members"]]
+    assert deck["card_set_detailed"] and len({row["slug"] for row in cards}) == deck["card_set_total"] == 24
+    assert {i: row["slug"] for i, row in enumerate(cards, 1) if row.get("source_map")} == SWINGERS_MATCHES
+    for i, row in enumerate(cards, 1):
+        assert str(i) == dict(row["facts"])["In-game card number"]
+        assert row["card_unique"] and SWINGERS_FIELD_GUIDE in row["sources"]
+    bad_pins = [index[slug] for slug in (*SWINGERS_GARTH_LEADS, "liberty-city-swingers-card-blake-balls-purple")]
+    assert all(not row.get("card_unique") and row["source_map"] for row in bad_pins)
+    assert set(SWINGERS_GARTH_LEADS) <= set(cards[1]["card_refs"])
+    assert "random yellow-box loot" in dict(cards[1]["facts"])["Gameplay location"]
+    assert "Silver" in dict(cards[16]["facts"])["Variant in progress"] and not cards[16].get("source_map")
+    assert len([row for row in cards if row.get("editorial_article")]) == 10
