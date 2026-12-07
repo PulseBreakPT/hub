@@ -351,23 +351,27 @@
 }
 
 
-/* User-approved capsule chrome reference: smoked neutral glass, soft ice-blue
-   reflection, continuous rounded perimeter. Optical exception to panel radii;
-   preserve actual navigation, labels, touch targets, stacking and scroll state.
-   The reference's faint text/icons are deliberately not reproduced. */
+/* Liquid Glass for the web: only the floating functional layer has a lens.
+   Apple HIG: https://developer.apple.com/design/human-interface-guidelines/materials
+   Preserve the Hub palette and geometry; content is not another glass layer. */
 :root {
   --chrome-capsule-radius: 999px;
-  --chrome-capsule-solid: color-mix(in srgb, var(--navy) 85%, var(--cream));
-  --chrome-capsule-border: color-mix(in srgb, var(--cream) 36%, var(--navy));
-  --chrome-capsule-wash:
-    radial-gradient(ellipse at 74% 100%, rgba(147,205,216,.23), transparent 49%),
-    linear-gradient(110deg, rgba(255,255,255,.055), transparent 48%, rgba(209,235,239,.06));
-  --chrome-capsule-rim: inset 0 1px 1px rgba(255,255,255,.24),
-    inset 0 -1px 1px rgba(255,255,255,.09);
-  --chrome-capsule-depth: 0 6px 24px rgba(11,13,26,.42);
-  --chrome-capsule-active:
-    radial-gradient(ellipse at 65% 100%, rgba(147,205,216,.19), transparent 75%),
-    linear-gradient(145deg, rgba(255,255,255,.09), transparent);
+  --chrome-capsule-solid: color-mix(in srgb, var(--indigo) 91%, var(--cream));
+  --chrome-capsule-border: color-mix(in srgb, var(--cream) 43%, var(--navy));
+  --liquid-navigation-opacity: 84%;
+  --liquid-navigation-blur: 11px;
+  --liquid-navigation-optics: blur(var(--liquid-navigation-blur)) saturate(1.62);
+  --liquid-specular-top: radial-gradient(ellipse at 33% 0%, rgb(255 255 255 / .19), transparent 58%);
+  --liquid-specular-bottom: radial-gradient(ellipse at 77% 122%, rgb(255 255 255 / .14), transparent 56%);
+  --chrome-capsule-wash: var(--liquid-specular-top), var(--liquid-specular-bottom);
+  --chrome-capsule-rim: inset 0 1px 1px rgb(255 255 255 / .43), inset 0 -1px 1px rgb(255 255 255 / .16);
+  --chrome-capsule-depth: 0 5px 16px rgb(11 13 26 / .25), 0 14px 36px rgb(11 13 26 / .16);
+  --liquid-active-fill: color-mix(in srgb, var(--ui-raised) 79%, var(--lav));
+  --liquid-active-rim: inset 0 1px 1px rgb(255 255 255 / .22), inset 0 -1px 1px rgb(255 255 255 / .09);
+  --chrome-capsule-active: none;
+}
+@media (max-width:700px), (pointer:coarse) {
+  :root { --liquid-navigation-blur: 8px; --liquid-navigation-opacity: 86%; }
 }
 .page-bg .site-header.unified-header {
   inset: calc(4px + env(safe-area-inset-top,0px)) 8px auto;
@@ -400,7 +404,7 @@
 }
 .page-bg .unified-header .header-icon svg,
 .page-bg .mobile-dock.unified-dock a>svg {
-  filter:drop-shadow(0 1px 2px rgba(147,205,216,.28));
+  filter:none;
 }
 .page-bg .unified-header .menu-trigger span {height:2px;border-radius:var(--chrome-capsule-radius);}
 .page-bg .mobile-dock.unified-dock {bottom:max(8px,env(safe-area-inset-bottom,0px));}
@@ -417,6 +421,11 @@
   border-radius:var(--chrome-capsule-radius);
   color:var(--ui-text);
   background:transparent;
+  font-family:var(--font-body);
+  font-weight:650;
+  font-size:clamp(.6875rem,2.4vw,.8125rem);
+  letter-spacing:0;
+  text-transform:none;
 }
 .page-bg .mobile-dock.unified-dock a+a {border-inline-start-color:transparent;}
 /* Keep the optical gradient on the capsule, not directly behind its tiny labels. */
@@ -428,15 +437,20 @@
 }
 .page-bg .mobile-dock.unified-dock a:is(:hover,:focus-visible,.active),
 .page-bg .mobile-dock.unified-dock .hub-dock-indicator {
-  background:var(--chrome-capsule-active),var(--chrome-capsule-solid);
+  background:var(--liquid-active-fill);
   border-radius:var(--chrome-capsule-radius);
-  box-shadow:var(--chrome-capsule-rim);
+  box-shadow:var(--liquid-active-rim);
 }
 .page-bg .mobile-dock.unified-dock a.active {
-  border-color:var(--chrome-capsule-border);
-  box-shadow:inset 0 -2px 0 var(--ui-accent);
+  border-color:transparent;
+  box-shadow:var(--liquid-active-rim);
 }
-.page-bg .mobile-dock.unified-dock a.active .dock-label {color:var(--ui-accent);}
+.page-bg .mobile-dock.unified-dock a:is(:hover,:focus-visible,.active) .dock-label {
+  background:var(--liquid-active-fill);
+}
+.page-bg .mobile-dock.unified-dock a.active .dock-label {color:var(--ui-title);}
+.page-bg .mobile-dock.unified-dock a.active>svg {color:var(--ui-accent);}
+.page-bg .mobile-dock.unified-dock a.active:has(.hub-dock-indicator) {background:transparent;box-shadow:none;}
 .page-bg .hub-menu-bubble {
   background-color:var(--chrome-capsule-solid);
   background-image:var(--chrome-capsule-wash);
@@ -444,12 +458,13 @@
   box-shadow:var(--chrome-capsule-rim),var(--chrome-capsule-depth);
 }
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
-  .page-bg .site-header.unified-header,
-  .page-bg .mobile-dock.unified-dock > div,
-  .page-bg .hub-menu-bubble {
-    background-color:color-mix(in srgb,var(--chrome-capsule-solid) 94%,transparent);
-    backdrop-filter:var(--glass-optical);
-    -webkit-backdrop-filter:var(--glass-optical);
+  .page-bg :is(.site-header.unified-header,.mobile-dock.unified-dock > div,.hub-menu-bubble) {
+    background-color:color-mix(in srgb,var(--chrome-capsule-solid) var(--liquid-navigation-opacity),transparent);
+    background-image:var(--chrome-capsule-wash);
+    border-color:var(--chrome-capsule-border);
+    box-shadow:var(--chrome-capsule-rim),var(--chrome-capsule-depth);
+    backdrop-filter:var(--liquid-navigation-optics);
+    -webkit-backdrop-filter:var(--liquid-navigation-optics);
   }
 }
 @media(min-width:850px) {
@@ -470,13 +485,14 @@
     --chrome-capsule-active:none;
     --chrome-capsule-rim:none;
     --chrome-capsule-depth:none;
+    --liquid-active-rim:none;
+    --liquid-active-fill:var(--ui-hover);
     --chrome-capsule-border:var(--ui-control-border);
     --chrome-capsule-solid:var(--ui-bg);
   }
-  .page-bg .site-header.unified-header,
-  .page-bg .mobile-dock.unified-dock > div,
-  .page-bg .hub-menu-bubble {
+  .page-bg :is(.site-header.unified-header,.mobile-dock.unified-dock > div,.hub-menu-bubble) {
     background-color:var(--chrome-capsule-solid);
+    background-image:none;
     backdrop-filter:none;
     -webkit-backdrop-filter:none;
     box-shadow:none;
@@ -490,63 +506,55 @@
   .page-bg .mobile-dock.unified-dock a.active .dock-label {color:HighlightText;background-color:Highlight;}
 }
 
-/* SSS optical refinement: distinct reading, gallery and floating materials.
-   No geometry changes to navigation or catalogue layouts. */
-@media screen and (prefers-contrast:no-preference) and (not (prefers-reduced-transparency:reduce)) {
- :root {
-  --sss-gallery-light: linear-gradient(155deg,rgba(170,195,255,.15),transparent 36%,rgba(255,132,185,.09) 100%);
-  --sss-gallery-rim: inset 0 1px 0 rgba(255,255,255,.22), inset 1px 0 0 rgba(180,200,255,.09);
-  --sss-gallery-depth: 0 3px 8px rgba(11,13,26,.14),0 12px 30px rgba(11,13,26,.12);
-  --sss-floating-rim: inset 0 1px 1px rgba(255,255,255,.38),inset 0 -1px 0 rgba(173,218,237,.18);
-  --sss-floating-light: radial-gradient(ellipse at 18% 0%,rgba(220,237,255,.17),transparent 45%),radial-gradient(ellipse at 82% 100%,rgba(147,205,216,.20),transparent 55%);
- }
- .page-bg [data-testid=hub-page-frame] {
-  background-image:radial-gradient(ellipse at 12% 0%,rgba(255,87,181,.12),transparent 38%),radial-gradient(ellipse at 92% 10%,rgba(99,185,255,.12),transparent 42%),var(--glass-atmosphere-v2);
- }
- .page-bg .hub-page-frame :is(.directory-card:not(.is-list),.sss-catalogue .sss-card,.home-editorial-tile,.hub-destination,.glass-feature-card,.glass-media-card,.glass-profile-card) {
-  background-image:var(--sss-gallery-light);
-  box-shadow:var(--sss-gallery-rim),var(--sss-gallery-depth);
-  border-color:var(--component-glass-edge);
- }
- .page-bg .hub-page-frame :is(.entry-collection.list-view .directory-card,.sss-catalogue .list-view .directory-card,.directory-card.is-list) {
-  background-image:none;box-shadow:none;
- }
- .page-bg .home-opening .hub-film-hero {
-  box-shadow:var(--sss-gallery-rim),0 16px 44px rgba(11,13,26,.26);
- }
- .page-bg .site-header.unified-header,.page-bg .mobile-dock.unified-dock > div,.page-bg .hub-menu-bubble {
-  background-image:var(--sss-floating-light),var(--chrome-capsule-wash);
-  box-shadow:var(--sss-floating-rim),var(--chrome-capsule-depth);
- }
- .page-bg .hub-page-frame :is(.catalogue-desktop-filters,.vehicle-desktop-filters,.workspace-form,.compare-picker,.backup-panel,.home-progress-panel,.field-index),
- :is(.glass-stat-card,.glass-chart,.glass-empty-state,.glass-command) {
-  background-image:var(--component-glass-soft);
-  box-shadow:var(--sss-gallery-rim);
- }
- :is(.glass-dialog,.glass-alert-dialog,.glass-drawer,.glass-sheet,.glass-popover,.glass-dropdown,.glass-context-menu,.glass-hover-card,.hub-select-menu.hub-select-menu) {
-  background-image:var(--sss-floating-light),var(--component-glass-soft);
-  box-shadow:var(--sss-floating-rim),var(--component-glass-depth);
- }
- :is(.glass-input,.glass-search,.glass-select,.glass-combobox,.hub-select-trigger,.hub-ui-input-group) {
-  box-shadow:inset 0 1px 3px rgba(11,13,26,.16),var(--component-glass-rim);
- }
- :is(.glass-input,.glass-search,.glass-select,.glass-combobox,.hub-select-trigger,.hub-ui-input-group):focus-within {
-  box-shadow:inset 0 1px 3px rgba(11,13,26,.16),0 0 0 2px var(--ui-focus-ring);
- }
- @media (hover:hover) and (pointer:fine) {
-  .page-bg .hub-page-frame :is(.directory-card:not(.is-list),.glass-feature-card,.glass-media-card,.glass-profile-card):is(:hover,:focus-within) {
-   border-color:var(--ui-control-border);
-   box-shadow:var(--sss-gallery-rim),0 8px 24px rgba(11,13,26,.25);
-  }
- }
- @media (max-width:700px),(pointer:coarse) {
-  :root {--sss-gallery-depth:0 3px 10px rgba(11,13,26,.13);}
- }
+/* Standard opaque content, with structure coming from spacing and borders.
+   Keep the existing artwork itself and action/semantic colors untouched. */
+:root {
+ --component-glass-soft: none;
+ --component-glass-wash: none;
+ --glass-wash: none;
+ --glass-reading-reflection: none;
+ --glass-ambient: none;
+ --glass-atmosphere-v2: none;
+ --component-glass-rim: none;
+ --component-glass-edge: var(--ui-border);
+ --component-glass-selected: var(--ui-accent);
+ --component-glass-selected-shadow: none;
+ --component-glass-depth: var(--chrome-capsule-depth);
 }
-@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
- .page-bg .hub-page-frame :is(.directory-card:not(.is-list),.glass-feature-card,.glass-media-card,.glass-profile-card) {
-  transition-property:border-color,box-shadow,background-color;
-  transition-duration:180ms;
-  transition-timing-function:ease-out;
- }
+.page-bg [data-testid=hub-page-frame],
+.page-bg [data-testid=site-footer] { background-image:none; }
+.page-bg .hub-page-frame :is(.directory-card:not(.is-list),.sss-catalogue .sss-card,.saved-record,.dossier-factcard,
+ .catalogue-desktop-filters,.vehicle-desktop-filters,.workspace-form,.compare-picker,.backup-panel,.home-progress-panel,.field-index,.glass-chart,.glass-empty-state) {
+ background-image:none;
+ box-shadow:none;
+ backdrop-filter:none;
+ -webkit-backdrop-filter:none;
+}
+.page-bg .home-opening .field-index,
+.page-bg .home-opening .hub-film-chapters {
+ background-image:none;
+ backdrop-filter:none;
+ -webkit-backdrop-filter:none;
+ background-color:var(--ui-panel);
+}
+:is(.glass-dialog,.glass-alert-dialog,.glass-drawer,.glass-sheet,.glass-hover-card,.glass-tooltip,.glass-mega-menu,.hub-select-menu.hub-select-menu,[role=dialog].catalogue-filter-sheet,[role=dialog].vehicle-filter-sheet) {
+ background-color:var(--glass-overlay-solid);
+ background-image:none;
+ backdrop-filter:none;
+ -webkit-backdrop-filter:none;
+}
+.toaster [data-sonner-toast][data-styled=true],
+.hub-fullscreen-search .fs-search-form {background-image:none;}
+:is(.catalogue-filter-overlay,.vehicle-filter-overlay,.catalogue-map-overlay)[data-state] {
+ backdrop-filter:none;
+ -webkit-backdrop-filter:none;
+}
+/* Do not composite another glass layer under a menu or modal. */
+body:has([role=dialog][data-state=open],.hub-fullscreen-menu[data-state=open],.hub-fullscreen-search[data-state=open],.hub-select-menu[data-state=open]) .page-bg :is(.site-header.unified-header,.mobile-dock.unified-dock > div,.hub-menu-bubble) {
+ background-color:var(--chrome-capsule-solid);
+ backdrop-filter:none;
+ -webkit-backdrop-filter:none;
+}
+@media (forced-colors:active) {
+ :is(.glass-dialog,.glass-alert-dialog,.glass-drawer,.glass-sheet,.glass-hover-card,.glass-tooltip,.glass-mega-menu,.hub-select-menu.hub-select-menu) {background-color:Canvas;color:CanvasText;border-color:CanvasText;}
 }
