@@ -247,3 +247,8 @@
 @media (prefers-reduced-motion: reduce) {
  .catalogue-map-sheet,.catalogue-map-overlay {animation:none!important;transition:none!important}
 }
+
+/* Original guide chapters keep console options readable without a spec table. */
+.setup-guide-chapter{max-inline-size:70ch;margin-block:var(--space-4);padding-block:var(--space-3);border-block-start:1px solid var(--ui-border)}
+.setup-guide-chapter h3{margin:0 0 var(--space-2);color:var(--cream);font-size:clamp(1rem,1.8vw,1.17rem);line-height:1.3}
+.setup-guide-chapter p{margin:0;color:var(--ui-text);line-height:1.65;overflow-wrap:anywhere}
