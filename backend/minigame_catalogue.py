@@ -155,7 +155,7 @@ def enrich_minigames(entries, record, slugify):
         ("basketball-rookie",[("Planning tip","The Hub’s county filter can help group bouts at different hoops in one in-game day.")],[SPORT,HOOPS],["activity-basketball"]),
         ("basketball-tour",[("Planning tip","Use each of the five county filters at least once. Five scored hoops in one county is not the Tour.")],[SPORT,HOOPS],["activity-basketball"]),
         ("basketball-pro",[("Compared with 100%","This challenge needs all 100 hoops; the main completion meter uses any 90.")],[SPORT,PROGRESS],["activity-basketball"]),
-        ("pool-streak",[("Planning tip","Use venues with opponents, not unstaffed practice tables. Three individual wins in one in-game day are needed.")],[SPORT,POOL],["activity-pool"]),
+        ("pool-streak",[("Planning tip","Win in three venues in one in-game day. PowerPyx reports that wins against your companion can qualify for the streak, but they are not extra named opponents for the separate 100% activity.")],[SPORT,POOL],["activity-pool"]),
     ]
     for slug,facts,sources,refs in related:
         update(by_id[slug],facts,sources,[ROAD,*refs])

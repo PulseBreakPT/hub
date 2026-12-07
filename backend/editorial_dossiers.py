@@ -1,5 +1,6 @@
 """Original editorial copy for existing fichas; no write to their structured facts."""
 
+from minigame_catalogue import OPPONENTS, POOL, ROAD
 from wildlife_activities import COMPLETION, DECK, FAIR_GAME, SNAPMATIC, SNAPMATIC_ROSTER, SNAPMATIC_VGC
 
 # Each row is an independently authored headline, lede and practical paragraph.
@@ -45,8 +46,12 @@ DIVING_ARTICLES = {
     'underwater-discovery-nuestra-se-ora-del-ocio',
 }
 
+POOL_GUIDES = {"activity-pool", ROAD}
+POOL_CHALLENGES = {"pool-streak", "triple-bank", "8-ball-break"}
+
 CHALLENGE_SOURCE = "https://www.powerpyx.com/gta-6-all-challenges-guide/"
 CHALLENGE_REFS = {
+    **{slug: ('activity-pool',) for slug in POOL_CHALLENGES},
     'rail-tour': ('port-gellhorn-train-station', 'train-station-waning-sands'),
     'underwater-discoveries': ('diving-roadmap',),
     'underwater-treasures': ('diving-roadmap',),
@@ -72,6 +77,8 @@ CHALLENGE_ARTICLES = {
     'pro-swimmer',
     'basketball-streak',
     'pool-streak',
+    'triple-bank',
+    '8-ball-break',
     'basketball-tour',
     'golf-pro',
     'basketball-pro',
@@ -443,7 +450,9 @@ foot-travel|Use the timed run to start the distance tally|The **five-mile** targ
 pro-cyclist|Keep pedalling after the Southwind time trial|The goal is **15 miles on a pedal bike** in one in-game day. PowerPyx estimates that completing Southwind Cycle gets you roughly three quarters of the way there.|Stay on the bicycle and add the remaining distance after the timed part is over. The route finish and the daily mileage challenge register separately.
 pro-swimmer|The first swim is a head start, not the whole distance|Set aside part of one in-game day for **three miles of swimming**. PowerPyx estimates the timed Tequesta Swim covers a little under half the required distance.|If you already plan to do that course, finish the rest of the swim before taking a boat back. Completing the timed route alone will not settle the longer distance goal.
 basketball-streak|Pick a marked court before you start the clock|You need **ten consecutive baskets** inside two minutes. PowerPyx suggests using a court with a marked free-throw area so you can return to the same spot and aim consistently.|Watch the timing rings at the release instead of moving closer after every shot. A rebound can cost time without ending the streak, but a missed basket resets it.
-pool-streak|Leave each venue with a win before moving on|Choose **three different places** and win at each within one in-game day. The streak survives a trip between venues, but not a loss, quitting a game or reloading a save between wins, according to PowerPyx.|Use the linked pool guide to pick tables with opponents ahead of time. Winning three frames at the same bar does not replace the two trips.
+pool-streak|Keep the three wins in a single run|**Three venues in one in-game day** is the test. The opposite player can be a named regular or, where the game offers it, your companion. That second option helps if a named opponent is away, but it does not fill the separate list of five unique opponents.|Don't quit, lose a match or reload between wins. For the streak, choose three places you can reach and enter before starting. Check the in-game challenge rather than treating three marked locations on the Hub as confirmation.
+triple-bank|Use the cue ball to make the three contacts|It is **the white ball** that has to bounce off three cushions before a ball drops. A shot where only the object ball rebounds is not the challenge PowerPyx documented.|A ball already close to a pocket gives you a clearer place to aim the final leg. Try this in an ordinary game without using an ongoing Pool Streak run for practice.
+8-ball-break|The opening shot has to win the frame|**Sink the eight on the break**, not after clearing the other balls. The guide's off-centre break is a way to try for it, not a guaranteed shot.|Do this separately from Pool Streak. If the eight stays up and you want another opening shot, PowerPyx reports that returning the cue to the rack and picking it up again resets the table.
 basketball-tour|An easy hoop in each county beats five in one park|Basketball Tour is a **five-county route**. A scored shot in each county is what matters, even if you have already made dozens of baskets around Vice City.|When planning a 90-hoop completion route, mark the first score in each county as you go. That distinguishes this challenge from the Rookie and Pro objectives, which count individual hoops.
 golf-pro|Two full courses before the game day ends|Play **18 holes each at King Gator and Frontier Adventure Golf** in one in-game day. Each scorecard needs par or better; one great round cannot make up for going over par at the other course.|Attempt the Rookie score at the course you know better first, then move to the second. Dino Golf can count as a played mini-golf venue for other goals, but it does not replace either named course here.
 basketball-pro|There are ten stops after the completion counter clears|The Pro challenge needs a score at **all 100 distinct hoops**. The main 100% checklist accepts any 90, so the two counters will stop at different times.|Keep track of exactly which hoops you scored on, including when a court has more than one. A repeat basket at a completed hoop will not move the counter.
@@ -549,7 +558,16 @@ collectible-card-liberty-city-swingers-12|The restaurant is only your roof landm
 collectible-card-liberty-city-swingers-16|Stop at the front-yard hoop in Tallaloko|The **Bronze Blake Balls, card 16**, is at the foot of the basketball hoop in the front yard. You can identify the card by the court fixture without treating the pickup as a score in the basketball checklist.|This is one of three Blake Balls variants, and its location is not the Capri garage or the bedroom in Ambrosia. Check the Bronze slot after collecting it.
 collectible-card-liberty-city-swingers-17|The game-checklist variant is Silver|Both gameplay walkthroughs identify **Blake Balls Silver as card 17**, on a garage shelf in Capri. The imported Capri marker says Purple, so the Hub has not used it as the coordinate for this Silver entry.|Retain the older marker as a lead if you already saved it, but mark this slot only after checking the number or the Silver variant in your collection.
 liberty-city-swingers-card-lalo-velasco|Use the TV to tell the Ambrosia card apart|The documented **Bronze Lalo Velasco, card 19**, is beside the television in Ambrosia. That clue distinguishes it from the Capri garage and the Atlantis Hotel corridor.|The existing Ambrosia marker keeps its original identifier. Look for Bronze on your menu before treating the Lalo Velasco name as complete.
-liberty-city-swingers-card-lalo-velasco-gold|Look east of the beach for the Gold slot|**Lalo Velasco Gold, card 21**, belongs to a garage shelf in the first house east of Capri’s beach. The Gold label on the Hub map agrees with the walkthroughs.|There is also a Silver Blake Balls garage pickup in Capri. Check which card you actually found before marking either slot; a shared neighbourhood is not a shared location."""
+liberty-city-swingers-card-lalo-velasco-gold|Look east of the beach for the Gold slot|**Lalo Velasco Gold, card 21**, belongs to a garage shelf in the first house east of Capri’s beach. The Gold label on the Hub map agrees with the walkthroughs.|There is also a Silver Blake Balls garage pickup in Capri. Check which card you actually found before marking either slot; a shared neighbourhood is not a shared location.
+activity-pool|Start with an opponent, not just a table|For 100%, look for **five different opponents**. Leonida has 17 documented pool tables, but the walkthrough finds opponents at seven of those. An unattended table is not another opponent for the checklist.|Choose a named opponent in the links below and tick the win after the match. If you're at a building marker, follow the separate table link. Verify the total in Progress → Activities → Sports → Pool.
+minigames-roadmap|Check the result each activity is actually asking for|**Launching the four games** is enough for that part of 100%, but the Stick Fiddler trophy asks you to finish one. Pool is the opposite sort of task: starting a match is not enough; you need to beat five different opponents.|Use the sport-specific guides for the other two goals: score at 90 different basketball hoops and play two mini-golf courses. Don't count a full golf course as a mini-golf round or separate cabinet locations as separate games.
+pool-table-key-lento-opool015|Check the same bar you visit in Chapter 1|**The Rusty Anchor on Key Lento** is already familiar if you've played the early story. The free-roam opponent uses the same table, but the walkthrough reports that the player is not always there.|Come back later if nobody is waiting. The linked exterior identifies the bar; the win belongs to this table entry, not to the building you've visited.
+pool-table-hamlet-opool014|Go to the south side of Skeeter’s|On the southern edge of Hamlet, look along the **south side of Skeeter’s** for the table. The bar marker and the match sit close together, but they point to different things.|If you arrive by opening the bar first, follow its opponent link to return here. Record the match once you win, not when you find the venue.
+pool-table-tisha-wocka-opool008|Use the bar name to cut through the map labels|The walkthrough places the table on the **east side of Zotico’s**, in the Balsero area. The Hub's original map files it under Tisha-Wocka, so the venue and side of the building are more useful than trying to reconcile the neighbourhood names.|The flea-market table in Tisha-Wocka is a separate practice marker. Pick the record that says Zotico’s when you're looking for an opponent.
+pool-table-east-ambrosia-opool004|Look north of the bar, whichever district you started in|**The Thirsty Wolf** is the useful landmark. The walkthrough approaches it from the Belville side and points to the north side of the bar; the existing map marker is indexed under East Ambrosia.|Keep the marked table rather than adding a second match for Belville. A first win here is one opponent toward 100%, whichever region label brought you to the bar.
+pool-table-millport-opool002|Find Jacob’s beside the workshop|The Pay ’n’ Spray is the way to recognise the right block on the east side of Millport. From there, the table is on the **north side of Jacob’s Tavern**.|The workshop is just a landmark. Open the linked tavern if you need the building pin, then use this entry to mark the result of the match.
+pool-table-port-gellhorn-opool005|Come back when the cabaret is open|The pool table is **inside Delights**, near the middle of the building. A closed entrance does not mean you missed the opponent for good: the location guide reports that it can be revisited after reopening later in the story.|If you're routing five wins, move on to a different venue while Delights is closed. The exterior picture in the cabaret fiche identifies the building, not the table or opponent.
+pool-table-buckskin-swamp-opool006|Check the café’s west side off the swamp highway|Leave the road at **Kowaachobee Cafe & Bar** in Buckskin Swamp. The table on the west side is the one the walkthrough lists with an opponent.|This is separate from the Delights match even though both are in Kelly County. The other venue does not need to be open in order to count a win here."""
 
 def add_editorial_dossiers(entries):
     catalogue = {row["slug"]: row for row in entries if row.get("published") and not row.get("retired")}
@@ -561,7 +579,8 @@ def add_editorial_dossiers(entries):
         seen.add(slug)
         sentences.update([lede, paragraph])
         row = catalogue[slug]
-        assert (slug in WILDLIFE_ARTICLES or row.get("fish_species") or row.get("racing_kind") == "Gold challenges"
+        assert (slug in POOL_GUIDES or (slug in OPPONENTS and row.get("minigame_kind") == "Pool opponents")
+                or slug in WILDLIFE_ARTICLES or row.get("fish_species") or row.get("racing_kind") == "Gold challenges"
                 or row.get("category") == "propriedades" or row.get("sub_group") == "Fishing tackle"
                 or slug.startswith("top-fun-") or row.get("minigame_kind") in ("Video games", "Mini golf")
                 or row.get("transport_kind") in TRANSIT_GROUPS or row.get("transport_coverage")
@@ -589,6 +608,8 @@ def add_editorial_dossiers(entries):
             row["sources"] = list(dict.fromkeys([*row["sources"], *APPEARANCE_ADDITIONAL_SOURCES[slug]]))
         if slug in TRANSIT_GUIDES:
             row["sources"] = list(dict.fromkeys([*row["sources"], *TRANSIT_GUIDES[slug]]))
+        if slug in POOL_CHALLENGES:
+            row["sources"] = list(dict.fromkeys([*row["sources"], POOL]))
         if slug in CHALLENGE_ARTICLES:
             assert row["category"] == "challenges" and row.get("challenge_mode"), slug
             row["sources"] = list(dict.fromkeys([*row["sources"], CHALLENGE_SOURCE]))

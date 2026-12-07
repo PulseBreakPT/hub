@@ -5,7 +5,7 @@ from editorial_dossiers import APPEARANCE_GUIDES, CHALLENGE_ARTICLES, CHALLENGE_
 def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     rows = [e for e in build_entries() if e.get("published") and not e.get("retired")]
     written = [e for e in rows if e.get("editorial_article")]
-    assert len(written) == 358
+    assert len(written) == 369
     assert sum(bool(e.get("fish_species")) for e in written) == 35
     assert sum(e.get("racing_kind") == "Gold challenges" for e in written) == 13
     assert sum(e.get("category") == "propriedades" for e in written) == 14
@@ -23,7 +23,7 @@ def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     assert sum(bool(e.get("card_members")) for e in card_sets) == 10
     assert all(len(e["card_members"]) == e["card_set_total"] for e in card_sets if e.get("card_set_detailed"))
     blocks = [e["editorial_article"] for e in written]
-    assert len({b["lede"] for b in blocks}) == len({b["sections"][0][1] for b in blocks}) == 358
+    assert len({b["lede"] for b in blocks}) == len({b["sections"][0][1] for b in blocks}) == 369
     assert all("**" in b["lede"] and b["lede"].count("**") == 2 for b in blocks)
     from editorial_dossiers import WILDLIFE_SPOILERS
     assert {e["slug"] for e in written if e.get("spoiler")} == WILDLIFE_SPOILERS
@@ -65,7 +65,7 @@ def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
         for link in links:
             assert wreck["slug"] in index[link]["diving_refs"]
 
-    assert len(CHALLENGE_ARTICLES) == 22
+    assert len(CHALLENGE_ARTICLES) == 24
     challenges = [index[slug] for slug in CHALLENGE_ARTICLES]
     assert all(row["category"] == "challenges" and row.get("challenge_mode") and CHALLENGE_SOURCE in row["sources"] for row in challenges)
     assert len(index["rail-tour"]["challenge_references"]) == 3
@@ -159,3 +159,25 @@ def test_snapmatic_leads_do_not_duplicate_decks_study_slots_or_spoiler_records()
         assert subject in index[deck]["wildlife_references"] and deck in index[subject]["wildlife_references"]
     assert dict(index["legendary-hunter"]["facts"])["Target"] == "8"
     assert dict(index["unique-crocodile"]["facts"])["In-game tab"] == "Hunting"
+
+
+def test_pool_articles_preserve_the_seven_named_opponents_and_existing_venue_art():
+    from minigame_catalogue import OPPONENTS, POOL, POOL_VENUES, SPORT
+
+    rows = {r["slug"]: r for r in build_entries() if r.get("published")}
+    pool = rows["activity-pool"]
+    assert set(OPPONENTS) < set(pool["minigame_references"])
+    assert "five different opponents" in pool["editorial_article"]["lede"]
+    assert sum(r.get("minigame_kind") == "Pool opponents" for r in rows.values()) == 7
+    practice = [r for r in rows.values() if r.get("minigame_kind") == "Practice pool"]
+    assert len(practice) == 10 and all(not r.get("editorial_article") for r in practice)
+    for table, venue in POOL_VENUES.items():
+        assert venue in rows[table]["minigame_references"] and table in rows[venue]["minigame_references"]
+        assert rows[table]["source_map"] and rows[table]["editorial_article"]
+        assert not rows[table].get("dossier_subject_still")
+    assert rows[POOL_VENUES["pool-table-key-lento-opool015"]]["dossier_subject_still"] == "rusty-anchor-rockstar"
+    assert rows[POOL_VENUES["pool-table-port-gellhorn-opool005"]]["dossier_subject_still"] == "delights-exterior-rockstar"
+    for slug in ("pool-streak", "triple-bank", "8-ball-break"):
+        row = rows[slug]
+        assert {SPORT, POOL} <= set(row["sources"])
+        assert "activity-pool" in row["challenge_references"] and row["editorial_article"]
