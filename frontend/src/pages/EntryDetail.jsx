@@ -13,6 +13,7 @@ import CharacterStory from './CharacterStory';
 import { CharacterPhoto } from '../components/CharacterMedia';
 import { VehicleStats } from '../components/VehicleMedia';
 import GuideHeading from '../components/GuideHeading';
+import CardSetChecklist, { CardSetReturn } from '../components/CardSetChecklist';
 import { RangeMedals } from '../components/RangeMedals';
 import { Counter, FavButton, Sources, VerifiedTag } from '../components/kit';
 import { ContentNotice, EntryCard, SpoilerGate, SafeTitle } from '../components/Directory';
@@ -156,6 +157,7 @@ function Dossier({ e, entries }) {
  const televisionReferences=resolveReferences(e.television_refs);
  const setupReferences=resolveReferences(e.setup_refs);
  const cardMembers=resolveReferences(e.card_members);
+ const cardDeck=e.card_set_slug&&cardReferences.find(record=>record.slug===e.card_set_slug);
  const references=resolveReferences(e.challenge_references);
  const fishingReferences=resolveReferences(e.fishing_references);
  const editorial=['noticias','guias','patches','fixes','reviews','sales','answers'].includes(e.category);
@@ -164,6 +166,7 @@ function Dossier({ e, entries }) {
   <GuideHeading catalogueReturn crumbs={[{label:'Home',to:'/'},{label:CAT_LABEL[e.category]||e.category,to:character?'/characters':CAT_ROUTES[e.category]||'/sitemap'}]}
     title={e.title} description={e.subtitle} meta={<VerifiedTag v={e.verified}/>}
     media={<DossierArtwork entry={e}/>}>
+   {cardDeck&&<CardSetReturn card={e} deck={cardDeck}/>}
   </GuideHeading>
   <div className="dossier-content">
    <nav className="sss-dossier-nav dossier-section-index" id="dossier-sections" tabIndex={-1} aria-label="Dossier sections">
@@ -215,19 +218,11 @@ function Dossier({ e, entries }) {
      <h2>{e.television_refs.length===1?"On Leonida’s screens":"Explore the connections"}</h2>
      {televisionReferences.map(record=><Link className="text-link-row" key={record.slug} to={entryPath(record)}>{record.title}<ArrowUpRight size={16} aria-hidden="true"/></Link>)}
     </section>}
+    {cardMembers.length>0&&<CardSetChecklist deck={e} cards={cardMembers} checks={st.checks} toggleCheck={st.toggleCheck}/>}
     {Array.isArray(e.card_refs)&&<section className="dossier-section" data-testid="card-cross-references">
      <h2>Card collection</h2>
      <Link className="text-link-row" to="/collectibles/cards/sets">Open the set checklist<ArrowUpRight size={16} aria-hidden="true"/></Link>
      {cardReferences.map(record=><Link className="text-link-row" key={record.slug} to={entryPath(record)}>{record.title}<ArrowUpRight size={16} aria-hidden="true"/></Link>)}
-    </section>}
-    {cardMembers.length>0&&<section className="dossier-section" data-testid="card-members" id="dossier-card-members" tabIndex={-1}>
-     <h2>Distinct cards</h2>
-     <p className="muted" aria-live="polite">{cardMembers.filter(card=>st.checks[card.slug]).length} / {e.card_set_total} collected on this device.</p>
-     <ul className="objective-list">{cardMembers.map((card,i)=><li key={card.slug}>
-       <span>{i+1}</span><p><Link to={entryPath(card)}>{card.facts?.find(([key])=>key==='Variant in progress')?.[1]||card.title}</Link></p>
-       <button type="button" className={`check-pill ${st.checks[card.slug]?'checked':''}`} data-testid={`card-variant-${card.slug}`}
-         aria-pressed={!!st.checks[card.slug]} onClick={()=>st.toggleCheck(card.slug)}>{st.checks[card.slug]?'Collected':'Mark collected'}</button>
-     </li>)}</ul>
     </section>}
     {Array.isArray(e.diving_refs)&&<section className="dossier-section" data-testid="diving-cross-references">
      <h2>Diving links</h2>

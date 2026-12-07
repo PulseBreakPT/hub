@@ -51,6 +51,7 @@ export default function Category({ page, entries }) {
  const cardSets=page.cardSetsCatalogue?all.filter(e=>e.card_set_total):[];
  const completedSets=cardSets.filter(e=>fullCardSetMarked(e,st.checks)).length;
  const knownCards=cardSets.flatMap(e=>e.card_members||[]);
+ const matchedSets=cardSets.filter(e=>e.card_members?.length===e.card_set_total).length;
  const cardsFound=knownCards.filter(slug=>st.checks[slug]).length;
  const diveGroups=page.divingCatalogue?['Underwater discoveries','Kenton sets','Kenton treasures'].map(kind=>{
    const members=all.filter(e=>e.diving_kind===kind&&(!e.spoiler||st.spoilers));
@@ -334,7 +335,7 @@ missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({l
     <dl><div><dt>Don’t Touch My Deck</dt><dd>{Math.min(3,completedSets)} / 3</dd></div>
      <div><dt>Card sets for 100%</dt><dd>{Math.min(15,completedSets)} / 15</dd></div>
      <div><dt>Individually matched cards marked</dt><dd>{cardsFound} / {knownCards.length}</dd></div></dl>
-    <p className="muted">Check the set in GTA VI before marking it complete manually. The three individually matched sets can also complete automatically, one mark per variant.</p>
+    <p className="muted">Check the set in GTA VI before marking it complete manually. The {matchedSets} individually matched sets can also complete automatically, one mark per variant.</p>
     <Link className="text-link-row" to="/guides/card-collection-roadmap">View the collection roadmap <ArrowUpRight size={16} aria-hidden="true"/></Link>
     <Link className="text-link-row" to="/collectibles/cards">Browse individual pickup records <ArrowUpRight size={16} aria-hidden="true"/></Link>
    </section>}

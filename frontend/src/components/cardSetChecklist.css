@@ -1,0 +1,23 @@
+.card-checklist{scroll-margin-top:calc(var(--header-height, 64px) + var(--space-4));min-inline-size:0}
+.card-checklist-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--space-2) var(--space-4)}
+.card-checklist-heading h2{margin-block:0}
+.card-checklist-count,.card-checklist-status,.card-checklist-empty{font-size:.875rem;color:var(--ui-muted);line-height:1.55}
+.card-checklist-controls{display:flex;align-items:end;flex-wrap:wrap;gap:var(--space-3);margin-block:var(--space-4) var(--space-2)}
+.card-checklist-field{flex:1 1 17rem;min-inline-size:0}
+.card-checklist-field label{display:block;color:var(--ui-text);font-size:.875rem;margin-block-end:var(--space-2)}
+.card-checklist-input{display:flex;align-items:center;gap:var(--space-2);min-inline-size:0;color:var(--ui-muted)}
+.card-checklist-input>svg{flex:none}
+.card-checklist-input input{min-block-size:44px;min-inline-size:0;background:var(--ui-panel);color:var(--ui-text)}
+.card-checklist-input input::-webkit-search-cancel-button{appearance:none}
+.card-checklist-input button{flex:none}
+.card-checklist-status{margin-block:var(--space-3)}
+.card-checklist-empty{padding-block:var(--space-3)}
+.card-checklist-list{display:grid;grid-template-columns:minmax(0,1fr);margin:0;padding:0;list-style:none;border-block-start:1px solid var(--ui-line)}
+.card-checklist-list li{display:grid;grid-template-columns:2ch minmax(0,1fr) max-content;gap:var(--space-3);align-items:center;padding:var(--space-2) var(--space-2);border-block-end:1px solid var(--ui-line);background:var(--ui-panel)}
+.card-checklist-slot{color:var(--ui-muted);font-size:.8125rem;font-variant-numeric:tabular-nums}
+.card-checklist-list a{min-block-size:44px;display:flex;align-items:center;gap:var(--space-2);overflow-wrap:anywhere;line-height:1.35;color:var(--ui-text)}
+.card-checklist-list a:hover{text-decoration:underline;text-underline-offset:.2em}
+.card-checklist-list a svg{flex:none;color:var(--ui-muted)}
+.sss-dossier .card-checklist-list .check-pill{min-block-size:44px;max-inline-size:100%}
+.card-checklist-back{min-block-size:44px;margin-block-end:var(--space-3)}
+@media(max-width:359px){.card-checklist-list a svg{display:none}.card-checklist-list li{column-gap:var(--space-2)}}
