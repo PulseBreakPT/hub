@@ -27,3 +27,23 @@ def test_jack_of_hearts_keeps_existing_progress_and_maps_and_completes_the_roste
     ]
     assert deck["slug"] in public[GUIDE]["card_refs"]
     assert sum(row.get("card_set_total") or 0 for row in public.values()) == 480
+
+
+def test_nine1nine_keeps_existing_cards_and_uses_menu_order_not_map_index():
+    from card_collection import NINE_FIELD_GUIDE, NINE_GAMEPLAY, NINE_KEY, NINE_MAP_AREA_ALTERNATIVES
+
+    public = {row["slug"]: row for row in build_entries() if row.get("published") and not row.get("retired")}
+    deck = public["card-set-" + NINE_KEY]
+    cards = [public[slug] for slug in deck["card_members"]]
+    facts = [dict(card["facts"]) for card in cards]
+    assert deck["card_set_total"] == len(cards) == 36 and deck["card_set_detailed"]
+    assert len({card["slug"] for card in cards}) == len({fact["Variant in progress"] for fact in facts}) == 36
+    assert [int(fact["In-game card number"]) for fact in facts] == list(range(1, 37))
+    assert all(card.get("source_map") and card["card_unique"] for card in cards)
+    assert all({NINE_FIELD_GUIDE, NINE_GAMEPLAY} <= set(card["sources"]) for card in cards)
+    assert facts[0]["Variant in progress"] == "Aimie (Pink)" and cards[0]["slug"] == "nine1nine-card-amie-pink-key-lento"
+    assert facts[16]["Variant in progress"] == "Georgia (Purple)" and "Georgina" in facts[16]["Name note"]
+    assert facts[21]["Variant in progress"] == "Clarissa (Bronze)" and facts[21]["Number"] == "1"
+    assert "imported map index" in facts[21]["Numbering note"]
+    assert {i for i, f in enumerate(facts, 1) if "not repositioned" in f.get("Location note", "")} == NINE_MAP_AREA_ALTERNATIVES
+    assert deck["slug"] in public[GUIDE]["card_refs"] and "nine1nine" in deck["card_refs"]

@@ -135,8 +135,50 @@ JACK_RED_PINS = {
     "jack-of-hearts-dancers-04-jemila-rockridge",
     "jack-of-hearts-dancers-15-kadisha-breakwater-quarry",
 }
+NINE_KEY = "nine1nine-dancers"
+NINE_FIELD_GUIDE = "https://vifieldguide.com/collectibles/collectible-cards/nine1nine-dancers/"
+NINE_GAMEPLAY = "https://www.youtube.com/watch?v=OVaGLUysMXk"
+NINE1NINE = """Aimie (Pink)|Key Lento: check the men’s restroom at The Rusty Anchor.
+Aimie (Purple)|Capri: work around to the rear balcony of the painted house; the low wall gives access.
+Aimie (Red)|Buckskin Swamp: look for the dock near the cluster of tents.
+Braelynn (Pink)|Gellhorn Raceway: check the back of the Xero Gas sign by the track.
+Braelynn (Purple)|Millport: head upstairs in the derelict building and find the mattress.
+Braelynn (Red)|Hoffman Observatory: the outside platform leads into the building.
+Chrissie (Pink)|Port Gellhorn: find the trailer on Baywood Road and search the armchair.
+Chrissie (Purple)|Manifest Canyon: follow the cave passage and look by the rope.
+Chrissie (Red)|MacAlister Gold Mine: find the towel beside the pool inside the mine.
+Lavinia (Pink)|Millport: reach the hidden room behind the abandoned grocery store via the roof opening.
+Lavinia (Purple)|Moreau: look inside the red railcar at the derailment. Planks block the opening.
+Lavinia (Red)|Draper Refinery: check the desk in the Engineering Maintenance building.
+Lenora (Pink)|Rockridge: find the table in the top-floor apartment of the three-storey building.
+Lenora (Purple)|Tequesta: take the staircase by the Food & Pharmacy car park entrance.
+Lenora (Red)|Tequesta Retreat: find the yellow sofa outside Saint Malo I.
+Georgia (Pink)|La Perle: search the mattress in the rundown house opposite Zenon’s Pawn Shop.
+Georgia (Purple)|Key Lento: enter the rear storage area of Steven Strachan Construction on Sunbelt Highway.
+Georgia (Red)|Millport: check the deck attached to the trailer.
+Jesenia (Bronze)|Balsero: climb the water tank and find the plastic chair at the top.
+Jesenia (Silver)|Permit Keys: head north of the islands to the gathering on the water and look for the pink table.
+Jesenia (Gold)|Vespucci Island: search the upstairs games room in the large house.
+Clarissa (Bronze)|Little Cuba: use the apartment building lift to reach the rooftop loungers.
+Clarissa (Silver)|Capri: check the shelf in the garage of the upscale house.
+Clarissa (Gold)|Big Pine: climb the tower ladder at Leonida Industrial Services and look near the red chair.
+Meghan (Bronze)|Crosstown: check the upper storage room at Vice City Pawn; the room has an alarm in the game.
+Meghan (Silver)|Vinewood Beach: check near the mattress by the wharf at the southern end.
+Meghan (Gold)|South Kelly County: look on top of the three-sided King Gator sign above the highway.
+Serena (Bronze)|Kalaga Reservoir: look between the red barn and blue sofa.
+Serena (Silver)|Grayson: check the chair beside a fridge on the beach west of Huck’s Pump N Go.
+Serena (Gold)|Peacock Estates: open the garage of the gated house and check its shelf.
+Louise (Bronze)|Salton: use the stairs and ladder to get onto the abandoned building’s roof.
+Louise (Silver)|Lake Leonida: search the men’s room in the public restroom block.
+Louise (Gold)|Balsero: go up to the roof of Merlin’s Palace Casino.
+Julia (Bronze)|Wild Hog Airfield: the power room beside the control tower is the target.
+Julia (Silver)|Peacock Bay: at Bounty Plaza Mall, the staff spiral staircase reaches the upper balcony.
+Julia (Gold)|Ocean Beach Apartments: use the alley ladder and drop down to the patio."""
+# The retained source sometimes uses a map index that differs from the in-game menu slot.
+# A handful of original map area labels also differ from the documented gameplay location.
+NINE_MAP_AREA_ALTERNATIVES = {5, 6, 8, 24, 32}
 DETAILED = {"vice-city-flamingos":FLAMINGOS,"backyard-wrestling":WRESTLING,"delights-dancers":DELIGHTS,
-            JACK_KEY:JACK_OF_HEARTS}
+            JACK_KEY:JACK_OF_HEARTS,NINE_KEY:NINE1NINE}
 AREA_VARIANTS = {
  ("Angel Cienfuegos","Belville"):"Angel Cienfuegos (Silver)",
  ("Angel Cienfuegos","Abismo Key & Maroon Key"):"Angel Cienfuegos (Pink)",
@@ -179,6 +221,7 @@ def enrich_cards(entries, record, slugify):
         detailed=key in DETAILED
         source=BASE+key+"-collectible-card-set-locations/" if detailed else OVERVIEW
         evidence=[source,JACK_WALKTHROUGH] if key==JACK_KEY else [source]
+        if key==NINE_KEY: evidence=[source,NINE_FIELD_GUIDE,NINE_GAMEPLAY]
         e=create("collectibles",slug,name,f"{total} distinct cards in the game. Confirm completion in the game’s Collectible Cards menu.",
                  "Card sets",card_set_total=total,card_set_detailed=detailed)
         for pin in local:
@@ -202,6 +245,9 @@ def enrich_cards(entries, record, slugify):
                     tag=LABEL_FIXES.get(tag,tag)
                 elif key==JACK_KEY and pin["slug"] in JACK_RED_PINS:
                     tag=re.sub(r" \(Deep Red\)$"," (Red)",tag,flags=re.I)
+                elif key==NINE_KEY:
+                    tag=re.sub(r" \(Deep Red\)$"," (Red)",tag,flags=re.I)
+                    tag=re.sub(r"^Amie (?=\()","Aimie ",tag,flags=re.I)
                 elif tag=="BAM Shovel":
                     tag="Shovel"
                 elif tag=="Danny McLean" and pin.get("source_area")=="Watson Bay":
@@ -218,16 +264,27 @@ def enrich_cards(entries, record, slugify):
             facts=[("Variant in progress",label),("In-game card number",str(number)),("Gameplay location",where)]
             if p.get("source_map") and p.get("source_area"):
                 facts.append(("Location note","The imported pin is retained. Where area labels differ, compare the gameplay location with the in-game map."))
+            if key==NINE_KEY:
+                source_number=next((x for k,x in p.get("facts",()) if k=="Number"),None)
+                if source_number and str(source_number)!=str(number):
+                    facts.append(("Numbering note","Use the in-game card number above. The Number field is the imported map index."))
+                if number in NINE_MAP_AREA_ALTERNATIVES:
+                    facts.append(("Location note","The imported map uses a different area label. Use the gameplay location above; the existing pin was not repositioned."))
+                if number==17:
+                    facts.append(("Name note","Listed as Georgia in the gameplay recording; the PowerPyx walkthrough labels the same pickup Georgina."))
             if key==JACK_KEY and p["slug"] in JACK_RED_PINS:
                 facts.append(("Source label","Deep Red on the imported map; Red in the in-game checklist guides."))
             update(p,facts,evidence,[slug],card_collection=name,card_set_slug=slug,card_unique=True)
-            if key==JACK_KEY: p["checked_at"]="2026-12-07"
+            if key in (JACK_KEY,NINE_KEY): p["checked_at"]="2026-12-07"
         assert not detailed or len(members)==total,(key,members)
         update(e,[("Game total",str(total)),("Hub map records",str(len(local))),
                   ("Progress","This set supports individually matched cards and a manual in-game confirmation." if detailed else
                    "Confirm this set manually after checking the game. Map records are not a complete list of distinct variants.")],
                [*evidence,OVERVIEW],[DECK,LONG],card_members=members)
-        if key==JACK_KEY: e["checked_at"]="2026-12-07"
+        if key==NINE_KEY and "nine1nine" in public:
+            e["card_refs"].append("nine1nine")
+            add_evidence(e,facts=[("Venue connection","The series is named for the nightclub; use the individual fichas for pickups across Leonida.")])
+        if key in (JACK_KEY,NINE_KEY): e["checked_at"]="2026-12-07"
         totals[key]=total
     assert len(totals)==18 and sum(totals.values())==480
     for p in markers:
@@ -244,7 +301,7 @@ def enrich_cards(entries, record, slugify):
     update(e,[("Game roster","480 unique cards across 18 sets."),("Trophies","Three complete sets for Don’t Touch My Deck; 15 complete sets for the card requirement of A Long Road."),
               ("Variant rule","Different colors count separately; two copies of the exact same version count once."),
               ("Sale rule","Selling a card does not erase it from your collection."),
-              ("Hub coverage","Flamingos, Backyard Wrestling, Delights and Jack of Hearts have individual checklists. Confirm the other sets after checking the in-game menu.")],
-           [OVERVIEW,COMPLETE,JACK_WALKTHROUGH],[DECK,LONG,"card-set-"+JACK_KEY])
+              ("Hub coverage","Flamingos, Backyard Wrestling, Delights, Jack of Hearts and Nine1Nine have individual checklists. Confirm the other sets after checking the in-game menu.")],
+           [OVERVIEW,COMPLETE,JACK_WALKTHROUGH,NINE_FIELD_GUIDE],[DECK,LONG,"card-set-"+JACK_KEY,"card-set-"+NINE_KEY])
     e["checked_at"]="2026-12-07"
     return entries
