@@ -132,6 +132,42 @@ def choose_context(e):
     return CONTEXT.get(category,"guide")
 
 
+def enrich_music_scene(entries):
+    public = {e["slug"]: e for e in entries if e.get("published") and not e.get("retired") and not e.get("spoiler")}
+    club, pin = "jack-of-hearts", "nightclub-crosstown-onightclub003"
+    crew, studio, music = "only-raw-records-crew", "locations-only-raw-records", "radio-only-raw-records"
+    card_set = "card-set-jack-of-hearts-dancers"
+    cast = "https://www.rockstargames.com/VI/only-in-leonida"
+    assert public[card_set]["card_set_total"] == 36 and public[music]["radio_group"] == "More music"
+    for slug, key, summary, note, links in (
+        (club, "jack-of-hearts-rockstar", "Rockstar shows Boobie Ike outside the neon Jack of Hearts. The nightclub is a Vice City venue, separate from the nearby Only Raw Records studio and from the collectible card set.",
+         "The Jack of Hearts lettering appears above the entrance in Boobie Ike 02. The image does not show venue opening times or a collectible pickup.", [pin, crew, card_set, "boobie-ike"]),
+        (pin, "jack-of-hearts-rockstar", "The map’s named Jack of Hearts nightclub reference in Crosstown. The venue fiche and this source marker describe the same nightclub, not two branches.",
+         "Compare Rockstar’s illuminated entrance with the named venue. Keep the existing source marker for the location.", [club, studio]),
+        (crew, "only-raw-studio-rockstar", "Only Raw Records is a music label in Vice City, not a radio station. Rockstar introduces Boobie Ike as its business partner, Dre’Quan Priest as its music lead, and Real Dimez as an act Dre’Quan signed.",
+         "The Only Raw plaque appears beside the mixing desk in Dre’Quan Priest 04. This is the label’s studio scene, not a portrait of everyone in the label.", [studio, music, "dre-quan-priest", "real-dimez"]),
+        (studio, "only-raw-studio-rockstar", "The Crosstown map reference for Only Raw Records. Rockstar shows the studio’s label plaque and mixing desk, while the community map supplies the location.",
+         "The official screenshot is an interior, not proof of the street entrance, hours or access conditions.", [crew, club, music]),
+        (music, None, "A story record label, not a frequency to tune into. Rockstar links Only Raw to Boobie Ike, Dre’Quan Priest and the duo Real Dimez.",
+         "The official profiles establish the label and artists; the music index is a separate reference, not a broadcast channel.", [crew, studio, "real-dimez"]),
+        (card_set, None, public[card_set]["summary"],
+         "The card series is named after the nightclub. Use the individual card map links rather than assuming all 36 are collected inside the venue.", [club]),
+    ):
+        row = public[slug]
+        assert all(ref in public for ref in links)
+        row.update(summary=summary, music_scene_refs=links)
+        facts = [("Venue and music references", note)]
+        if key:
+            assert not row.get("dossier_subject_still")
+            row["dossier_subject_still"] = key
+            if row["category"] == "locations":
+                row["verified_landmark_preview"] = True
+            facts = [("Official image reference", note)]
+        add_evidence(row, facts=facts, sources=[cast, *([GALLERY] if key else [])])
+        row["checked_at"] = "2026-12-07"
+    return entries
+
+
 def assign_dossier_artwork(entries):
     for e in entries:
         context = choose_context(e)
@@ -175,4 +211,4 @@ def assign_dossier_artwork(entries):
             image_key, reason = REVIEWED_STILLS[e["slug"]]
             e["dossier_subject_still"] = image_key
             add_evidence(e, facts=[("Official image reference", reason)], sources=[GALLERY])
-    return entries
+    return enrich_music_scene(entries)

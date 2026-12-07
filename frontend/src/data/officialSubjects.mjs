@@ -1,5 +1,7 @@
 // Links to the exact named Rockstar capture, not reused on another person/model.
 export const OFFICIAL_SUBJECTS={
+ 'jack-of-hearts-rockstar':{focal:'66% 18%',file:'/VI/_next/static/media/Boobie_Ike_02.0sp9mtc.1cdzs.jpg',alt:'Boobie Ike in front of the neon Jack of Hearts entrance in Rockstar’s GTA VI gallery'},
+ 'only-raw-studio-rockstar':{focal:'71% 64%',file:'/VI/_next/static/media/DreQuan_Priest_04.0n~kj~px_fn8t.jpg',alt:'Only Raw Records plaque beside the studio mixing desk in Rockstar’s Dre’Quan Priest 04 screenshot'},
  'leonida-panther-rockstar':{focal:'25% 63%',file:'/VI/_next/static/media/Mount_Kalaga_National_Park_05.0_~vto-o2zxok.jpg',alt:'Tawny panther with a long tail wading in the left foreground of the Mount Kalaga screenshot'},
  'whitetail-deer-rockstar':{focal:'78% 53%',file:'/VI/_next/static/media/Mount_Kalaga_National_Park_05.0_~vto-o2zxok.jpg',alt:'Whitetail deer drinking and standing on the right bank of the Mount Kalaga screenshot'},
  'mini-golf-activity-rockstar':{focal:'56% 61%',file:'/VI/_next/static/media/Cal_Hampton_01.0xlil231_osh4.jpg',alt:'Cal Hampton holding a putter beside a player on a miniature golf green'},

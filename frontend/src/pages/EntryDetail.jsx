@@ -283,6 +283,10 @@ function Dossier({ e, entries }) {
     {e.food_drink_parent&&<Link className="text-link-row" to={e.food_drink_parent.path}>See {e.food_drink_parent.label} <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {(e.food_drink_kind||e.food_drink_coverage)&&<Link className="text-link-row" to="/shops/street-food-and-drinks">Browse street food, bars and drinks <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {(e.dining_kind||e.dining_coverage)&&<Link className="text-link-row" to="/shops/dining">Browse fast food, cafés and takeout <ArrowUpRight size={16} aria-hidden="true"/></Link>}
+    {e.music_scene_refs?.length>0&&<section className="dossier-section" data-testid="music-scene-references">
+     <h2>Places and people</h2>
+     {resolveReferences(e.music_scene_refs).map(ref=><Link className="text-link-row" key={ref.slug} to={entryPath(ref)}>{ref.title}<ArrowUpRight size={16} aria-hidden="true"/></Link>)}
+    </section>}
     {e.aviation_refs?.length>0&&<section className="dossier-section" data-testid="aviation-cross-references">
      <h2>{e.aviation_coverage?'Airfields and airport references':'Related aviation guide'}</h2>
      {resolveReferences(e.aviation_refs).map(ref=><Link className="text-link-row" key={ref.slug} to={entryPath(ref)}>{ref.title}<ArrowUpRight size={16} aria-hidden="true"/></Link>)}
