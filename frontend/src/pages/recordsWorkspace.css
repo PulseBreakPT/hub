@@ -1,0 +1,22 @@
+.records-workspace{display:grid;min-inline-size:0;gap:var(--space-4);max-inline-size:64rem;margin-inline:auto}
+.workspace-list-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-3);padding-block:var(--space-3);border-block-end:1px solid var(--ui-border)}
+.workspace-list-bar h2{color:var(--cream);font-size:clamp(1.25rem,2.1vw,1.8rem);line-height:1.15;margin:0}
+.workspace-list-bar p,.workspace-find>p{color:var(--ui-muted);font-size:.875rem;line-height:1.4;margin-block-start:var(--space-2)}
+.workspace-list-bar .btn,.workspace-dialog .form-actions .btn{min-block-size:44px}
+.workspace-find{display:grid;grid-template-columns:minmax(0,24rem) minmax(0,1fr);align-items:end;gap:var(--space-3);min-inline-size:0}
+.workspace-find .field{margin:0;min-inline-size:0}
+.workspace-find>p{margin:0;padding-block-end:var(--space-2)}
+.workspace-find>p:empty{display:none}
+.records-workspace .saved-record h3{overflow-wrap:anywhere;line-height:1.35}
+.records-workspace .record-actions button{min-inline-size:44px;min-block-size:44px}
+.records-workspace .workspace-hidden-link{margin-block-start:var(--space-3);color:var(--ui-muted)}
+.records-workspace .empty-directory{margin:0}
+.workspace-dialog.companion-dialog{max-block-size:calc(100dvh - 2 * var(--space-4));overflow:auto;overscroll-behavior:contain}
+.workspace-dialog #record-dialog-title{padding-inline-end:var(--space-5)}
+.workspace-dialog [data-testid="record-composer-close"]{min-inline-size:44px;min-block-size:44px;display:grid;place-items:center;top:var(--space-2);right:var(--space-2)}
+@media (max-width:767px){
+ .workspace-find{grid-template-columns:minmax(0,1fr);gap:var(--space-2)}
+ .workspace-find>p{padding:0}
+ .workspace-dialog.companion-dialog{max-block-size:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 2 * var(--space-3))}
+ .workspace-dialog :is(input,textarea){font-size:16px}
+}
