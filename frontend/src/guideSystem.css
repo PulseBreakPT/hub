@@ -19,6 +19,7 @@
 .guide-heading-media>img,.guide-heading-media>[role=img],.guide-heading-media>.character-photo-placeholder {width:100%;height:100%;object-fit:cover}
 .guide-heading-media>img.character-photo {object-position:center 25%}
 .guide-heading-media :is(img.vehicle-photo,img.wd-weapon-img) {object-fit:contain}
+.guide-heading-media img.dossier-map-poster {object-fit:contain;object-position:center;background:var(--navy)}
 .guide-heading-media figcaption {position:absolute;right:5px;bottom:5px;max-width:calc(100% - 10px);padding:3px 6px;background:var(--ui-image-backplate);color:var(--ui-on-image);font:500 10px/1.35 var(--font-body);border-radius:3px}
 .guide-heading-media figcaption:empty {display:none}
 .guide-heading-media figcaption a {color:inherit;text-decoration:underline;text-underline-offset:2px}
