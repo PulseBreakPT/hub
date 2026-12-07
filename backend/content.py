@@ -275,4 +275,5 @@ def build_entries():
     from setup_guides import enrich_setup_guides
     from console_benefits import enrich_console_benefits
     setup = enrich_setup_guides(enrich_television(geography, record), record)
-    return assign_dossier_artwork(enrich_console_benefits(setup, record))
+    from watercraft_launch import enrich_watercraft_launch
+    return assign_dossier_artwork(enrich_watercraft_launch(enrich_console_benefits(setup, record), record))
