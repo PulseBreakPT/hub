@@ -3,14 +3,13 @@ import { AutomaticTierList } from '../components/TierRanking';
 import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel, AlertDialogAction } from '../components/ui/alert-dialog';
 import { Input } from '../components/ui/input';
 import { Field,FieldLabel,FieldError } from '../components/ui/field';
-import ComparisonMatrix from '../components/ComparisonMatrix';
 import { Textarea } from '../components/ui/textarea';
 import { Separator } from '../components/ui/separator';
 import { AutosizeTextarea } from '../components/premium/AutosizeTextarea';
 import { fold, SiteSelectField, SiteSelect } from '../components/SiteSelect';
 import { useMemo, useRef, useState } from 'react';
-import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, Check, Plus, Pencil, Trash2, ArrowUpRight, Download, Copy } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Check, Plus, Pencil, Trash2, ArrowUpRight, Download } from 'lucide-react';
 import { toast } from 'sonner';
 import { useStore } from '../lib/store';
 import { entryPath } from '../lib/api';
@@ -106,21 +105,6 @@ export function RecordsWorkspace({ type, entries }) {
    </DialogContent>}
   </Dialog>
   <ConfirmDialog open={!!remove} onClose={()=>setRemove(null)} title="Delete this saved record?" description="Only this record will be removed. This cannot be undone." onConfirm={()=>{st.removeItem(key,remove);if(draft.id===remove)discard();setRemove(null);requestAnimationFrame(()=>trigger.current?.focus({preventScroll:true}));}}/>
- </section>;
-}
-
-export function CompareTool({ entries }) {
- const [params,setParams]=useSearchParams(); const kind=params.get('kind')==='weapons'?'weapons':'vehicles';
- const st=useStore(),location=useLocation(),navigate=useNavigate();
- const pool=entries.filter(e=>e.kind===kind&&(!e.spoiler||st.spoilers)); const max=kind==='weapons'?2:4;
- const ids=[...new Set((params.get('ids')||'').split(',').filter(id=>pool.some(e=>e.slug===id)))].slice(0,max);
- const selected=ids.map(id=>pool.find(e=>e.slug===id));
- const update=(newIds,newKind=kind)=>setParams({kind:newKind,...(newIds.length?{ids:newIds.join(',')}: {})},{replace:!!location.state?.fromCatalogueSelection,state:location.state});
- const [pick,setPick]=useState('');
- const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);toast.success('Comparison link copied');}catch{toast.error('Copy the URL from your address bar.');}};
- return <section data-testid="compare-tool">{location.state?.fromCatalogueSelection===true&&<button type="button" className="btn btn-ghost" data-testid="compare-back-to-catalogue" onClick={()=>navigate(-1)}><ArrowLeft size={16} aria-hidden="true"/>Back to filtered catalogue</button>}<div className="tool-toolbar"><div className="seg">{['vehicles','weapons'].map(k=><button key={k} data-testid={`compare-kind-${k}`} data-active={kind===k} aria-pressed={kind===k} onClick={()=>{update([],k);setPick('');}}>{k}</button>)}</div><button className="btn btn-ghost" onClick={copy} data-testid="compare-share"><Copy size={15}/>Share comparison</button></div>
-  <div className="compare-picker"><SiteSelectField searchable label={`Add a ${kind==='vehicles'?'vehicle':'weapon'} (${selected.length}/${max})`} testId="compare-select" value={pick} onValueChange={setPick} disabled={ids.length===max} options={[{value:'',label:'Choose a record'},...pool.filter(e=>!ids.includes(e.slug)).map(e=>({value:e.slug,label:e.title}))]}/><button className="btn btn-peach" disabled={!pick||ids.length===max} data-testid="compare-add" onClick={()=>{update([...ids,pick]);setPick('');}}><Plus size={16}/>Add to comparison</button></div>
-  {!selected.length?<div className="empty-directory" data-testid="compare-empty"><h2>Find your perfect match.</h2><p>Choose your first record above. Compare source-reported specifications without filling gaps with guesses.</p></div>:<ComparisonMatrix entries={selected} kind={kind} onRemove={slug=>update(ids.filter(id=>id!==slug))}/>}<ContentNotice text="Ratings are attributed to the linked community databases. They are not measured speeds, damage values or independent testing by this companion."/>
  </section>;
 }
 

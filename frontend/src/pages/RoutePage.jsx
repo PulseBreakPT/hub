@@ -12,7 +12,8 @@ import EntryDetail from './EntryDetail';
 import ProgressPage, { Checklist } from './ProgressPage';
 import CompletionPage from './CompletionPage';
 import { FavoritesPage, SearchPage } from './Misc';
-import { CompareTool, TierTool, CollectionTool, MoneyTool, CarFinder, RecordsWorkspace } from './Workspace';
+import { TierTool, CollectionTool, MoneyTool, CarFinder, RecordsWorkspace } from './Workspace';
+import CompareTool from '../components/CompareTool';
 import { InfoPage, ContactPage, StatusPage, EditionsPage, MediaPage, ChaptersPage, AnswersPage, CastPage } from './Editorial';
 import NotFound from './NotFound';
 import CheatsPage from './CheatsPage';
@@ -63,7 +64,9 @@ export default function RoutePage() {
  const {data:entries,error,loading}=useApi(path==='/cheats' ? null : '/entries');const st=useStore();const page=PAGE_BY_PATH[path];
  const entry=entries?.find(e=>e.path===path);
  useEffect(()=>{document.title=`${page?.title||((entry?.spoiler&&!st.spoilers)?'Story dossier':entry?.title)||'Explore'} · Leonida Companion`;},[page,entry,st.spoilers]);
- if(path!==loc.pathname)return <Navigate to={path+loc.search+loc.hash} replace/>;
+ // Keep the static comparison URL so a reload retains comparison history state.
+ const staticComparison=process.env.REACT_APP_STATIC_CATALOGUE==='true'&&path==='/garage/compare'&&loc.pathname===path+'/';
+ if(path!==loc.pathname&&!staticComparison)return <Navigate to={path+loc.search+loc.hash} replace/>;
  if(page?.type==='cheats')return <div data-testid="route-page-cheats"><PageHeading page={page} compact/><div className="directory-body"><CheatsPage/></div></div>;
  if(error)return <DataError/>;
  if(loading||!entries)return <PageLoading/>;
