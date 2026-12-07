@@ -1,3 +1,4 @@
+import RelatedDossierLink from '../components/RelatedDossierLink';
 import { TierPanel } from '../components/TierRanking';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -25,7 +26,7 @@ function PlaceList({places}) {
  return <div className="vd-place-list">{places.map((p,i)=><article className="vd-place" key={p.description+i}><span className="vd-place-icon"><MapPin size={19}/></span><div><h3>{p.description}</h3>{safeExternal(p.map)&&<External href={safeExternal(p.map)}>Open on map</External>}{p.guide&&p.guide.startsWith('/')&&!p.guide.startsWith('//')&&<TextLink to={p.guide}>View guide</TextLink>}</div></article>)}</div>;
 }
 function VehicleRows({rows}) {
- return <div className="vd-related-list">{rows.map(x=><Link to={entryPath(x)} key={x.slug} className="vd-related-row"><div className="vd-related-photo"><VehiclePhoto e={x} compact/></div><span><strong>{x.title}</strong><small>{[x.manufacturer,x.sub_group].filter(Boolean).join(' · ')}</small></span><ChevronRight size={17}/></Link>)}</div>;
+ return <div className="vd-related-list">{rows.map(x=><RelatedDossierLink to={entryPath(x)} key={x.slug} className="vd-related-row"><div className="vd-related-photo"><VehiclePhoto e={x} compact/></div><span><strong>{x.title}</strong><small>{[x.manufacturer,x.sub_group].filter(Boolean).join(' · ')}</small></span><ChevronRight size={17}/></RelatedDossierLink>)}</div>;
 }
 function HelpCards(){
  return <div className="vd-guide-grid">{[['/weapons','Weapons','weapons'],['/garage/compare','Compare vehicles','car'],['/garage/free-cars','Free cars','car']].map(([to,title,art])=><Link key={to} to={to} className="vd-guide"><img {...stillProps(art,"(max-width: 700px) 90vw, 360px")} alt="" loading="lazy"/><div><h3>{title}</h3><span>{PAGE_BY_PATH[to]?.description}</span><b>Explore <ArrowUpRight size={14}/></b></div></Link>)}</div>;
@@ -113,7 +114,7 @@ export default function VehicleDossier({e,entries}) {
     {[['Where can I get the '+e.title+'?',d.shown.length?d.shown[0].description:'No acquisition method is documented in this record.'],['How much does it cost?',moneyLabels.map(k=>fact(e,k)!==undefined?k+': '+fact(e,k):null).filter(Boolean).join(' · ')||'No verified cost is documented.'],['What is it based on?',inspiration||'No real-life inspiration has been documented.']].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}
    </Block>
    <Block id="dossier-sources" title="Sources & corrections"><p className="catalogue-attribution" data-testid="record-attribution">{e.vehicle_source?<a href={safeExternal(e.vehicle_source)} target="_blank" rel="noreferrer">Data: GTA Town</a>:'Source-attributed vehicle record'}</p><Sources list={e.sources||[]}/><Link to={'/corrections?page='+encodeURIComponent(entryPath(e))} className="vd-text-link" data-testid="detail-correction">Suggest a correction <ArrowUpRight size={16}/></Link></Block>
-   <nav className="vd-pagination" aria-label="Adjacent vehicles">{index>0&&<Link to={entryPath(peers[index-1])}><ChevronLeft size={18}/>Previous</Link>}{index>=0&&index<peers.length-1&&<Link to={entryPath(peers[index+1])}>Next<ChevronRight size={18}/></Link>}</nav>
+   <nav className="vd-pagination" aria-label="Adjacent vehicles">{index>0&&<RelatedDossierLink to={entryPath(peers[index-1])}><ChevronLeft size={18}/>Previous</RelatedDossierLink>}{index>=0&&index<peers.length-1&&<RelatedDossierLink to={entryPath(peers[index+1])}>Next<ChevronRight size={18}/></RelatedDossierLink>}</nav>
   </div>
  </article>;
 }

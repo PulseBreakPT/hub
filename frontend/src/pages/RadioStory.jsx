@@ -1,3 +1,4 @@
+import RelatedDossierLink from '../components/RelatedDossierLink';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Check, Copy, FilePenLine } from 'lucide-react';
 import { toast } from 'sonner';
@@ -75,7 +76,7 @@ export default function RadioStory({entry,entries}) {
     {entry.checked_at&&<p className="radio-story-byline" data-testid="source-checked-date">Sources reviewed {formatDate(entry.checked_at)}</p>}
    </section>
    {next.length>0&&<section id="dossier-related" tabIndex={-1} className="radio-story-section"><h2>More from this part of the dial</h2>
-    <ul className="radio-story-related">{next.map(e=><li key={e.slug}><Link to={entryPath(e)}>{e.title} <ArrowUpRight size={14} aria-hidden="true"/></Link></li>)}</ul>
+    <ul className="radio-story-related">{next.map(e=><li key={e.slug}><RelatedDossierLink to={entryPath(e)}>{e.title} <ArrowUpRight size={14} aria-hidden="true"/></RelatedDossierLink></li>)}</ul>
    </section>}
    <footer className="radio-story-footer" aria-label="Article tools">
     <Link to="/radio">← Browse all radio & music</Link>

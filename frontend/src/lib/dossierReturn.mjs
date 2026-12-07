@@ -19,6 +19,12 @@ export function validDossierReturn(location,knownPages) {
  return origin;
 }
 
+export function followDossierState(location,knownPages,entryPath) {
+ const origin=validDossierReturn(location,knownPages), target=cleanPath(entryPath);
+ if(!origin||!target||target===origin.target||target===origin.from||Object.hasOwn(knownPages,target))return undefined;
+ return {dossierReturn:{...origin,target}};
+}
+
 export function dossierHistoryDistance(from,index) {
  if(!Number.isInteger(from.index)||!Number.isInteger(index))return null;
  const n=index-from.index;
