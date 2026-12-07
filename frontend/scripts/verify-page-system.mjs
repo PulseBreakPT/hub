@@ -84,3 +84,5 @@ assert.match(searchOverlay,/const groups=new Map\(\)/);
 console.log('Native Map constructor remains available to the global search overlay.');
 
 await import("./verify-radio-editorial.mjs");
+
+await import("./verify-character-editorial.mjs");

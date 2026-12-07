@@ -1,0 +1,52 @@
+.character-story .guide-heading-inner,.character-story-body {
+ box-sizing: border-box; max-inline-size: 58rem; margin-inline: auto; padding-inline: var(--page-gutter);
+}
+.character-story .guide-heading-meta {
+ color: var(--pink); font-weight: 700; text-transform: uppercase; letter-spacing: .12em;
+ margin-block-start: var(--space-5);
+}
+.character-story .guide-heading .guide-heading-copy h1 {
+ text-transform: none; font-size: clamp(2.5rem,5.75vw,5.5rem); line-height: .96; text-wrap: balance;
+}
+.character-story .guide-heading .guide-description {
+ font: 400 clamp(1.15rem,2.1vw,1.45rem)/1.4 Georgia,serif; margin-block-start: var(--space-3);
+}
+.character-story .guide-heading-media img {object-position: center 32%}
+.character-story-byline {font-size: var(--type-meta); color: var(--ui-muted); margin-block-start: var(--space-4)}
+.character-story-body {max-inline-size: 48rem; padding-block-end: var(--space-7)}
+.character-story-tools {
+ display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-4);
+ border-block-end: var(--border-width) solid var(--ui-border); margin-block-end: var(--space-6);
+}
+.character-story-tools :is(a,button) {
+ min-block-size: var(--control-touch); display: inline-flex; gap: var(--space-1); align-items: center;
+ color: var(--pink); font-size: var(--type-meta);
+}
+.character-story-tools:not(.character-story-footer) button {margin-inline-start: auto; min-inline-size: var(--control-touch)}
+.character-story-copy,.character-story-section>p:not(.character-story-byline) {
+ font: 400 clamp(1.08rem,1.8vw,1.22rem)/1.68 Georgia,serif; color: var(--ui-text); overflow-wrap: anywhere;
+}
+.character-story-copy :is(p+p,.character-story-context:not(:empty)) {margin-block-start: var(--space-4)}
+.character-story-copy strong {font-weight: 700; color: var(--cream)}
+.character-story .character-story-lede {font-size: 1.15em; line-height: 1.52}
+.character-story-section {
+ margin-block: var(--space-6) 0; padding-block-start: var(--space-5);
+ border-block-start: var(--border-width) solid var(--ui-border);
+}
+.character-story-section h2 {font: 700 var(--type-section)/1.12 var(--font-display); margin-block: 0 var(--space-3)}
+.character-story-section p+p {margin-block-start: var(--space-3)}
+.character-story :is(.character-story-copy,.character-story-section) p a {
+ color: var(--pink); text-decoration: underline; text-underline-offset: .15em;
+}
+.character-story-footer {border-block-start: var(--border-width) solid var(--ui-border); border-block-end: 0; margin-block: var(--space-5) 0; padding-block-start: var(--space-2)}
+.character-story :is(a,button):focus-visible {outline: var(--ui-focus); outline-offset: 3px}
+@media (min-width: 760px) {
+ .character-story .guide-heading.with-media .guide-heading-inner {
+  grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: var(--space-6);
+ }
+}
+.character-story-relations {list-style: none; padding: 0; margin-block: 0 var(--space-4)}
+.character-story-relations li {margin-block: var(--space-2); color: var(--ui-text)}
+.character-story-relations a,.character-story-spoiler a {color: var(--pink); text-decoration: underline; text-underline-offset: .15em}
+.character-story-spoiler {margin-block-start: var(--space-5)}
+.character-story-spoiler h2 {font: 700 var(--type-section)/1.12 var(--font-display)}
