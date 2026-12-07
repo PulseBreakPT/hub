@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
+import { takeResultScroll } from '../lib/dossierReturn.mjs';
 import { FRONTEND_POLICY as policy, anchorId, editableTarget, mayWarm, pageWindow, rememberBounded } from '../lib/frontendPolicy.mjs';
 
 const positions=new Map(), windows=new Map();
@@ -33,7 +34,8 @@ export function useRouteExperience(frame) {
    const target=anchorId(hash);
    let applyHash=!!target&&(pageChanged||last?.hash!==hash||action==='POP');
    const fallback=state?.restoreDossierScroll;
-   const saved=action==='POP'?positions.get(key):typeof fallback==='number'&&Number.isFinite(fallback)&&fallback>=0?fallback:undefined;
+   const returnPosition=action==='POP'?takeResultScroll(key,pathname):undefined;
+   const saved=action==='POP'?(positions.get(key)??returnPosition):typeof fallback==='number'&&Number.isFinite(fallback)&&fallback>=0?fallback:undefined;
    let y=window.scrollY, raf=0, timer=0, observer, restoring=applyHash||saved!==undefined;
    const root=frame.current;
    const stop=()=>{restoring=false;observer?.disconnect();clearTimeout(timer);if(raf)cancelAnimationFrame(raf);raf=0;};

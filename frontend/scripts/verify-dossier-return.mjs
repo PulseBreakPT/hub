@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { claimResultFocus, dossierHistoryDistance, dossierNavigationState, followDossierState, requestResultFocus, validDossierReturn } from '../src/lib/dossierReturn.mjs';
+import { claimResultFocus, dossierHistoryDistance, dossierNavigationState, followDossierState, requestResultFocus, takeResultScroll, validDossierReturn } from '../src/lib/dossierReturn.mjs';
 
 const pages={'/vehicles':{type:'catalogue'},'/weapons':{type:'catalogue'},'/garage/compare':{type:'compare'}};
 const catalogue={pathname:'/vehicles',search:'?q=banshee&group=Sports',key:'origin'};
@@ -22,4 +22,8 @@ requestResultFocus(third.dossierReturn);
 assert.equal(claimResultFocus(catalogue,'another-car'),false);
 assert.equal(claimResultFocus(catalogue,'banshee'),true);
 assert.equal(claimResultFocus(catalogue,'banshee'),false);
+assert.equal(takeResultScroll('other','/vehicles'),undefined);
+assert.equal(takeResultScroll('origin','/weapons'),undefined);
+assert.equal(takeResultScroll('origin','/vehicles'),538);
+assert.equal(takeResultScroll('origin','/vehicles'),undefined);
 console.log('Related dossiers retain one valid catalogue origin and restore the original result.');

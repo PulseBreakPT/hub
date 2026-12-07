@@ -1,6 +1,6 @@
 // Return context belongs to browser history, not saved profile data.
 const appPath=/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\/?$/i;
-let restoreFocus=null,lastFallbackKey=null;
+let restoreFocus=null,restoreScroll=null,lastFallbackKey=null;
 const cleanPath=value=>typeof value==='string'&&appPath.test(value)?value.replace(/\/$/,''):null;
 
 export function dossierNavigationState(location,page,entryPath,slug,index,scrollY) {
@@ -31,7 +31,17 @@ export function dossierHistoryDistance(from,index) {
  return n>=1&&n<=16?n:null;
 }
 
-export function requestResultFocus(origin) {restoreFocus={key:origin.historyKey,path:origin.from,slug:origin.slug};}
+export function requestResultFocus(origin) {
+ const result={key:origin.historyKey,path:origin.from};
+ restoreFocus={...result,slug:origin.slug};
+ restoreScroll=Number.isFinite(origin.scrollY)&&origin.scrollY>=0?{...result,y:origin.scrollY}:null;
+}
+export function takeResultScroll(key,pathname) {
+ if(restoreScroll?.key!==key||restoreScroll.path!==cleanPath(pathname))return undefined;
+ const {y}=restoreScroll;
+ restoreScroll=null;
+ return y;
+}
 export function claimResultFocus(location,slug) {
  if(location.state?.restoreDossierFocus===slug&&location.key!==lastFallbackKey){
   lastFallbackKey=location.key;
