@@ -208,7 +208,7 @@ def build_entries():
     from weapon_dossiers import extend_weapon_dossiers
     from gtatown_csv import merge_csv
     from property_dossiers import enrich_properties
-    from patch_catalogue import contextual_updates
+    from patch_catalogue import contextual_updates, apply_reference_fixes
     merged = merge_csv(extend_weapon_dossiers(enrich_gangs(extend_gangs(extend_characters(extend_catalogue(publish_records(out, record, slugify))), record), record), record))
     from wildlife_activities import enrich_wildlife_activities
     from style_catalogue import enrich_style
@@ -276,4 +276,4 @@ def build_entries():
     from console_benefits import enrich_console_benefits
     setup = enrich_setup_guides(enrich_television(geography, record), record)
     from watercraft_launch import enrich_watercraft_launch
-    return assign_dossier_artwork(enrich_watercraft_launch(enrich_console_benefits(setup, record), record))
+    return assign_dossier_artwork(apply_reference_fixes(enrich_watercraft_launch(enrich_console_benefits(setup, record), record)))
