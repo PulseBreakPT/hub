@@ -177,8 +177,46 @@ Julia (Gold)|Ocean Beach Apartments: use the alley ladder and drop down to the p
 # The retained source sometimes uses a map index that differs from the in-game menu slot.
 # A handful of original map area labels also differ from the documented gameplay location.
 NINE_MAP_AREA_ALTERNATIVES = {5, 6, 8, 24, 32}
+MANATEES_KEY = "vice-city-manatees"
+MANATEES_FIELD_GUIDE = "https://vifieldguide.com/collectibles/collectible-cards/vice-city-manatees/"
+MANATEES_MAP_ROSTER = "https://gtatown.com/collectibles/collectible-cards/vice-city-manatees"
+MANATEES = """Jacob Schneeman|Rockridge: check the southwest corner of the car park roof beside Flecca Field.
+Manniken Stills|West Vice-Dale: find the kitchen noticeboard in the building site's reception cabin.
+Reggie Pierce|Rockridge: look under a bench on the covered link from Flecca Field to the railway station.
+Ali Zeidan|La Perle: search the living room wall by the clock and calendar.
+Gouwan Marcus|Capri: climb the painted water tower overlooking the playing field and check by the seats.
+Delord Nathan Alford|Belville: find the abandoned laundromat south of The Thirsty Wolf. The roof hatch leads to a back room with the card on a shelf.
+Tusi Taufua (Silver)|East Lummox County: check the noticeboard just inside Overkeel Boatyard & Marina.
+Tusi Taufua (Green)|Grayson: check the shelf in the garage of the house.
+Tusi Taufua (Dusty Pink)|Tequesta: cross the Grand Majestic Gym floor to the kitchen.
+John Morgan (Silver)|Waning Sands: find the north-side patio of the third condo up the row.
+John Morgan (Green)|Casanova Island: find the framed jersey in the mansion garage. The Dusty Pink variant is at the same spot.
+John Morgan (Dusty Pink)|Casanova Island: check the framed jersey in the mansion garage for this and the Green variant.
+Anthony Ross (Silver)|Crosstown: look on the fridge in apartment 108.
+Anthony Ross (Green)|Pelican Valley: search the small fishing hut out in the marsh.
+Anthony Ross (Dusty Pink)|Vespucci Island: look on the shelf in the mansion garage.
+Georgie Macklerath (Bronze)|Off Corsair Key: on the upper deck of the large offshore platform, check under the chairs at its northwest corner.
+Georgie Macklerath (Silver)|Key Lento: check the kitchen fridge at the yellow waterfront house.
+Georgie Macklerath (Gold)|Ambrosia: find the calendar on the garage wall.
+Dominic Brizzolato (Bronze)|Ocean Beach: check the in-game safe in the back room of the 24/7 store.
+Dominic Brizzolato (Silver)|Northern Mariana County: look on the desk in the construction cabin.
+Dominic Brizzolato (Gold)|Catalan Key: at the Oceanarium's round pool, look inside the shark-mouth display for the turtle.
+Maleek Rivers (Bronze)|Ambrosia: find the back-room shelf in the house with football memorabilia.
+Maleek Rivers (Silver)|Ambrosia: climb the radio tower and check the electrical box on top.
+Maleek Rivers (Gold)|Ocean Beach: the in-game safe is on a filing cabinet in the garage behind the pallets."""
+# Existing unique map records explicitly reconciled when a source omits the variant or uses a different label.
+MANATEES_MATCHES = {
+    1:"jacob-schneeman", 2:"manniken-stills-standard", 3:"reggie-pierce", 4:"ali-zeidan",
+    5:"gouwan-marcus-port-gellhorn", 6:"delord-nathan-alford-card-vice-city-manatees-013",
+    8:"junior-taufua-green", 9:"tusi-taufua",
+    10:"john-morgan-silver", 11:"john-morgan-green",
+    13:"anthony-ross-card-vice-city-manatees-011", 14:"anthony-ross", 15:"anthony-ross-dusty-pink",
+    16:"georgie-macklerath", 17:"georgie-macklerath-key-lento", 18:"georgie-macklerath-gold",
+    19:"dominic-brizzolato", 24:"maleek-rivers",
+}
+MANATEES_PRIMARY_AREA_DIFFERS = {6, 11, 15, 16}
 DETAILED = {"vice-city-flamingos":FLAMINGOS,"backyard-wrestling":WRESTLING,"delights-dancers":DELIGHTS,
-            JACK_KEY:JACK_OF_HEARTS,NINE_KEY:NINE1NINE}
+            JACK_KEY:JACK_OF_HEARTS,NINE_KEY:NINE1NINE,MANATEES_KEY:MANATEES}
 AREA_VARIANTS = {
  ("Angel Cienfuegos","Belville"):"Angel Cienfuegos (Silver)",
  ("Angel Cienfuegos","Abismo Key & Maroon Key"):"Angel Cienfuegos (Pink)",
@@ -222,6 +260,7 @@ def enrich_cards(entries, record, slugify):
         source=BASE+key+"-collectible-card-set-locations/" if detailed else OVERVIEW
         evidence=[source,JACK_WALKTHROUGH] if key==JACK_KEY else [source]
         if key==NINE_KEY: evidence=[source,NINE_FIELD_GUIDE,NINE_GAMEPLAY]
+        if key==MANATEES_KEY: evidence=[source,MANATEES_FIELD_GUIDE,MANATEES_MAP_ROSTER]
         e=create("collectibles",slug,name,f"{total} distinct cards in the game. Confirm completion in the game’s Collectible Cards menu.",
                  "Card sets",card_set_total=total,card_set_detailed=detailed)
         for pin in local:
@@ -252,10 +291,16 @@ def enrich_cards(entries, record, slugify):
                     tag="Shovel"
                 elif tag=="Danny McLean" and pin.get("source_area")=="Watson Bay":
                     tag="Danny McClean"
+                manual_id=MANATEES_MATCHES.get(number) if key==MANATEES_KEY else None
+                if manual_id:
+                    if pin["slug"]==MANATEES_KEY+"-card-"+manual_id:
+                        same.append(pin)
+                    continue
                 if norm(tag)==norm(base_label):
                     same.append(pin)
             new="collectible-card-"+key+"-"+str(number)
             assert len(same)<=1,(key,label,[p["slug"] for p in same])
+            if key==MANATEES_KEY and number in MANATEES_MATCHES: assert same,(key,number)
             p=same[0] if same else create("collectibles",new,label,
                  f"Unique card from {name}. The source describes its location; the Hub does not infer a map pin.","Cards")
             assert p["slug"] not in used
@@ -264,6 +309,13 @@ def enrich_cards(entries, record, slugify):
             facts=[("Variant in progress",label),("In-game card number",str(number)),("Gameplay location",where)]
             if p.get("source_map") and p.get("source_area"):
                 facts.append(("Location note","The imported pin is retained. Where area labels differ, compare the gameplay location with the in-game map."))
+            if key==MANATEES_KEY:
+                if number in MANATEES_PRIMARY_AREA_DIFFERS:
+                    facts.append(("Location note","The imported map uses a different area label. Follow the gameplay location; the existing pin was not repositioned."))
+                if number==3:
+                    facts.append(("Alternate report","Port Gellhorn has a second reference for Reggie Pierce. It is not a second slot in the game collection."))
+                if number==8:
+                    facts.append(("Name note","The imported Grayson pin says Junior Taufua. The collection guides identify its green variant as Tusi Taufua."))
             if key==NINE_KEY:
                 source_number=next((x for k,x in p.get("facts",()) if k=="Number"),None)
                 if source_number and str(source_number)!=str(number):
@@ -275,16 +327,21 @@ def enrich_cards(entries, record, slugify):
             if key==JACK_KEY and p["slug"] in JACK_RED_PINS:
                 facts.append(("Source label","Deep Red on the imported map; Red in the in-game checklist guides."))
             update(p,facts,evidence,[slug],card_collection=name,card_set_slug=slug,card_unique=True)
-            if key in (JACK_KEY,NINE_KEY): p["checked_at"]="2026-12-07"
+            if key in (JACK_KEY,NINE_KEY,MANATEES_KEY): p["checked_at"]="2026-12-07"
         assert not detailed or len(members)==total,(key,members)
         update(e,[("Game total",str(total)),("Hub map records",str(len(local))),
                   ("Progress","This set supports individually matched cards and a manual in-game confirmation." if detailed else
                    "Confirm this set manually after checking the game. Map records are not a complete list of distinct variants.")],
                [*evidence,OVERVIEW],[DECK,LONG],card_members=members)
+        if key==MANATEES_KEY:
+            alternate=next(pin for pin in local if pin["slug"]==MANATEES_KEY+"-card-reggie-pierce-card-vice-city-manatees-020")
+            update(alternate,[("Progress scope","An alternate report for Reggie Pierce, not an additional card slot.")],
+                   evidence,[slug,MANATEES_KEY+"-card-reggie-pierce"])
+            alternate["checked_at"]="2026-12-07"
         if key==NINE_KEY and "nine1nine" in public:
             e["card_refs"].append("nine1nine")
             add_evidence(e,facts=[("Venue connection","The series is named for the nightclub; use the individual fichas for pickups across Leonida.")])
-        if key in (JACK_KEY,NINE_KEY): e["checked_at"]="2026-12-07"
+        if key in (JACK_KEY,NINE_KEY,MANATEES_KEY): e["checked_at"]="2026-12-07"
         totals[key]=total
     assert len(totals)==18 and sum(totals.values())==480
     for p in markers:
@@ -301,7 +358,7 @@ def enrich_cards(entries, record, slugify):
     update(e,[("Game roster","480 unique cards across 18 sets."),("Trophies","Three complete sets for Don’t Touch My Deck; 15 complete sets for the card requirement of A Long Road."),
               ("Variant rule","Different colors count separately; two copies of the exact same version count once."),
               ("Sale rule","Selling a card does not erase it from your collection."),
-              ("Hub coverage","Flamingos, Backyard Wrestling, Delights, Jack of Hearts and Nine1Nine have individual checklists. Confirm the other sets after checking the in-game menu.")],
-           [OVERVIEW,COMPLETE,JACK_WALKTHROUGH,NINE_FIELD_GUIDE],[DECK,LONG,"card-set-"+JACK_KEY,"card-set-"+NINE_KEY])
+              ("Hub coverage","Flamingos, Backyard Wrestling, Delights, Jack of Hearts, Nine1Nine and Vice City Manatees have individual checklists. Confirm the other sets after checking the in-game menu.")],
+           [OVERVIEW,COMPLETE,JACK_WALKTHROUGH,NINE_FIELD_GUIDE,MANATEES_FIELD_GUIDE],[DECK,LONG,"card-set-"+JACK_KEY,"card-set-"+NINE_KEY,"card-set-"+MANATEES_KEY])
     e["checked_at"]="2026-12-07"
     return entries

@@ -47,3 +47,22 @@ def test_nine1nine_keeps_existing_cards_and_uses_menu_order_not_map_index():
     assert "imported map index" in facts[21]["Numbering note"]
     assert {i for i, f in enumerate(facts, 1) if "not repositioned" in f.get("Location note", "")} == NINE_MAP_AREA_ALTERNATIVES
     assert deck["slug"] in public[GUIDE]["card_refs"] and "nine1nine" in deck["card_refs"]
+
+
+def test_manatees_counts_distinct_variants_not_shared_or_alternate_pickups():
+    from card_collection import MANATEES_FIELD_GUIDE, MANATEES_KEY
+
+    index = {row["slug"]: row for row in build_entries() if row.get("published") and not row.get("retired")}
+    deck = index["card-set-" + MANATEES_KEY]
+    cards = [index[slug] for slug in deck["card_members"]]
+    facts = [dict(card["facts"]) for card in cards]
+    assert len(cards) == deck["card_set_total"] == len({row["slug"] for row in cards}) == 24
+    assert [int(fact["In-game card number"]) for fact in facts] == list(range(1, 25))
+    assert all(card["card_unique"] and MANATEES_FIELD_GUIDE in card["sources"] for card in cards)
+    assert sum(bool(card.get("source_map")) for card in cards) == 19
+    assert facts[10]["Variant in progress"] == "John Morgan (Green)"
+    assert facts[11]["Variant in progress"] == "John Morgan (Dusty Pink)"
+    assert "same spot" in facts[10]["Gameplay location"] and "Green variant" in facts[11]["Gameplay location"]
+    assert deck["slug"] in index[GUIDE]["card_refs"]
+    assert not index["vice-city-manatees-card-reggie-pierce-card-vice-city-manatees-020"].get("card_unique")
+    assert not index["vice-city-manatees-card"].get("card_unique")
