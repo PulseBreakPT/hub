@@ -90,3 +90,108 @@
 @media (forced-colors:active) {
   :root {--liquid-body:Canvas;--liquid-edge:CanvasText;}
 }
+
+/* SSS optical refinement — G0/G1 ink, G2 gallery, G3 lens, G4 floating
+   and G5 reading overlays. Preserve the existing WebGL renderer, palette,
+   capsule geometry, artwork and functional state. No per-card backdrop capture. */
+@media screen and (prefers-contrast: no-preference) and (not (prefers-reduced-transparency: reduce)) and (forced-colors: none) {
+  :root {
+    --liquid-edge: color-mix(in srgb, var(--lav) 43%, var(--indigo));
+    --liquid-rim: inset 0 1px 0 rgba(255,255,255,.25), inset 0 -1px 0 rgba(204,194,245,.12);
+    --liquid-depth: 0 2px 6px rgba(11,13,26,.42), 0 12px 32px rgba(11,13,26,.48);
+    --liquid-light:
+      radial-gradient(ellipse at 18% -45%, rgba(255,191,208,.25), transparent 58%),
+      radial-gradient(ellipse at 95% 150%, rgba(204,194,245,.22), transparent 56%),
+      linear-gradient(175deg, rgba(255,255,255,.10), transparent 42%, rgba(11,13,26,.18));
+    --liquid-reading:
+      radial-gradient(ellipse at 0% 0%, rgba(204,194,245,.10), transparent 64%),
+      linear-gradient(155deg, rgba(255,191,208,.065), transparent 52%, rgba(204,194,245,.035));
+    --liquid-gallery-rim: inset 0 1px 0 rgba(255,255,255,.15), inset 0 -1px 0 rgba(204,194,245,.07);
+    --liquid-gallery-depth: 0 3px 8px rgba(11,13,26,.24), 0 10px 24px rgba(11,13,26,.18);
+    --liquid-inset: inset 0 2px 5px rgba(11,13,26,.48), inset 0 -1px 0 rgba(204,194,245,.10);
+    --liquid-portal-light:
+      radial-gradient(ellipse at 0% 0%, rgba(255,191,208,.13), transparent 55%),
+      radial-gradient(ellipse at 100% 100%, rgba(204,194,245,.12), transparent 55%),
+      linear-gradient(160deg, rgba(255,255,255,.035), transparent 65%);
+    --glass-lens-edge: linear-gradient(155deg, rgba(255,255,255,.86), rgba(204,194,245,.26) 24%, rgba(204,194,245,.06) 49%, rgba(255,191,208,.44) 82%, rgba(204,194,245,.72));
+    --liquid-active-light: radial-gradient(ellipse at 50% 0%, rgba(255,191,208,.23), transparent 72%), linear-gradient(160deg, rgba(204,194,245,.12), transparent);
+    --chrome-capsule-active: var(--liquid-active-light);
+  }
+  /* WebGL owns the ready host's background; the static rim remains a
+     progressive enhancement and the CSS fallback has the same hierarchy. */
+  .page-bg :is(.site-header.unified-header,.hub-menu-bubble),
+  .page-bg .mobile-dock.unified-dock > div {
+    background-image: var(--liquid-light);
+    border-color: var(--liquid-edge);
+    box-shadow: var(--liquid-rim),var(--liquid-depth);
+  }
+  .page-bg .mobile-dock.unified-dock a.active,
+  .page-bg .mobile-dock.unified-dock .hub-dock-indicator {
+    background-image: var(--liquid-active-light);
+  }
+  .page-bg .mobile-dock.unified-dock a.active {
+    box-shadow: var(--liquid-rim), inset 0 -2px 0 var(--ui-accent);
+  }
+  /* Ambient light is static, bounded and behind the content, never on text. */
+  .page-bg [data-testid=hub-page-frame] {
+    background-image:
+      radial-gradient(ellipse 52rem 36rem at 5% 0%, rgba(255,191,208,.12), transparent 78%),
+      radial-gradient(ellipse 60rem 38rem at 100% 8rem, rgba(204,194,245,.15), transparent 76%),
+      radial-gradient(ellipse 46rem 30rem at 36% 48rem, rgba(74,42,85,.38), transparent 80%);
+    background-size: 100% 84rem;
+    background-repeat: no-repeat;
+  }
+  .page-bg .hub-page-frame :is(.directory-card:not(.is-list),.sss-catalogue .sss-card,.home-editorial-tile,.hub-destination,.glass-card,.glass-feature-card,.glass-stat-card,.glass-profile-card,.glass-media-card,.dossier-factcard,.dossier-main,.workspace-form,.compare-picker,.backup-panel,.home-progress-panel,.field-index,.atlas-sidebar,.catalogue-desktop-filters,.vehicle-desktop-filters) {
+    background-image: var(--liquid-reading);
+    box-shadow: var(--liquid-gallery-rim),var(--liquid-gallery-depth);
+    border-color: var(--liquid-edge);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .page-bg .hub-page-frame :is(.directory-card.is-list,.entry-collection.list-view .directory-card,.sss-catalogue .list-view .directory-card) {
+    background-image: none;
+    box-shadow: none;
+  }
+  .page-bg .home-opening .hub-film-hero {
+    box-shadow: var(--liquid-gallery-rim),0 12px 30px rgba(11,13,26,.40);
+  }
+  .page-bg .hub-page-frame .guide-heading:not(:has(.guide-heading-media)) {
+    background-image: var(--liquid-portal-light);
+  }
+  :is(.glass-dialog,.glass-alert-dialog,.glass-drawer,.glass-sheet,.glass-popover,.glass-dropdown,.glass-context-menu,.glass-hover-card,.hub-select-menu.hub-select-menu,.glass-command,.glass-toast,.glass-lightbox):not([data-glass-ready]),
+  .page-bg .hub-page-frame :is(.catalogue-desktop-filters,.vehicle-desktop-filters,.workspace-form,.compare-picker) {
+    background-image: var(--liquid-portal-light);
+    box-shadow: var(--liquid-rim),var(--liquid-depth);
+  }
+  :is(.glass-input,.glass-search,.glass-combobox,.hub-ui-input-group) {
+    box-shadow: var(--liquid-inset);
+  }
+  :is(.glass-input,.glass-search,.glass-combobox,.hub-ui-input-group):focus-within {
+    border-color: var(--ui-focus-ring);
+    box-shadow: var(--liquid-inset),0 0 0 2px var(--ui-focus-ring);
+  }
+  :is(.glass-tabs,.glass-button-group) { box-shadow: var(--liquid-inset); }
+  .glass-tabs [role=tab][data-state=active] {
+    background-image: var(--liquid-active-light);
+  }
+  .glass-progress > div {
+    background-image: linear-gradient(180deg,rgba(255,255,255,.23),transparent 65%);
+  }
+  .glass-slider [role=slider] { box-shadow: var(--liquid-rim),0 2px 6px rgba(11,13,26,.4); }
+  @media (hover: hover) and (pointer: fine) {
+    .page-bg .hub-page-frame :is(.directory-card:not(.is-list),.glass-feature-card,.glass-media-card,.glass-profile-card):is(:hover,:focus-within) {
+      border-color: var(--ui-control-border);
+      box-shadow: var(--liquid-gallery-rim),0 6px 18px rgba(11,13,26,.4);
+    }
+    :is(.glass-button,.glass-icon-button,.glass-filter-chip,.hub-select-trigger):not([data-glass-ready]):not(:disabled):not([aria-disabled=true]):not([data-glass-variant=link]):not([data-glass-variant=ghost]):is(:hover,:focus-visible) {
+      box-shadow: var(--liquid-rim),0 3px 10px rgba(11,13,26,.36);
+    }
+  }
+  @media (max-width: 700px), (pointer: coarse) {
+    :root {
+      --liquid-gallery-depth: 0 2px 5px rgba(11,13,26,.22);
+      --liquid-depth: 0 4px 14px rgba(11,13,26,.44);
+    }
+    .page-bg [data-testid=hub-page-frame] { background-size: 100% 60rem; }
+  }
+}
