@@ -393,7 +393,7 @@ missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({l
    {fishingCatalogue&&<Link className="text-link-row" to="/wildlife/study?group=Fish">Track fish studies separately <ArrowUpRight size={16} aria-hidden="true"/></Link>}
    {studySpecies.length>0&&<section className="dossier-factcard" aria-label="Local wildlife checklist" data-testid="wildlife-study-progress">
     <div className="entry-topline"><span>WILDLIFE STUDIES</span><strong aria-live="polite">{studied} / {studySpecies.length} visible studies marked</strong></div>
-    {page.studyCatalogue&&<p><strong>{Math.min(studied,100)} / 100 for game completion</strong>. The Hub lists 232 of 255 game entries across seven tabs.</p>}
+    {page.studyCatalogue&&<p><strong>{Math.min(studied,100)} / 100 for game completion</strong>. The Hub lists {studySpecies.length + hiddenStudies} of 255 game entries.</p>}
     {hiddenStudies>0&&<p className="muted">{hiddenStudies} entries are hidden by your spoiler setting.</p>}
     <p className="muted">Mark an entry after studying it in GTA VI. Fishing catches and Bret’s requests do not add another study. Progress stays on this device.</p>
     {studyGuide&&<Link className="text-link-row" to={studyGuide.path}>{studyGuide.title} <ArrowUpRight size={16} aria-hidden="true"/></Link>}

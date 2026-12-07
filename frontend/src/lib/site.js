@@ -67,7 +67,7 @@ const moreCatalogue = [
  ['/secrets','Secrets','Investigate carefully. Separate what you observe from what you hear.','Explore','boat',['secrets']],
  ['/easter-eggs','Easter eggs','References, curiosities and your own research notes.','Explore','hero',['easter-eggs','secrets']],
  ['/wildlife','Wildlife','Slow down. There is more to Leonida than the city.','Explore','wild',['wildlife','fauna']],
- ['/wildlife/study','Animal studies','Track distinct animals for the 100-study goal across seven documented game tabs.','Explore','wild',['wildlife'],{studyCatalogue:true,studyGuide:'animal-study-roadmap'}],
+ ['/wildlife/study','Animal studies','Track distinct animals for the 100-study goal across the eight game tabs.','Explore','wild',['wildlife'],{studyCatalogue:true,studyGuide:'animal-study-roadmap'}],
  ['/wildlife/mammals','Mammals','Browse the 18 entries in the in-game Mammals tab.','Explore','wild',['wildlife'],{studyTab:'Mammals',studyGuide:'study-mammals'}],
  ['/wildlife/cats-and-dogs','Cats & dogs','Find the 34 separately tracked cat and dog breeds.','Explore','wild',['wildlife'],{studyTab:'Cats & Dogs',studyGuide:'study-cats-and-dogs'}],
  ['/wildlife/birds','Birds','Study the 60 bird entries across Leonida’s wetlands, coast and inland habitats.','Explore','grassrivers',['wildlife'],{groups:['Birds'],studyGuide:'birdwatching-sources'}],
