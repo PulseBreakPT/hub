@@ -1,11 +1,11 @@
 from content import build_entries
-from editorial_dossiers import APPEARANCE_GUIDES, CHALLENGE_ARTICLES, CHALLENGE_SOURCE, DIVING_ARTICLES, PLACE_ARTICLES
+from editorial_dossiers import APPEARANCE_GUIDES, CHALLENGE_ARTICLES, CHALLENGE_SOURCE, DIVING_ARTICLES, EXPLORATION_GUIDES, MEDITATION_CORROBORATION, PLACE_ARTICLES, READING_RACK_PEERS
 
 
 def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     rows = [e for e in build_entries() if e.get("published") and not e.get("retired")]
     written = [e for e in rows if e.get("editorial_article")]
-    assert len(written) == 206
+    assert len(written) == 252
     assert sum(bool(e.get("fish_species")) for e in written) == 35
     assert sum(e.get("racing_kind") == "Gold challenges" for e in written) == 13
     assert sum(e.get("category") == "propriedades" for e in written) == 14
@@ -23,7 +23,7 @@ def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     assert sum(bool(e.get("card_members")) for e in card_sets) == 7
     assert all(len(e["card_members"]) == e["card_set_total"] for e in card_sets if e.get("card_set_detailed"))
     blocks = [e["editorial_article"] for e in written]
-    assert len({b["lede"] for b in blocks}) == len({b["sections"][0][1] for b in blocks}) == 206
+    assert len({b["lede"] for b in blocks}) == len({b["sections"][0][1] for b in blocks}) == 252
     assert all("**" in b["lede"] and b["lede"].count("**") == 2 for b in blocks)
     assert all(not e.get("spoiler") and e.get("facts") and e.get("sources") for e in written)
     assert all(e.get("fishing_references") for e in written if e.get("fish_species") or e["slug"].startswith("lure-"))
@@ -99,3 +99,15 @@ def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
                for row in rows if row["slug"] in ("locations-stock-305", "clothing-stockyard-oclothing001"))
     assert any(url.endswith("/gta-6-new-look-walkthrough")
                for url in index["barber-port-gellhorn-ohaircut017"]["sources"])
+
+    assert EXPLORATION_GUIDES <= index.keys()
+    reading = [row for row in written if row.get("reading_set")]
+    medit = [row for row in written if row.get("meditation_slots")]
+    assert len(reading) == 34 and sum(row["reading_set"] == "Book Swaps" for row in reading) == 7
+    assert sum(bool(row.get("source_map")) for row in reading) == 7
+    assert len(medit) == 10 and sum(len(row["meditation_slots"]) for row in medit) == 18
+    assert all(MEDITATION_CORROBORATION in row["sources"] for row in medit)
+    assert not index["meditation-red-rocks"].get("source_map")
+    assert sum(map(len, READING_RACK_PEERS.values())) == 12
+    for slug, peers in READING_RACK_PEERS.items():
+        assert all(peer in index[slug]["exploration_refs"] and slug in index[peer]["exploration_refs"] for peer in peers)
