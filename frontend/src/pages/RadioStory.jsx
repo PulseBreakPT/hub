@@ -28,6 +28,7 @@ export default function RadioStory({entry,entries}) {
  const mark=officialSubject(entry,'320px');
  const [deck,opening,followup,emphasis]=RADIO_EDITORIAL[entry.slug]??[null,entry.summary,null];
  const trackCount=entry.radio_tracks?.length||0;
+ const commercial=entry.radio_commercial_release;
  const thisRelease=entry.slug==='circoloco-records-radio';
  const source=entry.radio_source;
  const related=entries.filter(e=>e.category==='radio'&&e.slug!==entry.slug&&e.radio_source&&e.published&&!e.retired&&(!e.spoiler||st.spoilers));
@@ -37,7 +38,7 @@ export default function RadioStory({entry,entries}) {
  return <article className="radio-story" data-testid={`entry-page-${entry.slug}`} data-layout="radio-editorial">
   <GuideHeading catalogueReturn crumbs={[{label:'Home',to:'/'},{label:'Radio & Music',to:'/radio'}]}
     title={entry.title} description={deck} meta={<span>{BYLINE[entry.radio_group]||'Radio & Music'}</span>}
-    media={mark?.stationLogo?<DossierArtwork entry={entry}/>:null}>
+    media={mark&&(mark.stationLogo||commercial)?<DossierArtwork entry={entry}/>:null}>
    <p className="radio-story-byline">Leonida Companion <span>· Radio & Music</span></p>
   </GuideHeading>
   <div className="radio-story-body">
@@ -61,6 +62,7 @@ export default function RadioStory({entry,entries}) {
      {trackCount>0||entry.radio_official_hosts?.length>0?<> For performer and host credits, see the <a href={CREDITS} target="_blank" rel="noreferrer">official game credits</a>.</>:<> For publisher material, start at <a href={MUSIC} target="_blank" rel="noreferrer">Rockstar’s music guide</a>.</>}
      {mark?.stationLogo&&<> The station mark is from <a href={mark.source} target="_blank" rel="noreferrer">Rockstar’s radio pages</a>.</>}
     </p>
+    {commercial&&<p><a href={commercial.source} target="_blank" rel="noreferrer">Rockstar’s release announcement</a> · <a href={MUSIC} target="_blank" rel="noreferrer">Current official music listing</a>.</p>}
     {entry.radio_release_path&&!thisRelease&&<p><Link to={entry.radio_release_path}>Vice City Dreamin’</Link> is covered separately.</p>}
     {entry.checked_at&&<p className="radio-story-byline" data-testid="source-checked-date">Sources reviewed {formatDate(entry.checked_at)}</p>}
    </section>

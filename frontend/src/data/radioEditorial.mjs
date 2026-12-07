@@ -184,13 +184,13 @@ export const RADIO_EDITORIAL = {
  'radio-original-score-justice': [
   'The score is its own release',
   'Justice’s original score is distinct from the radio playlists and from Grand Theft Auto VI: The Album. That difference matters when a piece of score music does not appear among the station credits.',
-  'A small count in an early community listing should not be read as the album’s final length. For the release itself, follow Rockstar’s music information rather than trying to add up station tracks.',
+  'Rockstar dates the album to 11 December 2026, with 30 main tracks and digital bonus material listed separately. The five entries on its preview page are singles, including “Speedboat Sunset” and “Pusher”, not the album in miniature.',
   'Justice’s original score',
  ],
  'radio-gta-vi-the-album': [
   'The soundtrack album is not the radio directory',
   'Grand Theft Auto VI: The Album has its own release listing. It is not a collected tracklist for every station and it should not be confused with the Justice score or the CircoLoco compilation.',
-  'The community record reports a track count, but this page does not present it as an independently matched album sequence. Follow the publisher’s music information for edition details.',
+  'The standard album has 34 songs. The current Rockstar listing shows 61 for the Deluxe: 34 standard cuts and 27 bonuses. That is more than the 23 extras mentioned in the original Deluxe announcement, so the two figures refer to different listings.',
   'its own release listing',
  ],
  'radio-only-raw-records': [
