@@ -245,6 +245,8 @@ function Dossier({ e, entries }) {
     </section>}
     {(e.convenience_store||e.convenience_reference_only)&&<Link className="text-link-row" to="/shops/convenience">Browse convenience stores by county <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {e.safehouse_vehicle_refs&&resolveReferences(e.safehouse_vehicle_refs).map(ref=><Link className="text-link-row" key={ref.slug} to={entryPath(ref)}>{ref.title} <ArrowUpRight size={16} aria-hidden="true"/></Link>)}
+    {e.parks_directory&&<Link className="text-link-row" to="/locations/parks">Open parks and sports grounds <ArrowUpRight size={16} aria-hidden="true"/></Link>}
+    {resolveReferences(e.parks_refs).map(ref=><Link className="text-link-row" key={ref.slug} to={entryPath(ref)}>{ref.title} <ArrowUpRight size={16} aria-hidden="true"/></Link>)}
     {e.lodging_directory&&<Link className="text-link-row" to="/locations/hotels">Open the hotel and motel map index <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {resolveReferences(e.lodging_refs).map(ref=><Link className="text-link-row" key={ref.slug} to={entryPath(ref)}>{ref.title} <ArrowUpRight size={16} aria-hidden="true"/></Link>)}
     {e.parking_rental_peer&&resolveReferences([e.parking_rental_peer]).map(peer=><Link className="text-link-row" key={peer.slug} to={entryPath(peer)}>{peer.ev_charger?'Charger by this car park':'Car park by this charger'} <ArrowUpRight size={16} aria-hidden="true"/></Link>)}
