@@ -261,7 +261,7 @@ function Dossier({ e, entries }) {
     </section>}
     {(e.convenience_store||e.convenience_reference_only)&&<Link className="text-link-row" to="/shops/convenience">Browse convenience stores by county <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {e.safehouse_vehicle_refs&&resolveReferences(e.safehouse_vehicle_refs).map(ref=><Link className="text-link-row" key={ref.slug} to={entryPath(ref)}>{ref.title} <ArrowUpRight size={16} aria-hidden="true"/></Link>)}
-    {e.parks_directory&&<Link className="text-link-row" to="/locations/official-map">Find 50 names in the official map grid <ArrowUpRight size={16} aria-hidden="true"/></Link>}
+    {e.parks_directory&&<Link className="text-link-row" to="/locations/official-map">Find places in the official map grid <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {e.parks_directory&&<OfficialMapViewer/>}
     {e.parks_directory&&<Link className="text-link-row" to="/locations/parks">Open parks and sports grounds <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {resolveReferences(e.parks_refs).map(ref=><Link className="text-link-row" key={ref.slug} to={entryPath(ref)}>{ref.title} <ArrowUpRight size={16} aria-hidden="true"/></Link>)}
