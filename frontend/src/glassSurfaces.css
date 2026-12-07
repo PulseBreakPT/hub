@@ -35,8 +35,8 @@
 
 .home-opening .hub-film-shade {
   background:
-    linear-gradient(0deg, var(--navy), transparent 44%),
-    linear-gradient(62deg, color-mix(in srgb, var(--navy) 94%, transparent) 5%, transparent 76%);
+    linear-gradient(0deg, var(--navy) 1%, rgba(11,13,26,.88) 17%, rgba(11,13,26,.56) 42%, transparent 76%),
+    linear-gradient(65deg, rgba(11,13,26,.60), transparent 67%);
 }
 
 .home-opening .hub-film-chapters {

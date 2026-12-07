@@ -14,7 +14,8 @@
 /* Runtime defaults: components retain their role and appearance, not a second theme. */
 html {scroll-padding-block-start:calc(var(--chrome-height) + env(safe-area-inset-top,0px) + var(--space-4))}
 .hub-page-frame:focus {outline:none}
-.hub-page-frame :is(.directory-body,.catalogue-results,.vehicle-results,.guide-heading-inner,.entry-collection,.dossier-columns,.workspace-layout) {min-inline-size:0;max-inline-size:100%}
+.hub-page-frame :is(.directory-body,.guide-heading-inner) {min-inline-size:0;width:100%}
+.hub-page-frame :is(.catalogue-results,.vehicle-results,.entry-collection,.dossier-columns,.workspace-layout) {min-inline-size:0;max-inline-size:100%}
 .hub-page-frame :is(.guide-heading-copy,.directory-card-copy,.vd-section,.wd-section,.dossier-section) :is(dt,dd,a,p,li) {overflow-wrap:anywhere}
 .hub-page-frame :is(.entry-collection,.hub-destinations,.dossier-columns) > * {min-inline-size:0}
 .hub-page-frame :is(.guide-description,.directory-description,.dossier-summary,.vd-summary,.wd-description) {text-wrap:pretty}

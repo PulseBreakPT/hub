@@ -136,6 +136,18 @@ with tempfile.TemporaryDirectory() as directory:
                 assert page.get_by_test_id("header-profile").is_visible()
                 if path == "/":
                     page.get_by_test_id("home-hero").wait_for(state="visible", timeout=20000)
+                    for target in page.locator(".unified-dock a, .hub-film-region").all():
+                        bounds = target.bounding_box()
+                        assert bounds and min(bounds["width"], bounds["height"]) >= 44, (width, target.inner_text(), bounds)
+                    regions = page.locator(".hub-film-region")
+                    assert regions.count() == 4
+                    for region in regions.all():
+                        region.click()
+                        page.wait_for_function(
+                            "name => document.querySelector('[data-testid=hero-title]').textContent.trim() === name",
+                            arg=region.text_content().strip(),
+                        )
+                        assert region.get_attribute("aria-pressed") == "true"
                     check_contrast(page, ".unified-dock .dock-label", glass_surface=".unified-dock > div")
                     if width == 393:
                         check_glass_preferences(page)

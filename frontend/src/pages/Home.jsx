@@ -75,16 +75,19 @@ function Hero() {
         {visited.map(index => {
           const item = SCENES[index];
           return <img key={item.image} id={`opening-scene-${index}`} className={index === loaded ? "is-current" : ""}
-            {...stillProps(item.image, "(min-width: 960px) 67vw, 100vw")} alt="" style={{ objectPosition: item.position }}
+            {...stillProps(item.image, "(min-width: 1360px) 860px, (min-width: 960px) 65vw, (max-width: 640px) 760px, 100vw")} alt="" style={{ objectPosition: item.position }}
             fetchPriority={index === 0 ? "high" : "auto"}
             onLoad={() => { if (selected === index) setLoaded(index); }}
-            onError={() => { if (selected === index) setSelected(loaded); }} />;
+            onError={() => {
+              if (index !== loaded) setVisited(previous => previous.filter(value => value !== index));
+              if (selected === index) setSelected(loaded);
+            }} />;
         })}
       </div>
       <div className="hub-film-shade" aria-hidden="true" />
+      <p className="hub-film-kicker" data-testid="hero-eyebrow">Leonida <span/> Regional atlas</p>
       <div className="hub-film-content">
-        <p className="hub-film-kicker" data-testid="hero-eyebrow">Leonida <span/> Regional atlas</p>
-        <div className="hub-film-story" aria-live="polite">
+        <div className="hub-film-story" aria-live="polite" aria-busy={selected !== loaded}>
           <h1 data-testid="hero-title"><BlurText key={scene.name} text={scene.name}/></h1>
           <p data-testid="hero-description">{scene.line}</p>
         </div>
@@ -92,7 +95,12 @@ function Hero() {
       </div>
       <div className="hub-film-footer">
         <div className="hub-film-chapters" role="group" aria-label="Choose a region">
-          {SCENES.map((item, index) => <button key={item.image} type="button" aria-pressed={index === selected} onClick={() => select(index)}>{item.name}</button>)}
+          {SCENES.map((item, index) => (
+            <button key={item.image} type="button" className="hub-film-region" aria-pressed={index === loaded} onClick={() => select(index)}>
+              <img {...stillProps(item.image, "(min-width: 960px) 180px, 110px")} alt="" width="160" height="48" loading="lazy" fetchPriority="low" />
+              <span>{item.name}</span>
+            </button>
+          ))}
         </div>
         <div className="hub-film-caption">
           <a className="hub-film-credit" href="https://www.rockstargames.com/VI/media/screenshots" target="_blank" rel="noreferrer">Screenshots © Rockstar Games</a>
