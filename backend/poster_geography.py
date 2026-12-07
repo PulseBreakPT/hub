@@ -63,19 +63,49 @@ GROUPS = {
 }
 
 
+# Gellhorn Raceway is the publisher's shorter printed name for the existing venue.
+PRINTED_ALIASES = {"gellhorn-international-raceway": "Gellhorn International Raceway"}
+ADDITIONS = {
+    "North and inland": {
+        "saint-attaway-islands": ("Saint Attaway Islands", "B5"),
+        "mount-kalaga": ("Mount Kalaga National Park", "C5"),
+        "manifest-canyon": ("Manifest Canyon", "D4"),
+        "richard-barebone-state-park": ("Richard Barebone State Park", "D7"),
+        "gellhorn-international-raceway": ("Gellhorn Raceway", "F3"),
+        "sandbars": ("Sandbars", "F1–F2"),
+        "crude-islands": ("Crude Islands", "F2"),
+        "buckskin-swamp": ("Buckskin Swamp", "G5"),
+    },
+    "Vice City and Vice-Dale": {
+        "vice-dale-balsero": ("Balsero", "G6"),
+        "boone-speedway": ("Boone Speedway", "J5–J6"),
+    },
+    "Mariana and the Keys": {
+        "bobcat-key": ("Bobcat Key", "I3"),
+        "big-pine": ("Big Pine", "I4"),
+        "shoeless-keys": ("Shoeless Keys", "J6"),
+        "corsair-key": ("Corsair Key", "J7"),
+        "riquezas-keys": ("Riquezas Keys", "K2"),
+    },
+}
+
+
 def enrich_poster_geography(entries):
     rows={e["slug"]:e for e in entries if e.get("published") and not e.get("retired")}
     tracked=set()
     for group, labels in GROUPS.items():
-        for slug,(printed,cells) in labels.items():
+        assert not labels.keys() & ADDITIONS[group].keys()
+        for slug,(printed,cells) in {**labels, **ADDITIONS[group]}.items():
             assert slug not in tracked
             tracked.add(slug)
             e=rows[slug]
-            assert e["title"].casefold()==printed.casefold() and not e.get("spoiler"), (slug,e["title"],printed)
+            assert e["title"].casefold()==PRINTED_ALIASES.get(slug, printed).casefold() and not e.get("spoiler"), (slug,e["title"],printed)
             e["poster_grid"]={"label":printed,"cells":cells,"section":group}
             add_evidence(e,facts=[
                 ("Official poster label",f"{printed} · {cells}"),
                 ("Reading the grid","These cells contain the printed words on Rockstar’s poster. They are not precise coordinates or locality boundaries."),
             ], sources=[ART])
-    assert len(tracked)==50, len(tracked)
+            if slug in ADDITIONS[group]:
+                e["checked_at"] = "2026-12-07"
+    assert len(tracked)==65, len(tracked)
     return entries
