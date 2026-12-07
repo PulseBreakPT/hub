@@ -31,8 +31,8 @@
 .vd-jumps{display:grid;gap:var(--space-2);margin:0 0 var(--space-4);scroll-margin-block-start:var(--space-7)}
 .vd-jumps>span{font-size:var(--type-meta);color:var(--ui-muted)}
 .vd-jump-links{display:flex;flex-wrap:wrap;gap:var(--space-2)}
-.vd-jumps a{display:inline-flex;align-items:center;min-block-size:var(--control-touch);padding-inline:var(--space-3);border:var(--border-width) solid var(--ui-border);border-radius:var(--radius-control);background:var(--ui-raised);font-size:var(--type-meta);color:var(--ui-text)}
-.vd-jumps .vd-jump-primary{color:var(--ui-accent);border-color:var(--ui-accent)}
+.vehicle-dossier .vd-jumps .vd-jump-links a{display:inline-flex;align-items:center;min-block-size:var(--control-touch);min-inline-size:var(--control-touch);justify-content:center;padding-inline:var(--space-3);border:var(--border-width) solid var(--ui-border);border-radius:var(--radius-control);background:var(--ui-raised);font-size:var(--type-meta);color:var(--ui-text)}
+.vehicle-dossier .vd-jump-links a.vd-jump-primary{color:var(--ui-accent);border-color:var(--ui-accent)}
 .vd-jumps a:hover,.vd-jumps a:focus-visible{text-decoration:underline}
 .vehicle-dossier :is(.vd-jumps,.vd-section):focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px}
 .vehicle-dossier .vd-jump-return{margin-block-start:var(--space-4)}
