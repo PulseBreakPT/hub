@@ -13,7 +13,8 @@ export function officialSubject(e,sizes) {
   const source=OFFICIAL_SUBJECTS[key];
   const url=width=>source.newswire?ROCKSTAR_MEDIA+source.newswire+`?im=Resize,width=${width}`:ROCKSTAR+source.file+`?akim=1&imdensity=1&imwidth=${width}`;
   const props=source.logo?{src:ROCKSTAR+source.logo+(source.logo.endsWith('.png')?'?akim=1&imdensity=1&imwidth=360':'')}:{src:url(640),srcSet:[360,640,1280].map(w=>url(w)+' '+w+'w').join(', '),sizes};
-  return {props,alt:source.alt,
+  if(source.focal)props.style={objectPosition:source.focal};
+  return {props,alt:source.alt,factionInsignia:source.factionInsignia===true,
    source:source.source||ROCKSTAR_SCREENSHOTS,credit:'Rockstar Games',mode:'official-subject',stationLogo:!!source.logo,logoBackplate:source.backplate};
  }
  if(Object.hasOwn(OFFICIAL_STILLS,key))return {props:stillProps(key,sizes),alt:OFFICIAL_STILLS[key].alt,

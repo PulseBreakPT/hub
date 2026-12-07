@@ -58,7 +58,7 @@ export function DossierArtwork({entry:e}) {
  if(plan)return <MapArtwork plan={plan} title={e.title} onFail={()=>setMapFailed(true)}/>;
  const chosen=subject||(!failed.includes(fallback.props.src)?fallback:null);
  const mode=chosen?.mode||'missing';
- const label=chosen?.stationLogo?'Official station logo':subject&&e.radio_commercial_release?'Official release artwork':subject&&e.parks_directory?'Official printable map preview':{context:'Context image, not the exact subject','official-subject':'Image of this subject',portrait:'Image of this character',item:'Image of this item',faction:'In-game faction reference',missing:'Image unavailable'}[mode];
+ const label=chosen?.factionInsignia?'Official screenshot of the faction insignia':chosen?.stationLogo?'Official station logo':subject&&e.radio_commercial_release?'Official release artwork':subject&&e.parks_directory?'Official printable map preview':{context:'Context image, not the exact subject','official-subject':'Image of this subject',portrait:'Image of this character',item:'Image of this item',faction:'In-game faction reference',missing:'Image unavailable'}[mode];
  return <>
   {chosen&&<img key={chosen.props.src} {...chosen.props} alt={chosen.alt} className={`dossier-cover-art dossier-cover-${mode}${chosen.stationLogo?' dossier-station-logo':subject&&e.parks_directory?' dossier-map-poster':''}`}
     data-logo-backplate={chosen.logoBackplate} referrerPolicy="strict-origin-when-cross-origin" loading="eager" fetchPriority="high" decoding="async"

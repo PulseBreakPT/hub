@@ -2,6 +2,11 @@
 from mission_guides import add_evidence
 
 GALLERY = "https://www.rockstargames.com/VI/media/screenshots"
+LAUNCH_GALLERY = "https://www.rockstargames.com/VI/launch-gallery"
+FACTION_STILLS = {
+    "san4san": ("san4san-rockstar", "Rockstar's Vice City 19 capture shows the letters S4S on a gold chain. The image verifies the visible insignia, not the person's name or a map location."),
+    "m7": ("m7-rockstar", "Rockstar's Vice City 21 caption identifies M7 tattoos on two people in the foreground. This is evidence for the insignia, not for individual identities or a specific venue."),
+}
 REVIEWED_STILLS = {
     "vice-city-dreamin-circoloco": ("vice-city-dreamin-official", "Rockstar Newswire's announcement artwork names the Vice City Dreamin’ compilation."),
     "circoloco-records-radio": ("circoloco-radio-logo", "The publisher identifies the station with the CircoLoco logo on its dedicated GTA VI music page."),
@@ -115,6 +120,12 @@ def assign_dossier_artwork(entries):
             key = REGION_ART.get(e["slug"])
         if key:
             e["dossier_subject_still"] = key
+        if e["category"] == "gangues" and e["slug"] in FACTION_STILLS:
+            image_key, reason = FACTION_STILLS[e["slug"]]
+            assert not e.get("spoiler") and not e.get("dossier_subject_still")
+            e["dossier_subject_still"] = image_key
+            add_evidence(e, facts=[("Official image reference", reason)], sources=[LAUNCH_GALLERY])
+            e["checked_at"] = "2026-12-07"
         if e["slug"] in REVIEWED_STILLS:
             image_key, reason = REVIEWED_STILLS[e["slug"]]
             e["dossier_subject_still"] = image_key
