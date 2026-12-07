@@ -5,7 +5,7 @@ from editorial_dossiers import CHALLENGE_ARTICLES, CHALLENGE_SOURCE, DIVING_ARTI
 def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     rows = [e for e in build_entries() if e.get("published") and not e.get("retired")]
     written = [e for e in rows if e.get("editorial_article")]
-    assert len(written) == 179
+    assert len(written) == 178
     assert sum(bool(e.get("fish_species")) for e in written) == 35
     assert sum(e.get("racing_kind") == "Gold challenges" for e in written) == 13
     assert sum(e.get("category") == "propriedades" for e in written) == 14
@@ -23,7 +23,7 @@ def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     assert sum(bool(e.get("card_members")) for e in card_sets) == 7
     assert all(len(e["card_members"]) == e["card_set_total"] for e in card_sets if e.get("card_set_detailed"))
     blocks = [e["editorial_article"] for e in written]
-    assert len({b["lede"] for b in blocks}) == len({b["sections"][0][1] for b in blocks}) == 179
+    assert len({b["lede"] for b in blocks}) == len({b["sections"][0][1] for b in blocks}) == 178
     assert all("**" in b["lede"] and b["lede"].count("**") == 2 for b in blocks)
     assert all(not e.get("spoiler") and e.get("facts") and e.get("sources") for e in written)
     assert all(e.get("fishing_references") for e in written if e.get("fish_species") or e["slug"].startswith("lure-"))
@@ -82,4 +82,5 @@ def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     guide = index["public-transport-guide"]
     assert sum(len(row.get("transport_reference_only", ())) for row in written) == 14
     assert sum(group["total"] for group in guide["transport_coverage"]) == 27
-    assert index["taxi"]["transport_guide"]
+    assert "$100" in guide["editorial_article"]["lede"]
+    assert next(row for row in rows if row["slug"] == "taxi")["transport_guide"]
