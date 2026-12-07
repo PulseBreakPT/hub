@@ -1,6 +1,8 @@
 """Original editorial copy for existing fichas; no write to their structured facts."""
 
-from minigame_catalogue import OPPONENTS, POOL, ROAD
+from minigame_catalogue import (
+    OPPONENTS, POOL, ROAD, COURSES, SHORELINE_GOLF, LEAF_CLUB, KING, FRONTIER, GOLF_CHALLENGES,
+)
 from wildlife_activities import COMPLETION, DECK, FAIR_GAME, SNAPMATIC, SNAPMATIC_ROSTER, SNAPMATIC_VGC
 
 # Each row is an independently authored headline, lede and practical paragraph.
@@ -46,12 +48,15 @@ DIVING_ARTICLES = {
     'underwater-discovery-nuestra-se-ora-del-ocio',
 }
 
+GOLF_LOCATION_ARTICLES = {*COURSES, SHORELINE_GOLF, LEAF_CLUB}
+
 POOL_GUIDES = {"activity-pool", ROAD}
 POOL_CHALLENGES = {"pool-streak", "triple-bank", "8-ball-break"}
 
 CHALLENGE_SOURCE = "https://www.powerpyx.com/gta-6-all-challenges-guide/"
 CHALLENGE_REFS = {
     **{slug: ('activity-pool',) for slug in POOL_CHALLENGES},
+    **{slug: (KING, FRONTIER) for slug in GOLF_CHALLENGES},
     'rail-tour': ('port-gellhorn-train-station', 'train-station-waning-sands'),
     'underwater-discoveries': ('diving-roadmap',),
     'underwater-treasures': ('diving-roadmap',),
@@ -80,6 +85,7 @@ CHALLENGE_ARTICLES = {
     'triple-bank',
     '8-ball-break',
     'basketball-tour',
+    'golf-rookie',
     'golf-pro',
     'basketball-pro',
     'double-hole-in-one',
@@ -285,10 +291,10 @@ video-game-tenebrae-lux|A short stop at Jason’s JoySystem|Tenebrae Lux is a **
 video-game-street-trash-iii|Play at home or use an arcade lead|Street Trash III appears during **Feng Shui** on the home JoySystem. The Hub also lists community cabinet markers, useful if the home console is temporarily unavailable.|If a cabinet isn’t showing this title, use the named map reference rather than assuming every machine plays the same game. Starting it once is enough for its 100% entry.
 video-game-time-jackers-rewind|Select this one yourself if you played the story games|Time Jackers Rewind is the **home-console title to select explicitly**. It is available in Chapter 1 and again from Chapter 3, rather than being one of the two you play during Feng Shui.|If you remember two story sessions at the controller, that doesn’t prove this game is marked. Start it from the JoySystem menu and check your Video Games list.
 video-game-bang-for-your-buck|The one title you have to find outside|Bang For Your Buck is the **arcade-only game** of the four. The Port Gellhorn walkthrough uses Bargain World as a landmark, while the nearby cabinet’s map entry is labelled Eager Beaver Gas.|The shop and cabinet are different pins. Use the cabinet link to find the game, and start it once if the goal is 100% rather than clearing levels for a trophy.
-mini-golf-frogswater-ominigolf001|The Dino Golf round belongs to the mini-golf list|The **Dino Golf Challenge** is the Frogswater mini-golf pin in Kelly County, not one of the full-size golf courses.|Play a round if this is one of your two venues for 100%. A map visit by itself doesn’t count as playing, and you don’t need to visit all three named courses.
-mini-golf-waning-sands-ominigolf002|Frontier Adventure Golf is the Waning Sands option|Choose **Frontier Adventure Golf** if you’re already in Waning Sands and need one of the two qualifying rounds. The other linked golf entries are separate challenges.|Start the round at the named course before marking it. The course can fill the completion slot without you clearing the optional golf challenges on the same visit.
-mini-golf-buckskin-ominigolf003|Follow the Buckskin course, not its same-name marker|The Hub uses the **Buckskin King Gator Adventure Golf** pin for the mini-golf course. A same-name mark under Shoreline has conflicting geography and isn’t counted as another venue.|Use the course link here to plan the round, then verify the name in the sport menu. Two distinct mini-golf courses count for 100%, not two map labels for King Gator.
-activity-mini-golf|Two miniature courses, not two rounds at the same place|The completion target is **two of three named mini-golf courses**: Dino Golf, Frontier Adventure Golf or King Gator. The full-size courses don’t fill those two places.|Pick the pair nearest your route and play a round at each. Rockstar’s image shows what the activity looks like, not an exact pin for a course or evidence of a finished round.
+mini-golf-frogswater-ominigolf001|There is no starter booth at Dino Golf|**Dino Golf in Frogswater** is a free 18-hole course. Its in-game card counts holes finished and lets you take them in the order you find them, unlike a booked round at Frontier or King Gator.|Finish the course if you're using it as one of the two mini-golf venues for 100%. The three golf challenges in Sports name the other two courses; a run here does not replace them.
+mini-golf-waning-sands-ominigolf002|Decide which scorecard you need at the desk|**Frontier Adventure Golf** is the Wild West course in Waning Sands. Its in-game map card shows par 43, with nine or eighteen holes and the option to bring your partner.|Select all eighteen if you're doing Golf Rookie or Golf Pro. For Rookie your scorecard must read forty strokes or fewer, and you must finish before the challenge timer runs out.
+mini-golf-buckskin-ominigolf003|The gator footprints lead from the kiosk to the course|Find **King Gator Adventure Golf** east of the Kowaachobee casino, below the Buckskin highway. The entrance booth offers either nine for $10 or the full round for $15, charged to your in-game bank balance.|Pick all eighteen for Golf Rookie or Golf Pro. The course is par 42, so finish on 39 strokes or fewer for the Rookie score requirement. The old Shoreline marker isn't a second course.
+activity-mini-golf|Book the round that fits your objective|For **100%, finish at two different mini-golf courses**: King Gator, Frontier or Dino Golf. The Sports challenges are narrower. They name King Gator and Frontier, while the two traditional golf courses keep separate scorecards.|If you want to work on those challenges at the same time, choose the full round at both paid courses and check the result after each. If you only need a second venue and don't want to pay in-game, complete the eighteen holes at Dino Golf.
 card-set-vice-city-flamingos|White editions are only the opening cards|The Flamingos checklist starts with white editions such as Sammy Woodsworth in Port Gellhorn and Jude Flores in Key Lento. The **24-slot** set goes on to variants that can share a player name.|Search for the player, then check the color in your game's collection before marking it. The white, colored and metallic entries aren’t interchangeable, even if they look adjacent in a route guide.
 card-set-vice-city-narcos|A Narcos route goes beyond one neighborhood|The **24-card** Narcos sheet is not a single district run. The Hub’s current index includes references in Vice City, Waning Sands and Salton, including Andre Stevenson and Antoine Bello.|Start with the stops near you, but keep the in-game sheet open for the final count. Some map records don't identify the exact edition, so the Hub doesn't offer a full card-by-card check here yet.
 card-set-vice-city-manatees|Flecca Field gives two different starts|The Rockridge references for Jacob Schneeman and Reggie Pierce both involve **Flecca Field**, but they aren’t the same pickup: one is in the car park area, the other by the railway connection.|Later in the checklist, John Morgan’s green and dusty pink editions share a spot but count as separate cards. Use the individual color boxes in the 24-card sheet.
@@ -567,7 +573,12 @@ pool-table-tisha-wocka-opool008|Use the bar name to cut through the map labels|T
 pool-table-east-ambrosia-opool004|Look north of the bar, whichever district you started in|**The Thirsty Wolf** is the useful landmark. The walkthrough approaches it from the Belville side and points to the north side of the bar; the existing map marker is indexed under East Ambrosia.|Keep the marked table rather than adding a second match for Belville. A first win here is one opponent toward 100%, whichever region label brought you to the bar.
 pool-table-millport-opool002|Find Jacob’s beside the workshop|The Pay ’n’ Spray is the way to recognise the right block on the east side of Millport. From there, the table is on the **north side of Jacob’s Tavern**.|The workshop is just a landmark. Open the linked tavern if you need the building pin, then use this entry to mark the result of the match.
 pool-table-port-gellhorn-opool005|Come back when the cabaret is open|The pool table is **inside Delights**, near the middle of the building. A closed entrance does not mean you missed the opponent for good: the location guide reports that it can be revisited after reopening later in the story.|If you're routing five wins, move on to a different venue while Delights is closed. The exterior picture in the cabaret fiche identifies the building, not the table or opponent.
-pool-table-buckskin-swamp-opool006|Check the café’s west side off the swamp highway|Leave the road at **Kowaachobee Cafe & Bar** in Buckskin Swamp. The table on the west side is the one the walkthrough lists with an opponent.|This is separate from the Delights match even though both are in Kelly County. The other venue does not need to be open in order to count a win here."""
+pool-table-buckskin-swamp-opool006|Check the café’s west side off the swamp highway|Leave the road at **Kowaachobee Cafe & Bar** in Buckskin Swamp. The table on the west side is the one the walkthrough lists with an opponent.|This is separate from the Delights match even though both are in Kelly County. The other venue does not need to be open in order to count a win here.
+golf-course-leaf-links-ogolf001|Take the short course if you want to practise full golf|**Leaf Links has nine holes**, in Vice Beach. The in-game Golf Help describes a traditional course where you can choose which hole to play next. This is different from the sequence used at the staffed mini-golf courses.|Find a club and start from a tee; use the in-game hole number to tell your starting point apart from the club pin. Your score here is worth recording on its own, but it does not fill a mini-golf completion slot.
+golf-course-mount-hailes-country-club-ogolf003|This is the eighteen-hole course, not Frontier|**Mount Hailes Country Club** is the long traditional course near Waning Sands. Both it and Frontier are in the same part of Leonida, but their tee markers and scorecards are different.|Use the hole numbers to keep your place if you play out of sequence. Check your best score under this course's own Sports entry. For the 100% mini-golf requirement, take the Frontier link instead.
+leaf-links-golf-club|Open the course entry for the playable layout|The **Leaf Links club marker** and the Leaf Links Golf Challenge point to different places on the same property. The club name is useful for finding the site, but this location entry is not a second course.|Follow the golf challenge link for the course pin and the nine-hole format. Neither pin represents the start of every hole or a second scorecard.
+golf-course-shoreline-ogolf002|Use the Buckskin pin if you want to play King Gator|This older map label says **King Gator in Shoreline**. The in-game Help identifies the named course in Kelly County, and the documented entrance is east of the Kowaachobee casino, at the Buckskin location.|The source marker remains available for existing bookmarks. It is not a separate scorecard or a second mini-golf slot, and its location has not been reassigned.
+golf-rookie|Choose one paid course and aim three strokes below par|Play **all eighteen holes in under 30 minutes** at King Gator or Frontier. The in-game challenge capture shows the 30-minute threshold; a conflicting line in a written walkthrough is not the target to follow.|Finish on 39 strokes or fewer at King Gator, or 40 at Frontier. Get to know one complete course first, since jumping to the other course won't rescue a timed attempt that has already gone wrong."""
 
 def add_editorial_dossiers(entries):
     catalogue = {row["slug"]: row for row in entries if row.get("published") and not row.get("retired")}
@@ -579,7 +590,7 @@ def add_editorial_dossiers(entries):
         seen.add(slug)
         sentences.update([lede, paragraph])
         row = catalogue[slug]
-        assert (slug in POOL_GUIDES or (slug in OPPONENTS and row.get("minigame_kind") == "Pool opponents")
+        assert (slug in GOLF_LOCATION_ARTICLES or slug in POOL_GUIDES or (slug in OPPONENTS and row.get("minigame_kind") == "Pool opponents")
                 or slug in WILDLIFE_ARTICLES or row.get("fish_species") or row.get("racing_kind") == "Gold challenges"
                 or row.get("category") == "propriedades" or row.get("sub_group") == "Fishing tackle"
                 or slug.startswith("top-fun-") or row.get("minigame_kind") in ("Video games", "Mini golf")

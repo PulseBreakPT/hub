@@ -6,6 +6,11 @@ PROGRESS = "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
 HOOPS = "https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/"
 POOL = "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/"
 GOLF = "https://www.powerpyx.com/gta-6-all-golf-course-locations/"
+GOLF_HELP = "https://allthings.how/gta-6-golf-course-locations-mini-golf/"
+GOLF_KIOSK = "https://allthings.how/gta-6-mini-golf-how-to-play/"
+GOLF_PLAY = "https://raiddex.com/en/gta-6/guides/golf-courses"
+LEAF_CLUB = "leaf-links-golf-club"
+SHORELINE_GOLF = "golf-course-shoreline-ogolf002"
 GAMES = "https://www.powerpyx.com/gta-6-all-video-game-locations/"
 SPORT = "https://www.powerpyx.com/gta-6-all-challenges-guide/"
 ROAD = "minigames-roadmap"
@@ -45,6 +50,11 @@ COURSES = {
     "golf-course-mount-hailes-country-club-ogolf003": "Mount Hailes Golf Challenge",
 }
 KING = "mini-golf-buckskin-ominigolf003"
+FRONTIER = "mini-golf-waning-sands-ominigolf002"
+DINO = "mini-golf-frogswater-ominigolf001"
+LEAF_COURSE = "golf-course-leaf-links-ogolf001"
+MOUNT_COURSE = "golf-course-mount-hailes-country-club-ogolf003"
+GOLF_CHALLENGES = ("golf-rookie", "golf-pro", "double-hole-in-one")
 GAME_DATA = {
     "tenebrae-lux": ("Tenebrae Lux", "Home console", "Choose it on the JoySystem; story progress can temporarily affect console access."),
     "street-trash-iii": ("Street Trash III", "Home console or a reported arcade cabinet", "The JoySystem version is documented. Cabinet markers call it Street Trash 3: Dezombifier; these are not additional game titles."),
@@ -186,6 +196,21 @@ def link_documented_minigame_venues(entries):
         "Pick one of the seven opponent tables below, then check for the opponent at the table before starting.",
         "Win against five different opponents. To check how many wins counted, open Progress → Activities → Sports → Pool in the game.",
     ]
+
+    supplement(KING, ("Kiosk pricing", "The captured in-game menu shows $10 for either nine or $15 for all 18; the fee comes from the in-game bank account."), source=GOLF_KIOSK)
+    supplement(KING, ("18-hole par", "42 strokes. Golf Rookie requires 39 or fewer within the time limit."), source=GOLF_HELP)
+    supplement(FRONTIER, ("18-hole par", "43 strokes. Golf Rookie requires 40 or fewer within the time limit."), source=GOLF_HELP)
+    supplement(DINO, ("Course format", "The captured map card counts 18 holes that can be cleared in any order. The Help page identifies Dino Golf as free."), source=GOLF_HELP)
+    supplement(LEAF_COURSE, ("Course format", "The in-game Help capture lists nine holes in Vice Beach, playable in any order."), (LEAF_CLUB,), source=GOLF_HELP)
+    supplement(MOUNT_COURSE, ("Course format", "The in-game Help capture lists eighteen holes in Leonard County, playable in any order."), (FRONTIER,), source=GOLF_HELP)
+    supplement(LEAF_CLUB, ("Separate course record", "This is the club location, not a second venue or the pin for each of the nine holes."), (LEAF_COURSE,), source=GOLF_HELP)
+    supplement(SHORELINE_GOLF, ("Location evidence", "The in-game Help capture places King Gator in Kelly County, and the entrance guide identifies it by the Buckskin highway and casino. The Shoreline-area pin is retained as a separate source reference, not a confirmed course."), (KING,), source=GOLF_KIOSK)
+    supplement("activity-mini-golf", ("Separate scorecards", "The three Sports challenges name King Gator and Frontier. Dino Golf can count toward the two mini-golf venues for 100%, while Leaf Links and Mount Hailes use separate full golf scorecards."), (*MINI,*COURSES,*GOLF_CHALLENGES), source=GOLF_HELP)
+    for slug in GOLF_CHALLENGES:
+        add_evidence(by_slug[slug], sources=[GOLF_HELP])
+    add_evidence(by_slug["golf-rookie"], facts=[("Timing evidence", "The in-game challenge capture says under 30 minutes. Use the game timer; an inconsistent line in one walkthrough says three.")])
+    for slug in (LEAF_COURSE,MOUNT_COURSE):
+        add_evidence(by_slug[slug], sources=[GOLF_PLAY])
 
     for slug, note in (
         ("video-game-tenebrae-lux", "You can launch it during Chapter 1, including during Feng Shui. If the home console is unavailable in Chapter 2, try again from Chapter 3."),

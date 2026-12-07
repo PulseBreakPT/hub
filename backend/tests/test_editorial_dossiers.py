@@ -5,7 +5,7 @@ from editorial_dossiers import APPEARANCE_GUIDES, CHALLENGE_ARTICLES, CHALLENGE_
 def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     rows = [e for e in build_entries() if e.get("published") and not e.get("retired")]
     written = [e for e in rows if e.get("editorial_article")]
-    assert len(written) == 369
+    assert len(written) == 374
     assert sum(bool(e.get("fish_species")) for e in written) == 35
     assert sum(e.get("racing_kind") == "Gold challenges" for e in written) == 13
     assert sum(e.get("category") == "propriedades" for e in written) == 14
@@ -23,7 +23,7 @@ def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     assert sum(bool(e.get("card_members")) for e in card_sets) == 10
     assert all(len(e["card_members"]) == e["card_set_total"] for e in card_sets if e.get("card_set_detailed"))
     blocks = [e["editorial_article"] for e in written]
-    assert len({b["lede"] for b in blocks}) == len({b["sections"][0][1] for b in blocks}) == 369
+    assert len({b["lede"] for b in blocks}) == len({b["sections"][0][1] for b in blocks}) == 374
     assert all("**" in b["lede"] and b["lede"].count("**") == 2 for b in blocks)
     from editorial_dossiers import WILDLIFE_SPOILERS
     assert {e["slug"] for e in written if e.get("spoiler")} == WILDLIFE_SPOILERS
@@ -65,7 +65,7 @@ def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
         for link in links:
             assert wreck["slug"] in index[link]["diving_refs"]
 
-    assert len(CHALLENGE_ARTICLES) == 24
+    assert len(CHALLENGE_ARTICLES) == 25
     challenges = [index[slug] for slug in CHALLENGE_ARTICLES]
     assert all(row["category"] == "challenges" and row.get("challenge_mode") and CHALLENGE_SOURCE in row["sources"] for row in challenges)
     assert len(index["rail-tour"]["challenge_references"]) == 3
@@ -181,3 +181,26 @@ def test_pool_articles_preserve_the_seven_named_opponents_and_existing_venue_art
         row = rows[slug]
         assert {SPORT, POOL} <= set(row["sources"])
         assert "activity-pool" in row["challenge_references"] and row["editorial_article"]
+
+
+def test_golf_articles_separate_gameplay_formats_and_keep_existing_pins():
+    from minigame_catalogue import (
+        COURSES, FRONTIER, GOLF_CHALLENGES, GOLF_HELP, GOLF_KIOSK,
+        KING, LEAF_CLUB, LEAF_COURSE, MINI, SHORELINE_GOLF,
+    )
+
+    rows = {r["slug"]: r for r in build_entries() if r.get("published")}
+    assert {r["slug"] for r in rows.values() if r.get("minigame_kind") == "Mini golf"} == set(MINI)
+    assert {r["slug"] for r in rows.values() if r.get("minigame_kind") == "Full golf"} == set(COURSES)
+    assert rows[SHORELINE_GOLF]["minigame_kind"] == "Other golf marker"
+    assert rows[SHORELINE_GOLF]["source_map"] and rows[SHORELINE_GOLF]["editorial_article"]
+    assert KING in rows[SHORELINE_GOLF]["minigame_references"]
+    assert LEAF_CLUB in rows[LEAF_COURSE]["minigame_references"] and LEAF_COURSE in rows[LEAF_CLUB]["minigame_references"]
+    for slug in GOLF_CHALLENGES:
+        assert {KING, FRONTIER} <= set(rows[slug]["challenge_references"])
+        assert GOLF_HELP in rows[slug]["sources"]
+    assert "30 minutes" in rows["golf-rookie"]["editorial_article"]["lede"]
+    assert "$10" in rows[KING]["editorial_article"]["lede"] and GOLF_KIOSK in rows[KING]["sources"]
+    assert "39" in rows[KING]["editorial_article"]["sections"][0][1]
+    assert "forty" in rows[FRONTIER]["editorial_article"]["sections"][0][1]
+    assert not any(rows[slug].get("dossier_subject_still") for slug in (*MINI, *COURSES))
