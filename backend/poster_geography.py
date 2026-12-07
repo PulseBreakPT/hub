@@ -70,6 +70,7 @@ ADDITIONS = {
         "saint-attaway-islands": ("Saint Attaway Islands", "B5"),
         "mount-kalaga": ("Mount Kalaga National Park", "C5"),
         "manifest-canyon": ("Manifest Canyon", "D4"),
+        "airfield-port-gellhorn": ("Wild Hog Airfield", "E3"),
         "richard-barebone-state-park": ("Richard Barebone State Park", "D7"),
         "gellhorn-international-raceway": ("Gellhorn Raceway", "F3"),
         "sandbars": ("Sandbars", "F1–F2"),
@@ -82,6 +83,7 @@ ADDITIONS = {
     },
     "Mariana and the Keys": {
         "bobcat-key": ("Bobcat Key", "I3"),
+        "henry-j-edwards-airport": ("Henry J Edwards Airport", "I4"),
         "big-pine": ("Big Pine", "I4"),
         "shoeless-keys": ("Shoeless Keys", "J6"),
         "corsair-key": ("Corsair Key", "J7"),
@@ -107,5 +109,5 @@ def enrich_poster_geography(entries):
             ], sources=[ART])
             if slug in ADDITIONS[group]:
                 e["checked_at"] = "2026-12-07"
-    assert len(tracked)==65, len(tracked)
+    assert len(tracked)==67, len(tracked)
     return entries
