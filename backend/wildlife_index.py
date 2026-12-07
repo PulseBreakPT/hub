@@ -12,6 +12,21 @@ GUIDE="animal-study-roadmap"
 HUNT_GUIDE="study-hunting-tab"
 MAMMAL_GUIDE="study-mammals"
 PET_GUIDE="study-cats-and-dogs"
+OTHER_LOG="https://meowdb.com/gta6/wildlife/other"
+OTHER_STUDIES=(
+    ("burmese-python", "Burmese Python", 3, False,
+     "The Burmese Python has its own Other entry, separate from the snakes under Reptiles & Amphibians. The log capture confirms the name; this Hub does not claim a repeatable spawn.",
+     "https://www.reddit.com/r/GTA6unmoderated/comments/1y1tm2x/honestly_after_studying_the_python_that_died/"),
+    ("karkinos", "Karkinos", 10, True,
+     "Karkinos is the outsized crab in the Other tab. It is not the standard Blue Land Crab aquatic study. Published location guides disagree, so no map marker is assigned.",
+     "https://www.reddit.com/r/GTA6unmoderated/comments/1y4boo3/what_animals_are_in_the_other_category_ive_only/"),
+    ("mutated-american-crocodile", "Mutated American Crocodile", 15, True,
+     "The journal treats this crocodile with an extra limb as a distinct Other entry. Studying an ordinary American Crocodile does not reveal this one.",
+     "https://meowdb.com/gta6/wildlife"),
+    ("polar-bear", "Polar Bear", 19, False,
+     "Find Polar Bear under Other, not under Mammals or the bear slots in Hunting. This entry is based on the visible journal title; the footage does not establish a reliable study location.",
+     "https://www.youtube.com/watch?v=qKx-Rs7JnUE&t=3195s"),
+)
 
 # Game display labels grouped for easy navigation, not a reconstruction of spawn tables.
 MAMMAL_GROUPS=(
@@ -97,14 +112,23 @@ def enrich_wildlife_index(entries, record, slugify):
     for name in HUNT_NAMES.split("|"):
         add(name,"Hunting","Hunting",HUNT_GUIDE,HUNT,"Hunting")
 
+    for slug, title, slot, spoiler, summary, evidence in OTHER_STUDIES:
+        row=create("wildlife",slug,title,summary,"Other",spoiler=spoiler)
+        update(row,[("In-game tab","Other"),("Journal slot",str(slot)),
+                    ("Source status","Title documented from the in-game journal. No confirmed pin or specific photograph is assigned.")],
+               [OTHER_LOG,evidence],[GUIDE],study_species=True,study_tab="Other")
+        row["checked_at"]="2026-12-07"
+        counts["Other"]+=1
+
     assert counts=={"Birds":60,"Fish":35,"Hunting":61,"Cats & Dogs":34,"Mammals":18,
-                    "Aquatic":18,"Reptiles & Amphibians":6},counts
+                    "Aquatic":18,"Reptiles & Amphibians":6,"Other":len(OTHER_STUDIES)},counts
+    documented=sum(counts.values())
 
     for slug,title,summary,source,info in (
-        (GUIDE,"GTA VI animal study roadmap","Track 232 individually documented entries. The game has 255 entries, including another 23 in Other.",ANIMALS,
+        (GUIDE,"GTA VI animal study roadmap",f"Track {documented} individually documented entries, now including four from Other.",ANIMALS,
           [("100%","Study any 100 of the 255 in-game entries. A hunt, fishing catch or target delivery is not required for this goal."),
            ("Exact names","Check Progress → Animals. The game distinguishes breeds, fish, and variants as separate entries."),
-           ("Coverage","The Hub lists 232 entries across seven tabs; the Other tab has 23 still to be individually verified here.")]),
+           ("Coverage",f"The Hub lists {documented} entries across all eight tabs, including {counts['Other']} of the 23 Other entries. The rest are not included until verified.")]),
         (HUNT_GUIDE,"Study the Hunting tab","The 61 Hunting entries are a study roster, not the requirements for Bret’s decks.",HUNT,
           [("Tab","Hunting, including separately named variants and eight Unique entries."),("No hunt needed",BINOCULARS)]),
         (MAMMAL_GUIDE,"Study mammals","Eighteen entries include marine mammals, farm animals and other mammals.",MAMMALS,
@@ -113,7 +137,11 @@ def enrich_wildlife_index(entries, record, slugify):
           [("Where to look","Start around houses and neighborhood streets. A return visit can give different spawns."),("Breed scope","Use the in-game breed label. Similar coats or names are not automatically the same entry.")]),
     ):
         e=create("guias",slug,title,summary,"Wildlife guides")
-        update(e,info,[source,STUDY],[GUIDE,"zoologist"])
+        if slug==GUIDE:
+            update(e,info,[source,STUDY,OTHER_LOG],["zoologist",*(row[0] for row in OTHER_STUDIES)])
+            e["checked_at"]="2026-12-07"
+        else:
+            update(e,info,[source,STUDY],[GUIDE,"zoologist"])
     for slug in ("whitetail-buck","whitetail-doe"):
         update(public[slug],[("Study checklist","For the Hunting tab’s Whitetail Deer progress slot, use the linked study dossier. Keep this page for the specific Bret request.")],
                [HUNT],["whitetail-deer"])
