@@ -5,6 +5,8 @@ from mission_guides import add_evidence
 
 RACE = "https://www.powerpyx.com/gta-6-all-unique-race-locations-racing-activities/"
 GOLD = "https://www.powerpyx.com/gta-6-all-race-challenge-locations-gold-medals/"
+MEDAL_TABLE = "https://games.gg/grand-theft-auto-vi/guides/all-race-challenge-locations-in-gta-6/"
+GOLD_VIDEO = "https://www.youtube.com/watch?v=_xsnOm-zf2M"
 DRONE = "https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/"
 COMPLETE = "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
 ROAD = "racing-roadmap"
@@ -44,17 +46,36 @@ UNIQUE = {
 TRIALS = {
     "race-challenge-frogswater-orace024": ("Ambrosia Raceway Trial", "Timed lap", "Under 0:15", "Use a quick in-game bike and keep a clean line through the lap."),
     "race-challenge-hamlet-orace050": ("Hamlet BMX Stunt Run", "Stunt score", "3,000 air-time points", "Collect time rings, then use the ramps to build an air-time score."),
-    "race-challenge-hamlet-orace051": ("Boone Speedway Trial", "Timed off-road lap", None, "A nearby off-road buggy is a documented option. Use the in-game medal screen for the target."),
+    "race-challenge-hamlet-orace051": ("Boone Speedway Trial", "Timed off-road lap", "0:21 (published medal table)", "A nearby off-road buggy is a documented option. Use the in-game medal screen for the target."),
     "race-challenge-gellhorn-orace036": ("Gellhorn Raceway Trial", "Timed lap", "3:15 lap limit", "An upgraded in-game superbike or supercar is a reported option. This demanding trial can be one of the three skipped for 100%."),
-    "race-challenge-gellhorn-orace026": ("Gellhorn Dragway Trial", "Drag time", "0:12 limit", "Use an in-game vehicle with strong acceleration. The finish time, not race position, determines the medal."),
-    "race-challenge-mount-kalaga-orace001": ("Kalaga Cycling Trial", "Downhill cycling time", None, "Bicycles are reported at the trial start. The medal target appears in the trial."),
+    "race-challenge-gellhorn-orace026": ("Gellhorn Dragway Trial", "Drag time", "Aim for under 0:11. Published guides differ; check the in-game medal target.", "Use an in-game vehicle with strong acceleration. The finish time, not race position, determines the medal."),
+    "race-challenge-mount-kalaga-orace001": ("Kalaga Cycling Trial", "Downhill cycling time", "1:05 (published medal table)", "Bicycles are reported at the trial start. The medal target appears in the trial."),
     "race-challenge-frogswater-orace014": ("Mud Club Air Time Stunt Run", "Stunt score", "1,600 points in 0:30", "The larger ramp offers room for aerial tricks on an in-game dirt bike."),
-    "race-challenge-frogswater-orace010": ("Mud Club Drag Trial", "Drag time", None, "Use an in-game dirt bike and avoid the water sections that cost time."),
+    "race-challenge-frogswater-orace010": ("Mud Club Drag Trial", "Drag time", "0:08 (published medal table)", "Use an in-game dirt bike and avoid the water sections that cost time."),
     "race-challenge-frogswater-orace015": ("Mud Club Hill Climb Trial", "Climb time", "0:20 limit", "A dirt bike with strong acceleration is a documented option for the climb."),
     "race-challenge-frogswater-orace025": ("Mud Club Dirt Track Trial", "Timed off-road route", "2:45 limit", "A clean run on an in-game dirt bike matters more than attempting stunts."),
     "race-challenge-frogswater-orace009": ("Mud Club Oval Trial", "Timed lap", "0:20 lap limit", "Use an in-game dirt bike and avoid losing momentum through the turns."),
     "race-challenge-frogswater-orace013": ("Mud Club Swamp Run Trial", "On-foot race", "Finish first", "This is a foot race, not a motorcycle time trial."),
     "race-challenge-sabal-palms-orace008": ("Waning Sands Motocross Stunt Run", "Stunt score", "3,000 stunt points", "Collect the rings for time while building a mix of jumps and drift points."),
+}
+
+
+# Keys follow the gameplay video's chapter order and the matching Progress slots.
+# Canonical venue links point back to existing dossiers, never inferred pins.
+TRIAL_VIDEO = {
+    "race-challenge-frogswater-orace024": (0, "ambrosia-raceway-park", "nagasaki-sfb-1000"),
+    "race-challenge-hamlet-orace050": (68, None, None),
+    "race-challenge-hamlet-orace051": (204, "boone-speedway", None),
+    "race-challenge-gellhorn-orace036": (270, "gellhorn-international-raceway", "nagasaki-sfb-1000"),
+    "race-challenge-gellhorn-orace026": (501, "gellhorn-international-raceway", "nagasaki-sfb-1000"),
+    "race-challenge-mount-kalaga-orace001": (551, None, None),
+    "race-challenge-frogswater-orace014": (650, "locations-thrillbilly-mud-club", "maibatsu-sanchez"),
+    "race-challenge-frogswater-orace010": (698, "locations-thrillbilly-mud-club", "maibatsu-sanchez"),
+    "race-challenge-frogswater-orace015": (742, "locations-thrillbilly-mud-club", "maibatsu-sanchez"),
+    "race-challenge-frogswater-orace025": (798, "locations-thrillbilly-mud-club", "maibatsu-sanchez"),
+    "race-challenge-frogswater-orace009": (979, "locations-thrillbilly-mud-club", "maibatsu-sanchez"),
+    "race-challenge-frogswater-orace013": (1018, "locations-thrillbilly-mud-club", None),
+    "race-challenge-sabal-palms-orace008": (1070, None, "maibatsu-sanchez"),
 }
 
 
@@ -75,13 +96,15 @@ def enrich_racing(entries, record, slugify):
         by_id[slug] = e
         return e
 
+    assert set(TRIAL_VIDEO) == set(TRIALS)
     make("guias", ROAD, "/guides/racing-roadmap", "GTA VI racing roadmap",
          "Racing wins, Race Challenge gold medals and Top Fun Drone finishes are three separate totals.",
-         "Progress guides", (KUDOS, TOP_FUN, ALL_ROAD),
+         "Progress guides", (*TRIAL_VIDEO, KUDOS, TOP_FUN, ALL_ROAD),
          [("Racing", "20 distinct wins for Earn Cash, Not Kudos; 30 of 40 for 100%."),
           ("Race Challenges", "10 of 13 golds for 100%; bronze and silver do not count toward that target."),
+          ("Gold-medal examples", "The 13 links below follow the game’s Race Challenges list. Each has a map point and a jump into the recorded run."),
           ("Top Fun", "Win a time trial at all 14 venues for the trophy; finish all 42 trials for 100%.")],
-         [RACE, GOLD, DRONE, COMPLETE],
+         [RACE, GOLD, DRONE, COMPLETE, GOLD_VIDEO],
          items=["Check Progress → Activities and select the correct in-game tab before marking a result.",
                 "Complete the early races at each hub to open later events; one venue can offer several distinct wins.",
                 "For drones, beat the stated par in the first two trials at each venue; then finish the third."])
@@ -105,9 +128,18 @@ def enrich_racing(entries, record, slugify):
             drone_pins[key] = e
         elif label.startswith("Race challenge · "):
             title, style, target, tip = TRIALS[slug]
-            update(e, [("Progress event", title), ("Scoring", style), ("Gold target", target or "See the medal target in the trial."),
-                       ("In-game tip", tip), ("100% goal", "Any 10 of 13 golds, not just 10 finishes.")],
-                   [GOLD, COMPLETE], [ROAD], racing_kind="Gold challenges")
+            seconds, venue, vehicle = TRIAL_VIDEO[slug]
+            minute, second = divmod(seconds, 60)
+            facts = [("Progress event", title), ("Scoring", style), ("Gold target", target),
+                     ("Recorded run", f"PowerPyx · {minute}:{second:02d} in the linked video"),
+                     ("In-game tip", tip), ("100% goal", "Any 10 of 13 golds, not just 10 finishes.")]
+            if slug == "race-challenge-gellhorn-orace026":
+                facts.append(("Source comparison", "PowerPyx describes a 0:12 cutoff; the GAMES.GG medal table lists 0:11. Use the target shown in your game."))
+            if slug == "race-challenge-frogswater-orace013":
+                facts.append(("Source comparison", "The recorded walkthrough uses first place. A separate table lists a time; follow the rank requirement shown by the on-foot event."))
+            references = [x for x in (venue, vehicle, ROAD) if x]
+            update(e, facts, [GOLD, f"{GOLD_VIDEO}&t={seconds}s", MEDAL_TABLE, COMPLETE], references,
+                   racing_kind="Gold challenges")
             flagged["Gold challenges"] += 1
         elif label.startswith("Race · "):
             group, name = label.removeprefix("Race · ").split(" - ", 1)
@@ -161,8 +193,13 @@ def enrich_racing(entries, record, slugify):
         ("thrillbilly-mud-club", [("Race series","Six dirt-track and two oval Racing events, distinct from the club’s Race Challenges.")], [RACE,GOLD]),
     ]
     for slug, facts, sources in extra:
-        update(by_id[slug], facts, sources, [ROAD], **({"racing_kind":"Venue and access"} if slug in
+        trials = [key for key, (_, venue, _) in TRIAL_VIDEO.items() if venue == slug]
+        update(by_id[slug], facts, sources, [ROAD, *trials], **({"racing_kind":"Venue and access"} if slug in
                {"gellhorn-international-raceway","ambrosia-raceway-park","boone-speedway","thrillbilly-mud-club"} else {}))
+    mud_venue = "locations-thrillbilly-mud-club"
+    mud_trials = [key for key, (_, venue, _) in TRIAL_VIDEO.items() if venue == mud_venue]
+    update(by_id[mud_venue], [("Medal events", "Six Race Challenges start at the club. These are separate from the eight opponent races.")],
+           [GOLD], [ROAD, *mud_trials])
     for e in entries:
         assert all(k in by_id for k in e.get("racing_references", ()))
     return entries
