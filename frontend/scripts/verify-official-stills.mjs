@@ -94,6 +94,20 @@ if(existsSync(exported)){
    if(ext==='png')assert.equal(new URL(card.props.src).searchParams.get('imwidth'),'360');
   }
  }
+ for(const [slug,asset] of [['san4san','Vice_City_19'],['m7','Vice_City_21']]){
+  const row=entries.find(e=>e.slug===slug&&e.category==='gangues');
+  assert.equal(row?.dossier_subject_still,slug+'-rockstar');
+  const card=officialSubject(row,'52vw'),detail=officialSubject(row,'100vw');
+  assert.equal(card.props.src,detail.props.src);
+  assert.notEqual(card.props.sizes,detail.props.sizes);
+  assert.ok(new URL(card.props.src).pathname.includes('/'+asset+'.'));
+  assert.equal(card.source,'https://www.rockstargames.com/VI/launch-gallery');
+  assert.ok(row.sources.includes(card.source));
+  assert.equal(card.credit,'Rockstar Games');
+  assert.equal(detail.factionInsignia,true);
+  assert.equal(card.props.style.objectPosition,detail.props.style.objectPosition);
+  assert.ok(!row.spoiler);
+ }
  if(entries.some(entry=>entry.dossier_cover)){
   assert(entries.every(entry=>Object.hasOwn(OFFICIAL_STILLS,entry.dossier_cover)),'A published dossier is missing an artwork assignment');
   assert(entries.filter(entry=>entry.dossier_subject_still).every(entry=>Object.hasOwn(OFFICIAL_STILLS,entry.dossier_subject_still)||Object.hasOwn(OFFICIAL_SUBJECTS,entry.dossier_subject_still)),'A subject references an unknown screenshot');

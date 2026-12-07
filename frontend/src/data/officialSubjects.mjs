@@ -1,5 +1,7 @@
 // Links to the exact named Rockstar capture, not reused on another person/model.
 export const OFFICIAL_SUBJECTS={
+ 'san4san-rockstar':{focal:'68% 90%',factionInsignia:true,file:'/VI/_next/static/media/Vice_City_19.01ow62.xq.64i.jpg',alt:'Gold S4S chain worn by a man holding a dog’s leash in a GTA VI screenshot',source:'https://www.rockstargames.com/VI/launch-gallery'},
+ 'm7-rockstar':{focal:'50% 63%',factionInsignia:true,file:'/VI/_next/static/media/Vice_City_21.0m5vh15h178-e.jpg',alt:'Two people with M7 tattoos in the foreground of a GTA VI group portrait',source:'https://www.rockstargames.com/VI/launch-gallery'},
  'official-leonida-map-poster':{file:'/VI/_next/static/media/Leonida_Map_Poster.08ir77j-.26ny.jpg',alt:'Official printable map of Leonida with an A–M and 1–9 grid',source:'https://www.rockstargames.com/VI/media/artwork-wallpapers'},
  'justice-score-press-art':{newswire:'/tina-uploads/posts/39ak8a12395591/cfc61a2d2e7b8c700e46582dc865e180b6c431d9.jpg',alt:'Original Score by Justice lettering above the GTA VI logo against a dark background',source:'https://www.rockstargames.com/newswire/article/39ak8a12395591/grand-theft-auto-vi-original-score-by-justice'},
  'gta-vi-album-deluxe-press-art':{newswire:'/tina-uploads/posts/178ok8411a55o5/e8d6109a3cb7685931b9a96621354d73239b271c.jpg',alt:'GTA VI The Album Deluxe Edition lettering above Jason, Lucia and a sunset skyline',source:'https://www.rockstargames.com/newswire/article/178ok8411a55o5/grand-theft-auto-vi-the-album-deluxe-edition'},
