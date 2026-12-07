@@ -38,9 +38,12 @@ export default function ComparisonMatrix({ entries, kind, onRemove }) {
  },[entries.length,updateEdges]);
  const move=direction=>{
   const el=area.current;
-  if(!el||(direction<0?!edges.prev:!edges.next))return;
+  if(!el)return;
+  const max=el.scrollWidth-el.clientWidth;
+  if(direction<0?el.scrollLeft<=2:el.scrollLeft>=max-2)return;
   const width=el.querySelector('[data-compare-column]')?.getBoundingClientRect().width||el.clientWidth/2;
-  el.scrollBy({left:width*direction,behavior:'instant'});
+  el.scrollLeft+=width*direction;
+  updateEdges();
  };
  const onKeys=e=>{
   if(e.target!==area.current||!edges.wide)return;
@@ -50,6 +53,7 @@ export default function ComparisonMatrix({ entries, kind, onRemove }) {
   if(e.key==='Home'||e.key==='End'){
    e.preventDefault();
    const el=area.current;el.scrollLeft=e.key==='Home'?0:el.scrollWidth;
+   updateEdges();
   }
  };
  const name=kind==='vehicles'?'Vehicle comparison':'Weapon comparison';
