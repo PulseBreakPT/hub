@@ -1,0 +1,10 @@
+.progress-track-hint{
+ display:block;
+ margin-block-start:var(--space-1);
+ color:var(--ui-muted);
+ line-height:1.35;
+}
+.progress-track:focus-visible .progress-track-hint,
+.progress-track:hover .progress-track-hint{
+ text-decoration:underline;
+}
