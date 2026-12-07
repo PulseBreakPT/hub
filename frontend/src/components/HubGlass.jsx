@@ -16,9 +16,23 @@ export function HubGlassProvider({ motion, children }) {
 }
 // Shared, bounded optical surfaces. Dense catalogue cards and text inputs use
 // the CSS material instead, keeping their image/text crisp and avoiding DOM snapshots.
-const chromeOptics = { bendMode: 'bezel', bendDepth: .35, refraction: .9, dispersion: .12, rimShine: .42, shadow: .6, saturation: 1.15, cursorLight: false, borderAlpha: .24 };
-const panelOptics = { bendMode: 'radial', bendDepth: .6, bendCurve: 12, refraction: .42, dispersion: 0, rim: .65, shadow: .35, saturation: 1.1, cursorLight: false, borderAlpha: .14 };
-const smallOptics = { light: .7, shadow: .35, dispersion: 0, cursorLight: false };
+// Match the material hierarchy: stronger lens at the perimeter, restrained
+// distortion through the centre, stable dark backing for readable labels.
+const chromeOptics = {
+  bendMode: 'bezel', bendDepth: .46, refraction: 1.3, dispersion: .14,
+  rimShine: .68, frostMix: .82, frostEdge: .72, shadow: .62,
+  saturation: 1.2, reflection: 1.15, cursorLight: false, borderAlpha: .32,
+};
+const panelOptics = {
+  bendMode: 'radial', bendDepth: .6, bendCurve: 12, refraction: .48,
+  dispersion: 0, rim: .8, reflection: 1.1, shadow: .42,
+  saturation: 1.1, cursorLight: false, borderAlpha: .20,
+};
+const smallOptics = { light: .78, shadow: .35, dispersion: 0, cursorLight: false };
+const controlOptics = {
+  bendMode: 'bezel', bendDepth: .34, refraction: .85, dispersion: .05,
+  rimShine: .45, shadow: .32, saturation: 1.1, cursorLight: false, borderAlpha: .22,
+};
 export function HubGlass({ kind = 'control', disabled = false }) {
   const enabled = useContext(GlassContext);
   if (!enabled || disabled) return null;
@@ -26,8 +40,8 @@ export function HubGlass({ kind = 'control', disabled = false }) {
   return <Suspense fallback={null}><OriginalLayer
     material={kind === 'tinted' || small ? 'tinted' : 'clear'}
     tint={chrome ? .88 : panel ? .96 : .9}
-    blur={chrome ? 6 : panel ? 3 : 1}
-    optics={chrome ? chromeOptics : panel ? panelOptics : small ? smallOptics : undefined}
+    blur={chrome ? 7 : panel ? 4 : 1}
+    optics={chrome ? chromeOptics : panel ? panelOptics : small ? smallOptics : controlOptics}
     swell={!chrome && !panel && !small}
     pull={false}
   /></Suspense>;
