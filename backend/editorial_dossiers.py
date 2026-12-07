@@ -1,5 +1,7 @@
 """Original editorial copy for existing fichas; no write to their structured facts."""
 
+from wildlife_activities import COMPLETION, DECK, FAIR_GAME, SNAPMATIC, SNAPMATIC_ROSTER, SNAPMATIC_VGC
+
 # Each row is an independently authored headline, lede and practical paragraph.
 # Fishing guidance follows each record's attributed evidence. Racing figures
 # retain the game/walkthrough distinctions in the structured source record.
@@ -152,6 +154,42 @@ AVIATION_ARTICLES = {
     "aviation-map-guide",
 }
 
+
+DECK_ARTICLES = tuple("bret-target-deck-" + str(i) for i in range(1,16))
+WILDLIFE_ARTICLES = set(DECK_ARTICLES) | set(SNAPMATIC_ROSTER) | {
+    "target-deck-status", "legendary-source-status", "activity-hunting", "legendary-hunter",
+}
+WILDLIFE_SPOILERS = set(DECK_ARTICLES[12:]) | set(SNAPMATIC_ROSTER) | {"legendary-hunter"}
+WILDLIFE_LINKS = {
+    "activity-hunting": ("target-deck-status", "legendary-source-status", "animal-study-roadmap"),
+    "target-deck-status": ("activity-hunting", "animal-study-roadmap", "legendary-source-status", *DECK_ARTICLES),
+    "legendary-source-status": ("target-deck-status", "animal-study-roadmap", *SNAPMATIC_ROSTER, "legendary-hunter"),
+    "legendary-hunter": ("legendary-source-status",),
+}
+def link_wildlife_article(row, catalogue):
+    slug=row["slug"]
+    assert bool(row.get("spoiler")) == (slug in WILDLIFE_SPOILERS), slug
+    links = WILDLIFE_LINKS.get(slug, ())
+    sources = []
+    if slug in DECK_ARTICLES:
+        i = DECK_ARTICLES.index(slug)
+        links = ("target-deck-status", *DECK_ARTICLES[max(0,i-1):i], *DECK_ARTICLES[i+1:i+2])
+        sources.append(DECK)
+        if i>=12:
+            links += (SNAPMATIC_ROSTER[i-6],)
+    if slug in SNAPMATIC_ROSTER:
+        links = ("legendary-source-status",)
+        i = SNAPMATIC_ROSTER.index(slug)
+        if i>=6:
+            links += (DECK_ARTICLES[i+6],)
+    if slug in SNAPMATIC_ROSTER or slug in WILDLIFE_SPOILERS or slug=="legendary-source-status":
+        sources.extend((SNAPMATIC, SNAPMATIC_VGC, FAIR_GAME))
+    if slug in {"target-deck-status", "activity-hunting", "legendary-source-status"}:
+        sources.extend((DECK, COMPLETION, FAIR_GAME))
+    assert all(ref in catalogue and ref != slug for ref in links), (slug,links)
+    row["wildlife_references"] = list(dict.fromkeys([*links, *row.get("wildlife_references",())]))
+    row["sources"] = list(dict.fromkeys([*row["sources"], *sources]))
+    row["checked_at"] = "2026-12-07"
 
 
 COPY = """largemouth-bass|A freshwater stop at Tallaloko|Tallaloko is the Hub’s marked stop for this bass. If you’re working inland rather than along the Keys, put the **Small Freshwater Lure** on before casting.|Think of the mark as a place to try, not a reason to wait indefinitely. A landed bass is what advances the catch list.
@@ -373,6 +411,34 @@ helicopter|The aircraft marker beside Southwind's H|The separate **Southwind air
 maverick-helicopter|The reported hospital rooftop aircraft|This marker is for the **Vice Beach hospital Maverick** reported on Penmarch Isle. PowerPyx and Leonida Waypoint both warn that it isn't present every time.|Keep the hospital as a fallback sighting, not a guaranteed start. It's a different facility from the Rockridge hospital pad.
 buzzard-helicopter|The Port Gellhorn sighting and the pad|This **Port Gellhorn Buzzard** is a community aircraft report nearly coincident with the local helipad pin. That does not establish a guaranteed appearance.|For the location itself, use the linked Port Gellhorn pad. The other nearby Coast Guard listing is not the same aircraft record.
 aviation-map-guide|Plan by the icon you need|The Hub has **50 helipad markers**. That's a directory total, not a list of guaranteed helicopter spawns or the target for Helipad Flyovers.|Start with Southwind if you're looking for an early reported aircraft. Use the airport and airfield fichas for fixed landmarks, and the timed challenge separately for the route across the city and beach.
+bret-target-deck-1|Bring back both whitetails|Bret’s first deck asks Jason for **one buck and one doe**. The game offers more than one Mount Kalaga-area search zone, so there’s no single required starting pin.|PowerPyx reports that storing both in a suitable vehicle allows one hand-in. An animal study alone doesn’t complete either request.
+bret-target-deck-2|Let the game handle the boar collection|The two smaller targets are the **Leonida Wild White Tom** and Eastern Spotted Skunk. The third is a boar, which the walkthrough reports using a different collection prompt for.|Follow Bret’s in-game prompt if the boar can’t be carried. That photo and collection are part of this deck, not proof that a separate unique-animal clue has been completed.
+bret-target-deck-3|Look both on shore and in the water|The **nutria** shares the Grassrivers search with the cane toad and Nile monitor. PowerPyx found the monitor in the water while the other two were on land.|You can check the same wetland edge for all three, but confirm the game’s animal label rather than using a general ‘rodent’ sighting as a substitute.
+bret-target-deck-4|The golden fox is a specific variant|Check the current markers for the **golden fox**, Eastern Diamondback Rattlesnake and Nine-Banded Armadillo. A fox of another colour doesn’t complete the golden request.|PowerPyx records a set of Killtelligence hunting clothes after the hand-in. That’s a deck reward, separate from finding or studying the animals.
+bret-target-deck-5|Ordinary predators do not replace the dark variants|For this set, the **Northern Black Coyote** matters just as much as the Black Fox and Leonida Black Panther. Their names distinguish them from other entries in the wildlife log.|The walkthrough starts the coyote and fox search in fields and the panther search in denser trees. Follow the active in-game zone if the three are not all together.
+bret-target-deck-6|The crocodile hand-in differs from the smaller animals|The **American Crocodile** is one of three targets alongside the Leonida Cottonmouth and Marsh Rabbit. It’s not the same entry as an American Alligator.|PowerPyx describes a collection photo for the crocodile. The cottonmouth and rabbit have their own completion prompts; use Bret’s current checklist rather than counting a single wetland visit.
+bret-target-deck-7|Leave the albino raccoon until night|PowerPyx reports finding the **Northern Albino Raccoon** only at night. The geese and white river otters are reported around the water in the marked areas.|That makes this deck a good one to plan around the in-game clock. The Canada Goose doesn’t need a pale variant; the raccoon and otter do.
+bret-target-deck-8|One nocturnal target, one distinct boar|The **Gloriana Opossum** shows up at night in the walkthrough. Check the boar's wording too: this request is for the spotted variant, not the boar from deck 02.|The American Black Bear completes the trio. If the game offers a photo for a larger animal, wait for the collection to register before leaving the deck behind.
+bret-target-deck-9|Check the full turtle name|This deck calls for the **Gulf Coast Box Turtle**, not the generic Box Turtle. The blue axanthic iguana and Leonida Black Bobcat are separately named targets.|Use wetland edges as a starting point for the turtle and iguana; the walkthrough reports the bobcat in trees. Trust the variant label, not a silhouette.
+bret-target-deck-10|Look for the mosaic duck within the flock|The **Mosaic Mottled Duck** can appear among ordinary mottled ducks. This deck also lists the round-tailed muskrat and an albino American alligator.|PowerPyx reports the muskrat on dry ground by the water. Check both the shore and water before deciding you’re in the wrong search area.
+bret-target-deck-11|The deer’s markings matter|A **Piebald Whitetail Buck** has light patches that separate it from the whitetail in the first deck. The other targets here are a super red iguana and a softshell turtle.|Start with the water for the two reptiles. If you see a group of whitetail, verify the specific buck rather than settling for the first one.
+bret-target-deck-12|Compare the labels before the last three decks|This deck groups three variants: **Northern Silver Coyote**, soot-spotted cottontail and albino spectacled caiman. The caiman and the previous deck’s alligator aren’t interchangeable.|PowerPyx reports cottontail leads around Gullet Marsh and Pelican River. The rabbit is easy to miss; make sure the game confirms the soot-spotted variety.
+bret-target-deck-13|One target west of Capri|Bret’s first single-animal deck takes Jason to **Belpoint Island** for the Unique Panther. Check that the request has arrived before making the crossing.|The documented hand-in uses Snapmatic and Bret’s pickup prompt. Mark deck 13 only after the in-game deck is credited.
+bret-target-deck-14|Plan the return from Belville|The **farms north of Belville** become the next search after deck 13. The documented unique coyote hangs around the drainage water beyond the airstrip.|Unlike the previous panther request, the guide reports a return to Bret’s shop for this deck. Wait for in-game credit before moving to the last request.
+bret-target-deck-15|The last hand-in earns a vehicle|Bret's last deck points to the **ponds around Howe Dairy** near Emerald Springs. Its White Fox is a separate request from the colour variants in the early decks.|Finish the in-game delivery before marking the deck as complete. Both walkthroughs report Bret’s Rebel as the reward.
+unique-panther|Follow the island clue, not the common cat entry|The animal on **Belpoint Island** is the deck 13 target, not the Leonida Black Panther logged earlier in the chain.|PowerPyx and VGC both put it west of Capri. Its movement makes the island a better reference than a single coordinate.
+unique-coyote|The tracks may only say Coyote|VGC reports generic tracks for the **unique coyote north of Belville**. The drainage strip near the airstrip is a better search lead than the animal label on the track.|The game can confirm the exact animal later. Don’t replace the deck 14 entry with a northern black or silver coyote from the regular list.
+unique-white-fox|Check the smaller ponds near Howe Dairy|The **Howe Dairy** clue gives you an area, not a guaranteed point. PowerPyx starts at north Emerald Springs; VGC describes ponds near the western edge of town.|Use both as leads while the final request is active. The in-game hand-in is distinct from simply sighting a white animal.
+unique-black-bear|Look south of Hamlet for Bret’s lead|This is the **bear in Bret’s Hamlet message**, not the American Black Bear from deck 08. VGC recorded it moving between the roadside edge and swampy terrain south of town.|The Hub leaves the location as a search area. Check the Snapmatic message has arrived if you are finding only ordinary bears.
+unique-crocodile|Two names for the Wetman Bay request|VGC calls the **Cottonmouth Lake target** the Unique Crocodile. PowerPyx calls the same text-message lead the Snapmatic Alligator, between Wetman Bay and the lake.|Keep the existing in-game catalogue identity. The naming difference does not create an extra hunt and does not apply to the separate Leaf Links animal.
+unique-swamp-alligator|Use the islands below the meditation point|VGC starts the search for the **Buckskin Swamp** animal among the islands south of the meditation point. PowerPyx describes a search around the mudbanks near the sunken shack.|This one moves between spots. Treat both as leads within the swamp and keep it separate from the Cottonmouth Lake and Leaf Links requests.
+unique-wild-boar|Start with Wild Hog Point, then follow the clue|Bret’s message sends you toward **Wild Hog Point**. PowerPyx uses the old radar site for orientation; VGC found the animal on land near the airfield.|The reports give a district and landmarks rather than a fixed point. This request is not the regular boar delivery from deck 02.
+unique-buck|Follow the coast northeast from Grayson|The buck in **Bret’s Grayson message** is a unique side request. The game’s first whitetail deck doesn’t satisfy it.|Use the coastline northeast of town to narrow the search and follow the current in-game hand-in prompt. Published guides differ on the exact collection method.
+snapmatic-leaf-links-reptile|A separate request on the fourth hole|PowerPyx calls the **Leaf Links target** a Golf Course Alligator and points to the fourth hole. VGC calls it a crocodile and places it by the course’s water hazard.|Both describe the same course request. The Hub treats it as a lead, not a new animal-study slot or a verified map coordinate.
+target-deck-status|Follow the request number, not the animal counter|Jason’s sequence starts after meeting Bret in Chapter 2. The completion checklist asks for **15 Target Decks**, not 15 unique animals.|Work through the requests in order using the game’s activity filter. The last three fichas stay behind the spoiler setting, and a study recorded through binoculars doesn’t replace a hand-in.
+legendary-source-status|Nine leads do not mean nine required decks|The walkthroughs document **nine Snapmatic leads**. Three overlap Bret’s late numbered decks; the other leads don’t add extra slots to that 15-deck goal.|Fair Game is credited for a qualifying unique-animal request. Legendary Hunter displays an eight-target requirement; the Hub does not claim which of the nine clues the challenge omits. Reveal spoilers only if you want to open the individual leads.
+activity-hunting|Choose whether you want a study or a deck|Bret’s strand is exclusive to Jason, and a credited **Target Deck** is a different result from logging a species through binoculars.|Use the deck directory for the 15 sequential requests and the study roadmap for any 100 of the 255 in-game animal entries. Snapmatic leads are listed separately to avoid counting the same progress twice.
+legendary-hunter|Check the eight-target challenge in-game|The Survival challenge displays **eight unique animals**, while the Snapmatic walkthrough lists nine leads and three of those are also Target Deck requests.|The sources do not reliably establish which leads count toward all eight. Use the actual challenge counter after a hand-in; neither studying a species nor marking a Hub fiche substitutes for that check.
 foot-travel|Use the timed run to start the distance tally|The **five-mile** target adds up all foot travel in one in-game day. PowerPyx estimates that the Waning Sands Run gives you about half, so one timed run can make useful progress on both goals.|Keep travelling on foot after the run. A time on the route board is not proof of five miles; check the distance challenge before the day changes or you switch to a vehicle.
 pro-cyclist|Keep pedalling after the Southwind time trial|The goal is **15 miles on a pedal bike** in one in-game day. PowerPyx estimates that completing Southwind Cycle gets you roughly three quarters of the way there.|Stay on the bicycle and add the remaining distance after the timed part is over. The route finish and the daily mileage challenge register separately.
 pro-swimmer|The first swim is a head start, not the whole distance|Set aside part of one in-game day for **three miles of swimming**. PowerPyx estimates the timed Tequesta Swim covers a little under half the required distance.|If you already plan to do that course, finish the rest of the swim before taking a boat back. Completing the timed route alone will not settle the longer distance goal.
@@ -486,15 +552,16 @@ liberty-city-swingers-card-lalo-velasco|Use the TV to tell the Ambrosia card apa
 liberty-city-swingers-card-lalo-velasco-gold|Look east of the beach for the Gold slot|**Lalo Velasco Gold, card 21**, belongs to a garage shelf in the first house east of Capri’s beach. The Gold label on the Hub map agrees with the walkthroughs.|There is also a Silver Blake Balls garage pickup in Capri. Check which card you actually found before marking either slot; a shared neighbourhood is not a shared location."""
 
 def add_editorial_dossiers(entries):
-    public = {row["slug"]: row for row in entries if row.get("published") and not row.get("retired") and not row.get("spoiler")}
+    catalogue = {row["slug"]: row for row in entries if row.get("published") and not row.get("retired")}
+    public = {slug: row for slug, row in catalogue.items() if not row.get("spoiler")}
     seen, sentences = set(), set()
     for line in COPY.splitlines():
         slug, headline, lede, paragraph = line.split("|")
-        assert slug in public and slug not in seen and lede not in sentences and paragraph not in sentences
+        assert (slug in public or (slug in WILDLIFE_SPOILERS and slug in catalogue)) and slug not in seen and lede not in sentences and paragraph not in sentences
         seen.add(slug)
         sentences.update([lede, paragraph])
-        row = public[slug]
-        assert (row.get("fish_species") or row.get("racing_kind") == "Gold challenges"
+        row = catalogue[slug]
+        assert (slug in WILDLIFE_ARTICLES or row.get("fish_species") or row.get("racing_kind") == "Gold challenges"
                 or row.get("category") == "propriedades" or row.get("sub_group") == "Fishing tackle"
                 or slug.startswith("top-fun-") or row.get("minigame_kind") in ("Video games", "Mini golf")
                 or row.get("transport_kind") in TRANSIT_GROUPS or row.get("transport_coverage")
@@ -505,6 +572,8 @@ def add_editorial_dossiers(entries):
                 or (row.get("card_unique") and row.get("card_set_slug") in FOOTBALL_AND_BASKETBALL_DECKS)
                 or slug == "activity-mini-golf" or row.get("card_set_total") or slug in PLACE_ARTICLES or slug in DIVING_ARTICLES or slug in CHALLENGE_ARTICLES), slug
         row["editorial_article"] = {"lede": lede, "sections": [[headline, paragraph]]}
+        if slug in WILDLIFE_ARTICLES:
+            link_wildlife_article(row, catalogue)
         if slug == "helipad-flyovers":
             row["editorial_article"]["sections"].extend([
                 ["Work through the city in clusters", "From Southside, PowerPyx groups the pads through Peacock Bay, Tequesta and Tequesta Retreat, then Downtown, Rockridge and Crosstown. Tequesta and Downtown each account for twelve candidates in that guide. Do not mix in the airport or inland markers merely because they share the H icon."],

@@ -5,7 +5,7 @@ from editorial_dossiers import APPEARANCE_GUIDES, CHALLENGE_ARTICLES, CHALLENGE_
 def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     rows = [e for e in build_entries() if e.get("published") and not e.get("retired")]
     written = [e for e in rows if e.get("editorial_article")]
-    assert len(written) == 330
+    assert len(written) == 358
     assert sum(bool(e.get("fish_species")) for e in written) == 35
     assert sum(e.get("racing_kind") == "Gold challenges" for e in written) == 13
     assert sum(e.get("category") == "propriedades" for e in written) == 14
@@ -23,9 +23,11 @@ def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     assert sum(bool(e.get("card_members")) for e in card_sets) == 10
     assert all(len(e["card_members"]) == e["card_set_total"] for e in card_sets if e.get("card_set_detailed"))
     blocks = [e["editorial_article"] for e in written]
-    assert len({b["lede"] for b in blocks}) == len({b["sections"][0][1] for b in blocks}) == 330
+    assert len({b["lede"] for b in blocks}) == len({b["sections"][0][1] for b in blocks}) == 358
     assert all("**" in b["lede"] and b["lede"].count("**") == 2 for b in blocks)
-    assert all(not e.get("spoiler") and e.get("facts") and e.get("sources") for e in written)
+    from editorial_dossiers import WILDLIFE_SPOILERS
+    assert {e["slug"] for e in written if e.get("spoiler")} == WILDLIFE_SPOILERS
+    assert all(e.get("facts") and e.get("sources") for e in written)
     assert all(e.get("fishing_references") for e in written if e.get("fish_species") or e["slug"].startswith("lure-"))
     assert all(e.get("source_map") and e.get("racing_references") for e in written if e.get("racing_kind") == "Gold challenges")
     from garage_budget import PURCHASES
@@ -135,3 +137,25 @@ def test_aviation_articles_keep_hub_pins_separate_from_aircraft_and_flyovers():
         assert a["aviation_kind"] == "Helipads" and GUIDE in a["aviation_refs"]
     assert {AIRCRAFT_LOCATIONS, WAYPOINT} <= set(index["maverick-helicopter"]["sources"])
     assert "isn't present every time" in index["maverick-helicopter"]["editorial_article"]["lede"]
+
+
+def test_snapmatic_leads_do_not_duplicate_decks_study_slots_or_spoiler_records():
+    from editorial_dossiers import DECK_ARTICLES, WILDLIFE_ARTICLES, WILDLIFE_SPOILERS
+    from wildlife_activities import SNAPMATIC_ROSTER
+
+    index = {e["slug"]: e for e in build_entries() if e.get("published") and not e.get("retired")}
+    status = index["legendary-source-status"]
+    lead = index["snapmatic-leaf-links-reptile"]
+    assert len(SNAPMATIC_ROSTER) == len(set(SNAPMATIC_ROSTER)) == 9
+    assert len(WILDLIFE_ARTICLES) == 28 and len(WILDLIFE_SPOILERS) == 13
+    assert all(index[slug]["editorial_article"] for slug in WILDLIFE_ARTICLES)
+    assert all(index[slug]["spoiler"] for slug in WILDLIFE_SPOILERS)
+    assert set(SNAPMATIC_ROSTER) <= set(status["wildlife_references"])
+    assert "Unique Panther" not in repr(status["editorial_article"]) + repr(status["facts"])
+    assert lead["spoiler"] and not lead.get("study_tab") and not lead.get("source_map")
+    assert len([row for row in index.values() if row.get("study_tab") == "Hunting"]) == 61
+    assert len([row for row in index.values() if row.get("sub_group") == "Target decks" and row["slug"] in DECK_ARTICLES]) == 15
+    for deck,subject in zip(DECK_ARTICLES[12:], SNAPMATIC_ROSTER[6:]):
+        assert subject in index[deck]["wildlife_references"] and deck in index[subject]["wildlife_references"]
+    assert dict(index["legendary-hunter"]["facts"])["Target"] == "8"
+    assert dict(index["unique-crocodile"]["facts"])["In-game tab"] == "Hunting"

@@ -9,6 +9,12 @@ GTA = "https://www.gtabase.com"
 ACT = GTA + "/gta-6/activities/"
 DATE = "2026-12-06"
 
+SNAPMATIC = PP + "all-unique-snapmatic-animal-locations-legendary-animals/"
+SNAPMATIC_VGC = "https://www.videogameschronicle.com/guide/gta-6-all-unique-snapmatic-animal-locations-bret/0/"
+FAIR_GAME = PP + "grand-theft-auto-vi-trophy-guide-roadmap/"
+SNAPMATIC_ROSTER = ("unique-buck", "unique-black-bear", "unique-crocodile", "unique-swamp-alligator",
+                   "unique-wild-boar", "snapmatic-leaf-links-reptile", "unique-panther", "unique-coyote", "unique-white-fox")
+
 # In-game identities grouped by the deck that asks for them. The text is
 # independently authored; no source coordinates, screenshots, prices or walkthroughs are reused.
 DECKS = (
@@ -124,9 +130,16 @@ def enrich_wildlife_activities(entries, record, slugify):
 
     revise("target-deck-status","Bret’s Target Decks","All 15 deck dossiers are organized below. Meet Bret as Jason in Chapter 2; the requests open sequentially.",
            [["Game checklist","15 Target Decks"],["Different wildlife goal","Study 100 animals separately"],["Available to","Jason"]],[DECK,COMPLETION,TOWN+"/target-decks"])
+    add("wildlife","snapmatic-leaf-links-reptile","/wildlife/snapmatic-leaf-links-reptile",
+        "Leaf Links Snapmatic reptile",
+        "A named in-game request near a water hazard. Sources disagree on the name; no exact marker or study slot has been inferred.",
+        "Legendary", [["Request", "Standalone Snapmatic lead"]],
+        [SNAPMATIC,SNAPMATIC_VGC], spoiler=True)
     revise("legendary-source-status","Unique Snapmatic wildlife",
-           "Bret’s final three target decks ask for unique Snapmatic animals. These are distinct from common species, rare morphs and other unique-animal sightings.",
-           [["Covered here","Unique Panther, Unique Coyote and Unique White Fox from decks 13–15"]],[DECK,TOWN+"/target-decks"])
+           "Nine documented in-game clues, with three overlapping the numbered target decks.",
+           [["Documented clues", "Nine; three are also the final numbered decks."],
+            ["Tracking", "The 15-deck goal and animal studies use separate in-game counters."]],
+           [DECK,SNAPMATIC,SNAPMATIC_VGC,FAIR_GAME,TOWN+"/target-decks"])
     revise("activity-directory","Explore the activities of Leonida",
            "Browse game activities by type. The number of visible map markers is not always the same as the number of unique events or the quota for 100% completion.",
            [["Directory","15 individual activity guides"],["Tracking","Check the game’s Progress menu for completion credit"]],[ACT,COMPLETION])
