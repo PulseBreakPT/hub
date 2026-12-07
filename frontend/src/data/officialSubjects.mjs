@@ -1,5 +1,9 @@
 // Links to the exact named Rockstar capture, not reused on another person/model.
 export const OFFICIAL_SUBJECTS={
+ 'leonida-panther-rockstar':{focal:'25% 63%',file:'/VI/_next/static/media/Mount_Kalaga_National_Park_05.0_~vto-o2zxok.jpg',alt:'Tawny panther with a long tail wading in the left foreground of the Mount Kalaga screenshot'},
+ 'whitetail-deer-rockstar':{focal:'78% 53%',file:'/VI/_next/static/media/Mount_Kalaga_National_Park_05.0_~vto-o2zxok.jpg',alt:'Whitetail deer drinking and standing on the right bank of the Mount Kalaga screenshot'},
+ 'mini-golf-activity-rockstar':{focal:'56% 61%',file:'/VI/_next/static/media/Cal_Hampton_01.0xlil231_osh4.jpg',alt:'Cal Hampton holding a putter beside a player on a miniature golf green'},
+ 'fishing-activity-rockstar':{focal:'45% 59%',file:'/VI/_next/static/media/Jason_Duval_03.0-1vum7x-3vtp.jpg',alt:'A person casting a fishing rod from the deck of a boat in GTA VI'},
  'gta-vi-cloud-xbox-wire':{xboxWire:'/sites/2/2026/11/image-cefeee2ea6d9116d6da5.jpeg',alt:'Xbox Wire example of the Play With Cloud button on an Xbox Store GTA VI listing',source:'https://news.xbox.com/en-us/2026/11/23/grand-theft-auto-vi-xbox-cloud-and-remote-play/'},
  'venturas-elegy-gta-plus-rockstar':{file:'/VI/_next/static/media/benefit-car.018spofrgq78n.jpg',alt:'Rear of the official GTA+ 1990 Annis Venturas BLVD Elegy with its wide body and round tail lights',source:'https://www.rockstargames.com/VI/gta-plus'},
  'gta-plus-story-rockstar':{file:'/VI/_next/static/media/hero-desktop.0efzw_xttlnm7.jpg',alt:'Rockstar’s GTA VI GTA+ artwork of Lucia and Jason with the Venturas BLVD Elegy',source:'https://www.rockstargames.com/VI/gta-plus'},
