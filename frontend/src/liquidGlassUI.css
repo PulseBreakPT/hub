@@ -29,9 +29,13 @@
 }
 .page-bg .unified-header .header-icon svg,
 .page-bg .mobile-dock.unified-dock a > svg { filter:none; }
-.page-bg .mobile-dock.unified-dock .dock-label,
+/* Keep an opaque palette-matched ink plate behind small labels. The WebGL
+   canvas is decorative and cannot guarantee contrast over bright imagery. */
+.page-bg .mobile-dock.unified-dock .dock-label {
+  background-color:var(--chrome-capsule-solid);
+}
 .page-bg .mobile-dock.unified-dock a:is(:hover,:active,:focus-visible,.active) .dock-label {
-  background:transparent;
+  background-color:var(--ui-hover);
 }
 .page-bg .mobile-dock.unified-dock a.active {
   background:var(--liquid-light),var(--ui-hover);
