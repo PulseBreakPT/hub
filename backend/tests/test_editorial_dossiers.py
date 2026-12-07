@@ -1,11 +1,11 @@
 from content import build_entries
-from editorial_dossiers import CHALLENGE_ARTICLES, CHALLENGE_SOURCE, DIVING_ARTICLES, PLACE_ARTICLES
+from editorial_dossiers import APPEARANCE_GUIDES, CHALLENGE_ARTICLES, CHALLENGE_SOURCE, DIVING_ARTICLES, PLACE_ARTICLES
 
 
 def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     rows = [e for e in build_entries() if e.get("published") and not e.get("retired")]
     written = [e for e in rows if e.get("editorial_article")]
-    assert len(written) == 178
+    assert len(written) == 206
     assert sum(bool(e.get("fish_species")) for e in written) == 35
     assert sum(e.get("racing_kind") == "Gold challenges" for e in written) == 13
     assert sum(e.get("category") == "propriedades" for e in written) == 14
@@ -23,7 +23,7 @@ def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     assert sum(bool(e.get("card_members")) for e in card_sets) == 7
     assert all(len(e["card_members"]) == e["card_set_total"] for e in card_sets if e.get("card_set_detailed"))
     blocks = [e["editorial_article"] for e in written]
-    assert len({b["lede"] for b in blocks}) == len({b["sections"][0][1] for b in blocks}) == 178
+    assert len({b["lede"] for b in blocks}) == len({b["sections"][0][1] for b in blocks}) == 206
     assert all("**" in b["lede"] and b["lede"].count("**") == 2 for b in blocks)
     assert all(not e.get("spoiler") and e.get("facts") and e.get("sources") for e in written)
     assert all(e.get("fishing_references") for e in written if e.get("fish_species") or e["slug"].startswith("lure-"))
@@ -84,3 +84,18 @@ def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     assert sum(group["total"] for group in guide["transport_coverage"]) == 27
     assert "$100" in guide["editorial_article"]["lede"]
     assert next(row for row in rows if row["slug"] == "taxi")["transport_guide"]
+
+    appearances = [row for row in written if row.get("appearance_venue")]
+    assert len(appearances) == 23 and sum(row["appearance_venue"] == "Tattoo studio" for row in appearances) == 9
+    assert sum(row["appearance_ultimate"] for row in appearances) == 2
+    assert all(row.get("source_map", {}).get("url") for row in appearances)
+    assert APPEARANCE_GUIDES <= index.keys()
+    guide = index["hair-and-tattoo-shop-guide"]
+    assert sum(group["total"] for group in guide["appearance_coverage"]) == 29
+    assert len(guide["appearance_references"]) == 6
+    stock = index["stock-305"]
+    assert stock["dossier_subject_still"] == "stock-305-rockstar"
+    assert all(row["dossier_subject_still"] == stock["dossier_subject_still"]
+               for row in rows if row["slug"] in ("locations-stock-305", "clothing-stockyard-oclothing001"))
+    assert any(url.endswith("/gta-6-new-look-walkthrough")
+               for url in index["barber-port-gellhorn-ohaircut017"]["sources"])

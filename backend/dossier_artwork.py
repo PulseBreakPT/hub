@@ -20,6 +20,7 @@ REVIEWED_STILLS = {
     "vice-city-sign": ("vice-city-sign-rockstar", "Rockstar’s Vice City 01 capture clearly shows the giant airport sign and an aircraft overhead. The picture does not establish a map coordinate."),
     "jason-duval": ("jason-portrait-rockstar", "Rockstar’s second named Jason Duval capture is a closer character portrait. The motorcycle capture remains an earlier portrait reference."),
 
+    "stock-305": ("stock-305-rockstar", "Rockstar’s named screenshot shows the Stock 305 sign on the storefront. This is the same named Stockyard venue as the matching map record."),
     "electric-fang-tattoo": ("electric-fang-exterior", "Rockstar’s first named studio capture shows the entrance and its Electric Fang Tattoo neon signage."),
     "ricardo-s-tires": ("ricardos-tires-rockstar", "Rockstar’s Vice City 22 capture shows the distinctive Ricardo Tires wheel sign above the red GAS sign."),
     "clothing-key-lento-oclothing044": ("wonder-whale-rockstar", "Rockstar’s Leonida Keys 02 identifies the Wonder Whale landmark and roadside sign, not the shop interior or stock."),
@@ -87,7 +88,6 @@ NAMED = {
     "brian-heder":"brian-heder-rockstar",
     "cal-hampton":"cal-hampton-rockstar",
     "green-iguana":"wild",
-    "stock-305":"shops",
     "jasons-safehouse":"property",
     "rideout-customs":"garage",
     "electric-fang-tattoo":"tattoos",
