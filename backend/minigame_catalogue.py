@@ -182,6 +182,10 @@ def link_documented_minigame_venues(entries):
         supplement(table, ("Venue entry", f"Open {name} via the venue link for the building's map pin. Track the win here, on the opponent entry."), (venue,))
         supplement(venue, ("Pool opponent", f"To count a win at {name}, open the linked opponent entry. The building pin and the match are tracked separately."), (table,), source=POOL)
     supplement("activity-pool", ("Choose a venue", "Open a table from the seven opponent markers below. The separate venue entry identifies the building; practice tables do not count."), tuple(POOL_VENUES), source=POOL)
+    by_slug["activity-pool"]["items"] = [
+        "Pick one of the seven opponent tables below, then check for the opponent at the table before starting.",
+        "Win against five different opponents. To check how many wins counted, open Progress → Activities → Sports → Pool in the game.",
+    ]
 
     for slug, note in (
         ("video-game-tenebrae-lux", "You can launch it during Chapter 1, including during Feng Shui. If the home console is unavailable in Chapter 2, try again from Chapter 3."),
