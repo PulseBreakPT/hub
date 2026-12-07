@@ -1,0 +1,4 @@
+#atlas-map{scroll-margin-block-start:var(--space-7)}
+#atlas-map:focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px}
+.atlas-marker.custom-marker.selected{z-index:4;color:var(--cream)}
+.atlas-marker.custom-marker.selected>svg{filter:drop-shadow(0 1px 3px #20172d)}
