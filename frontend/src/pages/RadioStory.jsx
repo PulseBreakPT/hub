@@ -70,7 +70,7 @@ export default function RadioStory({entry,entries}) {
     <ul className="radio-story-related">{next.map(e=><li key={e.slug}><Link to={entryPath(e)}>{e.title} <ArrowUpRight size={14} aria-hidden="true"/></Link></li>)}</ul>
    </section>}
    <footer className="radio-story-footer" aria-label="Article tools">
-    <Link to="/radio">← Back to Radio & Music</Link>
+    <Link to="/radio">← Browse all radio & music</Link>
     <button type="button" className="btn btn-ghost" data-testid="detail-complete" aria-pressed={!!st.checks[entry.slug]} onClick={()=>st.toggleCheck(entry.slug)}><Check size={16}/>{st.checks[entry.slug]?'Marked complete':'Mark complete'}</button>
     <Link to={`/notes?entry=${encodeURIComponent(entry.slug)}`} data-testid="detail-note"><FilePenLine size={16}/>Write a linked note</Link>
     <button type="button" onClick={copy} data-testid="detail-copy-link"><Copy size={16}/>Copy article link</button>
