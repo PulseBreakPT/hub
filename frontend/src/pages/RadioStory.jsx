@@ -44,14 +44,14 @@ export default function RadioStory({entry,entries}) {
  const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);toast.success('Link copied');}catch{toast.error('Copy the link from your address bar.');}};
  return <article className="radio-story" data-testid={`entry-page-${entry.slug}`} data-layout="radio-editorial" data-music-tone={SIGNAL?stationTone(entry):undefined}>
   <GuideHeading catalogueReturn crumbs={[{label:'Home',to:'/'},{label:'Radio & Music',to:'/radio'}]}
-    title={entry.title} description={deck} meta={<span>{BYLINE[entry.radio_group]||'Radio & Music'}</span>}
-    media={mark&&(mark.stationLogo||commercial)?<DossierArtwork entry={entry}/>:null}>
+    composition={commercial?'release-feature':undefined} title={entry.title} description={deck} meta={<span>{BYLINE[entry.radio_group]||'Radio & Music'}</span>}
+    media={mark&&(mark.stationLogo||commercial)?<DossierArtwork entry={entry} allowContext={!commercial} sizes={commercial?'(max-width: 700px) 90vw, 545px':undefined}/>:null}>
    {SIGNAL&&!commercial&&<StationMetadata entry={entry}/>}
    <p className="radio-story-byline">Leonida Companion <span>· Radio & Music</span></p>
   </GuideHeading>
   <div className="radio-story-body">
    <nav id="dossier-sections" className="radio-story-links" aria-label="Article navigation" tabIndex={-1}>
-    {trackCount>0&&<a href="#dossier-tracklist">Jump to the tracks <ArrowUpRight size={14} aria-hidden="true"/></a>}
+    {(trackCount>0||commercial)&&<a href={commercial?'#release-tracklist':'#dossier-tracklist'}>{commercial&&entry.slug==='radio-original-score-justice'?'Jump to the singles':'Jump to the tracks'} <ArrowUpRight size={14} aria-hidden="true"/></a>}
     <a href="#dossier-sources">Sources</a><FavButton slug={entry.slug}/>
    </nav>
    <div id="dossier-overview" tabIndex={-1} className="radio-story-copy">

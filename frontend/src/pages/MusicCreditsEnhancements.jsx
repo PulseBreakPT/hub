@@ -1,3 +1,4 @@
+import { deluxeTracklist } from '../data/commercialSoundtrack.mjs';
 import { useLayoutEffect, useRef } from 'react';
 import { ArrowUpRight, Disc3, Music2 } from 'lucide-react';
 import { officialSubject } from '../lib/officialSubject.mjs';
@@ -65,27 +66,48 @@ const releases={
   ],
  },
 };
+function DeluxeTracks(){
+ const list=(start,end)=><ol className="music-single-list music-commercial-tracks" start={start+1}>
+  {deluxeTracklist.slice(start,end).map(([title,artist],offset)=><li key={start+offset}>
+   <span aria-hidden="true">{start+offset+1}</span><div><strong>{title}</strong><small>{artist}</small></div>
+  </li>)}
+ </ol>;
+ return <section id="release-tracklist" className="music-release-panel music-tracks-panel" aria-labelledby="radio-deluxe-tracks" tabIndex={-1}>
+  <p className="music-release-kicker">The Deluxe Edition</p>
+  <h2 id="radio-deluxe-tracks">Tracklist <small>61</small></h2>
+  <p>34 standard tracks and 27 bonus tracks, in the order shown in <a href={MUSIC_GUIDE} target="_blank" rel="noreferrer">Rockstar’s music guide</a>. For listening, open the official release below.</p>
+  {list(0,6)}
+  <details className="music-commercial-expanded">
+   <summary>Show the remaining 55 tracks</summary>
+   {list(6,34)}
+   <h3>Deluxe bonus tracks</h3>
+   {list(34,61)}
+  </details>
+ </section>;
+}
 const sourceImage=(file,width)=>`https://www.rockstargames.com/VI/_next/static/media/${file}?akim=1&imdensity=1&imwidth=${width}`;
 const formatSrcSet=file=>[360,640].map(width=>sourceImage(file,width)+' '+width+'w').join(', ');
 export function MusicReleaseFormats({entry}) {
  const release=releases[entry.slug];
  if(!release||!entry.radio_commercial_release)return null;
  return <div className="music-release-guide" data-testid="music-release-guide">
+  {entry.slug==='radio-gta-vi-the-album'&&<DeluxeTracks/>}
+  {release.singles&&<section id="release-tracklist" className="music-release-panel music-tracks-panel" aria-labelledby="radio-published-singles" tabIndex={-1}>
+   <p className="music-release-kicker"><Music2 size={16} aria-hidden="true"/> Original score</p>
+   <h2 id="radio-published-singles">Singles</h2>
+   <p>These are the singles listed by Rockstar, not the full score or the game’s radio credits. Choose a service on the official release page; nothing plays on the Hub.</p>
+   <ol className="music-single-list">{release.singles.map((single,index)=><li key={single.href}>
+    <span aria-hidden="true">{index+1}</span>
+    <div><strong>{single.title}</strong><small>Justice</small></div>
+    <a className="music-external-link" href={single.href} target="_blank" rel="noreferrer" aria-label={`Choose a service for ${single.title}`}>Choose a service <ArrowUpRight size={17} aria-hidden="true"/></a>
+   </li>)}</ol>
+  </section>}
   <section className="music-release-panel" aria-labelledby="radio-digital-release">
    <p className="music-release-kicker">{release.kind}</p>
    <h2 id="radio-digital-release">Digital release</h2>
    <p>{entry.radio_commercial_release.label}. This is a commercial release, not an in-game station tracklist.</p>
    <a className="music-external-link" href={release.digital.href} target="_blank" rel="noreferrer">{release.digital.label} <ArrowUpRight size={17} aria-hidden="true"/></a>
   </section>
-  {release.singles&&<section className="music-release-panel" aria-labelledby="radio-published-singles">
-   <p className="music-release-kicker"><Music2 size={16} aria-hidden="true"/> Original score</p>
-   <h2 id="radio-published-singles">Singles</h2>
-   <p>These are the singles listed by Rockstar, not the full score or the game’s radio credits. Choose a service on the official release page; nothing plays on the Hub.</p>
-   <ol className="music-single-list">{release.singles.map(single=><li key={single.href}>
-    <div><strong>{single.title}</strong><small>Justice</small></div>
-    <a className="music-external-link" href={single.href} target="_blank" rel="noreferrer" aria-label={`Choose a service for ${single.title}`}>Choose a service <ArrowUpRight size={17} aria-hidden="true"/></a>
-   </li>)}</ol>
-  </section>}
   <section className="music-release-panel" aria-labelledby="radio-physical-formats">
    <p className="music-release-kicker"><Disc3 size={16} aria-hidden="true"/> Physical editions</p>
    <h2 id="radio-physical-formats">Physical formats</h2>

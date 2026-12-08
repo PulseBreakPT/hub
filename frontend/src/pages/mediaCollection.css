@@ -158,3 +158,35 @@ body:has([data-signal-review]) .sg-media-inspector .collection-inspector-tools {
 [data-signal-review] .sg-media-library .sg-watch-screen>img {
  display:block; object-fit:contain; object-position:center; background:#000;
 }
+
+[data-signal-review] .collection-watch-index {margin-block:clamp(12px,3vw,34px);}
+[data-signal-review] .collection-watch-index h1,
+[data-signal-review] .collection-watch-copy h1 {
+ color:var(--sg-ref-cream);font:700 clamp(1.7rem,5vw,4.4rem)/1.04 var(--sg-font);text-wrap:balance;
+}
+[data-signal-review] .collection-watch-index small {
+ display:inline-grid;place-items:center;min-inline-size:1.75em;min-block-size:1.65em;
+ font-size:.45em;vertical-align:middle;border-radius:6px;color:var(--sg-ref-copy);background:var(--sg-ref-raised);
+}
+[data-signal-review] .collection-watch-index p {color:var(--sg-ref-copy);margin-block-start:.5rem;}
+[data-signal-review] .collection-watch-page {margin-block:clamp(12px,2.4vw,32px) clamp(32px,5vw,68px);}
+[data-signal-review] .collection-watch-grid {display:grid;min-width:0;gap:clamp(12px,2vw,28px);}
+[data-signal-review] .collection-watch-stage {
+ width:min(100%, max(68vw, calc(67svh * 16 / 9)));aspect-ratio:16/9;display:grid;
+ background:#08080d;border-radius:clamp(9px,1vw,18px);overflow:hidden;
+}
+[data-signal-review] .collection-watch-stage>button {
+ display:grid;place-items:center;position:relative;min-width:0;background:#08080d;border:none;
+}
+[data-signal-review] .collection-watch-stage>button:focus-visible {outline-offset:-4px;}
+[data-signal-review] .collection-watch-stage img,
+[data-signal-review] .collection-watch-stage .media-video-frame {
+ display:block;width:100%;height:100%;min-height:0;max-height:none;object-fit:contain;aspect-ratio:16/9;border:0;
+}
+[data-signal-review] .collection-watch-stage img {position:absolute;inset:0;}
+[data-signal-review] .collection-watch-stage>button span {
+ z-index:1;display:flex;align-items:center;gap:.55rem;color:#151525;background:#fff;padding:.7rem 1rem;border-radius:999px;font-weight:700;
+}
+[data-signal-review] .collection-watch-grid .collection-watch-copy {display:grid;gap:.45rem;justify-items:start;}
+[data-signal-review] .collection-watch-return {display:inline-flex;align-items:center;min-height:44px;color:var(--sg-ref-pink);}
+[data-signal-review] .collection-watch-copy .external-link {min-height:44px;display:inline-flex;align-items:center;gap:.35rem;color:var(--sg-ref-pink);}

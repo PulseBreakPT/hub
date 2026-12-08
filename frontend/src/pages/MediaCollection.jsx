@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Copy, ExternalLink, Eye, Play } from 'lucide-react';
 import { useStore } from '../lib/store';
 import { SIGNAL } from '../signal/mode';
@@ -51,67 +51,118 @@ function MediaShelfTitle({id,title,count,to,linkLabel}) {
  return <div className="sg-media-shelf-head collection-shelf-title"><h2 id={id}>{title} <span className="collection-count">{count}</span></h2>
   {to&&<Link to={to} aria-label={linkLabel}>{count} <ArrowUpRight size={17} aria-hidden="true"/></Link>}</div>;
 }
-function ShortClips({compact,onPlay}) {
- const clips=compact?OFFICIAL_CLIPS.slice(0,3):OFFICIAL_CLIPS;
- return <section className="sg-media-shelf" id="short-clips" aria-labelledby="short-clips-title">
-  <MediaShelfTitle id="short-clips-title" title="Short clips" count={OFFICIAL_CLIPS.length} to={compact?'/media/videos#short-clips':undefined} linkLabel={`See all ${OFFICIAL_CLIPS.length} clips`}/>
-  <div className="media-gallery sg-watch-grid" data-testid="official-clip-grid">
-   {clips.map(clip=><button type="button" className="collection-clip-button" key={clip.id} aria-label={`Open clip: ${clip.title}`} onClick={event=>onPlay(event,clip)}>
-    <img src={clip.poster} alt="" loading="lazy"/><span className="sg-media-play" aria-hidden="true"><Play size={20} fill="currentColor"/></span>
-    <span><span><strong>{clip.title}</strong><small>Rockstar clip</small></span><ArrowUpRight size={17} aria-hidden="true"/></span>
-   </button>)}
-  </div>
-  {!compact&&<p className="collection-download"><Ext href={MEDIA_ARCHIVES.clips} id="media-official-clip-zip">Clip collection ZIP at Rockstar</Ext></p>}
- </section>;
-}
 function ClipVideo({clip}) {
  const [error,setError]=useState(false);
  if(error)return <p className="collection-video-fallback">This clip could not load here. Open the publisher’s video below.</p>;
  return <video key={clip.id} src={clip.video} poster={clip.poster} controls playsInline preload="none" className="media-video-frame" aria-label={clip.title} onError={()=>setError(true)}/>;
 }
+const featuredVideos=[RELEASE_VIDEO,...OFFICIAL_VIDEOS];
+const watchPath=(video,clip=false)=>'/media/videos?'+(clip?'clip':'video')+'='+encodeURIComponent(video.id);
+const videoCover=(video,sizes)=>video.poster?{src:video.poster}:stillProps(video.art,sizes);
+function VideoCards({videos,onSelect,clips=false}){
+ return <div className="media-gallery sg-watch-grid" data-testid={clips?'official-clip-grid':'official-video-grid'}>
+  {videos.map(video=><button type="button" key={video.id} data-watch-id={video.id} aria-label={(clips?'Open clip: ':'Open video: ')+video.title} onClick={event=>onSelect(event,video,clips)}>
+   <img {...videoCover(video,'(max-width: 700px) 90vw, 32vw')} alt="" loading="lazy"/>
+   <span className="sg-media-play" aria-hidden="true"><Play size={20} fill="currentColor"/></span>
+   {video.duration&&<small className="sg-watch-duration">{video.duration}</small>}
+   <span><span><strong>{video.title}</strong><small>{clips?'Rockstar clip':video.date}</small></span><ArrowUpRight size={17} aria-hidden="true"/></span>
+  </button>)}
+ </div>;
+}
+function WatchStage({video}){
+ const [activated,activate]=useState(false);
+ const stage=useRef(null);
+ return <div ref={stage} className="collection-watch-stage" data-testid="official-video-player">
+  {activated?(video.video?<ClipVideo clip={video}/>:<iframe className="media-video-frame" title={video.title}
+   src={video.player||'https://www.youtube-nocookie.com/embed/'+video.id+'?autoplay=0'} allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>):
+   <button type="button" aria-label={'Load player for '+video.title} onClick={()=>{activate(true);requestAnimationFrame(()=>{
+    const target=stage.current?.querySelector('video,iframe');
+    target?.focus({preventScroll:true});
+   });}}>
+    <img {...videoCover(video,'(max-width: 700px) 95vw, 1120px')} alt="" fetchPriority="high"/>
+    <span><Play size={22} fill="currentColor" aria-hidden="true"/> Load player</span>
+   </button>}
+ </div>;
+}
 function OfficialVideos({compact=false}) {
- const [selected,setSelected]=useState(null);
- const [params,setParams]=useSearchParams();
- const {hash}=useLocation();
- const opener=useRef(null), fallback=useRef(null);
- const clipId=SIGNAL&&!compact?params.get('clip'):null;
- const deepClip=OFFICIAL_CLIPS.find(item=>item.id===clipId);
- const current=selected||deepClip;
- const play=(event,video)=>{opener.current=event.currentTarget;setSelected(video);};
- const close=()=>{
-  setSelected(null);
-  if(deepClip)setParams(current=>{const next=new URLSearchParams(current);next.delete('clip');return next;},{replace:true,preventScrollReset:true});
+ const navigate=useNavigate();
+ const {hash,state}=useLocation();
+ const [params]=useSearchParams();
+ const clipId=compact?null:params.get('clip');
+ const videoId=compact?null:params.get('video');
+ const current=(clipId&&OFFICIAL_CLIPS.find(item=>item.id===clipId))||(videoId&&featuredVideos.find(item=>item.id===videoId));
+ const opener=useRef(null), title=useRef(null), previous=useRef(null);
+ const select=(event,video,clip)=>{
+  if(!current)opener.current=event.currentTarget.dataset.watchId;
+  navigate(watchPath(video,clip),{replace:!!current,state:{watchFrom:current?state?.watchFrom:!compact}});
+ };
+ const returnToCollection=event=>{
+  if(!state?.watchFrom||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return;
+  event.preventDefault();navigate(-1);
  };
  useEffect(()=>{
-  if(!compact&&hash==='#short-clips'&&!clipId)requestAnimationFrame(()=>document.getElementById('short-clips')?.scrollIntoView());
- },[compact,hash,clipId]);
- const lead=RELEASE_VIDEO;
- const videos=compact?[lead,...OFFICIAL_VIDEOS.slice(0,2)]:OFFICIAL_VIDEOS;
+  let frame=0;
+  if(current){
+   frame=requestAnimationFrame(()=>{
+    title.current?.focus({preventScroll:true});
+    window.scrollTo({top:0,behavior:'instant'});
+   });
+  }else if(!compact&&previous.current){
+   const origin=opener.current;
+   opener.current=null;
+   frame=requestAnimationFrame(()=>{
+    const target=[...document.querySelectorAll('button[data-watch-id]')].find(button=>button.dataset.watchId===origin);
+    (target||title.current)?.focus({preventScroll:true});
+   });
+  }else if(!compact&&hash==='#short-clips'){
+   frame=requestAnimationFrame(()=>document.getElementById('short-clips')?.scrollIntoView());
+  }
+  previous.current=current?.id;
+  return ()=>cancelAnimationFrame(frame);
+ },[current,compact,hash]);
+ const videos=(compact?featuredVideos.slice(0,3):featuredVideos).filter(video=>video!==current);
+ const clips=(compact?OFFICIAL_CLIPS.slice(0,3):OFFICIAL_CLIPS).filter(video=>video!==current);
+ const currentExternal=current&&(current.video||current.url||'https://www.youtube.com/watch?v='+current.id);
  return <>
-  {SIGNAL&&!compact&&<section className="sg-watch-lead" aria-labelledby="sg-watch-title">
-   <button type="button" className="sg-watch-screen" ref={fallback} onClick={event=>play(event,lead)} aria-label={'Play '+lead.title}>
-    <img src={lead.poster} alt="" fetchPriority="high"/>
-    <span><Play size={29} fill="currentColor" aria-hidden="true"/></span>
-   </button>
-   <div><p className="sg-label">FEATURED VIDEO</p><h1 id="sg-watch-title">GTA VI release video</h1><p className="sg-watch-date">{lead.date} · {lead.duration}</p></div>
-  </section>}
-  {SIGNAL&&<MediaShelfTitle id="sg-recent-video" title={compact?'Video highlights':'From the video archive'} count={OFFICIAL_VIDEOS.length+1} to={compact?'/media/videos':undefined} linkLabel={`Browse all ${OFFICIAL_VIDEOS.length+1} videos`}/>}
-  <div className={SIGNAL?'media-gallery sg-watch-grid':'media-gallery'} data-testid="official-video-grid">{videos.map(video=><button type="button" key={video.id} aria-label={'Play '+video.title} onClick={event=>play(event,video)}>
-   <img {...(video.poster?{src:video.poster}:stillProps(video.art,'(max-width: 700px) 90vw, 32vw'))} alt="" loading="lazy"/>{SIGNAL&&<span className="sg-media-play" aria-hidden="true"><Play size={20} fill="currentColor"/></span>}{SIGNAL?<><small className="sg-watch-duration">{video.duration}</small><span><span><strong>{video.title}</strong><small>{video.date}</small></span><ArrowUpRight size={17} aria-hidden="true"/></span></>:<span>{video.title} · {video.duration}<ArrowUpRight size={17} aria-hidden="true"/></span>}
+  {current?<article className="collection-watch-page" data-testid="video-watch-page">
+   <Link to="/media/videos" className="collection-watch-return" onClick={returnToCollection}>← All videos</Link>
+   <div className="collection-watch-grid">
+    <WatchStage key={current.id} video={current}/>
+    <div className="collection-watch-copy">
+     <p className="sg-label">{clipId?'ROCKSTAR SHORT CLIP':'ROCKSTAR VIDEO'}</p>
+     <h1 ref={title} tabIndex={-1}>{current.title}</h1>
+     {current.date&&<p>{current.date} · {current.duration}</p>}
+     <Ext href={currentExternal} id="official-video-fallback">Open the publisher’s video</Ext>
+     {current.path&&<Link className="collection-subject-link" to={current.path}>Read the character profile <ArrowUpRight size={14} aria-hidden="true"/></Link>}
+    </div>
+   </div>
+  </article>:!compact&&<header className="collection-watch-index">
+   <h1 ref={title} tabIndex={-1}>Videos <small>{featuredVideos.length}</small></h1>
+   <p>Trailers and other videos published by Rockstar Games.</p>
+  </header>}
+  <section className={compact?'sg-media-shelf':undefined} aria-labelledby={compact||current?'sg-recent-video':undefined}>
+   {(compact||current)&&<MediaShelfTitle id="sg-recent-video" title={compact?'Video highlights':'More videos'} count={compact?featuredVideos.length:videos.length} to={compact?'/media/videos':undefined} linkLabel={`Browse all ${featuredVideos.length} videos`}/>}
+   <VideoCards videos={videos} onSelect={select}/>
+  </section>
+  <section className="sg-media-shelf" id="short-clips" aria-labelledby="short-clips-title">
+   <MediaShelfTitle id="short-clips-title" title="Short clips" count={current?clips.length:OFFICIAL_CLIPS.length} to={compact?'/media/videos#short-clips':undefined} linkLabel={`See all ${OFFICIAL_CLIPS.length} clips`}/>
+   <VideoCards videos={clips} onSelect={select} clips/>
+   {!compact&&<p className="collection-download"><Ext href={MEDIA_ARCHIVES.clips} id="media-official-clip-zip">Clip collection ZIP at Rockstar</Ext></p>}
+  </section>
+  {!compact&&<div className="still-gallery-sources"><Ext href={OFFICIAL_VIDEO_PAGE} id="media-official-rockstar">Rockstar’s official media</Ext><Ext href={PS} id="media-official-playstation">PlayStation media</Ext></div>}
+ </>;
+}
+function LegacyVideos(){
+ const [current,select]=useState(null);
+ return <>
+  <div className="media-gallery" data-testid="official-video-grid">{OFFICIAL_VIDEOS.map(video=><button type="button" key={video.id} aria-label={'Play '+video.title} onClick={()=>select(video)}>
+   <img {...videoCover(video,'(max-width: 700px) 90vw, 32vw')} alt="" loading="lazy"/><span>{video.title} · {video.duration}<ArrowUpRight size={17} aria-hidden="true"/></span>
   </button>)}</div>
-  {SIGNAL&&<ShortClips compact={compact} onPlay={play}/>}
-  {!compact&&<div className="still-gallery-sources"><p>Videos from Rockstar Games. Covers are official GTA VI artwork. Video only loads when selected.</p>
-   <Ext href={OFFICIAL_VIDEO_PAGE} id="media-official-rockstar">Rockstar’s official media</Ext><Ext href={PS} id="media-official-playstation">PlayStation media</Ext>
-  </div>}
-  <Dialog open={!!current} onOpenChange={open=>!open&&close()}>
-   <DialogContent className={`companion-dialog media-lightbox glass-lightbox ${SIGNAL?'sg-media-inspector sg-video-inspector':''}`} data-testid="official-video-player"
-    onOpenAutoFocus={SIGNAL?focusMediaClose:undefined} onCloseAutoFocus={SIGNAL?event=>returnToMediaCard(event,opener,fallback):undefined}>
-    {current&&(()=>{
-     const title=<><DialogTitle>{current.title}</DialogTitle><DialogDescription>Published by Rockstar Games.</DialogDescription></>;
-     const frame=current.video?<ClipVideo clip={current}/>:<iframe className="media-video-frame" title={current.title} src={current.player||'https://www.youtube-nocookie.com/embed/'+current.id} allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>;
-     const link=<Ext href={current.video||current.url||'https://www.youtube.com/watch?v='+current.id} id="official-video-fallback">Open the publisher’s video</Ext>;
-     return SIGNAL?<><header className="sg-inspector-heading">{title}</header><div className="sg-inspector-stage">{frame}</div><footer className="sg-inspector-tools">{link}{current.path&&<Link className="collection-subject-link" to={current.path}>Read the character profile <ArrowUpRight size={14} aria-hidden="true"/></Link>}</footer></>:<>{title}{frame}{link}</>;
-    })()}
+  <Dialog open={!!current} onOpenChange={open=>!open&&select(null)}>
+   <DialogContent className="companion-dialog media-lightbox glass-lightbox" data-testid="official-video-player">
+    {current&&<><DialogTitle>{current.title}</DialogTitle><DialogDescription>Published by Rockstar Games.</DialogDescription>
+     <iframe className="media-video-frame" title={current.title} src={'https://www.youtube-nocookie.com/embed/'+current.id+'?autoplay=0'} allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>
+     <Ext href={current.url||'https://www.youtube.com/watch?v='+current.id} id="official-video-fallback">Open the publisher’s video</Ext></>}
    </DialogContent>
   </Dialog>
  </>;
@@ -201,11 +252,11 @@ export function MediaPage({ page }) {
  return <section className={SIGNAL?'sg-media-library':undefined} data-testid="media-page">
   {SIGNAL&&<SignalMediaTabs/>}
   {overview&&<><h1 className="sr-only">{page.title}</h1><SignalMediaLead/>
-    <section className="sg-media-shelf" aria-labelledby="sg-recent-video"><OfficialVideos compact/></section>
+    <section className="sg-media-shelf" aria-label="Recent videos"><OfficialVideos compact/></section>
     <MediaShelfTitle id="sg-recent-stills" title="From the gallery" count={galleryKeys('all').length} to="/media/screenshots" linkLabel="Browse all screenshots"/>
   </>}
   {gallery&&tab==='artwork'&&!overview&&<ArtworkFormatExplorer key={printFormat?'print':'browse'} startPrint={printFormat}/>}
-  {tab==='videos'?<OfficialVideos/>:<>
+  {tab==='videos'?(SIGNAL?<OfficialVideos/>:<LegacyVideos/>):<>
    {launchGallery?<div className="collection-gallery">
     <h2 tabIndex="-1" ref={fallback}>Browse the archive <span className="collection-count">{shown.length}</span></h2>
     <div className="collection-filters" role="group" aria-label="Screenshot collections">
