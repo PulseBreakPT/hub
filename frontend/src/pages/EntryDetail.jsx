@@ -9,6 +9,7 @@ import { toast } from 'sonner';
 import { useStore } from '../lib/store';
 import { entryPath, CAT_LABEL, CAT_ROUTES, formatDate } from '../lib/api';
 import { DossierArtwork, dossierArtworkKind } from '../components/DossierArtwork';
+import DossierEditorial from '../components/DossierEditorial';
 import { OfficialMapViewer } from "../components/OfficialMapViewer";
 import CharacterStory from './CharacterStory';
 import { CharacterPhoto } from '../components/CharacterMedia';
@@ -196,7 +197,8 @@ function Dossier({ e, entries }) {
    </nav><div className="dossier-columns" id="dossier-overview" tabIndex={-1}><div className="dossier-main">
     {e.retired&&<ContentNotice text="This earlier record has been withdrawn from public listings because its claims were not verified. Your bookmark is preserved; it is not a published game fact."/>}
     {character&&<h2>Biography</h2>}
-    <p className="dossier-summary" data-testid="entry-summary">{e.summary}</p>
+    {e.editorial_article?<DossierEditorial article={e.editorial_article}
+     recording={e.racing_kind==='Gold challenges'?otherSources.find(url=>/^https:\/\/www\.youtube\.com\/watch\?v=_xsnOm-zf2M&t=\d+s$/.test(url)):null}/>:<p className="dossier-summary" data-testid="entry-summary">{e.summary}</p>}
     {connections&&<CharacterConnections entry={e} characterLink={characterLink} internalLink={internalLink}/>}
     {e.radio_release_path&&<Link className="text-link-row" to={e.radio_release_path}>Read the Vice City Dreamin’ announcement <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {e.radio_release_station&&resolveReferences([e.radio_release_station]).map(station=><div key={station.slug} className="dossier-section">
