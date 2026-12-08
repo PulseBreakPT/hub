@@ -37,7 +37,7 @@ export function RouteFamilyNav({path}) {
 export const GARAGE_INDEX=[
  ['Browse equipment',['/vehicles','/weapons','/weapons/standard-issue','/weapons/verified-variants']],
  ['Find and collect',['/garage/free-cars','/garage/collections','/vehicles/scans']],
- ['Compare and build',['/garage/compare','/garage/best-car-for','/garage/builds','/weapons/loadout']],
+ ['Compare and build',['/garage/compare','/garage/best-car-for','/garage/builds','/weapons/loadout','/money']],
  ['Vehicle services',['/shops/vehicle-services','/shops/ev-chargers']],
 ];
 export const STORY_INDEX=[

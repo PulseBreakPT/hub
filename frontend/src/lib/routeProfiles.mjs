@@ -6,7 +6,7 @@ export const REDIRECTS = Object.freeze({
 });
 export const HUB_DESTINATIONS = {
  '/explore':['/map','/locations','/properties','/shops','/activities','/wildlife','/secrets','/easter-eggs'],
- '/garage':['/vehicles','/vehicles/scans','/shops/vehicle-services','/shops/ev-chargers','/weapons','/weapons/standard-issue','/weapons/verified-variants','/garage/compare','/garage/free-cars','/garage/collections','/garage/best-car-for','/garage/builds','/weapons/loadout'],
+ '/garage':['/vehicles','/vehicles/scans','/shops/vehicle-services','/shops/ev-chargers','/weapons','/weapons/standard-issue','/weapons/verified-variants','/garage/compare','/garage/free-cars','/garage/collections','/garage/best-car-for','/garage/builds','/weapons/loadout','/money'],
  '/story':['/missions','/characters','/side-missions','/strangers-and-freaks','/encounters','/robberies','/gangs','/cast','/radio','/brands'],
  '/style':['/collectibles/discovered-styles','/style/clothes','/style/outfits','/style/stores','/style/clothing-branches','/style/accessory-shops','/style/hair-and-beauty','/style/brands','/style/wardrobe','/style/create','/style/challenges'],
  '/style/hair-and-beauty':['/style/appearance-shops','/collectibles/discovered-styles','/style/hairstyles','/style/tattoos'],
