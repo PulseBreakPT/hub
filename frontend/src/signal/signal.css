@@ -515,3 +515,24 @@ body:has([data-signal-review]) .hub-fullscreen-search .fs-search-row:hover {back
 }
 [data-signal-review] .radio-story .radio-story-body .radio-detail {background:#302137;border-color:#554363;}
 [data-signal-review] .radio-story .radio-detail .radio-tracks>li {background:#48304e;border-radius:10px;border:0;padding:12px 10px;}
+[data-signal-review] .sg-watch-page {max-width:1260px;}
+.sg-watch-lead {margin:0 auto 15px;max-width:1140px;}
+.sg-watch-screen {width:100%;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:12px;aspect-ratio:2.05;background:#241b35;isolation:isolate;}
+.sg-watch-screen>img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;}
+.sg-watch-screen>span {display:grid;place-items:center;width:67px;height:53px;border-radius:15px;background:#ffb6ce;color:#20162c;box-shadow:0 6px 20px #21112a98;}
+.sg-watch-screen:hover>span {background:#fff3b9;}
+.sg-watch-lead>div {padding:clamp(15px,3vw,34px) 0;color:#e4d7f0;}
+.sg-watch-lead h1 {font:700 clamp(38px,6.6vw,88px)/.93 var(--sg-font);color:#fff3b9;text-transform:uppercase;max-width:16ch;margin:7px 0 12px;letter-spacing:-.06em;}
+.sg-watch-lead>div>p:last-child {font-size:clamp(14px,1.3vw,19px);max-width:56ch;}
+.sg-watch-more {font:700 clamp(25px,3vw,40px)/1 var(--sg-font);letter-spacing:-.04em;margin:20px 0 13px;}
+[data-signal-review] .sg-watch-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;}
+[data-signal-review] .sg-watch-grid button {position:relative;border-radius:10px;overflow:hidden;background:#27243f;border:0;text-align:left;}
+[data-signal-review] .sg-watch-grid button img {width:100%;aspect-ratio:16/9;object-fit:cover;}
+[data-signal-review] .sg-watch-grid button span {display:flex;justify-content:space-between;align-items:center;color:#f5ebff;padding:13px;font-size:15px;gap:7px;}
+.sg-watch-duration {position:absolute;right:9px;top:10px;padding:4px 6px;border-radius:4px;color:#fff4fb;background:#191327df;font:700 11px/1 var(--sg-data);}
+@media(max-width:690px){
+ [data-signal-review] .sg-watch-page {padding-top:2px;}
+ .sg-watch-screen {aspect-ratio:1.04;border-radius:0;}
+ .sg-watch-lead h1 {font-size:clamp(29px,9vw,50px);}
+ [data-signal-review] .sg-watch-grid {grid-template-columns:minmax(0,1fr);}
+}

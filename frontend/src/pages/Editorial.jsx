@@ -5,7 +5,7 @@ import { catalogueUrl } from "../lib/api";
 import { useState } from 'react';
 import { useStore } from '../lib/store';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowUpRight, ChevronDown, Download, ExternalLink, Check } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Download, ExternalLink, Check, Play } from 'lucide-react';
 import { still, stillProps } from '../lib/images';
 import { FEATURED_STILLS, OFFICIAL_STILLS, ROCKSTAR_ARTWORK, ROCKSTAR_SCREENSHOTS, ROCKSTAR_VIDEOS } from '../data/officialStills.mjs';
 import { entryPath } from '../lib/api';
@@ -114,12 +114,22 @@ const OFFICIAL_VIDEOS=[
 ];
 function OfficialVideos() {
  const [selected,setSelected]=useState(null);
+ const lead=OFFICIAL_VIDEOS[0];
  return <>
+  {SIGNAL&&<section className="sg-watch-lead" aria-labelledby="sg-watch-title">
+   <button type="button" className="sg-watch-screen" onClick={()=>setSelected(lead)} aria-label={'Play '+lead.title}>
+    <img {...stillProps(lead.art,'(max-width: 700px) 100vw, 75vw')} alt="" fetchPriority="high"/>
+    <span><Play size={29} fill="currentColor" aria-hidden="true"/></span>
+   </button>
+   <div><p className="sg-label">ROCKSTAR GAMES / OFFICIAL VIDEO</p><h1 id="sg-watch-title">Grand Theft Auto VI: {lead.title}</h1>
+   <p>Watch the official launch trailer and explore more footage from Rockstar Games.</p></div>
+  </section>}
   <div className="still-gallery-sources"><p>Videos from Rockstar Games. Covers are official GTA VI artwork. The player loads only when you choose a video.</p>
    <Ext href={ROCKSTAR_VIDEOS} id="media-official-rockstar">Rockstar’s official media</Ext><Ext href={PS} id="media-official-playstation">PlayStation media</Ext>
   </div>
-  <div className="media-gallery" data-testid="official-video-grid">{OFFICIAL_VIDEOS.map(video=><button type="button" key={video.id} aria-label={'Play '+video.title} onClick={()=>setSelected(video)}>
-   <img {...stillProps(video.art,"(max-width: 700px) 48vw, 29vw")} alt="" loading="lazy"/><span>{video.title} · {video.duration}<ArrowUpRight size={17} aria-hidden="true"/></span>
+  {SIGNAL&&<h2 className="sg-watch-more">Watch more</h2>}
+  <div className={SIGNAL?'media-gallery sg-watch-grid':'media-gallery'} data-testid="official-video-grid">{(SIGNAL?OFFICIAL_VIDEOS.slice(1):OFFICIAL_VIDEOS).map(video=><button type="button" key={video.id} aria-label={'Play '+video.title} onClick={()=>setSelected(video)}>
+   <img {...stillProps(video.art,'(max-width: 700px) 90vw, 32vw')} alt="" loading="lazy"/>{SIGNAL?<><small className="sg-watch-duration">{video.duration}</small><span><strong>{video.title}</strong><ArrowUpRight size={17} aria-hidden="true"/></span></>:<span>{video.title} · {video.duration}<ArrowUpRight size={17} aria-hidden="true"/></span>}
   </button>)}</div>
   <Dialog open={selected!==null} onOpenChange={open=>!open&&setSelected(null)}>
    <DialogContent className="companion-dialog media-lightbox glass-lightbox" data-testid="official-video-player">
@@ -137,7 +147,7 @@ export function MediaPage({ page }) {
  const [active,setActive]=useState(null);
  const activeKey=active===null?null:keys[active];
  return <section data-testid="media-page">
-  {SIGNAL&&<SignalMediaLead/>}
+  {SIGNAL&&tab!=='videos'&&<SignalMediaLead/>}
   {tab==='videos'?<OfficialVideos/>:<>
    <div className="still-gallery-sources"><p>Official Grand Theft Auto VI promotional screenshots. Images © Rockstar Games.</p>
     <Ext href={ROCKSTAR_SCREENSHOTS} id="media-official-rockstar">Rockstar screenshot gallery</Ext>

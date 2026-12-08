@@ -1,3 +1,4 @@
+import { SIGNAL } from '../signal/mode';
 import { lazy, useEffect } from 'react';
 import { Navigate, useLocation, Link } from 'react-router-dom';
 import { useApi } from '../lib/api';
@@ -76,6 +77,7 @@ export default function RoutePage() {
  if(page.type==='map')return <MapPage page={page} entries={entries}/>;
  if(page.type==='game-completion')return <CompletionPage page={page} entries={entries}/>;
  if(page.type==='progress')return <ProgressPage page={page} entries={entries}/>;
+ if(SIGNAL&&page.path==='/media/videos')return <div className="directory-body sg-watch-page"><PageBody page={page} entries={entries}/></div>;
  const compact=page.presentation?.compact;
  return <div className={`sss-route sss-format-${page.presentation?.format||page.type}`} data-testid={`route-page-${page.type}`}><PageHeading page={page} compact={compact}/><div className="directory-body"><PageBody page={page} entries={entries}/></div></div>;
 }
