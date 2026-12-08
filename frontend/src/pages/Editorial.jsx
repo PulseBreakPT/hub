@@ -144,7 +144,7 @@ export function EditionsPage({ entries=[] }) {
    </EditionTabs.List>
    <EditionTabs.Content value="editions">
     <div className="sg-edition-feature-grid">{editionBundles.map(({key,title,label,art,fallback,copy})=>
-     <button type="button" key={key} className="sg-feature-panel sg-edition-feature" onClick={()=>showExtra(key)}>
+     <button type="button" key={key} className="sg-feature-panel sg-edition-feature" data-edition-art={key} onClick={()=>showExtra(key)}>
       <SignalSourceImage subject={art} fallback={fallback} decorative sizes="(max-width: 700px) 92vw, 48vw" loading={key==='vintage'?'eager':'lazy'}/>
       <span><small>{label}</small><strong>{title}</strong><span>{copy}</span><b>Browse the extras <ArrowUpRight size={17} aria-hidden="true"/></b></span>
      </button>)}</div>

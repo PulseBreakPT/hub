@@ -36,10 +36,10 @@ const officialImage=(file,width)=>`https://www.rockstargames.com/VI/_next/static
 const artset=(file)=>[360,640,1024,1440,1920].map(w=>officialImage(file,w)+' '+w+'w').join(', ');
 const navSections=[
  {to:'/',label:'Home'},
- {label:'Screen room',children:[['/media/videos','All videos'],['/media','Featured media']]},
+ {to:'/media/videos',label:'Screen room',children:[['/media/videos','All videos'],['/media','Featured media']]},
  {to:'/editions',label:'Editions & extras'},
- {label:'Explore Leonida',children:[['/explore','Explore hub'],['/map','Interactive map'],['/locations','Places'],['/characters','People'],['/vehicles','Garage']]},
- {label:'Media archive',children:[['/media','Media overview'],['/media/screenshots','Screenshot gallery'],['/media/artwork','Official artwork']]},
+ {to:'/explore',label:'Explore Leonida',children:[['/explore','Explore hub'],['/map','Interactive map'],['/locations','Places'],['/characters','People'],['/vehicles','Garage']]},
+ {to:'/media',label:'Media archive',children:[['/media','Media overview'],['/media/screenshots','Screenshot gallery'],['/media/artwork','Official artwork']]},
  {to:'/radio',label:'Radio & music'},
 ];
 export function SignalSourceImage({subject,sizes,fallback,decorative=false,className,loading='lazy'}) {
@@ -96,14 +96,15 @@ export function SignalChrome({onSearch,open,setOpen}){
    <Dialog.Description className="sr-only">Browse Hub sections and preferences.</Dialog.Description>
    <div className="sg-menu-body">
     <div className="sg-menu-identity"><Mark/><span/>Grand Theft Auto VI</div>
-    <nav className="sg-launch-nav sg-menu-level" aria-label={activeSection?.label||'Explore the Hub'}>
-     {activeSection?<div id="sg-menu-subpage">
+    <nav className="sg-launch-nav sg-menu-level" data-secondary={!!activeSection} aria-label="Explore the Hub">
+     {activeSection?<div id="sg-menu-subpage" role="group" aria-labelledby="sg-menu-subpage-title">
       <button type="button" ref={submenuBack} className="sg-menu-back" onClick={back}><ArrowRight size={17} aria-hidden="true"/>Main menu</button>
-      <h2>{activeSection.label}</h2>
+      <h2 id="sg-menu-subpage-title">{activeSection.label}</h2>
       {activeSection.children.map(([to,label])=><NavLink to={to} onClick={close} key={to}>{label}<ArrowUpRight size={17} aria-hidden="true"/></NavLink>)}
-     </div>:null}<div hidden={!!activeSection}>{navSections.map(item=>item.children
-      ?<button type="button" key={item.label} aria-expanded={section===item.label} onClick={event=>openSection(event,item)}>{item.label}<ChevronRight size={21} aria-hidden="true"/></button>
-      :<NavLink end={item.to==='/'} to={item.to} onClick={close} key={item.to}>{item.label}</NavLink>)}</div>
+     </div>:null}<div className="sg-menu-main-links">{navSections.map(item=><div className="sg-menu-link-row" key={item.to}>
+      <NavLink end={item.to==='/'} to={item.to} onClick={close}>{item.label}</NavLink>
+      {item.children&&<button type="button" aria-label={'Browse '+item.label+' sections'} aria-expanded={section===item.label} onClick={event=>openSection(event,item)}><ChevronRight size={21} aria-hidden="true"/></button>}
+     </div>)}</div>
     </nav>
     <div hidden={!!activeSection} className="sg-menu-root-tools">
     <div className="sg-menu-quick"><button type="button" onClick={onSearch}><Search size={18}/> Search</button><Link to="/sitemap" onClick={close}>Full index <ArrowUpRight size={17}/></Link><Link to="/workspace" onClick={close}>Profile <UserRound size={17}/></Link><Link to="/favorites" onClick={close}>Favorites <Heart size={17}/></Link></div>
