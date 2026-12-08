@@ -190,6 +190,7 @@ function Dossier({ e, entries }) {
     {e.range_medals&&<a href="#range-medals">Gold medals</a>}
     {cardMembers.length>0&&<a href="#dossier-card-members">Cards in this set</a>}
     {(e.completion_links?.length>0||e.completion_goal)&&<a href="#dossier-game-progress">100% progress</a>}
+    {e.official_fix_notes?.length>0&&<a href="#dossier-release-notes">Release notes</a>}
     {e.items?.length>0&&<a href="#dossier-objectives">{e.category==='guias'?'Steps':'Objectives'}</a>}
     {brandVehicles.length>0&&<a href="#dossier-brand-models">Models</a>}
     {e.kind==='vehicles'&&e.vehicle_source&&<a href="#dossier-performance">Performance &amp; acquisition</a>}
@@ -205,6 +206,14 @@ function Dossier({ e, entries }) {
     {character&&<h2>Biography</h2>}
     {e.editorial_article?<DossierEditorial article={e.editorial_article}
      recording={e.racing_kind==='Gold challenges'?otherSources.find(url=>/^https:\/\/www\.youtube\.com\/watch\?v=_xsnOm-zf2M&t=\d+s$/.test(url)):null}/>:<p className="dossier-summary" data-testid="entry-summary">{e.summary}</p>}
+    {e.official_fix_notes?.length>0&&<section className="dossier-section" id="dossier-release-notes" data-testid="official-fix-notes" tabIndex={-1}>
+     <h2>Release notes</h2>
+     <p>Summarised from Rockstar's official notes. An entry may cover more than one symptom.</p>
+     {e.official_fix_spoilers?.length>0&&!st.spoilers&&<p>{e.official_fix_spoilers.length} story-sensitive notes are hidden. The site’s spoiler setting controls their visibility.</p>}
+     <ul className="list-disc space-y-3 pl-5">{e.official_fix_notes.map((note,i)=>(st.spoilers||!e.official_fix_spoilers?.includes(i))&&<li key={note}>{note}</li>)}</ul>
+     {e.slug==='rockstar-2026-11-30-headline'&&<Link className="text-link-row" to="/fixes/rockstar-2026-12-08-general">Read the December 8 notes <ArrowUpRight size={16} aria-hidden="true"/></Link>}
+     <a className="text-link-row" href={e.sources[0]} target="_blank" rel="noreferrer">Rockstar Support: original notes <ArrowUpRight size={16} aria-hidden="true"/></a>
+    </section>}
     {regionScenes&&<RegionScenes key={e.slug} entry={e} entries={entries}/>}
     {connections&&<CharacterConnections entry={e} characterLink={characterLink} internalLink={internalLink}/>}
     {e.radio_release_path&&<Link className="text-link-row" to={e.radio_release_path}>Read the Vice City Dreamin’ announcement <ArrowUpRight size={16} aria-hidden="true"/></Link>}
