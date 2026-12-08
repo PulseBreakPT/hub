@@ -1,0 +1,100 @@
+/* GTA VI reference surfaces: distinguish controls with fill and spacing, not strokes.
+   Keep the focus outline, form boundaries, separators and map geometry functional. */
+body:has([data-signal-review]) {
+ --sg-ref-night:#151525;
+ --sg-ref-stage:#1d1d35;
+ --sg-ref-video:#252644;
+ --sg-ref-raised:#38365d;
+ --sg-ref-pink:#ffb2c6;
+ --sg-ref-peach:#ffd4a9;
+ --sg-ref-lime:#e6ffa3;
+ --sg-ref-cream:#fffacf;
+}
+[data-signal-review].page-bg {
+ background:linear-gradient(180deg,var(--sg-ref-night),var(--sg-ref-stage) clamp(220px,32vw,460px));
+}
+body:has([data-signal-review]) :is(.sg-header,.sg-dock,.sg-media-tabs) {
+ border:0;
+ background-color:var(--sg-ref-video);
+}
+body:has([data-signal-review]) :is(.sg-dock,.sg-media-tabs) {box-shadow:0 12px 30px #11111f65;}
+[data-signal-review] :is(.sg-index-link,.sg-heading-main,.sg-feature-panel,.sg-control,.sg-emphasis,.sg-music-releases a) {
+ border:0;
+ box-shadow:none;
+}
+[data-signal-review] .sg-index-link {
+ background:var(--sg-ref-video);color:var(--sg-ref-copy);
+}
+[data-signal-review] :is(.sg-index-link,.sg-music-releases a):hover {background:var(--sg-ref-raised);}
+[data-signal-review] .sg-media-library .sg-feature-panel b {background:var(--sg-ref-lime);color:var(--sg-ref-ink);}
+[data-signal-review] .sg-media-library .sg-feature-panel:nth-child(2) b {background:var(--sg-ref-peach);}
+[data-signal-review] .sg-feature-panel:hover b {box-shadow:none;filter:brightness(.93);}
+
+[data-signal-review] :is(.entry-collection:not(.list-view),.character-grid,.vehicle-grid) .directory-card,
+[data-signal-review] :is(.saved-record,.dossier-factcard,.radio-card,.progress-track,.workspace-editor,.backup-panel,.style-prompt,.chapter-record,.money-result),
+[data-signal-review] .editions-panel :is(.edition-choice,.editorial-accordion),
+[data-signal-review] .media-gallery button {
+ border:0;box-shadow:none;
+}
+[data-signal-review] :is(.entry-collection:not(.list-view),.character-grid,.vehicle-grid) .directory-card {
+ background:var(--sg-ref-video);border-radius:var(--sg-ref-radius);
+}
+[data-signal-review] :is(.entry-collection:not(.list-view),.character-grid,.vehicle-grid) .directory-card:hover {background:var(--sg-ref-raised);}
+[data-signal-review] .editions-panel {
+ background:linear-gradient(153deg in oklch,var(--sg-ref-raised),var(--sg-ref-video) 46%,var(--sg-ref-night));
+}
+[data-signal-review] .editions-panel :is(.edition-choice,.editorial-accordion):not(.selected):not([open]) {
+ background:var(--sg-ref-video);color:var(--sg-ref-copy);
+}
+[data-signal-review] .editions-panel :is(.edition-choice,.editorial-accordion):not(.selected):not([open]):hover {background:var(--sg-ref-raised);}
+[data-signal-review] .editions-panel :is(.edition-choice.selected,.editorial-accordion[open]) {
+ background:var(--sg-ref-cream);color:var(--sg-ref-ink);
+}
+[data-signal-review] .editions-panel .edition-bottom a {background:var(--sg-ref-peach);color:var(--sg-ref-ink);}
+
+body:has([data-signal-review]) :is([data-signal-review],.sg-menu,.companion-dialog,.hub-select-menu,.hub-fullscreen-search,.catalogue-map-sheet) :is(
+ button:not([role=combobox],[role=switch],[role=checkbox],[role=radio],[role=slider]),
+ a.btn,[role=button]:not([aria-haspopup=listbox])
+) {
+ border:0;box-shadow:none;
+}
+body:has([data-signal-review]) :is([data-signal-review],.sg-menu,.companion-dialog,.hub-select-menu,.hub-fullscreen-search,.catalogue-map-sheet) :is(
+ button,a.btn,[role=button]
+):focus-visible {
+ outline:3px solid var(--sg-ref-lime);outline-offset:3px;
+}
+[data-signal-review] :is(.sg-search,.btn-pink) {background:var(--sg-ref-pink);color:var(--sg-ref-ink);}
+[data-signal-review] .btn-peach {background:var(--sg-ref-peach);color:var(--sg-ref-ink);}
+[data-signal-review] .btn-lime:not(.sg-emphasis) {background:var(--sg-ref-lime);color:var(--sg-ref-ink);}
+
+[data-signal-review] :is(.sg-watch-grid button .sg-media-play,.sg-media-shelf .sg-watch-grid button .sg-media-play) {
+ position:absolute;inset:0 0 auto;aspect-ratio:16/9;display:grid;grid-template-columns:1fr;place-items:center;justify-content:center;pointer-events:none;padding:0;
+}
+[data-signal-review] .sg-watch-screen {aspect-ratio:16/9;border-radius:var(--sg-ref-radius);}
+[data-signal-review] :is(.sg-watch-screen>span,.sg-media-play svg) {
+ width:56px;height:56px;border-radius:50%;background:var(--sg-ref-white);color:var(--sg-ref-ink);
+}
+[data-signal-review] .sg-media-play svg {padding:17px;}
+[data-signal-review] :is(.sg-watch-screen:hover>span,.sg-watch-grid button:hover .sg-media-play svg) {
+ background:var(--sg-ref-lime);color:var(--sg-ref-ink);
+}
+[data-signal-review] .sg-media-library .media-gallery.sg-watch-grid button {
+ background:var(--sg-ref-video);border-radius:var(--sg-ref-radius);
+}
+[data-signal-review] .sg-media-library .media-gallery.sg-watch-grid button:hover {background:var(--sg-ref-raised);}
+[data-signal-review] .sg-watch-grid button>span:not(.sg-media-play) {padding:clamp(14px,2vw,20px);background:var(--sg-ref-video);}
+[data-signal-review] .sg-watch-grid button>span>span small {color:var(--sg-ref-lavender);}
+@media(max-width:690px) {
+ [data-signal-review] .sg-watch-screen {margin-inline:0;width:100%;}
+ [data-signal-review] .sg-media-tabs {
+  inset-inline:0;bottom:0;max-width:none;width:100%;margin:0;
+  padding:4px 8px max(4px,env(safe-area-inset-bottom));border-radius:0;
+  justify-content:center;
+ }
+ [data-signal-review] .sg-media-tabs a {min-height:44px;padding-inline:clamp(6px,2.4vw,16px);}
+}
+@media (forced-colors:active) {
+ body:has([data-signal-review]) :is([data-signal-review],.companion-dialog) :is(button,a.btn,[role=button]):focus-visible {
+  outline-color:Highlight;
+ }
+}
