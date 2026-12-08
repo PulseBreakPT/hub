@@ -5,7 +5,7 @@ from editorial_dossiers import APPEARANCE_GUIDES, CHALLENGE_ARTICLES, CHALLENGE_
 def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     rows = [e for e in build_entries() if e.get("published") and not e.get("retired")]
     written = [e for e in rows if e.get("editorial_article")]
-    assert len(written) == 386
+    assert len(written) == 398
     assert sum(bool(e.get("fish_species")) for e in written) == 35
     assert sum(e.get("racing_kind") == "Gold challenges" for e in written) == 13
     assert sum(e.get("category") == "propriedades" for e in written) == 14
@@ -23,7 +23,7 @@ def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     assert sum(bool(e.get("card_members")) for e in card_sets) == 10
     assert all(len(e["card_members"]) == e["card_set_total"] for e in card_sets if e.get("card_set_detailed"))
     blocks = [e["editorial_article"] for e in written]
-    assert len({b["lede"] for b in blocks}) == len({b["sections"][0][1] for b in blocks}) == 386
+    assert len({b["lede"] for b in blocks}) == len({b["sections"][0][1] for b in blocks}) == 398
     assert all("**" in b["lede"] and b["lede"].count("**") == 2 for b in blocks)
     from editorial_dossiers import WILDLIFE_SPOILERS
     assert {e["slug"] for e in written if e.get("spoiler")} == WILDLIFE_SPOILERS
@@ -218,3 +218,17 @@ def test_phone_articles_keep_the_camera_and_scanner_collections_separate():
     billboards = [row for row in targets if row["slug"].startswith("pee-wees-billboard-")]
     assert len(billboards) == 4
     assert all("peewees-belville" in row["waink_links"] for row in billboards)
+
+
+def test_no_flusher_articles_keep_counts_pins_and_variants_distinct():
+    from editorial_dossiers import NO_FLUSHER_ARTICLES, NO_FLUSHER_TAGS
+    entries = {row["slug"]: row for row in build_entries() if row.get("published")}
+    tags = {row["slug"] for row in entries.values() if row.get("waink_set") == "No Flusher Tags"}
+    assert tags == set(NO_FLUSHER_TAGS)
+    assert all(entries[slug].get("source_map") for slug in tags)
+    guide = entries["waink-scan-roadmap"]
+    assert tags <= set(guide["waink_links"])
+    prize = entries["andrew-nodes-thrax"]
+    assert prize.get("scan_status") == "standout" and prize.get("vehicle_photo")
+    assert prize["slug"] in guide["waink_links"]
+    assert all(set(sources) <= set(entries[slug]["sources"]) for slug, sources in NO_FLUSHER_ARTICLES.items())

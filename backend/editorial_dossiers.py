@@ -65,6 +65,15 @@ PHONE_ARTICLE_SOURCES = {
     'peewees-belville': BILLBOARD_WALKTHROUGH,
 }
 
+from waink_catalogue import OVERVIEW as WAINK_OVERVIEW, PC as TAG_ROUTE, TAGS as TAG_GALLERY
+
+NO_FLUSHER_TAGS = tuple(f"manhole-tag-{i}-10" for i in range(1, 11))
+NO_FLUSHER_ARTICLES = {
+    **{slug: (TAG_ROUTE, TAG_GALLERY) for slug in NO_FLUSHER_TAGS},
+    "waink-scan-roadmap": (WAINK_OVERVIEW, TAG_GALLERY, TAG_ROUTE),
+    "andrew-nodes-thrax": (TAG_ROUTE,),
+}
+
 GOLF_LOCATION_ARTICLES = {*COURSES, SHORELINE_GOLF, LEAF_CLUB}
 
 POOL_GUIDES = {"activity-pool", ROAD}
@@ -607,7 +616,19 @@ pee-wees-billboard-leonard-county|Approach from the north at Mount Hailes|Find t
 pee-wees-billboard-lummox-county|Stay on the highway southeast of Grayson|Head southeast from Grayson toward the **western edge of Mount Kalaga National Park**. The billboard stands on the west side of US-628, so there's no reason to follow the park's interior trails.|Read the sign from its north face with WAiNK. If you're at the right advertising sign but can't scan it, check the sponsored Snapmatic post is active before crossing to look for something else.
 pee-wees-billboard-mariana-county|The sign sits between the two carriageways|At the Grassrivers and North Mariana boundary, use **Richardson Hunting Supplies** as the nearby landmark. Look in the median of US-82 rather than around the shop itself.|The scanner reads the west face of the billboard. A matching photo in Mr Enigma's message thread is your confirmation that this county's sign has counted.
 pee-wees-billboard-vice-dale|Use the Balsero ramp, not the nearby petrol pumps|Take the highway toward **Balsero** and find the billboard south of the ramp. The Ron Stop'n'Snack is southeast of the sign and helps you narrow down which junction to use.|Scan the west face with WAiNK and keep the resulting message. You can finish the letter puzzle from the photos on the phone without retracing the entire road trip.
-peewees-belville|Four scans lead to one visit to the manager|The photographs in Mr Enigma's message thread point to **Belville**. After logging the four roadside adverts, go to this Peewees and speak to the manager rather than scanning the restaurant.|Choose the prize option to unlock the cap and T-shirt. The outfit is shared by Jason and Lucia, so there is no need to run the puzzle or collect the reward twice."""
+peewees-belville|Four scans lead to one visit to the manager|The photographs in Mr Enigma's message thread point to **Belville**. After logging the four roadside adverts, go to this Peewees and speak to the manager rather than scanning the restaurant.|Choose the prize option to unlock the cap and T-shirt. The outfit is shared by Jason and Lucia, so there is no need to run the puzzle or collect the reward twice.
+manhole-tag-1-10|Start on the west pavement|Use **Nola in Ocean Beach** to fix your bearings, then go southeast. The gameplay capture puts the blue paint on the west side of the road, not at the shop entrance.|This is a ground scan. If you have been checking walls for posters, switch to WAiNK and aim down by the kerb.
+manhole-tag-2-10|Follow the street toward the beach|On the east side of **Podium Sports**, take the road leading towards the grass by the beach. The paint is on the south pavement before you reach the open ground.|There is another verified stop west of the same shop. Mark the east-side entry only when you scan the beachward one.
+manhole-tag-3-10|Stay on the Vice Beach end of the bridge|The mark is beside the **Waxman Island bridge**, on the southern pavement at the Vice Beach end. The nearby LTD petrol station is to the east of the recorded spot.|You do not need to cross to Waxman Island. Use the bridge as a sightline and look back towards the road surface at the Vice Beach approach.
+manhole-tag-4-10|The junction gives you a better bearing than the storefront|Go east from **Aural Expert** to the junction above Venus Fitness on the map. The target is on the pavement at the intersection rather than inside either business.|The Banana Hole is further east and has its own mark. A scan here does not clear both locations.
+manhole-tag-5-10|Check the frontage before going inside|At **Banana Hole Main Bar**, the blue marking is outside, on the pavement directly in front of the building. The bar is a landmark, not a room to search.|If chapter events or a venue interaction draw you inside, come back to the kerb with WAiNK. Use the captured frontage to distinguish the scan from the street paint around it.
+manhole-tag-6-10|Follow the park's southern boundary to its west end|Start on the road along the **south side of the large Vice Beach park** and follow it west. The capture places the mark at the far pavement end of that stretch.|Stay by the perimeter road rather than following paths through the park. The map pin identifies the edge to approach.
+manhole-tag-7-10|This Podium Sports stop is the one towards the roundabout|From **Podium Sports**, head west along the road with the roundabout at its end. Check the roadway-side pavement, not the street that goes east towards the beach.|If you already recorded the eastern mark, keep both Hub checks separate. It is the walk towards the roundabout that distinguishes this one.
+manhole-tag-8-10|Use the shop and bank together to locate the corner|The two clues are **Shorefront and Easy Electronics**. Go east from the bank, then look on the corner south of the electronics shop.|The marker is outside at the junction. The bank's own sign and nearby road markings are not the scan target.
+manhole-tag-9-10|Look at the beach end of the car park|Find the large seaside car park north of **Marshal's Jewelry** and northeast of Endzone at Washington Beach. The documented scan is near its east end.|The jewellery shop gets you to the right neighbourhood; it does not identify which side of the parking area to search. Start at the beach-facing end.
+manhole-tag-10-10|Take the north approach and use Ron as the sightline|At the **Oldby Island junction**, approach from the north and find the road edge across from Ron in Washington Beach. The capture shows the mark on the right as you approach that way.|The station is on the opposite side, so its forecourt is the wrong place to scan. Use the existing pin to pick the approach.
+waink-scan-roadmap|One counter, several ways to reach it|For the trophy and the 100% checklist, the target is **100 distinct WAiNK locations out of 108**. The three main sets contain 89 between them; the roadside billboards and utility tags supply the rest.|If you have all 89 of those first three sets and all four Peewees billboards, any seven No Flusher ground tags bridge the gap. Ahol street art and 1010 photos do not add to this counter.
+andrew-nodes-thrax|A free pickup is not free registration|**Andrew Node's Thrax** is the standout variant on Starfish Island, not the standard Thrax and not a separate base-model scan. Documented playthroughs start the lead with ten different No Flusher ground scans.|Wait for the message about the lockup. Check the back of the note by its keypad, then read the laptop inside for the next address. The car can be taken without a purchase; the tested registration price was $70,000, so leave a garage slot and budget for keeping it."""
 
 def add_editorial_dossiers(entries):
     catalogue = {row["slug"]: row for row in entries if row.get("published") and not row.get("retired")}
@@ -619,7 +640,7 @@ def add_editorial_dossiers(entries):
         seen.add(slug)
         sentences.update([lede, paragraph])
         row = catalogue[slug]
-        assert (slug in PHONE_ARTICLE_SOURCES or slug in GOLF_LOCATION_ARTICLES or slug in POOL_GUIDES or (slug in OPPONENTS and row.get("minigame_kind") == "Pool opponents")
+        assert (slug in NO_FLUSHER_ARTICLES or slug in PHONE_ARTICLE_SOURCES or slug in GOLF_LOCATION_ARTICLES or slug in POOL_GUIDES or (slug in OPPONENTS and row.get("minigame_kind") == "Pool opponents")
                 or slug in WILDLIFE_ARTICLES or row.get("fish_species") or row.get("racing_kind") == "Gold challenges"
                 or row.get("category") == "propriedades" or row.get("sub_group") == "Fishing tackle"
                 or slug.startswith("top-fun-") or row.get("minigame_kind") in ("Video games", "Mini golf")
@@ -631,6 +652,15 @@ def add_editorial_dossiers(entries):
                 or (row.get("card_unique") and row.get("card_set_slug") in FOOTBALL_AND_BASKETBALL_DECKS)
                 or slug == "activity-mini-golf" or row.get("card_set_total") or slug in PLACE_ARTICLES or slug in DIVING_ARTICLES or slug in CHALLENGE_ARTICLES), slug
         row["editorial_article"] = {"lede": lede, "sections": [[headline, paragraph]]}
+        if slug in NO_FLUSHER_ARTICLES:
+            row["sources"] = list(dict.fromkeys([*row["sources"], *NO_FLUSHER_ARTICLES[slug]]))
+            if slug == "waink-scan-roadmap":
+                row["editorial_article"]["sections"].append([
+                    "The ten-tag lead is a different task",
+                    "Andrew Node’s car lead starts after ten ground markings. The game reports a count, not the locations you have already visited. The Hub links ten documented stops below; five other game tags are not individually matched to pins here. The No Flusher posters associated with The Final Flush are not ground tags.",
+                ])
+                assert all(public[key].get("waink_set") == "No Flusher Tags" for key in NO_FLUSHER_TAGS)
+                row["waink_links"] = list(dict.fromkeys([*row["waink_links"], "andrew-nodes-thrax", *NO_FLUSHER_TAGS]))
         if slug in PHONE_ARTICLE_SOURCES:
             row["sources"] = list(dict.fromkeys([*row["sources"], PHONE_ARTICLE_SOURCES[slug]]))
         if slug in WILDLIFE_ARTICLES:
