@@ -1,5 +1,18 @@
 import { OFFICIAL_STILLS } from '../data/officialStills.mjs';
 
+export const OFFICIAL_VIDEOS=[
+ {id:'rz1B4B2yBZY',title:'Launch Trailer',art:'duo',duration:'1:29',date:'October 15, 2026',url:'https://www.rockstargames.com/VI/launch-trailer'},
+ {id:'tJbzMqJGH4k',title:'An Extended Look',art:'vice-city',duration:'26:48',date:'August 27, 2026'},
+ {id:'VQRLujxTm3c',title:'Trailer 2',art:'guide',duration:'2:47',date:'May 6, 2025'},
+ {id:'QdBZY2fkU-0',title:'Trailer 1',art:'hero',duration:'1:31',date:'December 4, 2023'},
+];
+export const RELEASE_VIDEO={
+ id:'55kss26g',title:'Grand Theft Auto VI: Out Now',duration:'0:30',date:'November 19, 2026',
+ url:'https://www.rockstargames.com/VI/out-now',
+ player:'https://www.rockstargames.com/videoplayer?autoplay=false&embed=&id=55kss26g&locale=en_us',
+ poster:'https://www.rockstargames.com/VI/_next/static/media/pre-load.0zuzm7cd1f3h1.jpg?akim=1&imdensity=1&imwidth=1440',
+};
+
 export const OFFICIAL_VIDEO_PAGE='https://www.rockstargames.com/VI/media/videos';
 const CDN='https://media-rockstargames-com.akamaized.net/VI/downloads';
 const RS='https://www.rockstargames.com';

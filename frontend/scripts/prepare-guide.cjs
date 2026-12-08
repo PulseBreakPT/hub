@@ -14,8 +14,11 @@ async function prepare() {
  if (process.env.REACT_APP_STATIC_CATALOGUE !== 'true') return;
  const {ALIASES,CANONICAL_PAGES}=await import('../src/lib/site.js');
  const {REDIRECTS}=await import('../src/lib/routeProfiles.mjs');
- const build=path.resolve(__dirname,'../build');
+ const build=process.env.BUILD_PATH?path.resolve(__dirname,'..',process.env.BUILD_PATH):path.resolve(__dirname,'../build');
  const entries=JSON.parse(fs.readFileSync(path.join(build,'entries.json'),'utf8'));
+ const {directoryCounts}=await import('../src/lib/directoryMenu.mjs');
+ const counts={public:directoryCounts(entries,false,groups),full:directoryCounts(entries,true,groups)};
+ fs.writeFileSync(path.join(build,'menu-counts.json'),JSON.stringify(counts));
  const routes=new Set([...CANONICAL_PAGES.map(page=>page.path),...entries.map(row=>row.path),...Object.keys(ALIASES),...Object.keys(REDIRECTS)]);
  for(const route of routes){
   if(route==='/')continue;
