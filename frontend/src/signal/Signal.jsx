@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import * as Dialog from '@radix-ui/react-dialog';
-import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUp, ArrowUpRight, AudioLines, ChevronRight, Globe, BookOpen, CarFront, Crosshair, Compass, Flag, Grid2X2, Heart, Map, Menu, Search, UserRound, X } from 'lucide-react';
+import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUp, ArrowUpRight, AudioLines, ChevronRight, Globe, BookOpen, CarFront, Crosshair, Compass, Flag, Grid2X2, Heart, House, Map, Menu, Search, UserRound, X } from 'lucide-react';
 import { computeProgress, useStore } from '../lib/store';
 import { entryPath, formatDate, useApi } from '../lib/api';
 import { homeFeeds } from '../lib/homeFeed.mjs';
@@ -49,7 +49,7 @@ function BannerArt({right=false}){
 function Mark(){return <span className="sg-mark" aria-hidden="true"><span/>H<span/></span>;}
 export function SignalOverlayBrand({label}) {return <><Mark/><span>{label}</span></>;}
 const nav=[
- ['/','Home',Compass],['/map','Map',Map],['/sitemap','Index',Grid2X2],['/progress','Progress',Flag],
+ ['/','Home',House],['/map','Map',Map],['/sitemap','Index',Grid2X2],['/progress','Progress',Flag],
 ];
 const formatMenuCount=new Intl.NumberFormat('en-US');
 const STATIC_MENU=process.env.REACT_APP_STATIC_CATALOGUE==='true';
@@ -76,18 +76,19 @@ export function SignalChrome({onSearch,open,setOpen}){
  const close=()=>setOpen(false);
  const openMenu=event=>{opener.current=event.currentTarget;directoryOrigins.current=[];setLevels([]);setPreview('Explore');setOpen(true);};
  return <>
- <Link className="sg-sunset-banner" to="/news"><BannerArt/><span>GRAND THEFT AUTO VI <i>·</i> THE COMPANION</span><BannerArt right/></Link>
+ <aside className="sg-banner-slot" aria-label="Companion news"><Link className="sg-sunset-banner" to="/news"><BannerArt/><span>GRAND THEFT AUTO VI <i>·</i> THE COMPANION</span><BannerArt right/></Link></aside>
  <header className="sg-header" data-testid="signal-header">
-  <Link to="/" className="sg-brand" aria-label="Hub home"><Mark/><span><strong>HUB<span>.</span></strong><small>LEONIDA COMPANION</small></span></Link>
+  <Link to="/" className="sg-brand"><Mark/><span><strong>HUB<span>.</span></strong><small>LEONIDA COMPANION</small><span className="sr-only">Hub home</span></span></Link>
   <nav className="sg-top-nav" aria-label="Primary navigation">{editorial.slice(0,4).map(([to,label])=><NavLink key={to} to={to}>{label}</NavLink>)}</nav>
   <div className="sg-top-actions">
    <Link to="/favorites" className="sg-control sg-top-fav" aria-label="Favorites"><Heart size={20}/></Link>
-   <button type="button" className="sg-control sg-search" data-testid="search-open-btn" aria-label="Search" onClick={onSearch}><Search size={16} aria-hidden="true"/><span>Search</span><kbd>Ctrl K</kbd></button>
+   <button type="button" className="sg-control sg-search" data-testid="search-open-btn" onClick={onSearch}><Search size={16} aria-hidden="true"/><span>Search</span><kbd aria-hidden="true">Ctrl K</kbd></button>
    <button type="button" className="sg-control sg-menu-button" onClick={openMenu} aria-label="Open directory" aria-haspopup="dialog" aria-expanded={open}><span className="sg-menu-glyph" aria-hidden="true"><i/><i/></span></button>
   </div>
  </header>
- <nav className="sg-dock" aria-label="Mobile shortcuts">{nav.map(([to,label,Icon])=><NavLink to={to} key={to} end={to==='/'}><Icon size={20}/><span>{label}</span></NavLink>)}
-  <button type="button" data-testid="signal-menu-mobile" onClick={openMenu} aria-haspopup="dialog" aria-expanded={open}><Menu size={20}/><span>More</span></button>
+ <nav className="sg-dock sg-dock-unified" aria-label="Mobile shortcuts" data-testid="signal-mobile-dock">
+  {nav.map(([to,label,Icon])=><NavLink to={to} key={to} end={to==='/'} aria-label={label}><Icon size={21} strokeWidth={2} aria-hidden="true"/></NavLink>)}
+  <button type="button" aria-label="More" data-testid="signal-menu-mobile" onClick={openMenu} aria-haspopup="dialog" aria-expanded={open}><Menu size={21} strokeWidth={2} aria-hidden="true"/></button>
  </nav>
  <Dialog.Root open={open} onOpenChange={setOpen}><Dialog.Portal>
   <Dialog.Overlay className="sg-veil"/>
@@ -237,7 +238,7 @@ export function SignalFooter(){
    <span className="sg-footer-feature-arrow" aria-hidden="true"><ArrowUpRight size={24}/></span>
   </Link>
   <div className="sg-footer-brand">
-   <Link to="/" className="sg-brand" aria-label="Hub home"><Mark/><span><strong>HUB<span>.</span></strong><small>LEONIDA COMPANION</small></span></Link>
+   <Link to="/" className="sg-brand"><Mark/><span><strong>HUB<span>.</span></strong><small>LEONIDA COMPANION</small><span className="sr-only">Hub home</span></span></Link>
    <p>Independent fan guide, not affiliated with Rockstar Games.</p>
   </div>
   <div className="sg-footer-groups">{footerSections.map(({label,links})=><nav key={label} aria-label={label}>

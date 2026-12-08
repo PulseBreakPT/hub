@@ -7,7 +7,7 @@ import { SiteSelectField } from './SiteSelect';
 import GuideHeading from './GuideHeading';
 import { CatalogueMapAction } from './CatalogueMapAction';
 import { navigationContext } from '../lib/navigationContext.mjs';
-import { useLayoutEffect, useRef, useState } from 'react';
+import { cloneElement, useLayoutEffect, useRef, useState } from 'react';
 import { claimResultFocus, dossierNavigationState, restoreResultAnchor } from '../lib/dossierReturn.mjs';
 import { Link, useLocation } from 'react-router-dom';
 import { useCatalogueWindow, useRouteViewState } from '../hooks/useFrontendPolicy';
@@ -50,11 +50,12 @@ export function PageLoading() {
 export const ContentNotice = ({ text = 'Sources are labelled as official, community-reported or companion editorial. Missing measurements and unavailable evidence are never filled with invented values.' }) => <aside className="content-notice" data-testid="content-notice"><Info size={16}/><p>{text} <Link to="/methodology" data-testid="notice-methodology-link">Our methodology <ArrowUpRight size={12}/></Link></p></aside>;
 export const DataError = () => <Alert className="data-error" data-testid="data-error"><h2>We could not load the catalogue.</h2><p>Your local data is still on this device. Reload to try the connection again.</p><button className="btn btn-peach" data-testid="retry-catalogue" onClick={()=>window.location.reload()}>Try again</button></Alert>;
 
-export function SpoilerGate({ children, label='Story details are hidden.' }) {
+export function SpoilerGate({ children, label='Story details are hidden.', pageHeading=false }) {
  const { spoilers }=useStore();
  const [revealed,setRevealed]=useState(false);
  if(spoilers||revealed) return children;
- return <section className="spoiler-gate" data-testid="spoiler-gate"><Eye size={24}/><h2>{label}</h2><p>Keep the surprise. Reveal this section when you are ready.</p><button data-testid="reveal-spoiler" className="btn btn-peach" onClick={()=>setRevealed(true)}>Reveal this section</button></section>;
+ const Heading=pageHeading?'h1':'h2';
+ return <section className="spoiler-gate" data-testid="spoiler-gate"><Eye size={24} aria-hidden="true"/><Heading>{label}</Heading><p>Keep the surprise. Reveal this section when you are ready.</p><button data-testid="reveal-spoiler" className="btn btn-peach" onClick={()=>setRevealed(true)}>Reveal this section</button></section>;
 }
 export const SafeTitle = ({ e }) => { const {spoilers}=useStore(); return e.spoiler&&!spoilers ? (e.chapter ? `Chapter ${e.chapter} · Hidden story entry` : 'Hidden story entry') : e.title; };
 
@@ -118,7 +119,7 @@ export function EntryCard({ e, list = false, checkable = false, compact = false,
  const image=exactOfficial?<img key={exactOfficial.props.src} {...exactOfficial.props} className={exactOfficial.stationLogo?'catalogue-station-logo':officialClass} data-logo-backplate={exactOfficial.logoBackplate} alt={exactOfficial.alt}
   data-official-subject={e.dossier_subject_still} loading="lazy" decoding="async"
   referrerPolicy="strict-origin-when-cross-origin" onError={()=>setFailedOfficial(exactOfficial.props.src)}/>:media==='initials'&&!hidden?<div className="faction-monogram" aria-hidden="true">{e.title.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('')}</div>:vehicle?<VehiclePhoto e={e} hidden={hidden}/>:!hidden&&e.kind==='weapons'?<WeaponPhoto e={e} compact/>:character?<CharacterPhoto e={e} hidden={hidden}/>:hidden?<div className="sss-hidden-art" aria-label="Spoiler-protected image"><Eye size={26}/></div>:<img {...stillProps(recordStill(e),catalogueSizes)} alt="" loading="lazy"/>;
- const recordArt=art&&(canOpen?<Link state={returnState} onClick={captureResultScroll} to={entryPath(e)} aria-label={hidden?"Open hidden story entry":e.title} className="directory-card-image rb-card-art" data-testid={`entry-image-${e.slug}`}>{image}<span className="round-arrow"><ArrowUpRight size={19}/></span></Link>:<div className="directory-card-image rb-card-art" data-testid={`entry-image-${e.slug}`}>{image}</div>);
+ const recordArt=art&&(canOpen?<Link state={returnState} onClick={captureResultScroll} to={entryPath(e)} className="directory-card-image rb-card-art" data-testid={`entry-image-${e.slug}`}>{cloneElement(image, { 'aria-hidden': true })}<span className="sr-only">{hidden ? 'Open hidden story entry' : e.title}</span><span className="round-arrow" aria-hidden="true"><ArrowUpRight size={19}/></span></Link>:<div className="directory-card-image rb-card-art" data-testid={`entry-image-${e.slug}`}>{image}</div>);
  const details=<div className="directory-card-copy">
    <div className="entry-topline"><span>{hidden?'Spoiler-protected':e.subtitle || LABELS[e.category]}{!hidden&&vehicle&&e.manufacturer?` · ${e.manufacturer}`:""}</span><FavButton slug={e.slug} size={15}/></div>
    {canOpen?<Link ref={resultTitle} state={returnState} onClick={captureResultScroll} to={entryPath(e)} className="entry-title" data-testid={`entry-link-${e.slug}`}><SafeTitle e={e}/></Link>:<h3 className="entry-title entry-title-static" data-testid={`entry-title-${e.slug}`}><SafeTitle e={e}/></h3>}
