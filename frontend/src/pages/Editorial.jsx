@@ -1,19 +1,17 @@
 import { SIGNAL } from '../signal/mode';
-import { SignalMediaLead, SignalMediaTabs, SignalSourceImage } from '../signal/Signal';
+import { SignalSourceImage } from '../signal/Signal';
 import * as EditionTabs from '@radix-ui/react-tabs';
+import EditionExtras from './EditionExtras';
 import { useRouteViewState } from '../hooks/useFrontendPolicy';
 import { catalogueUrl } from "../lib/api";
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useStore } from '../lib/store';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowUpRight, ChevronDown, Download, ExternalLink, Check, Play, ChevronLeft, ChevronRight } from 'lucide-react';
-import { still, stillProps } from '../lib/images';
-import { FEATURED_STILLS, OFFICIAL_STILLS, ROCKSTAR_ARTWORK, ROCKSTAR_SCREENSHOTS, ROCKSTAR_VIDEOS } from '../data/officialStills.mjs';
+import { ArrowUpRight, ChevronDown, Download, ExternalLink, Check } from 'lucide-react';
 import { entryPath } from '../lib/api';
 import { Counter } from '../components/kit';
 import { SafeTitle, ContentNotice } from '../components/Directory';
 import { downloadText } from './Workspace';
-import { Dialog, DialogContent, DialogTitle, DialogDescription } from '../components/ui/dialog';
 const RS='https://www.rockstargames.com/VI';
 const PS='https://www.playstation.com/en-us/games/grand-theft-auto-vi/';
 const STATUS='https://support.rockstargames.com/servicestatus';
@@ -105,32 +103,33 @@ const editionChecks=[
  ['Edition contents','Rockstar distinguishes the Ultimate Edition Upgrade from the launch pre-order pack. See the sourced bonus guides and verify eligibility with the official store.'],
  ['Your purchase checklist','Check your region, platform, edition contents, storage requirements, refund terms and parental controls on the official store. This companion does not process purchases.']
 ];
-function EditionBonusGuides({entries,editorial=false}) {
+function EditionBonusGuides({entries}) {
  return <div className="edition-bonus-groups" data-testid="edition-bonus-guides">{editionBundles.map(({key,title,label})=>{
-  const guides=entries.filter(e=>e.edition_bonus===key&&e.published&&!e.retired);
-  if(!guides.length)return null;
-  return <section className={editorial?'sg-edition-guide':'dossier-factcard'} key={key} id={editorial?'edition-extra-'+key:undefined} aria-labelledby={`edition-guide-${key}`} tabIndex={editorial?-1:undefined}>
+  const guides=entries.filter(e=>e.edition_bonus===key&&e.published&&!e.retired&&!e.spoiler);
+  return guides.length>0&&<section className="dossier-factcard" key={key} aria-labelledby={`edition-guide-${key}`}>
    <p className="edition-bonus-label">{label}</p><h2 id={`edition-guide-${key}`}>{title}</h2>
-   {editorial?guides.map(e=><details className="sg-edition-item" key={e.slug}>
-    <summary>{e.title}<ChevronDown size={18} aria-hidden="true"/></summary>
-    <div>{e.summary&&<p>{e.summary}</p>}
-     <SignalSourceImage key={e.slug} subject={e.dossier_subject_still} sizes="(max-width: 700px) 88vw, 600px"/>
-     <Link className="text-link-row" to={entryPath(e)}>Open the full guide<ArrowUpRight size={16} aria-hidden="true"/></Link>
-    </div>
-   </details>):guides.map(e=><Link className="text-link-row" key={e.slug} to={entryPath(e)}>{e.title}<ArrowUpRight size={16} aria-hidden="true"/></Link>)}
+   {guides.map(e=><Link className="text-link-row" key={e.slug} to={entryPath(e)}>{e.title}<ArrowUpRight size={16} aria-hidden="true"/></Link>)}
   </section>;
  })}</div>;
 }
 export function EditionsPage({ entries=[] }) {
- const [edition,setEdition]=useState('Standard');
- const [panel,setPanel]=useState('editions');
- const showExtra=key=>{
-  setPanel('extras');
-  requestAnimationFrame(()=>{
-   const destination=document.getElementById('edition-extra-'+key);
-   destination?.focus({preventScroll:true});destination?.scrollIntoView({block:'start'});
-  });
- };
+ const [params,setParams]=useSearchParams();
+ const [edition,setEdition]=useRouteViewState('edition:choice','Standard');
+ const panel=params.get('view')==='extras'||params.has('extra')?'extras':'editions';
+ const bonus=entries.find(e=>e.slug===params.get('extra')&&e.edition_bonus&&e.published&&!e.retired&&!e.spoiler)?.slug;
+ const group=editionBundles.find(e=>e.key===params.get('pack'))?.key;
+ const setPanel=value=>setParams(previous=>{
+  const next=new URLSearchParams(previous);next.delete('pack');next.delete('extra');
+  if(value==='extras')next.set('view','extras');else next.delete('view');return next;
+ },{replace:true});
+ const showExtra=key=>setParams(previous=>{
+  const next=new URLSearchParams(previous);next.set('view','extras');next.set('pack',key);next.delete('extra');return next;
+ },{replace:true});
+ const pickExtra=slug=>setParams(previous=>{
+  const next=new URLSearchParams(previous);next.set('view','extras');next.delete('pack');
+  if(slug)next.set('extra',slug);else next.delete('extra');return next;
+ },{replace:true});
+ const hrefFor=e=>`/editions?view=extras&extra=${encodeURIComponent(e.slug)}`;
  const practical=<>
   {SIGNAL&&<h2 className="sg-edition-subtitle">Compare the editions</h2>}
   <div className="edition-choices">{[['Standard','$79.99'],['Ultimate','$99.99']].map(([name,price])=><button type="button" key={name} className={`edition-choice ${edition===name?'selected':''}`} data-testid={`edition-${name.toLowerCase()}`} aria-pressed={edition===name} onClick={()=>setEdition(name)}><span>PLAYSTATION US STORE</span><strong>{name} Edition</strong><b>{price}<small> USD</small></b><p>Observed December 3, 2026</p></button>)}</div>
@@ -152,138 +151,13 @@ export function EditionsPage({ entries=[] }) {
     {practical}
    </EditionTabs.Content>
    <EditionTabs.Content value="extras">
-    <EditionBonusGuides entries={entries} editorial/>
+    <EditionExtras entries={entries} bundles={editionBundles} bonus={bonus} group={group} open={panel==='extras'} onPick={pickExtra} hrefFor={hrefFor}/>
    </EditionTabs.Content>
   </EditionTabs.Root>:<>{practical}<EditionBonusGuides entries={entries}/></>}
  </section>;
 }
 
-const OFFICIAL_VIDEOS=[
- {id:'rz1B4B2yBZY',title:'Launch Trailer',art:'duo',duration:'Official trailer',url:'https://www.rockstargames.com/VI/launch-trailer'},
- {id:'tJbzMqJGH4k',title:'An Extended Look',art:'vice-city',duration:'26:48'},
- {id:'VQRLujxTm3c',title:'Trailer 2',art:'guide',duration:'2:47'},
- {id:'QdBZY2fkU-0',title:'Trailer 1',art:'hero',duration:'1:31'},
-];
-const RELEASE_VIDEO={
-  id:'55kss26g',title:'Grand Theft Auto VI: Out Now',duration:'0:30',date:'November 19, 2026',
-  url:'https://www.rockstargames.com/VI/out-now',
-  player:'https://www.rockstargames.com/videoplayer?autoplay=false&embed=&id=55kss26g&locale=en_us',
-  poster:'https://www.rockstargames.com/VI/_next/static/media/pre-load.0zuzm7cd1f3h1.jpg?akim=1&imdensity=1&imwidth=1440',
- };
-function focusMediaClose(event) {
- const close=event.target.querySelector('button[data-testid$="-close"]');
- if(!close)return;
- event.preventDefault();
- close.focus({preventScroll:true});
-}
-function returnToMediaCard(event, opener) {
- if(!opener.current?.isConnected)return;
- event.preventDefault();
- opener.current.focus({preventScroll:true});
- opener.current=null;
-}
-
-function OfficialVideos({compact=false}) {
- const [selected,setSelected]=useState(null);
- const opener=useRef(null);
- const play=(event,video)=>{opener.current=event.currentTarget;setSelected(video);};
- const lead=RELEASE_VIDEO;
- const dates=['October 15, 2026','August 27, 2026','May 6, 2025','December 4, 2023'];
- const duration=['1:29','26:48','2:47','1:31'];
-
- const videos=compact?[lead,...OFFICIAL_VIDEOS.slice(0,2)]:OFFICIAL_VIDEOS;
- return <>
-  {SIGNAL&&!compact&&<section className="sg-watch-lead" aria-labelledby="sg-watch-title">
-   <button type="button" className="sg-watch-screen" onClick={event=>play(event,lead)} aria-label={'Play '+lead.title}>
-    <img src={lead.poster} alt="" fetchPriority="high"/>
-    <span><Play size={29} fill="currentColor" aria-hidden="true"/></span>
-   </button>
-   <div><p className="sg-label">FEATURED VIDEO</p><h1 id="sg-watch-title">GTA VI release video</h1><p className="sg-watch-date">{lead.date} · {lead.duration}</p></div>
-  </section>}
-  {SIGNAL&&!compact&&<h2 className="sg-watch-more">From the video archive</h2>}
-  <div className={SIGNAL?'media-gallery sg-watch-grid':'media-gallery'} data-testid="official-video-grid">{videos.map((video,i)=><button type="button" key={video.id} aria-label={'Play '+video.title} onClick={event=>play(event,video)}>
-   <img {...(video.poster?{src:video.poster}:stillProps(video.art,'(max-width: 700px) 90vw, 32vw'))} alt="" loading="lazy"/>{SIGNAL&&<span className="sg-media-play" aria-hidden="true"><Play size={20} fill="currentColor"/></span>}{SIGNAL?<><small className="sg-watch-duration">{compact?(video===lead?lead.duration:duration[i-1]):duration[i]}</small><span><span><strong>{video.title}</strong><small>{compact?(video===lead?lead.date:dates[i-1]):dates[i]}</small></span><ArrowUpRight size={17} aria-hidden="true"/></span></>:<span>{video.title} · {video.duration}<ArrowUpRight size={17} aria-hidden="true"/></span>}
-  </button>)}</div>
-  {!compact&&<div className="still-gallery-sources"><p>Videos from Rockstar Games. Covers are official GTA VI artwork. The player loads only when you choose a video.</p>
-   <Ext href={ROCKSTAR_VIDEOS} id="media-official-rockstar">Rockstar’s official media</Ext><Ext href={PS} id="media-official-playstation">PlayStation media</Ext>
-  </div>}
-  <Dialog open={selected!==null} onOpenChange={open=>!open&&setSelected(null)}>
-   <DialogContent className={`companion-dialog media-lightbox glass-lightbox ${SIGNAL?'sg-media-inspector sg-video-inspector':''}`} data-testid="official-video-player"
-    onOpenAutoFocus={SIGNAL?focusMediaClose:undefined} onCloseAutoFocus={SIGNAL?event=>returnToMediaCard(event,opener):undefined}>
-    {selected&&(()=>{
-     const title=<><DialogTitle>{selected.title}</DialogTitle><DialogDescription>Official video from Rockstar Games.</DialogDescription></>;
-     const frame=<iframe className="media-video-frame" title={selected.title} src={selected.player||'https://www.youtube-nocookie.com/embed/'+selected.id} allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>;
-     const link=<Ext href={selected.url||'https://www.youtube.com/watch?v='+selected.id} id="official-video-fallback">Watch at the official source</Ext>;
-     return SIGNAL?<><header className="sg-inspector-heading">{title}</header><div className="sg-inspector-stage">{frame}</div><footer className="sg-inspector-tools">{link}</footer></>:<>{title}{frame}{link}</>;
-    })()}
-   </DialogContent>
-  </Dialog>
- </>;
-}
-
-export function MediaPage({ page }) {
- const tab=page.mediaTab||'artwork';
- const overview=SIGNAL&&page.path==='/media';
- const launchGallery=SIGNAL&&tab==='screenshots';
- const tabKeys=tab==='artwork'?FEATURED_STILLS:Object.keys(OFFICIAL_STILLS);
- const keys=overview?tabKeys.slice(0,3):tabKeys;
- const [active,setActive]=useState(null);
- const opener=useRef(null);
- const activeKey=active===null?null:keys[active];
- const browse=(offset)=>setActive(i=>i===null||keys.length<2?i:(i+offset+keys.length)%keys.length);
- const arrows=event=>{
-  if(event.defaultPrevented||event.altKey||event.metaKey||event.ctrlKey||event.shiftKey)return;
-  if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;
-  event.preventDefault();
-  browse(event.key==='ArrowLeft'?-1:1);
- };
- return <section className={SIGNAL?'sg-media-library':undefined} data-testid="media-page">
-  {SIGNAL&&<SignalMediaTabs/>}
-  {overview&&<><h1 className="sr-only">{page.title}</h1><SignalMediaLead/>
-    <section className="sg-media-shelf" aria-labelledby="sg-recent-video"><div className="sg-media-shelf-head"><h2 id="sg-recent-video">Video highlights</h2><Link to="/media/videos" aria-label="Browse all videos"><ArrowUpRight size={19}/></Link></div><OfficialVideos compact/></section>
-    <div className="sg-media-shelf-head"><h2>From the gallery</h2><Link to="/media/screenshots" aria-label="Browse all screenshots"><ArrowUpRight size={19}/></Link></div>
-  </>}
-  {tab==='videos'?<OfficialVideos/>:<>
-   <div className={`media-gallery ${launchGallery?'sg-launch-grid':''}`}>{keys.map((key,i)=><button key={key} type="button" data-testid={`gallery-open-${key}`} onClick={event=>{opener.current=event.currentTarget;setActive(i);}}>
-    <img {...stillProps(key,launchGallery&&i===0?"(max-width: 700px) 90vw, 76vw":"(max-width: 700px) 48vw, 29vw")} alt={still(key).alt} loading={launchGallery&&i===0?"eager":"lazy"}/>
-    {launchGallery&&i===0?<span className="sg-gallery-feature-copy"><small>THE LEONIDA IMAGE ARCHIVE</small><strong>{still(key).title}</strong><b>Open the gallery <ArrowUpRight size={17} aria-hidden="true"/></b></span>:<span>{still(key).title}<ArrowUpRight size={17} aria-hidden="true"/></span>}
-   </button>)}</div>
-   {!overview&&<div className="still-gallery-sources"><p>Official Grand Theft Auto VI promotional screenshots. Images © Rockstar Games.</p>
-    <Ext href={ROCKSTAR_SCREENSHOTS} id="media-official-rockstar">Rockstar screenshot gallery</Ext>
-    <Ext href={ROCKSTAR_ARTWORK} id="media-official-artwork">Official artwork downloads</Ext>
-    <Ext href={PS} id="media-official-playstation">PlayStation media</Ext>
-   </div>}
-  </>}
-  <Dialog open={active!==null} onOpenChange={v=>!v&&setActive(null)}>
-   <DialogContent className={`companion-dialog media-lightbox glass-lightbox ${SIGNAL?'sg-media-inspector sg-still-inspector':''}`} data-testid="media-lightbox"
-    onKeyDown={SIGNAL?arrows:undefined} onOpenAutoFocus={SIGNAL?focusMediaClose:undefined}
-    onCloseAutoFocus={SIGNAL?event=>returnToMediaCard(event,opener):undefined}>
-    {activeKey&&(()=>{
-     const item=still(activeKey);
-     const title=<><DialogTitle>{item.title}</DialogTitle><DialogDescription>Official GTA VI screenshot © Rockstar Games.</DialogDescription></>;
-     const art=<img {...stillProps(activeKey,SIGNAL?"(max-height: 520px) and (min-width: 590px) 65vw, (max-width: 700px) 94vw, 820px":"(max-width: 700px) 94vw, 820px")} alt={item.alt}/>;
-     if(!SIGNAL)return <>{title}{art}</>;
-     return <>
-      <header className="sg-inspector-heading">{title}</header>
-      <figure className="sg-inspector-stage">{art}</figure>
-      <footer className="sg-inspector-tools">
-       <span className="sg-inspector-count" aria-hidden="true">{String(active+1).padStart(2,'0')} / {String(keys.length).padStart(2,'0')}</span>
-       <span className="sr-only" aria-live="polite" aria-atomic="true">{item.title}. Image {active+1} of {keys.length}.</span>
-       {keys.length>1&&<div className="sg-inspector-pager">
-        <button data-testid="gallery-previous" type="button" className="btn btn-ghost" onClick={()=>browse(-1)}><ChevronLeft size={17} aria-hidden="true"/> Previous</button>
-        <button data-testid="gallery-next" type="button" className="btn btn-peach" onClick={()=>browse(1)}>Next <ChevronRight size={17} aria-hidden="true"/></button>
-       </div>}
-      </footer>
-     </>;
-    })()}
-    {!SIGNAL&&<div className="dialog-actions">
-     <button data-testid="gallery-previous" type="button" className="btn btn-ghost" onClick={()=>browse(-1)}>Previous</button>
-     <button data-testid="gallery-next" type="button" className="btn btn-peach" onClick={()=>browse(1)}>Next</button>
-    </div>}
-   </DialogContent>
-  </Dialog>
- </section>;
-}
+export { MediaPage } from './MediaCollection';
 
 export function CastPage({ entries }) {
  const { spoilers }=useStore();
