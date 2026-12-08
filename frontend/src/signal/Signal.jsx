@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import QuizSpotlight from '../components/QuizSpotlight';
 import { Link, NavLink } from 'react-router-dom';
 import * as Dialog from '@radix-ui/react-dialog';
 import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUp, ArrowUpRight, AudioLines, ChevronRight, Globe, BookOpen, CarFront, Crosshair, Compass, Flag, Grid2X2, Heart, House, Map, Menu, Search, UserRound, X } from 'lucide-react';
@@ -135,6 +136,7 @@ export function SignalChrome({onSearch,open,setOpen}){
      <div className="sg-cinema-jumps">
       <button type="button" onClick={onSearch}><Search size={16} aria-hidden="true"/> Search</button>
       {['You','About'].map(key=><button type="button" key={key} aria-controls={`sg-cinema-${key.toLowerCase()}`} aria-expanded={group===key} onClick={event=>{if(group!==key)openDirectorySection(event,directoryByKey.get(key),true);}}>{directoryByKey.get(key).label}</button>)}
+      <Link to="/quiz" onClick={close}>Quiz</Link>
       <Link to="/sitemap" onClick={close}>Full index</Link>
      </div>
      <details className="sg-settings"><summary>Preferences</summary><div>
@@ -207,6 +209,7 @@ export function SignalHome(){
   <section className="sg-index" aria-label="Jump in" data-testid="home-jump-in"><div className="sg-section-bar"><h2>Jump in</h2></div>
   <div className="sg-next"><Link to="/cheats">Console cheats <ArrowUpRight size={19}/></Link><Link to="/collectibles">Collectibles <ArrowUpRight size={19}/></Link><Link to="/style">Style <ArrowUpRight size={19}/></Link><Link to="/methodology">How we verify sources <ArrowUpRight size={19}/></Link></div>
   </section>
+  <QuizSpotlight/>
   <section className="sg-screenings" aria-label="Game media and editions">
    <Link to="/media/screenshots" className="sg-feature-panel">
     {photo('duo','(max-width: 700px) 90vw, 46vw',{loading:'lazy'})}

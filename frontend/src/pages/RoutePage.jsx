@@ -20,6 +20,7 @@ import CheatsPage from './CheatsPage';
 import PersonalDashboard from './PersonalDashboard';
 import CreditsOrientation from './CreditsOrientation';
 
+const QuizPage = lazy(() => import('./QuizPage'));
 const loadMap = () => import('./MapPage');
 const MapPage = lazy(loadMap);
 const PinsPage = lazy(() => loadMap().then(module => ({ default: module.PinsPage })));
@@ -61,7 +62,7 @@ function PageBody({ page, entries }) {
  }
 }
 // These route bodies and headings render without any catalogue records.
-const independentPages = new Set(['hub','media','status','contact','cheats','style-challenge','money']);
+const independentPages = new Set(['hub','media','status','contact','cheats','style-challenge','money','quiz']);
 export default function RoutePage() {
  const loc=useLocation();const path=canonicalPath(loc.pathname.replace(/\/$/,'')||'/');
  const page=PAGE_BY_PATH[path];
@@ -70,6 +71,7 @@ export default function RoutePage() {
  const entry=entries?.find(e=>e.path===path);
  useEffect(()=>{document.title=`${page?.title||((entry?.spoiler&&!st.spoilers)?'Story dossier':entry?.title)||'Explore'} · Leonida Companion`;},[page,entry,st.spoilers]);
  if(path!==loc.pathname)return <Navigate to={path+loc.search+loc.hash} replace/>;
+ if(page?.type==='quiz')return <QuizPage/>;
  if(page?.type==='cheats')return <div data-testid="route-page-cheats"><PageHeading page={page} compact/><div className="directory-body"><CheatsPage/></div></div>;
  if(needsCatalogue&&error)return <DataError/>;
  if(needsCatalogue&&(loading||!entries))return <PageLoading/>;

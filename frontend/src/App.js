@@ -52,6 +52,8 @@ function AnimatedRoutes() {
 }
 
 function Shell() {
+  const loc=useLocation();
+  const immersiveQuiz=canonicalPath(loc.pathname.replace(/\/$/,'')||'/')==='/quiz';
   const [overlay, setOverlay] = useState(null);
   const openSearch=useCallback(() => setOverlay("search"),[]);
   const closeSearch=useCallback(() => setOverlay(current=>current==="search"?null:current),[]);
@@ -62,6 +64,7 @@ function Shell() {
   useRouteWarmup(loadRoutePage);
   const chrome=useScrollChrome();
   useEffect(() => {
+    if(immersiveQuiz){setOverlay(null);return;}
     const k = (e) => {
       if(e.defaultPrevented||e.repeat||!(e.ctrlKey||e.metaKey)||e.key.toLowerCase()!=="k")return;
       if(document.querySelector('[role="dialog"][data-state="open"]:not(#site-menu):not(.hub-fullscreen-search)'))return;
@@ -71,7 +74,18 @@ function Shell() {
     };
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
-  }, [openSearch,overlay]);
+  }, [openSearch,overlay,immersiveQuiz]);
+  if(immersiveQuiz) return (
+    <MotionConfig reducedMotion={mo === "off" ? "always" : "user"}>
+      <HubGlassProvider motion="off">
+        <div className="page-bg hub-quiz-immersive" data-testid="quiz-immersive-shell" data-site-motion={mo}>
+          {SIGNAL&&SignalStyle&&<Suspense fallback={null}><SignalStyle/></Suspense>}
+          <AnimatedRoutes/>
+          <Toaster theme="dark" position="bottom-right"/>
+        </div>
+      </HubGlassProvider>
+    </MotionConfig>
+  );
   return (
     <MotionConfig reducedMotion={mo === "off" ? "always" : "user"}>
       <HubGlassProvider motion={SIGNAL ? "off" : mo}>

@@ -1,3 +1,4 @@
+import QuizSpotlight from '../components/QuizSpotlight';
 import DecryptedText from '../components/premium/DecryptedText';
 import { useSurfaceMotion } from '../components/premium/surfaceMotion';
 import { Item,ItemContent,ItemTitle,ItemDescription,ItemMedia,ItemActions } from '../components/ui/item';
@@ -159,6 +160,7 @@ export default function Home() {
    {all.error&&<DataError/>}
    <ProgressPanel progress={progress} ready={Boolean(all.data)}/>
    <HomeSection id="home-jump" title="Jump in"><QuickLinks/></HomeSection>
+   <QuizSpotlight/>
    <div className="home-feed-columns">
     <HomeSection id="home-updates" title="Latest news" to="/news"><Feed rows={news} loading={all.loading} error={all.error} news/></HomeSection>
     <HomeSection id="home-recent" title={recentTitle}><p className="home-feed-description">{recentDescription}</p><Feed rows={recent} loading={all.loading} error={all.error}/></HomeSection>

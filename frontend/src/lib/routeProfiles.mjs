@@ -11,7 +11,7 @@ export const HUB_DESTINATIONS = {
  '/style':['/collectibles/discovered-styles','/style/clothes','/style/outfits','/style/stores','/style/clothing-branches','/style/accessory-shops','/style/hair-and-beauty','/style/brands','/style/wardrobe','/style/create','/style/challenges'],
  '/style/hair-and-beauty':['/style/appearance-shops','/collectibles/discovered-styles','/style/hairstyles','/style/tattoos'],
  '/tier-lists':['/tier-lists/vehicles','/tier-lists/weapons','/tier-lists/characters'],
- '/tools':['/garage/compare','/weapons/loadout','/money','/tier-lists','/notes','/pins','/cheats','/guides','/answers'],
+ '/tools':['/quiz','/garage/compare','/weapons/loadout','/money','/tier-lists','/notes','/pins','/cheats','/guides','/answers'],
  '/workspace':['/favorites','/notes','/pins','/garage/builds','/style/creators','/progress','/checklist','/search'],
 };
 const EDITORIAL = new Set(['/news','/reviews','/news/community','/guides']);
@@ -27,7 +27,7 @@ export function routeProfile(page) {
   if(EDITORIAL.has(path))return {format:'editorial',view:'grid',locked:true,compact:true,columns:3};
   return {format:'grid',view:'grid',locked:true,compact:true,columns:DENSE.has(path)?5:GEAR.has(path)?4:3};
  }
- const formats={hub:'hub',dashboard:'dashboard',cast:'list',chapter:'dossier',chapters:'list',map:'map',progress:'dashboard','game-completion':'checklist',checklist:'checklist',favorites:'grid',notes:'workspace',pins:'list',search:'list',sitemap:'list',compare:'table',builds:'workspace',loadout:'workspace',wardrobe:'checklist',outfits:'workspace','style-challenge':'editorial',tiers:'ranking','car-finder':'workspace',money:'calculator',answers:'accordion',editions:'table',status:'dashboard',media:'gallery',info:'document',contact:'form',cheats:'list'};
+ const formats={hub:'hub',dashboard:'dashboard',cast:'list',chapter:'dossier',chapters:'list',map:'map',progress:'dashboard','game-completion':'checklist',checklist:'checklist',favorites:'grid',notes:'workspace',pins:'list',search:'list',sitemap:'list',compare:'table',builds:'workspace',loadout:'workspace',wardrobe:'checklist',outfits:'workspace','style-challenge':'editorial',tiers:'ranking','car-finder':'workspace',money:'calculator',quiz:'interactive',answers:'accordion',editions:'table',status:'dashboard',media:'gallery',info:'document',contact:'form',cheats:'list'};
  return {format:formats[page.type]||'document',compact:!['hub','media'].includes(page.type)};
 }
 export const uniqueRecords = rows => [...new Map(rows.filter(e=>e.slug).map(e=>[e.slug,e])).values()];
