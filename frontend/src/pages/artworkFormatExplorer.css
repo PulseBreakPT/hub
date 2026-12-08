@@ -1,11 +1,11 @@
 .sg-artwork-explorer {
- --art-stage:var(--ui-raised,#18182d);
- --art-card:var(--ui-panel,#1f1f38);
- --art-copy:var(--ui-muted,#ccc);
- --art-night:var(--sg-ref-night,#0c0d1b);
- --art-accent:var(--ui-accent,#fec497);
- --art-active:var(--sg-ref-active,#e9639b);
- --art-cream:var(--sg-ref-cream,#fff1dc);
+ --art-stage:var(--ui-raised,#38365d);
+ --art-card:var(--ui-panel,#252644);
+ --art-copy:var(--ui-muted,#e5ddff);
+ --art-night:var(--sg-ref-night,#151525);
+ --art-accent:var(--ui-accent,#ffb2c6);
+ --art-active:var(--sg-ref-pink,#ffb2c6);
+ --art-cream:var(--sg-ref-cream,#fffacf);
  margin:0 auto 2.25rem;max-width:1180px;color:var(--art-copy);
 }
 .sg-artwork-intro {max-width:66ch;margin-bottom:1.15rem;}

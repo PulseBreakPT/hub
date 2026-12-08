@@ -1,15 +1,5 @@
 /* GTA VI reference surfaces: distinguish controls with fill and spacing, not strokes.
    Keep the focus outline, form boundaries, separators and map geometry functional. */
-body:has([data-signal-review]) {
- --sg-ref-night:#151525;
- --sg-ref-stage:#1d1d35;
- --sg-ref-video:#252644;
- --sg-ref-raised:#38365d;
- --sg-ref-pink:#ffb2c6;
- --sg-ref-peach:#ffd4a9;
- --sg-ref-lime:#e6ffa3;
- --sg-ref-cream:#fffacf;
-}
 [data-signal-review].page-bg {
  background:linear-gradient(180deg,var(--sg-ref-night),var(--sg-ref-stage) clamp(220px,32vw,460px));
 }
