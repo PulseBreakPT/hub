@@ -28,3 +28,8 @@
 .cheat-sources { font-size: .83rem; }
 .cheat-sources a { color: var(--cream); text-decoration: underline; text-underline-offset: .15em; }
 @media (max-width: 720px) { .cheat-row { grid-template-columns: minmax(0, 1fr); } }
+
+.cheat-view-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.cheat-view-actions .btn{min-height:44px;}
+.cheat-share-status:empty{position:absolute;}
+.cheat-share-status{color:inherit;font-size:13px;}
