@@ -89,6 +89,8 @@ export function recordSurface(path,e,view) {
   const mapFirst=['/collectibles/stashes','/collectibles/ahol','/collectibles/murals','/collectibles/meditation','/collectibles/discovered-styles','/collectibles/flamingos','/collectibles/stunts'].includes(path);
   return isSet?{media:'none',action:'detail'}:mapFirst&&e.source_map?{media:'none',action:'map',inlineDetails:true}:{media:'none',action:'inline'};
  }
+ // These references have dedicated articles even when their data lives outside items/facts.
+ if(path==='/patches'||path==='/fixes')return {media:'none',action:'detail'};
  if(referenceLists.has(path))return {media:editorialCollections.has(path)?'verified':'none',action:editorialCollections.has(path)||hasPracticalDetail(e)?'detail':'inline'};
  if(studyLists.has(path))return {media:['/wildlife/study','/wildlife/fishing'].includes(path)?'verified':'none',action:e.source_map&&!e.study_species&&!e.fish_species?'map':'detail'};
  if(path==='/vehicles/scans'||path==='/weapons/standard-issue'||path==='/garage/collections')return {media:'none',action:'detail'};
