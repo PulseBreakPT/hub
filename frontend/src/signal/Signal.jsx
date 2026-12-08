@@ -125,15 +125,28 @@ export function SignalChrome({onSearch,open,setOpen}){
  </Dialog.Portal></Dialog.Root>
  </>;
 }
+function SignalDispatch({rows,title,to,all}){
+ const lead=to==='/news' && rows[0]?.entry.image ? rows[0] : null;
+ const remainder=lead ? rows.slice(1) : rows;
+ return <section className="sg-dispatch" aria-label={title} data-testid={to==='/news'?'home-updates':undefined}>
+  <div><h2>{title}</h2><Link to={to} aria-label={title}><ArrowUpRight size={21} aria-hidden="true"/></Link></div>
+  {all.error?<p role="status">The archive is unavailable. Try again later.</p>:all.loading?<p role="status">Loading…</p>:rows.length?<ul className={lead?'sg-dispatch-illustrated':undefined}>
+   {lead&&<li><Link className="sg-dispatch-lead" to={entryPath(lead.entry)}>
+    <img {...stillProps(lead.entry.image,'(max-width: 690px) 90vw, 35vw')} alt="" loading="lazy" decoding="async" />
+    <span className="sg-dispatch-lead-text"><time dateTime={lead.date}>{formatDate(lead.date)}</time><strong>{lead.entry.title}</strong></span>
+   </Link></li>}
+   {remainder.map(({entry,date})=><li key={entry.slug}><Link to={entryPath(entry)}>{entry.title}<time dateTime={date}>{formatDate(date)}</time></Link></li>)}
+  </ul>:<p>No dated entries are available.</p>}
+ </section>;
+}
 function SignalBulletin({all,st}){
  const {news,recent}=useMemo(()=>homeFeeds(all.data),[all.data]);
  const progress=all.data?computeProgress(all.data,st).overall:null;
  return <section className="sg-bulletin" aria-label="Progress and recent updates">
   <div className="sg-bulletin-grid">
    <div className="sg-log"><p className="sg-label">SAVED ON THIS DEVICE</p><h2>Your field log.</h2><strong>{progress===null?'—':progress+'%'}</strong><p>Your progress in the Hub checklist.</p><Link to="/progress">View progress <ArrowUpRight size={17}/></Link></div>
-   {[[news,'Latest news','/news'],[recent,'Recent additions','/sitemap']].map(([rows,title,to])=><div className="sg-dispatch" key={to}><div><h2>{title}</h2><Link to={to} aria-label={title}><ArrowUpRight size={21}/></Link></div>
-    {all.error?<p role="status">The archive is unavailable. Try again later.</p>:all.loading?<p role="status">Loading…</p>:rows.length?<ul>{rows.map(({entry,date})=><li key={entry.slug}><Link to={entryPath(entry)}>{entry.title}<time dateTime={date}>{formatDate(date)}</time></Link></li>)}</ul>:<p>No dated entries are available.</p>}
-   </div>)}
+   <SignalDispatch rows={news} title="Latest news" to="/news" all={all}/>
+   <SignalDispatch rows={recent} title="Recent additions" to="/sitemap" all={all}/>
   </div>
   <div className="sg-next"><Link to="/cheats">Console cheats <ArrowUpRight size={19}/></Link><Link to="/collectibles">Collectibles <ArrowUpRight size={19}/></Link><Link to="/style">Style <ArrowUpRight size={19}/></Link><Link to="/methodology">How we verify sources <ArrowUpRight size={19}/></Link></div>
  </section>;
