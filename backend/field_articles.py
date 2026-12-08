@@ -85,7 +85,17 @@ metro-station-grayson-opublictransport026|Follow the station name through Lummox
 train-station-millport|A named stop, not the end of the line|**Millport** is the last entry in the published station inventory. That makes it easy to find in the list, but it does not prove that the train terminates there. The matched pin is for the named Lummox stop.|Check the destination offered once the train arrives. The other documented Lummox station is Grayson, with its own map reference; use both names rather than assuming a single county stop.
 ferry-terminal-ferry-island-rf0|From Waxman Island to Dalton for $50|Start at the **Waxman Island** terminal for the crossing to Dalton. Older Hub links call the same departure Ferry Island; the station on the other shore is a separate marker.|The crossing costs $50 in game. Look for the white boat symbol under Transport; at the pier, use the prompt near the ferry or interact with the sign. Use the opposite-terminal link if you are already on Dalton.
 ferry-terminal-dalton-island-rf1|The return trip starts here|The **Dalton Island** terminal takes you back to Waxman. It has its own white boat marker and the same $50 in-game fare as the outward trip, not a second destination or a separate route.|Use the ferry prompt or the terminal sign before trying to travel from the map itself. The opposite-terminal link brings up the departure marked Ferry Island in older Hub links.
-public-transport-guide|Choose a ride, then find the right kind of marker|The in-game map separates **25 rail stops and two ferry terminals**. Start with the blue train symbols for rail or the white boat symbols for the Waxman–Dalton crossing. The taxi is separate: the walkthrough reports a $100 skip after Gone Fishing in Chapter 1; set a destination marker first.|The Hub's rail and ferry directory has 13 matched pins and 14 source-only references; the latter still help when several names repeat. Use the directory to compare lines and counties. Treat the order as an inventory, not as the order a train calls at the stops."""
+public-transport-guide|Choose a ride, then find the right kind of marker|The in-game map separates **25 rail stops and two ferry terminals**. Start with the blue train symbols for rail or the white boat symbols for the Waxman–Dalton crossing. The taxi is separate: the walkthrough reports a $100 skip after Gone Fishing in Chapter 1; set a destination marker first.|The Hub's rail and ferry directory has 13 matched pins and 14 source-only references; the latter still help when several names repeat. Use the directory to compare lines and counties. Treat the order as an inventory, not as the order a train calls at the stops.
+airfield-port-gellhorn|Look for Wild Hog, not the town pin|The printed Leonida map names **Wild Hog Airfield** near Port Gellhorn. The airfield has its own marker in the Hub, so a waypoint to the town is not a substitute for the landing field.|Open the named aviation entry when planning that side of Port Gellhorn. This marker establishes which site you are looking at, not whether an aircraft or an open hangar will be there.
+henry-j-edwards-airport|Watson Bay has a separate airport reference|**Henry J Edwards Airport** appears on Rockstar’s Leonida poster. In the Hub, its map point is filed under Watson Bay in Mariana County, not under Vice City International Airport.|Use the full airport name to tell the two complexes apart. The pin identifies a place on the map rather than a particular runway entrance or a guaranteed plane.
+mile-zero-air-station|The air station and Goose Key are separate map references|Rockstar marks **Mile Zero Air Station** on Goose Key. In the Hub, the site has a dedicated aviation pin as well as being part of the wider island geography.|If you only need the air station, pick the named pin. Its appearance on the official map does not settle whether you can walk in or find an aircraft inside.
+aviation-map-guide|Pick the layer that matches the trip|Use **airfields** for named places such as Wild Hog and Mile Zero, or the **helipad layer** when the landmark is a rooftop or a landing site. Runways and hangars can have separate pins in the same airport complex.|The Hub’s current collection has 50 helipad markers. GTA Town’s newer list has more community references; neither total says how many pads count for the game’s timed challenge. A pad is not the same thing as a reported helicopter sighting.
+helipad-frogswater-ohelipad001|The hospital name is more useful than the district alone|The imported map files this pad under Frogswater and names the facility **Ambrosia Medical Center**. The two labels lead to the same marker in Kelly County.|If you are looking for the hospital pad, search for the building rather than placing a waypoint in the middle of Frogswater. The marker does not tell you an aircraft will be waiting.
+helipad-west-bluegrass-ohelipad002|Look for the sheriff’s station in West Bluegrass|The **Mariana Sheriff** helipad is the law-enforcement landmark listed for this West Bluegrass point. That name is more specific than the county label when you have several pads open.|Use the linked pin to locate the site. Keep it separate from other Mariana County landing markers, including the fire station at Key Lento.
+helipad-key-lento-ohelipad003|The Key Lento fire station is its own stop|Look for the **fire station** rather than a generic landing icon when comparing Key Lento map references. The Hub keeps this pad under the station’s full name.|This entry is for an existing landmark marker. It does not show you where to get a helicopter, and it is not the wider Key Lento location entry.
+helipad-tequesta-ohelipad004|The first police station pad has its own map point|The source lists **two police station pad references** in Tequesta. This fiche is the first of them, so search results with the same building name are not necessarily duplicates.|Check the marker you opened before switching between the two. The number here distinguishes community map points, not an order the game requires you to follow.
+helipad-tequesta-ohelipad005|Use the second pin for the other side of the listing|The **second Tequesta police station reference** uses the same building name but a separate map position. It is not a copy of the first pin.|Keep the two records distinct when planning a route. The source does not establish that the suffix is related to the game’s flyover counter.
+helipad-ocean-beach-west-ohelipad006|Follow the police station, not an Ocean Beach hotel|This pad is recorded at the **Vice Beach Police Station** in Ocean Beach West. The district is where to look, but the station is the landmark to match.|A different rooftop in the beach area is not evidence that an aircraft appears on this pad. Use the existing marker instead of relying on the district name alone."""
 
 
 def add_field_articles(entries):
@@ -108,12 +118,22 @@ def add_field_articles(entries):
             and path == "/guides/public-transport-guide"
             and record.get("transport_coverage")
         )
+        aviation = (
+            record.get("category") == "locations"
+            and path.startswith("/locations/")
+            and record.get("aviation_kind") in {"Airfield and airport markers", "Helipads"}
+        ) or (
+            slug == "aviation-map-guide"
+            and path == "/guides/aviation-map-guide"
+            and record.get("aviation_coverage")
+        )
         assert (
             record.get("fish_species")
             or record.get("racing_kind") == "Gold challenges"
             or record.get("category") == "propriedades"
             or fishing_tackle
             or transport
+            or aviation
         ), slug
         record["editorial_article"] = {"lede": lede, "sections": [[headline, paragraph]]}
     return entries

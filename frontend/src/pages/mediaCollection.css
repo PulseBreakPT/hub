@@ -73,7 +73,9 @@
  height:auto;
  object-fit:cover;
 }
-[data-signal-review] .collection-download {margin-block:1rem;}
+[data-signal-review] .collection-toolbar-title {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-block-end:12px;}
+[data-signal-review] .collection-toolbar-title h2, [data-signal-review] .collection-download {margin:0;}
+[data-signal-review] .collection-download a {display:inline-flex;align-items:center;gap:8px;min-height:44px;max-width:100%;}
 [data-signal-review] #short-clips {margin-block:clamp(20px,5vw,56px);}
 [data-signal-review] .collection-clip-button {background:var(--sg-ref-video);}
 .collection-video-fallback {max-width:30ch;margin:1rem;color:var(--sg-ref-copy);text-align:center;}

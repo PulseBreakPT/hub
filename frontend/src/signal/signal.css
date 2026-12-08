@@ -689,3 +689,12 @@ body:has([data-signal-review]) {
  .sg-media-library .sg-media-lead {grid-template-columns:minmax(0,1fr);}
  .sg-media-library .sg-media-lead .sg-feature-panel {min-height:260px;}
 }
+
+.sg-dispatch .sg-dispatch-illustrated li:first-child {border:0;}
+.sg-dispatch .sg-dispatch-lead {display:block;padding:0;overflow:hidden;border:0;border-radius:var(--sg-ref-radius, 16px);background:var(--sg-ink);}
+.sg-dispatch .sg-dispatch-lead:focus-visible {outline:2px solid currentColor;outline-offset:3px;}
+.sg-dispatch-lead img {display:block;width:100%;aspect-ratio:2 / 1;object-fit:cover;}
+.sg-dispatch-lead-text {display:grid;gap:6px;padding:12px;}
+.sg-dispatch-lead-text strong {color:var(--sg-title, #fff);line-height:1.2;font-size:clamp(1rem,1.8vw,1.35rem);}
+.sg-dispatch-lead:hover strong {color:var(--sg-flare);}
+.sg-dispatch .sg-dispatch-illustrated li:nth-child(2) {margin-top:8px;}
