@@ -1,0 +1,223 @@
+/* Title hierarchy: campaign, page, section and record. Only colour and typography. */
+body:has([data-signal-review]) {
+ --hub-title-hero:clamp(2rem,4.1vw,4.8rem);
+ --hub-title-page:clamp(2.375rem,6.7vw,6.55rem);
+ --hub-title-catalogue:clamp(2.375rem,5.25vw,4.85rem);
+ --hub-title-compact:clamp(2.25rem,4.55vw,4.3rem);
+ --hub-title-section:clamp(1.55rem,2.65vw,2.4rem);
+ --hub-title-section-large:clamp(1.85rem,4.45vw,4rem);
+ --hub-title-card:clamp(1.125rem,1.9vw,1.7rem);
+ --hub-title-minor:clamp(1rem,1.4vw,1.3rem);
+ --hub-title-main-colour:var(--sg-ref-cream);
+ --hub-title-section-colour:var(--sg-ref-peach);
+ --hub-title-card-colour:var(--sg-ref-cream);
+}
+[data-signal-review].page-bg .hub-page-frame :is(.vehicle-dossier,.edition-choice.selected,.editorial-accordion[open]) {
+ /* These use their own text-contrast roles, not the colour for dark panels. */
+ --hub-title-main-colour:color-mix(in srgb,var(--ui-heading) 80%,var(--ui-accent) 20%);
+ --hub-title-section-colour:color-mix(in srgb,var(--ui-heading) 73%,var(--ui-accent) 27%);
+ --hub-title-card-colour:var(--ui-heading);
+}
+[data-signal-review].page-bg .hub-page-frame h1 {
+ color:var(--hub-title-main-colour);
+ font-size:var(--hub-title-page);
+ line-height:1.04;
+ text-wrap:balance;
+ overflow-wrap:anywhere;
+}
+[data-signal-review].page-bg .hub-page-frame .sg-heading[data-composition] {
+ --sg-spread-title:var(--hub-title-page);
+}
+[data-signal-review].page-bg .hub-page-frame .sg-heading:is([data-composition=catalogue-feature],[data-composition=catalogue-index],[data-composition=workbench]) {
+ --sg-spread-title:var(--hub-title-catalogue);
+}
+[data-signal-review].page-bg .hub-page-frame .sg-heading:is([data-composition=compact-record],[data-composition=map-record]) {
+ --sg-spread-title:var(--hub-title-compact);
+}
+[data-signal-review].page-bg .hub-page-frame .sg-heading[data-composition] .sg-heading-title h1 {
+ font-size:var(--sg-spread-title);line-height:1.04;
+ color:var(--hub-title-main-colour);
+}
+[data-signal-review].page-bg .hub-page-frame .sg-launch-cover h1 {
+ font-size:var(--hub-title-hero);
+}
+[data-signal-review].page-bg .hub-page-frame .sg-news-opening h1 {
+ font-size:clamp(2.4rem,6.4vw,5.25rem);
+}
+[data-signal-review].page-bg .hub-page-frame .sg-watch-lead h1 {
+ font-size:clamp(2.25rem,5vw,4.55rem);
+}
+[data-signal-review].page-bg .hub-page-frame [data-testid=map-page] .sg-heading-title h1 {
+ font-size:clamp(2.75rem,6.3vw,5.45rem);
+}
+[data-signal-review].page-bg .hub-page-frame h2 {
+ color:var(--hub-title-section-colour);
+ font-size:var(--hub-title-section);
+ line-height:1.16;
+ text-wrap:balance;
+ overflow-wrap:anywhere;
+}
+[data-signal-review].page-bg .hub-page-frame :is(.sg-section-bar,.sg-news-shelf,.sg-pulse) h2 {
+ font-size:var(--hub-title-section-large);
+}
+[data-signal-review].page-bg .hub-page-frame .sg-pulse h2 {
+ font-size:clamp(2.5rem,5.65vw,5.45rem);
+}
+[data-signal-review].page-bg .hub-page-frame :is(h3,.entry-title,.sg-record-title,.search-result-row strong) {
+ color:var(--hub-title-card-colour);
+ font-size:var(--hub-title-card);
+ line-height:1.18;
+ overflow-wrap:anywhere;
+}
+[data-signal-review].page-bg .hub-page-frame :is(h4,h5,h6) {
+ color:var(--hub-title-card-colour);
+ font-size:var(--hub-title-minor);
+ line-height:1.22;
+ overflow-wrap:anywhere;
+}
+[data-signal-review].page-bg .hub-page-frame .sg-record[data-signal-record=ledger] .entry-title {
+ font-size:clamp(1.1rem,1.8vw,1.53rem);
+}
+[data-signal-review].page-bg .hub-page-frame .sg-release-copy h3 {
+ font-size:clamp(1.45rem,3.8vw,2.65rem);
+}
+[data-signal-review] .sg-footer-groups h2 {
+ color:var(--hub-title-section-colour);
+ font-size:clamp(.94rem,1.65vw,1.18rem);
+}
+[data-signal-review].page-bg .hub-page-frame .sg-artwork-intro h2 {
+ font-size:clamp(2.1rem,5.25vw,4.55rem);
+}
+[data-signal-review].page-bg .hub-page-frame :is(.sg-log,.sg-dispatch) h2 {
+ font-size:clamp(1.7rem,3.2vw,2.85rem);
+}
+[data-signal-review].page-bg .hub-page-frame .character-story .sg-heading[data-composition] .sg-heading-title h1 {
+ font-size:var(--hub-title-page);
+}
+[data-signal-review].page-bg .hub-page-frame #character-region-title {
+ font-size:clamp(1.9rem,3.8vw,3.35rem);
+}
+[data-signal-review].page-bg .hub-page-frame .vehicle-dossier .vd-guide h3 {
+ color:var(--sg-ref-cream);
+ font-size:clamp(1.85rem,3vw,2.4rem);
+}
+[data-signal-review].page-bg .hub-page-frame :is(
+ .dossier-section>h2,.vd-section>header>h2,.wd-section>h2,.wd-block>h2,
+ .character-story-section>h2,.character-story-spoiler h2,.radio-story-section>h2,
+ .section-heading>h2,.catalogue-group>h2
+) {
+ color:var(--hub-title-section-colour);
+ font-size:var(--hub-title-section);
+ line-height:1.16;
+}
+
+/* Names lead; catalogue metadata and active jump links are readable but secondary. */
+[data-signal-review].page-bg .hub-page-frame {
+ --hub-title-record:clamp(2.7rem,6.9vw,6.55rem);
+ --hub-title-record-compact:clamp(2.55rem,5.25vw,4.55rem);
+ --hub-title-record-card:clamp(1.3rem,2.1vw,1.9rem);
+ --hub-title-record-row:clamp(1.19rem,1.85vw,1.65rem);
+}
+[data-signal-review].page-bg .hub-page-frame article[data-testid^="entry-page-"] .sg-heading[data-composition] .sg-heading-title h1 {
+ font-size:var(--hub-title-record);
+}
+[data-signal-review].page-bg .hub-page-frame article[data-testid^="entry-page-"] .sg-heading:is([data-composition=compact-record],[data-composition=map-record]) .sg-heading-title h1 {
+ font-size:var(--hub-title-record-compact);
+}
+[data-signal-review].page-bg .hub-page-frame .sg-record .entry-title {
+ font-size:var(--hub-title-record-card);color:var(--hub-title-card-colour);line-height:1.13;
+}
+[data-signal-review].page-bg .hub-page-frame .sg-record[data-signal-record=ledger] .entry-title {
+ font-size:var(--hub-title-record-row);
+}
+[data-signal-review].page-bg .hub-page-frame .sg-record .entry-title:is(:hover,:focus-visible) {
+ color:var(--hub-title-section-colour);
+}
+[data-signal-review].page-bg .hub-page-frame .sg-record .entry-topline>span {
+ color:var(--sg-ref-lavender);font:500 .78rem/1.35 var(--font-body);
+ text-transform:none;letter-spacing:normal;overflow-wrap:anywhere;min-inline-size:0;
+}
+[data-signal-review].page-bg .hub-page-frame .sg-record .entry-topline>button:only-child {
+ margin-inline-start:auto;
+}
+[data-signal-review].page-bg .hub-page-frame :is(.sg-index-link,.sg-region-grid a,.sg-watch-grid button>span>span) strong {
+ color:var(--hub-title-card-colour);font-size:var(--hub-title-record-row);line-height:1.17;overflow-wrap:anywhere;
+}
+[data-signal-review].page-bg .hub-page-frame .sg-feature-panel strong {
+ color:var(--hub-title-card-colour);font-size:clamp(1.85rem,4.45vw,4rem);line-height:1.03;text-wrap:balance;
+}
+[data-signal-review].page-bg .hub-page-frame .hub-destination h2 {
+ color:var(--hub-title-card-colour);font-size:clamp(1.5rem,3vw,2.45rem);
+}
+[data-signal-review].page-bg .hub-page-frame article .hub-dossier-index {
+ display:flex;flex-wrap:wrap;align-items:center;gap:0 clamp(.85rem,2.4vw,1.7rem);
+ border:0;border-radius:0;background:transparent;box-shadow:none;padding-block:.3rem;
+}
+[data-signal-review].page-bg .hub-page-frame article .hub-dossier-index>.dossier-index-label {
+ flex:0 0 100%;font:600 .85rem/1.35 var(--font-body);letter-spacing:normal;text-transform:none;
+ color:var(--hub-title-section-colour);padding:0;
+}
+[data-signal-review].page-bg .hub-page-frame article .hub-dossier-index>a {
+ display:inline-flex;align-items:center;justify-content:flex-start;gap:.45rem;
+ min-block-size:44px;min-inline-size:0;max-inline-size:100%;margin:0;padding:0;
+ color:var(--ui-heading);font:650 clamp(.96rem,1.22vw,1.1rem)/1.28 var(--sg-font);
+ white-space:normal;overflow-wrap:anywhere;border:0;border-radius:0;
+ background:transparent;box-shadow:none;text-decoration:none;letter-spacing:normal;text-transform:none;
+}
+[data-signal-review].page-bg .hub-page-frame article .hub-dossier-index>a:is(:hover,[aria-current="location"]) {
+ color:var(--hub-title-section-colour);background:transparent;box-shadow:none;
+}
+[data-signal-review].page-bg .hub-page-frame article .hub-dossier-index>a[aria-current="location"] {
+ text-decoration:underline;text-underline-offset:.32em;text-decoration-thickness:2px;
+}
+[data-signal-review].page-bg .hub-page-frame article .hub-dossier-index>a:focus-visible {
+ outline:2px solid var(--ui-focus-ring);outline-offset:3px;border-radius:3px;
+}
+[data-signal-review].page-bg .hub-page-frame article :is([id^="dossier-"],[id^="vehicle-"],[id^="weapon-"],#range-medals,#release-tracklist):target {
+ scroll-margin-block-start:1rem;
+}
+@media(min-width:1240px) and (min-height:600px){
+ [data-signal-review].page-bg .hub-page-frame article .hub-dossier-index.dossier-section-index {
+  display:grid;gap:0;justify-items:start;
+ }
+ [data-signal-review].page-bg .hub-page-frame article .hub-dossier-index.dossier-section-index>.dossier-index-label {
+  margin-block-end:.35rem;
+ }
+}
+
+/* Text-only gradient on page names and major editorial headings. High contrast
+   and print use the existing solid title colour; minor titles remain solid. */
+@supports (background-clip:text) {
+ @media screen and (forced-colors:none) {
+  [data-signal-review].page-bg .hub-page-frame {
+   --hub-title-gradient-start:var(--hub-title-main-colour);
+   --hub-title-gradient-end:var(--sg-ref-peach);
+  }
+  [data-signal-review].page-bg .hub-page-frame :is(.vehicle-dossier,.edition-choice.selected,.editorial-accordion[open]) {
+   --hub-title-gradient-end:color-mix(in srgb,var(--hub-title-main-colour) 75%,var(--ui-accent) 25%);
+  }
+  [data-signal-review].page-bg .hub-page-frame :is(h1:not(.sr-only),.sg-section-bar h2,.sg-artwork-intro h2) {
+   background-image:linear-gradient(108deg,var(--hub-title-gradient-start) 8%,var(--hub-title-gradient-end) 86%);
+   background-clip:text;-webkit-text-fill-color:transparent;
+  }
+ }
+}
+
+@media(max-width:600px){
+ [data-signal-review].page-bg .hub-page-frame article .hub-dossier-index {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;
+ }
+ [data-signal-review].page-bg .hub-page-frame article .hub-dossier-index>.dossier-index-label {
+  grid-column:1/-1;
+ }
+}
+@media(max-width:360px){
+ [data-signal-review].page-bg .hub-page-frame article .hub-dossier-index {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+}
+[data-signal-review].page-bg .hub-page-frame .sg-record .entry-heading {
+ display:flex;align-items:flex-start;justify-content:space-between;gap:.45rem;min-inline-size:0;
+}
+[data-signal-review].page-bg .hub-page-frame .sg-record .entry-heading .entry-title {min-inline-size:0;}
+[data-signal-review].page-bg .hub-page-frame .sg-record .entry-heading button {flex:none;}

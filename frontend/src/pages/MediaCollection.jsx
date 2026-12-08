@@ -53,7 +53,7 @@ function VideoCards({videos,onSelect,clips=false}){
    <img {...videoCover(video,'(max-width: 700px) 90vw, 32vw')} alt="" loading="lazy"/>
    <span className="sg-media-play" aria-hidden="true"><Play size={20} fill="currentColor"/></span>
    {video.duration&&<small className="sg-watch-duration">{video.duration}</small>}
-   <span><span><strong>{video.title}</strong><small>{clips?'Rockstar clip':video.date}</small></span><ArrowUpRight size={17} aria-hidden="true"/></span>
+   <span><span><strong>{video.title}</strong>{!clips&&video.date&&<small>{video.date}</small>}</span><ArrowUpRight size={17} aria-hidden="true"/></span>
   </button>)}
  </div>;
 }
@@ -232,7 +232,7 @@ export function MediaPage({ page }) {
   const item=itemFor(key), safe=canShow(key);
   return <button key={key} type="button" data-testid={safe?`gallery-open-${key}`:undefined} onClick={event=>{opener.current=event.currentTarget;selectImage(key);}}>
    {safe?<img {...mediaImage(key,feature?"(max-width: 700px) 90vw, 76vw":"(max-width: 700px) 48vw, 29vw")} alt={item.alt} loading={feature?"eager":"lazy"}/>:<span className="collection-spoiler-art"><Eye size={23} aria-hidden="true"/> Hidden image</span>}
-   {feature&&safe?<span className="sg-gallery-feature-copy"><small>THE LEONIDA IMAGE ARCHIVE</small><strong>{item.title}</strong><b>Open the gallery <ArrowUpRight size={17} aria-hidden="true"/></b></span>:<span>{safe?item.title:'Spoiler protected'}<ArrowUpRight size={17} aria-hidden="true"/></span>}
+   {feature&&safe?<span className="sg-gallery-feature-copy"><strong>{item.title}</strong><b>Open the gallery <ArrowUpRight size={17} aria-hidden="true"/></b></span>:<span>{safe?item.title:'Spoiler protected'}<ArrowUpRight size={17} aria-hidden="true"/></span>}
   </button>;
  };
  const shotsScope=scope==='all'?Object.keys(MEDIA_DECKS):[scope];

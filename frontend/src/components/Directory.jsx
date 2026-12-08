@@ -77,7 +77,7 @@ function CardAttributes({e, gear, spoilers}) {
  </dl>;
 }
 
-export function EntryCard({ e, list = false, checkable = false, compact = false, textOnly = false, showAttributes = false, rankPurpose = 'Overall', checkKey, checkLabels = ['Mark done','Done'], surface, extraActions }) {
+export function EntryCard({ e, list = false, checkable = false, compact = false, textOnly = false, groupLabel, showAttributes = false, rankPurpose = 'Overall', checkKey, checkLabels = ['Mark done','Done'], surface, extraActions }) {
  const st=useStore();
  const location=useLocation(),resultTitle=useRef(null);
  const origin=PAGE_BY_PATH[location.pathname.replace(/\/$/,'')];
@@ -120,9 +120,20 @@ export function EntryCard({ e, list = false, checkable = false, compact = false,
   data-official-subject={e.dossier_subject_still} loading="lazy" decoding="async"
   referrerPolicy="strict-origin-when-cross-origin" onError={()=>setFailedOfficial(exactOfficial.props.src)}/>:media==='initials'&&!hidden?<div className="faction-monogram" aria-hidden="true">{e.title.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('')}</div>:vehicle?<VehiclePhoto e={e} hidden={hidden}/>:!hidden&&e.kind==='weapons'?<WeaponPhoto e={e} compact/>:character?<CharacterPhoto e={e} hidden={hidden}/>:hidden?<div className="sss-hidden-art" aria-label="Spoiler-protected image"><Eye size={26}/></div>:<img {...stillProps(recordStill(e),catalogueSizes)} alt="" loading="lazy"/>;
  const recordArt=art&&(canOpen?<Link state={returnState} onClick={captureResultScroll} to={entryPath(e)} className="directory-card-image rb-card-art" data-testid={`entry-image-${e.slug}`}>{cloneElement(image, { 'aria-hidden': true })}<span className="sr-only">{hidden ? 'Open hidden story entry' : e.title}</span><span className="round-arrow" aria-hidden="true"><ArrowUpRight size={19}/></span></Link>:<div className="directory-card-image rb-card-art" data-testid={`entry-image-${e.slug}`}>{image}</div>);
+ const category=LABELS[e.category];
+ const label=e.subtitle?.trim();
+ const describe=value=>typeof value==='string'?value.trim().toLowerCase():'';
+ const usefulLabel=label&&describe(label)!==describe(e.title)&&describe(label)!==describe(origin?.title)&&describe(label)!==describe(groupLabel)?label:null;
+ const topline=hidden?'Spoiler-protected':SIGNAL
+  ?[usefulLabel||(!origin?.categories?.includes(e.category)&&describe(category)!==describe(groupLabel)?category:null),vehicle&&e.manufacturer&&describe(e.manufacturer)!==describe(usefulLabel)?e.manufacturer:null].filter(Boolean).join(' · ')
+  :[label||category,vehicle?e.manufacturer:null].filter(Boolean).join(' · ');
+ const cardTitle=canOpen?<Link ref={resultTitle} state={returnState} onClick={captureResultScroll} to={entryPath(e)} className="entry-title" data-testid={`entry-link-${e.slug}`}><SafeTitle e={e}/></Link>:<h3 className="entry-title entry-title-static" data-testid={`entry-title-${e.slug}`}><SafeTitle e={e}/></h3>;
+ const favorite=<FavButton slug={e.slug} size={15}/>;
  const details=<div className="directory-card-copy">
-   <div className="entry-topline"><span>{hidden?'Spoiler-protected':e.subtitle || LABELS[e.category]}{!hidden&&vehicle&&e.manufacturer?` · ${e.manufacturer}`:""}</span><FavButton slug={e.slug} size={15}/></div>
-   {canOpen?<Link ref={resultTitle} state={returnState} onClick={captureResultScroll} to={entryPath(e)} className="entry-title" data-testid={`entry-link-${e.slug}`}><SafeTitle e={e}/></Link>:<h3 className="entry-title entry-title-static" data-testid={`entry-title-${e.slug}`}><SafeTitle e={e}/></h3>}
+   {SIGNAL&&!topline?<div className="entry-heading">{cardTitle}{favorite}</div>:<>
+    <div className="entry-topline">{topline&&<span>{topline}</span>}{favorite}</div>
+    {cardTitle}
+   </>}
    {!hidden&&surface?.posterGrid&&e.poster_grid&&<p data-testid={`poster-grid-${e.slug}`}>Poster grid · <strong>{e.poster_grid.cells}</strong></p>}
    {art&&exactOfficial&&<a href={exactOfficial.source} target="_blank" rel="noreferrer" className="vehicle-data-link">Image: {exactOfficial.credit}</a>}
    {!hidden&&media==='context'&&e.category==='propriedades'&&!exactOfficial&&<small className="muted">Contextual GTA VI artwork</small>}

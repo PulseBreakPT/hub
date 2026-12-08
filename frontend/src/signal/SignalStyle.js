@@ -9,4 +9,5 @@ import './signalNavigation.css';
 import './signalCardSurfaces.css';
 import './signalComposition.css';
 import './signalComponentRoles.css';
+import './signalHeadingScale.css';
 export default function SignalStyle(){ return null; }

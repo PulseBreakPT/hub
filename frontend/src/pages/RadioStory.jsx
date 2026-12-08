@@ -1,4 +1,4 @@
-import { DossierSectionsReturn } from '../signal/DossierSections';
+import { DossierSectionIndex, DossierSectionsReturn } from '../signal/DossierSections';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Check, Copy, FilePenLine } from 'lucide-react';
 import { toast } from 'sonner';
@@ -50,10 +50,11 @@ export default function RadioStory({entry,entries}) {
    <p className="radio-story-byline">Leonida Companion <span>· Radio & Music</span></p>
   </GuideHeading>
   <div className="radio-story-body">
-   <nav id="dossier-sections" className="radio-story-links" aria-label="Article navigation" tabIndex={-1}>
-    {(trackCount>0||commercial)&&<a href={commercial?'#release-tracklist':'#dossier-tracklist'}>{commercial&&entry.slug==='radio-original-score-justice'?'Jump to the singles':'Jump to the tracks'} <ArrowUpRight size={14} aria-hidden="true"/></a>}
+   <DossierSectionIndex id="dossier-sections" className="radio-story-links" aria-label="Article navigation" tabIndex={-1}>
+    <a href="#dossier-overview">Overview</a>
+    {(trackCount>0||commercial)&&<a href={commercial?'#release-tracklist':'#dossier-tracklist'}>{commercial&&entry.slug==='radio-original-score-justice'?'Singles':'Tracklist'} <ArrowUpRight size={14} aria-hidden="true"/></a>}
     <a href="#dossier-sources">Sources</a><FavButton slug={entry.slug}/>
-   </nav>
+   </DossierSectionIndex>
    <div id="dossier-overview" tabIndex={-1} className="radio-story-copy">
     <p className="radio-story-lede" data-testid="entry-summary">{readWithEmphasis(opening,emphasis)}</p>
     {followup&&<p id="dossier-facts" tabIndex={-1}>{readWithEmphasis(followup,opening.includes(emphasis)?null:emphasis)}</p>}

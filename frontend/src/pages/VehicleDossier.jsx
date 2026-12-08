@@ -1,4 +1,4 @@
-import { DossierSectionsReturn } from '../signal/DossierSections';
+import { DossierSectionIndex, DossierSectionsReturn } from '../signal/DossierSections';
 import { TierPanel } from '../components/TierRanking';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -62,17 +62,14 @@ export default function VehicleDossier({e,entries}) {
     <div className="vd-mini-meta"><span>{e.vehicle_detail_level==='index'?'Catalogue reference':'Source-attributed record'}</span>{e.checked_at&&<span data-testid="source-checked-date">Reviewed {e.checked_at}</span>}</div>
   </GuideHeading>
   <div className="vd-container vd-body">
-   <nav className="vd-jumps" id="vehicle-sections" tabIndex={-1} aria-label="Vehicle sections">
-    <span>On this vehicle</span>
-    <div className="vd-jump-links">
-     <a className="vd-jump-primary" href="#vehicle-acquisition">How to get</a>
-     <a href="#vehicle-performance">Stats</a>
-     <a href="#vehicle-specifications">Specs</a>
+   <DossierSectionIndex className="vd-jumps" id="vehicle-sections" tabIndex={-1} aria-label="Vehicle sections">
      {e.scan_status&&<a href="#vehicle-scan">Scan</a>}
+     <a href="#vehicle-specifications">Specs</a>
+     <a href="#vehicle-performance">Stats</a>
+     <a href="#vehicle-acquisition">How to get</a>
      <a href="#vehicle-related">Related</a>
      <a href="#dossier-sources">Sources</a>
-    </div>
-   </nav>
+    </DossierSectionIndex>
    <TierPanel e={e} entries={entries}/>
    <div className="vd-overview">
     <div className="vd-map-card">

@@ -1,4 +1,4 @@
-import { DossierReadingLayout, DossierSectionsReturn } from '../signal/DossierSections';
+import { DossierSectionIndex, DossierReadingLayout, DossierSectionsReturn } from '../signal/DossierSections';
 import { Link } from 'react-router-dom';
 import { Component, useState } from 'react';
 import RadioStory from './RadioStory';
@@ -183,8 +183,7 @@ function Dossier({ e, entries }) {
   </GuideHeading>
   <div className="dossier-content">
    <DossierReadingLayout>
-   <nav className="sss-dossier-nav dossier-section-index" id="dossier-sections" tabIndex={-1} aria-label="Dossier sections">
-    <span className="dossier-index-label">On this page</span>
+   <DossierSectionIndex className="sss-dossier-nav dossier-section-index" id="dossier-sections" tabIndex={-1} aria-label="Dossier sections">
     <a href="#dossier-overview">{character?'Biography':'Overview'}</a>
     {connections&&<a href="#dossier-connections">Connections</a>}
     {e.range_medals&&<a href="#range-medals">Gold medals</a>}
@@ -201,7 +200,7 @@ function Dossier({ e, entries }) {
     {regionScenes&&<a href="#dossier-region-scenes">Regional photos</a>}
     <a href="#dossier-facts">Details</a>
     {related.length>0&&<a href="#dossier-related">Related</a>}<a href="#dossier-sources">Sources</a>
-   </nav><div className="dossier-columns" id="dossier-overview" tabIndex={-1}><div className="dossier-main">
+   </DossierSectionIndex><div className="dossier-columns" id="dossier-overview" tabIndex={-1}><div className="dossier-main">
     {e.retired&&<ContentNotice text="This earlier record has been withdrawn from public listings because its claims were not verified. Your bookmark is preserved; it is not a published game fact."/>}
     {character&&<h2>Biography</h2>}
     {e.editorial_article?<DossierEditorial article={e.editorial_article}

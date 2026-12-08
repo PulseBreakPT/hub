@@ -1,5 +1,5 @@
 import { SIGNAL } from '../signal/mode';
-import { DossierSectionsReturn } from '../signal/DossierSections';
+import { DossierSectionIndex, DossierSectionsReturn } from '../signal/DossierSections';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Check, Copy, FilePenLine } from 'lucide-react';
 import { toast } from 'sonner';
@@ -86,12 +86,12 @@ export default function CharacterStory({entry,entries}) {
    {SIGNAL&&artwork&&<CharacterClipLink entry={entry}/>}
   </GuideHeading>
   <div className="character-story-body">
-   <nav id="dossier-sections" className="character-story-tools" aria-label="Profile navigation" tabIndex={-1}>
+   <DossierSectionIndex id="dossier-sections" className="character-story-tools" aria-label="Profile navigation" tabIndex={-1}>
     <a href="#dossier-overview">Read the profile</a>
     {(connections.length>0||places.length>0||missionRows.length>0||linkedGuides.length>0)&&<a href="#dossier-connections">In the story</a>}
     {television.length>0&&<a href="#dossier-television">Television</a>}
     <a href="#dossier-sources">Sources</a><FavButton slug={entry.slug}/>
-   </nav>
+   </DossierSectionIndex>
    <div id="dossier-overview" tabIndex={-1} className="character-story-copy">
     {!chapterLead&&lede}
     {followup&&<p>{phrase(followup,opening.includes(focus)?null:focus)}</p>}

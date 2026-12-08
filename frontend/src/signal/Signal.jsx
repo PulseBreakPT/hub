@@ -202,16 +202,16 @@ export function SignalHome(){
   </section>
   <section className="sg-index" aria-labelledby="sg-index-title">
    <div className="sg-section-bar"><div><p className="sg-label">LEONIDA ARCHIVE</p><h2 id="sg-index-title">Where will you go next?</h2></div><Link to="/sitemap">View index <ArrowUpRight size={19}/></Link></div>
-   <div className="sg-index-grid">{editorial.map(([to,title,desc,Icon])=><Link className="sg-index-link" key={to} to={to}><Icon size={23} strokeWidth={1.7}/><span><strong>{title}</strong><small>{desc}</small></span><ArrowUpRight size={17}/></Link>)}</div>
+   <div className="sg-index-grid">{editorial.map(([to,title,,Icon])=><Link className="sg-index-link" key={to} to={to}><Icon size={23} strokeWidth={1.7}/><span><strong>{title}</strong></span><ArrowUpRight size={17}/></Link>)}</div>
   </section>
   <section className="sg-screenings" aria-label="Game media and editions">
    <Link to="/media/screenshots" className="sg-feature-panel">
     {photo('duo','(max-width: 700px) 90vw, 46vw',{loading:'lazy'})}
-    <span><small>SCREENSHOTS</small><strong>The launch gallery</strong><span>Take a closer look at Vice City and the rest of the state.</span><b>View gallery <ArrowUpRight size={17}/></b></span>
+    <span><strong>Launch screenshots</strong><b>View gallery <ArrowUpRight size={17}/></b></span>
    </Link>
    <Link to="/editions" className="sg-feature-panel">
     {photo('property','(max-width: 700px) 90vw, 46vw',{loading:'lazy'})}
-    <span><small>EDITION GUIDE</small><strong>Choose your edition</strong><span>Compare the editions and look through the bonus content.</span><b>See editions <ArrowUpRight size={17}/></b></span>
+    <span><strong>Game editions</strong><b>See editions <ArrowUpRight size={17}/></b></span>
    </Link>
   </section>
   <section className="sg-regions" aria-label="Featured regions">
@@ -264,11 +264,11 @@ export function SignalMediaLead(){
  return <section className="sg-media-lead" aria-label="Featured media">
   <Link to="/media/artwork?format=print#artwork-formats" className="sg-feature-panel">
    <img {...poster.props} alt={poster.alt} loading="eager"/>
-   <span><small>ARTWORK / ROCKSTAR GAMES</small><strong>Leonida map poster</strong><span>Compare the official map and cover formats for printing.</span><b>Open print formats <ArrowUpRight size={17}/></b></span>
+   <span><strong>Leonida map poster</strong><b>Open print formats <ArrowUpRight size={17}/></b></span>
   </Link>
   <Link to="/media/screenshots" className="sg-feature-panel">
    {photo('duo','(max-width: 700px) 90vw, 45vw',{loading:'lazy'})}
-   <span><small>OFFICIAL SCREENSHOTS</small><strong>From the launch gallery</strong><span>Explore the people and places of Leonida through official stills.</span><b>Browse screenshots <ArrowUpRight size={17} aria-hidden="true"/></b></span>
+   <span><strong>Launch screenshots</strong><b>Browse screenshots <ArrowUpRight size={17} aria-hidden="true"/></b></span>
   </Link>
  </section>;
 }
