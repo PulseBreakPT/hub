@@ -1,0 +1,121 @@
+/* GTA VI reference measurements, recreated with independent CSS.
+   Public source tokens and the measured roles are recorded in REVIEW.md. */
+body:has([data-signal-review]) {
+ --sg-ref-night:#0c0d1b;
+ --sg-ref-ink:#111117;
+ --sg-ref-white:#ffffff;
+ --sg-ref-lavender:#ccc2f5;
+ --sg-ref-copy:#e5ddff;
+ --sg-ref-pink:#ffb2c6;
+ --sg-ref-pink-hover:#fc97b1;
+ --sg-ref-peach:#ffd4a8;
+ --sg-ref-lime:#e6ffa3;
+ --sg-ref-cream:#fff9cb;
+ --sg-ref-video:#252644;
+ --sg-ref-raised:#38365d;
+ --sg-ref-poster:#243152;
+ --sg-ref-plum:#31223e;
+ --sg-paper:var(--sg-ref-night);--sg-sheet:var(--sg-ref-video);--sg-petrol:var(--sg-ref-white);
+ --sg-sea:var(--sg-ref-lavender);--sg-bright:var(--sg-ref-pink);--sg-peach:var(--sg-ref-peach);--sg-citrus:var(--sg-ref-lime);
+ --sg-action:var(--sg-ref-pink);--sg-action-hover:var(--sg-ref-pink-hover);--sg-action-ink:var(--sg-ref-ink);
+ --sg-control-bg:var(--sg-ref-video);--sg-control-hover:var(--sg-ref-raised);
+ --sg-control-text:var(--sg-ref-white);--sg-control-muted:var(--sg-ref-copy);
+ --sg-filter-fill:var(--sg-ref-plum);--sg-filter-gradient:linear-gradient(152deg in oklch,var(--sg-ref-plum),var(--sg-ref-video));
+ --ui-text:var(--sg-ref-white);--ui-title:var(--sg-ref-white);--ui-heading:var(--sg-ref-white);
+ --ui-muted:var(--sg-ref-copy);--ui-placeholder:var(--sg-ref-copy);--ui-raised:var(--sg-ref-raised);--ui-hover:var(--sg-ref-raised);
+ --cream:var(--sg-ref-white);--ink:var(--sg-ref-white);--muted:var(--sg-ref-copy);--white-reading:var(--sg-ref-white);--gray-reading:var(--sg-ref-copy);
+ --sg-ref-edge:clamp(23.4px,2.5vw,36px);
+ --sg-ref-heading:clamp(31.2px,4vw,57.6px);
+ --sg-ref-feature:clamp(31.2px,3.25vw,46.8px);
+ --sg-ref-section:clamp(23.4px,2vw,28.8px);
+ --sg-ref-gap:clamp(7.8px,.75vw,10.8px);
+ --sg-ref-radius:clamp(11.7px,.875vw,12.6px);
+}
+.sg-header {padding-inline:var(--sg-ref-edge);}
+.sg-header .sg-search {font-size:12.6px;padding-inline:18px;}
+.sg-launch-cover h1 {font-size:19.8px;line-height:1;font-weight:600;}
+.sg-launch-cover .sg-cover-copy .sg-label {font-size:14.4px;line-height:1.1;color:var(--sg-ref-lavender);}
+.sg-launch-cover .sg-emphasis {font-size:16.2px;min-height:50.4px;padding-inline:25.2px;}
+.sg-launch-cover .sg-cover-actions {gap:var(--sg-ref-gap);}
+.sg-watch-lead h1 {font-size:var(--sg-ref-heading);line-height:1.1;color:var(--sg-ref-cream);}
+.sg-index .sg-section-bar h2,.sg-media-shelf-head h2 {font-size:var(--sg-ref-section);line-height:1.2;color:var(--sg-ref-copy);}
+.sg-media-tabs {gap:var(--sg-ref-gap);}
+.sg-media-tabs a {font-size:14.4px;line-height:1.4;padding-inline:21.6px;min-height:46.8px;}
+.sg-media-tabs a[aria-current=page] {background:var(--sg-ref-white);color:var(--sg-ref-ink);}
+.sg-media-library .sg-feature-panel {background:var(--sg-ref-poster);border-radius:var(--sg-ref-radius);}
+.sg-media-library .sg-feature-panel>span {padding:clamp(23.4px,3.25vw,46.8px);gap:var(--sg-ref-gap);}
+.sg-media-library .sg-feature-panel strong {font-size:var(--sg-ref-feature);line-height:.9;color:var(--sg-ref-cream);}
+.sg-media-library .sg-feature-panel>span>span {font-size:14.4px;line-height:1.4;color:var(--sg-ref-white);}
+.sg-media-library .sg-feature-panel b {background:var(--sg-ref-lime);}
+[data-signal-review] .sg-watch-grid button {background:var(--sg-ref-video);border-radius:var(--sg-ref-radius);}
+[data-signal-review] .sg-watch-grid button>span>span strong {font-size:16.2px;line-height:1.3;color:var(--sg-ref-copy);}
+[data-signal-review] .sg-watch-grid button>span>span small {color:var(--sg-ref-lavender);}
+body:has([data-signal-review]) .hub-select-menu {background:var(--sg-ref-video);}
+@media (max-width:690px) {
+ .sg-header .sg-search {font-size:13.65px;padding-inline:clamp(9px,4vw,19.5px);}
+ .sg-launch-cover h1 {font-size:23.4px;}
+ .sg-launch-cover .sg-cover-copy .sg-label {font-size:15.6px;}
+ .sg-launch-cover .sg-emphasis {font-size:15.6px;min-height:46.8px;padding-inline:23.4px;}
+ .sg-watch-lead h1 {line-height:1;}
+ .sg-media-tabs {column-gap:2px;}
+ .sg-media-tabs a {font-size:clamp(12px,3.6vw,15.6px);padding-inline:clamp(6px,2.7vw,15.6px);min-height:44px;}
+ .sg-media-library .sg-feature-panel>span>span {font-size:15.6px;line-height:1.2;}
+ [data-signal-review] .sg-watch-grid button>span>span strong {font-size:17.55px;}
+}
+
+/* The same reading and panel rhythm reaches tools and stateful routes. Layout,
+   data density and game/world imagery stay specific to each feature. */
+body:has([data-signal-review]) {
+ --sg-ref-panel-pad:clamp(15.6px,1.5vw,21.6px);
+ --sg-ref-content-gap:clamp(11.7px,1.25vw,18px);
+ --sg-ref-label:clamp(12.6px,1.05vw,15.1px);
+ --radius-control:12px;--radius-panel:var(--sg-ref-radius);
+ --ui-panel:var(--sg-ref-video);--surface-raised:var(--sg-ref-raised);
+ --ui-on-accent:var(--sg-ref-ink);--ui-accent:var(--sg-ref-pink);
+ --ui-focus-ring:var(--sg-ref-lime);--sg-side:var(--sg-ref-edge);
+ --ui-border:#6c6388;--sg-rule:var(--ui-border);
+}
+[data-signal-review] .sg-heading-main {
+ background:linear-gradient(142deg in oklch,var(--sg-ref-video),var(--sg-ref-night));
+ border-color:var(--ui-border);border-radius:var(--sg-ref-radius);
+}
+[data-signal-review] .sg-heading-title {
+ padding:clamp(23.4px,3.25vw,46.8px);
+}
+[data-signal-review] .sg-heading-title h1 {
+ font-size:var(--sg-ref-heading);line-height:1;letter-spacing:-.05em;
+}
+[data-signal-review] .sg-heading-title .guide-description {
+ font:500 clamp(15.6px,1.2vw,17.55px)/1.4 var(--sg-font);color:var(--sg-ref-copy);
+ margin-top:var(--sg-ref-gap);
+}
+[data-signal-review] :is(.sg-heading--illustrated,.sg-heading-title) .sg-heading-meta {color:var(--sg-ref-lavender);}
+[data-signal-review] :is(.atlas-sidebar,.tool-toolbar,.compare-picker,.search-workspace-controls,.progress-overview,.progress-track,.workspace-find,.cheat-toolbar,.radio-toolbar) {
+ border:1px solid var(--ui-border);border-radius:var(--sg-ref-radius);
+ background:var(--sg-ref-video);color:var(--sg-ref-white);
+ box-shadow:none;padding:var(--sg-ref-panel-pad);min-width:0;
+}
+[data-signal-review] :is(.saved-record,.chapter-record,.cheat-row,.dossier-factcard,.radio-card,.progress-track,.empty-directory,.search-result-row) {
+ background:var(--sg-ref-video);border-color:var(--ui-border);
+ border-radius:var(--sg-ref-radius);box-shadow:none;
+}
+[data-signal-review] :is(.saved-records,.chapter-records,.cheat-rows,.progress-tracks,.sss-dashboard-grid,.radio-grid) {gap:var(--sg-ref-content-gap);}
+[data-signal-review] :is(.section-heading,.vehicle-filter-heading,.progress-overview,.radio-group,.cheat-group,.dossier-section)>h2 {
+ font-size:var(--sg-ref-section);line-height:1.2;letter-spacing:-.03em;color:var(--sg-ref-copy);
+}
+[data-signal-review] :is(.entry-topline,.cheat-kicker,.radio-footnote) {color:var(--sg-ref-lavender);}
+[data-signal-review] :is(.cheat-platform-options,.radio-tabs,.atlas-controls) button {border-radius:var(--sg-pill);}
+[data-signal-review] :is(.cheat-platform-options,.radio-tabs) button[aria-pressed=true] {
+ background:var(--sg-ref-white);color:var(--sg-ref-ink);
+}
+[data-signal-review] :is(.atlas-controls,.atlas-selected,.cheat-keys kbd,.cheat-sequence kbd) {
+ background:var(--sg-ref-raised);color:var(--sg-ref-white);border-color:var(--ui-border);
+}
+body:has([data-signal-review]) :is(.companion-dialog,[role=tooltip],.glass-popover):not(.sg-menu,.hub-fullscreen-search) {
+ background-color:var(--sg-ref-video);color:var(--sg-ref-white);
+ border-color:var(--ui-border);box-shadow:0 12px 50px #0c0d1b80;
+}
+@media (max-width:350px) {
+ body:has([data-signal-review]) {--sg-ref-edge:16px;--sg-ref-panel-pad:12px;}
+ [data-signal-review] .sg-heading-title {padding-inline:16px;}
+}

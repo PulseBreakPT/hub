@@ -37,3 +37,31 @@ catalogue filters and editorial fields have no equivalent in the inspected
 GTA VI pages, so their appearance is an adaptation of the same design
 tokens rather than a claim of an exact match. Navigation, queries and
 form behaviour remain local to the Hub.
+
+### Measured reference: colour, type and spacing
+
+Public GTA VI home and media CSS, re-evaluated in Chromium at 390 and 1440 px.
+The official colour bundle defines midnight #0C0D1B, lavender #CCC2F5,
+light lavender #E5DDFF, pink #FFB2C6 (hover #FC97B1), peach #FFD4A8,
+green #E6FFA3, cream #FFF9CB, blue-violet #252644 and raised #38365D.
+Motion-dependent gradients and theme variants are not a single palette.
+
+Measurements below are mobile / desktop, rounded to 0.1 CSS px:
+- Header inset: 23.4 / 36; header action text: 13.65 / 12.6.
+- Launch label: 23.4 / 19.8; subtitle: 15.6 / 14.4.
+- Trailer title: 31.2 / 57.6; feature title: 31.2 / 46.8.
+- Media section title: 23.4 / 28.8; media card text: 17.55 / 16.2.
+- Section title/count gap: 7.8 / 10.8; feature copy inset: 23.4 / 46.8.
+- Media card radius: 11.7 / 12.6. Controls in the Hub keep at least 44 px
+  targets where the reference is shorter, and tab labels fit down to 320 px.
+
+Own English copy, licensed Hub fonts and controls are retained. The official
+site is a style reference, not a dependency for these CSS rules.
+
+### Sitewide coverage
+
+The reference tokens also style the existing map controls, comparator and
+personal tools, progress and checklists, cheat rows, radio controls, forms,
+default cards, overlays and empty results. Their interaction models and
+content layouts are deliberately retained: the map still acts like a map,
+and cheats and story-mission lists do not gain individual item links.
