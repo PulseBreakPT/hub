@@ -21,7 +21,30 @@ TOWERS = {"wild-hog-airfield-atc-tower"}
 
 
 
+EXTRA_PADS = (
+    ('helipad-penmarch-isle-ohelipad051', 'Helipad · Penmarch Isle Hospital Helipad', 'Penmarch Isle', 'Vice-Dale County', 34844, 28536),
+    ('helipad-peacock-bay-ohelipad052', 'Helipad · SW 5th Ave Towers Helipads', 'Peacock Bay', 'Vice-Dale County', 30062, 36956),
+    ('helipad-port-vice-city-ohelipad053', 'Helipad · Port Vice City Cruise Ship Helipad', 'Port Vice City', 'Vice-Dale County', 33160, 33270),
+    ('helipad-south-vice-dale-ohelipad054', 'Helipad · T.H. Powerstation Helipad', 'South Vice-Dale', 'Vice-Dale County', 28830, 39866),
+    ('helipad-southside-ohelipad055', 'Helipad · Southside Hospital Helipad', 'Southside', 'Vice-Dale County', 29348, 37360),
+    ('helipad-ocean-beach-east-ohelipad056', 'Helipad · Crystal Beach Club Helipad', 'Ocean Beach East', 'Vice-Dale County', 36740, 29974),
+)
+
+
 def enrich_aviation(entries, record):
+    known = {row["slug"] for row in entries}
+    for slug, title, district, county, x, y in EXTRA_PADS:
+        assert slug not in known, slug
+        source = "https://gtatown.com/locations/" + slug
+        row = record("locations", slug, title, district, "map", "Transport", "community",
+                     path="/locations/" + slug, order=8900 + len(known), published=True, spoiler=False,
+                     source_category="Transport", source_id=slug, source_area=district, source_county=county,
+                     source_map={"x": str(x), "y": str(y), "coordinate_system": "GTA Town native map coordinates", "url": source},
+                     gtatown_source=source)
+        add_evidence(row, sources=[source])
+        entries.append(row)
+        known.add(slug)
+
     active = {r["slug"]: r for r in entries if r.get("published") and not r.get("retired")}
     assert GUIDE not in {r["slug"] for r in entries}
     coordinates = set()
@@ -60,9 +83,13 @@ def enrich_aviation(entries, record):
             ("What the pin represents", use),
             ("Map scope", "The source label and map district may differ near district boundaries. The linked point uses the original source coordinates."),
         ], sources=[source])
+        if slug in {'helipad-penmarch-isle-ohelipad051', 'helipad-peacock-bay-ohelipad052', 'helipad-port-vice-city-ohelipad053', 'helipad-south-vice-dale-ohelipad054', 'helipad-southside-ohelipad055', 'helipad-ocean-beach-east-ohelipad056'}:
+            add_evidence(row, facts=[("Map data credit", "GTADB community landmark position, CC BY 4.0; GTA Town map-grid coordinates.")],
+                         sources=["https://map.gtadb.org/", "https://creativecommons.org/licenses/by/4.0/"])
+            row["checked_at"] = "2026-12-08"
         if slug in NAMED_AIRFIELDS|ADDITIONAL_HANGARS|TOWERS:
             row["checked_at"] = "2026-12-07"
-    assert counts == {"Helipads": 50, "Airfield and airport markers": 15, "Runways and hangars": 7, "Control towers": 1}
+    assert counts == {"Helipads": 56, "Airfield and airport markers": 15, "Runways and hangars": 7, "Control towers": 1}
     for slug in CROPS:
         row=active[slug]
         row["aviation_refs"] = [GUIDE]
@@ -78,7 +105,7 @@ def enrich_aviation(entries, record):
                        {"kind": "Control towers", "mapped": counts["Control towers"], "source": AVIATION},
                    ])
     add_evidence(guide, facts=[
-        ("Helipads", "50 existing Hub pins. A helipad does not guarantee a helicopter will appear there."),
+        ("Helipads", "56 existing Hub pins. A helipad does not guarantee a helicopter will appear there."),
         ("Airfields and airports", "15 existing markers. They are map references, not a count of fifteen distinct airports."),
         ("Facilities", "Seven runway or hangar pins, plus the separate Wild Hog control tower. Treat facilities as landmarks inside a complex, not independent destinations."),
         ("Rockstar’s printable map", "Four names are visibly printed: " + "; ".join(f"{name} ({cells})" for name, cells in CROPS.values()) + ". The grid indicates the lettering, not the marker or approach."),
