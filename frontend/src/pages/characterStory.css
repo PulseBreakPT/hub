@@ -50,3 +50,27 @@
 .character-story-relations a,.character-story-spoiler a {color: var(--pink); text-decoration: underline; text-underline-offset: .15em}
 .character-story-spoiler {margin-block-start: var(--space-5)}
 .character-story-spoiler h2 {font: 700 var(--type-section)/1.12 var(--font-display)}
+
+[data-signal-review] .character-story .sg-heading[data-composition=chapter-lead] .sg-heading-main {
+ display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(16px,3vw,42px);
+ background:transparent; border:0;
+}
+[data-signal-review] .character-story .sg-heading[data-composition=chapter-lead] .sg-heading-title {
+ padding:clamp(12px,3vw,42px) 0 0; border:0; max-inline-size:70ch;
+}
+[data-signal-review] .character-story .sg-heading[data-composition=chapter-lead] h1 {
+ color:var(--sg-ref-cream); font-size:clamp(2.6rem,6.3vw,6.4rem); line-height:.97;
+}
+[data-signal-review] .character-story .sg-heading[data-composition=chapter-lead] .guide-description {
+ color:var(--sg-ref-pink); font-weight:650; font-size:clamp(1.13rem,2.1vw,1.55rem);
+}
+[data-signal-review] .character-story .sg-heading[data-composition=chapter-lead] .character-story-lede {
+ color:var(--ui-text); max-inline-size:56ch; margin-block-start:var(--space-3);
+}
+[data-signal-review] .character-story .sg-heading[data-composition=chapter-lead] .sg-heading-image {
+ min-block-size:0; aspect-ratio:1.55; border:0;
+ border-radius:clamp(9px,1.2vw,20px);
+}
+@media(min-width:800px){
+ [data-signal-review] .character-story .sg-heading[data-composition=chapter-lead] .sg-heading-image {aspect-ratio:2.35;}
+}

@@ -73,10 +73,15 @@ export default function CharacterStory({entry,entries}) {
  const regionalRecord=SIGNAL&&entry.region?entries.find(record=>record.category==='mapa'&&record.slug===entry.region&&visible(record)):null;
  const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);toast.success('Link copied');}catch{toast.error('Copy the link from your address bar.');}};
  const deckRole=entry.sub_group==='Protagonists'?'The leads':entry.sub_group==='Main cast'?'The main cast':creditOnly&&!original?'Cast notes':'People of Leonida';
+ const chapterLead=SIGNAL&&artwork&&opening&&!entry.spoiler&&['jason-duval','lucia-caminos'].includes(entry.slug);
+ const lede=opening?<p className="character-story-lede" data-testid="entry-summary">{phrase(opening,focus)}</p>:<p className="character-story-lede" data-testid="entry-summary">{credit?<>
+     The <a href={primary?CREDITS:entry.character_source||sources[0]} target="_blank" rel="noreferrer">cast listing</a> credits {actorIsSelf&&normalize(actorText)===normalize(entry.title)?<><strong>{entry.title}</strong> as themself</>:<><strong>{actorText}</strong> as {creditedName||entry.title}</>}.
+    </>:sentence(fallback||entry.title)}</p>;
  return <article className="character-story" data-testid={`entry-page-${entry.slug}`} data-layout="character-editorial" data-portrait={SIGNAL?(artwork?'documented':'type'):undefined}>
-  <GuideHeading catalogueReturn composition={artwork?'portrait-feature':'compact-record'} crumbs={[{label:'Home',to:'/'},{label:'Characters',to:'/characters'}]}
+  <GuideHeading catalogueReturn composition={chapterLead?'chapter-lead':artwork?'portrait-feature':'compact-record'} crumbs={[{label:'Home',to:'/'},{label:'Characters',to:'/characters'}]}
     title={entry.title} description={heading} meta={<span>{deckRole}</span>}
-    media={artwork?<DossierArtwork entry={entry} allowContext={!SIGNAL} sizes="(max-width: 700px) 100vw, 38vw"/>:null}>
+    media={artwork?<DossierArtwork entry={entry} allowContext={!SIGNAL} sizes={chapterLead?'(max-width: 700px) 94vw, 88vw':'(max-width: 700px) 100vw, 38vw'}/>:null}>
+   {chapterLead&&lede}
    <p className="character-story-byline">Leonida Companion <span>· Character desk</span></p>
    {SIGNAL&&artwork&&<CharacterClipLink entry={entry}/>}
   </GuideHeading>
@@ -88,9 +93,7 @@ export default function CharacterStory({entry,entries}) {
     <a href="#dossier-sources">Sources</a><FavButton slug={entry.slug}/>
    </nav>
    <div id="dossier-overview" tabIndex={-1} className="character-story-copy">
-    {opening?<p className="character-story-lede" data-testid="entry-summary">{phrase(opening,focus)}</p>:<p className="character-story-lede" data-testid="entry-summary">{credit?<>
-     The <a href={primary?CREDITS:entry.character_source||sources[0]} target="_blank" rel="noreferrer">cast listing</a> credits {actorIsSelf&&normalize(actorText)===normalize(entry.title)?<><strong>{entry.title}</strong> as themself</>:<><strong>{actorText}</strong> as {creditedName||entry.title}</>}.
-    </>:sentence(fallback||entry.title)}</p>}
+    {!chapterLead&&lede}
     {followup&&<p>{phrase(followup,opening.includes(focus)?null:focus)}</p>}
     {SIGNAL&&original?.[5]!==true&&<CharacterEditorialNote text={editorialNotes[entry.slug]}/>}
     {picked?.[5]&&!st.spoilers&&<SpoilerGate label={`Story context for ${entry.title} may contain spoilers.`}>

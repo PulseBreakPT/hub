@@ -153,3 +153,8 @@ body:has([data-signal-review]) .sg-media-inspector .collection-inspector-tools {
  }
  .collection-inspector-nav {align-items:start;flex-wrap:wrap;}
 }
+
+[data-signal-review] .sg-media-library .sg-watch-grid button>img,
+[data-signal-review] .sg-media-library .sg-watch-screen>img {
+ display:block; object-fit:contain; object-position:center; background:#000;
+}

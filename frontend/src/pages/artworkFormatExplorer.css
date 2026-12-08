@@ -137,3 +137,6 @@
  .sg-artwork-format-outline {display:none;}
  .sg-artwork-formats button {grid-template-columns:auto minmax(0,1fr);}
 }
+
+#sg-artwork-title {scroll-margin-block-start:calc(var(--sg-header-height,76px) + 1rem);}
+#sg-artwork-title:focus-visible {outline:var(--ui-focus); outline-offset:4px;}

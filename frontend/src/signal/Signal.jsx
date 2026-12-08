@@ -210,9 +210,9 @@ export function SignalMediaTabs(){
 export function SignalMediaLead(){
  const poster=officialSubject({dossier_subject_still:'official-leonida-map-poster'},'(max-width: 700px) 90vw, 45vw');
  return <section className="sg-media-lead" aria-label="Featured media">
-  <Link to="/locations/official-map" className="sg-feature-panel">
+  <Link to="/media/artwork?format=print#artwork-formats" className="sg-feature-panel">
    <img {...poster.props} alt={poster.alt} loading="eager"/>
-   <span><small>ARTWORK / ROCKSTAR GAMES</small><strong>Leonida map poster</strong><span>Find a place on the printable map, or open the official artwork.</span><b>Explore the map index <ArrowUpRight size={17}/></b></span>
+   <span><small>ARTWORK / ROCKSTAR GAMES</small><strong>Leonida map poster</strong><span>Compare the official map and cover formats for printing.</span><b>Open print formats <ArrowUpRight size={17}/></b></span>
   </Link>
   <Link to="/media/screenshots" className="sg-feature-panel">
    {photo('duo','(max-width: 700px) 90vw, 45vw',{loading:'lazy'})}

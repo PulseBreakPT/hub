@@ -162,6 +162,7 @@ export function MediaPage({ page }) {
  const [legacyActive,setLegacyActive]=useState(null);
  const [revealed,setRevealed]=useState(()=>new Set());
  const opener=useRef(null), fallback=useRef(null);
+ const printFormat=params.get('format')==='print';
  const requestedScope=params.get('collection');
  const validScope=MEDIA_COLLECTIONS.some(([id])=>id===requestedScope)?requestedScope:null;
  const requestedImage=params.get('image');
@@ -203,7 +204,7 @@ export function MediaPage({ page }) {
     <section className="sg-media-shelf" aria-labelledby="sg-recent-video"><OfficialVideos compact/></section>
     <MediaShelfTitle id="sg-recent-stills" title="From the gallery" count={galleryKeys('all').length} to="/media/screenshots" linkLabel="Browse all screenshots"/>
   </>}
-  {gallery&&tab==='artwork'&&!overview&&<ArtworkFormatExplorer/>}
+  {gallery&&tab==='artwork'&&!overview&&<ArtworkFormatExplorer key={printFormat?'print':'browse'} startPrint={printFormat}/>}
   {tab==='videos'?<OfficialVideos/>:<>
    {launchGallery?<div className="collection-gallery">
     <h2 tabIndex="-1" ref={fallback}>Browse the archive <span className="collection-count">{shown.length}</span></h2>

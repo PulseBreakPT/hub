@@ -1,4 +1,4 @@
-import { useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { ArrowUpRight, Bookmark, Crop, Image as ImageIcon, Map, Monitor, Printer, RectangleVertical, Square } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import './artworkFormatExplorer.css';
@@ -50,14 +50,23 @@ function VariantPreview({asset, fitted}){
   </div>
  </div>;
 }
-export default function ArtworkFormatExplorer(){
+export default function ArtworkFormatExplorer({startPrint=false}){
  const recommendation=useDeviceRecommendation();
- const [lane,setLane]=useState('wallpaper');
- const [itemId,setItemId]=useState('rooftop');
+ const [lane,setLane]=useState(startPrint?'poster':'wallpaper');
+ const [itemId,setItemId]=useState(startPrint?'print':'rooftop');
  const [logo,setLogo]=useState(false);
  const [chosen,setChosen]=useState(null);
  const [fitted,setFitted]=useState(false);
  const [saved,setSaved]=useState(readSaved);
+ const titleRef=useRef(null);
+ useEffect(()=>{
+  if(!startPrint)return;
+  const frame=requestAnimationFrame(()=>{
+    titleRef.current?.focus({preventScroll:true});
+    titleRef.current?.scrollIntoView({block:'start'});
+  });
+  return ()=>cancelAnimationFrame(frame);
+ },[startPrint]);
  const entries=artworks.filter(item=>item.lane===lane);
  const item=entries.find(entry=>entry.id===itemId)||entries[0];
  const variants=logo&&item.logo?item.logo:item.assets;
@@ -81,10 +90,10 @@ export default function ArtworkFormatExplorer(){
  const openSaved=(record,option)=>{
   setLane(record.lane);setItemId(record.id);setLogo(!!record.logo?.includes(option));setChosen(variantKey(option));setFitted(false);
  };
- return <section className="sg-artwork-explorer" aria-labelledby="sg-artwork-title" data-testid="artwork-explorer">
+ return <section id="artwork-formats" className="sg-artwork-explorer" aria-labelledby="sg-artwork-title" data-testid="artwork-explorer">
   <header className="sg-artwork-intro">
    <p className="sg-label">The image archive</p>
-   <h2 id="sg-artwork-title">Make Leonida your backdrop</h2>
+   <h2 id="sg-artwork-title" ref={titleRef} tabIndex={-1}>Make Leonida your backdrop</h2>
    <p>Pick a piece of official artwork, compare the published formats, or open a print pack on Rockstar’s site.</p>
   </header>
   <div className="sg-artwork-lanes" role="group" aria-label="Artwork collections">
