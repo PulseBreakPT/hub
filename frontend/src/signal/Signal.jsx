@@ -68,13 +68,21 @@ const nav=[
 ];
 export function SignalChrome({onSearch,open,setOpen}){
  const st=useStore();const [group,setGroup]=useState(null);
+ const [pane,setPane]=useState('shortcuts');
+ const directoryOrigin=useRef(null), directoryPanel=useRef(null), menuBody=useRef(null);
+ const switchPane=next=>{setPane(next);setGroup(null);setSection(null);menuBody.current?.scrollTo({top:0});};
+ const openDirectorySection=(event,label)=>{
+  directoryOrigin.current=event.currentTarget;setGroup(label);
+  requestAnimationFrame(()=>directoryPanel.current?.focus());
+ };
+ const closeDirectorySection=()=>{setGroup(null);requestAnimationFrame(()=>directoryOrigin.current?.focus());};
  const opener=useRef(null), jumpOrigin=useRef(null), submenuBack=useRef(null);
  const [section,setSection]=useState(null);
  const activeSection=navSections.find(item=>item.label===section);
  const openSection=(event,item)=>{jumpOrigin.current=event.currentTarget;setSection(item.label);requestAnimationFrame(()=>submenuBack.current?.focus());};
  const back=()=>{setSection(null);requestAnimationFrame(()=>jumpOrigin.current?.focus());};
  const close=()=>setOpen(false);
- const openMenu=event=>{opener.current=event.currentTarget;setGroup(null);setSection(null);setOpen(true);};
+ const openMenu=event=>{opener.current=event.currentTarget;switchPane('shortcuts');setOpen(true);};
  return <>
  <Link className="sg-sunset-banner" to="/news"><BannerArt/><span>GRAND THEFT AUTO VI <i>·</i> THE COMPANION</span><BannerArt right/></Link>
  <header className="sg-header" data-testid="signal-header">
@@ -102,9 +110,13 @@ export function SignalChrome({onSearch,open,setOpen}){
   }}>
    <div className="sg-menu-head"><Dialog.Title className="sr-only">Navigation menu</Dialog.Title><div className="sg-menu-controls"><span><Globe size={17} aria-hidden="true"/> English</span><button type="button" aria-pressed={st.motion==='off'} onClick={()=>st.update('motion',st.motion==='off'?'on':'off')}>Motion <ChevronRight size={17} aria-hidden="true"/></button></div><Dialog.Close asChild><button type="button" className="sg-control" aria-label="Close menu"><X size={25}/></button></Dialog.Close></div>
    <Dialog.Description className="sr-only">Browse Hub sections and preferences.</Dialog.Description>
-   <div className="sg-menu-body">
+   <div className="sg-menu-modes" role="group" aria-label="Navigation view">
+    <button type="button" aria-pressed={pane==='shortcuts'} onClick={()=>switchPane('shortcuts')}>Highlights</button>
+    <button type="button" aria-pressed={pane==='directory'} onClick={()=>switchPane('directory')}>All sections</button>
+   </div>
+   <div className="sg-menu-body" ref={menuBody}>
     <div className="sg-menu-identity"><Mark/><span/>Leonida Companion</div>
-    <nav className="sg-launch-nav sg-menu-level" data-secondary={!!activeSection} aria-label="Explore the Hub">
+    <nav hidden={pane!=='shortcuts'} className="sg-launch-nav sg-menu-level" data-secondary={!!activeSection} aria-label="Explore the Hub">
      {activeSection?<div id="sg-menu-subpage" role="group" aria-labelledby="sg-menu-subpage-title">
       <button type="button" ref={submenuBack} className="sg-menu-back" onClick={back}><ArrowRight size={17} aria-hidden="true"/>Main menu</button>
       <h2 id="sg-menu-subpage-title">{activeSection.label}</h2>
@@ -116,18 +128,30 @@ export function SignalChrome({onSearch,open,setOpen}){
     </nav>
     <div hidden={!!activeSection} className="sg-menu-root-tools">
     <div className="sg-menu-quick"><button type="button" onClick={onSearch}><Search size={18}/> Search</button><Link to="/sitemap" onClick={close}>Full index <ArrowUpRight size={17}/></Link><Link to="/workspace" onClick={close}>Profile <UserRound size={17}/></Link><Link to="/favorites" onClick={close}>Favorites <Heart size={17}/></Link></div>
-    <nav className="sg-directory-index" aria-labelledby="sg-directory-heading">
+    <nav hidden={pane!=='directory'} className="sg-directory-index" aria-labelledby="sg-directory-heading" data-open={!!group}>
      <h2 id="sg-directory-heading">All Hub sections</h2>
-     {directoryGroups.map(item=>{
-      const active=group===item.label;
-      const id='sg-directory-'+item.label.toLowerCase();
-      return <section className="sg-menu-group" key={item.label}>
-       <button type="button" aria-expanded={active} aria-controls={id} onClick={()=>setGroup(active?null:item.label)}>
-        <span>{labels[item.label]||item.label}</span><ChevronRight size={18} aria-hidden="true"/>
-       </button>
-       <ul id={id} hidden={!active}>{item.children.map(link=><li key={link.to}><NavLink end to={link.to} onClick={close}><span>{link.label}</span><ArrowUpRight size={15} aria-hidden="true"/></NavLink></li>)}</ul>
-      </section>;
-     })}
+     <div className="sg-directory-layout">
+      <div className="sg-directory-categories">
+       {directoryGroups.map(item=>{
+        const active=group===item.label;
+        const id='sg-directory-'+item.label.toLowerCase();
+        return <section className="sg-menu-group" key={item.label}>
+         <button type="button" aria-expanded={active} aria-controls={id} onClick={event=>openDirectorySection(event,item.label)}>
+          <span>{labels[item.label]||item.label}</span><small aria-hidden="true">{item.children.length}</small><ChevronRight size={18} aria-hidden="true"/>
+         </button>
+        </section>;
+       })}
+      </div>
+      {directoryGroups.map(item=>{
+       const active=group===item.label;
+       const id='sg-directory-'+item.label.toLowerCase();
+       return <section key={item.label} id={id} hidden={!active} className="sg-directory-panel" aria-labelledby={id+'-title'}>
+        <button type="button" className="sg-menu-back" onClick={closeDirectorySection}><ArrowRight size={17} aria-hidden="true"/>All sections</button>
+        <h3 id={id+'-title'} ref={active?directoryPanel:undefined} tabIndex={-1}>{labels[item.label]||item.label}</h3>
+        <ul>{item.children.map(link=><li key={link.to}><NavLink end to={link.to} onClick={close}><span>{link.label}</span><ArrowUpRight size={15} aria-hidden="true"/></NavLink></li>)}</ul>
+       </section>;
+      })}
+     </div>
     </nav>
     <details className="sg-settings"><summary>Preferences</summary><div>
      <button type="button" aria-pressed={st.spoilers} data-testid="spoiler-toggle" onClick={()=>st.update('spoilers',!st.spoilers)}>Spoilers {st.spoilers?'shown':'hidden'}</button>
@@ -214,9 +238,8 @@ export function SignalHome(){
  </div>;
 }
 const footerSections=[
- {label:'The companion',links:[['/news','Dispatches'],['/sitemap','Complete index'],['/about','About the Hub'],['/contact','Contact']]},
+ {label:'The companion',links:[['/news','Dispatches'],['/about','About the Hub'],['/contact','Contact']]},
  {label:'Sources and trust',links:[['/methodology','How we verify'],['/credits','Credits'],['/corrections','Corrections']]},
- {label:'Site policies',links:[['/privacy','Privacy'],['/terms','Terms'],['/editorial-policy','Editorial policy']]},
 ];
 export function SignalFooter(){
  const backToTop=()=>{
@@ -226,6 +249,10 @@ export function SignalFooter(){
   first?.focus({preventScroll:true});
  };
  return <footer className="sg-footer sg-footer-index sg-footer-refined" data-testid="signal-footer">
+  <Link to="/sitemap" className="sg-footer-feature">
+   <span><small>THE HUB DIRECTORY</small><strong>Find your next stop.</strong><span>Every guide, catalogue and tool in one index.</span></span>
+   <span className="sg-footer-feature-arrow" aria-hidden="true"><ArrowUpRight size={24}/></span>
+  </Link>
   <div className="sg-footer-brand">
    <Link to="/" className="sg-brand" aria-label="Hub home"><Mark/><span><strong>HUB<span>.</span></strong><small>LEONIDA COMPANION</small></span></Link>
    <p>Independent fan guide, not affiliated with Rockstar Games.</p>
@@ -233,6 +260,9 @@ export function SignalFooter(){
   <div className="sg-footer-groups">{footerSections.map(({label,links})=><nav key={label} aria-label={label}>
    <h2>{label}</h2><ul>{links.map(([to,name])=><li key={to}><Link to={to}>{name}</Link></li>)}</ul>
   </nav>)}</div>
+  <nav className="sg-footer-policies" aria-label="Site policies">
+   <Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/editorial-policy">Editorial policy</Link>
+  </nav>
   <div className="sg-footer-credit">
    <a href={credit}>Official GTA VI imagery: Rockstar Games <ArrowUpRight size={14} aria-hidden="true"/></a>
    <button type="button" onClick={backToTop}><ArrowUp size={16} aria-hidden="true"/> Back to top</button>

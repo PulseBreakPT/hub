@@ -155,7 +155,7 @@ export function SearchOverlay({ open, onClose }) {
  if(scope==='cheats'){fullSearch.set('scope','records');fullSearch.set('category','Cheats');}
  const fullDestination='/search?'+fullSearch;
  const bestRecord=visibleRecords.length?records[0]:null,bestPage=visiblePages.length?pageMatches[0]:null;
- const best=hasQuery&&!loading&&Math.max(bestRecord?.score||0,bestPage?.score||0)>=82
+ const best=hasQuery&&(!loading||scope==='pages')&&Math.max(bestRecord?.score||0,bestPage?.score||0)>=82
   ? (bestRecord?.score||0)>=(bestPage?.score||0)?{record:bestRecord.row}:{page:bestPage.row}:null;
  const groups=new Map();
  for(const e of visibleRecords){if(e===best?.record)continue;const key=recordGroup(e);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(e);}
@@ -173,6 +173,8 @@ export function SearchOverlay({ open, onClose }) {
   else if(i<=0)input.current?.focus();
   else rows[i-1]?.focus();
  };
+ const clearQuery=()=>{setQ('');setScope('all');input.current?.focus();};
+ const noResults=(!loading||scope==='pages'||scope==='cheats')&&(!error||scope==='pages'||scope==='cheats')&&!total;
  const heading=(name,count)=><h2 className="fs-search-heading">{name}<span className="fs-search-count" aria-label={count+' results'}>{count}</span></h2>;
  const renderPage=p=><SearchLink key={p.path} item={{to:p.path,title:pageLabel(p),category:p.group,icon:iconFor(p.path)}} scope="page" query={q} onClick={select}/>;
  const renderRecord=e=><ResultRow key={e.slug} e={e} onClick={select} scope="overlay" query={q}/>;
@@ -207,7 +209,7 @@ export function SearchOverlay({ open, onClose }) {
      <div className="fs-search-controls">
       <form className="global-search-form fs-search-form" role="search" onSubmit={event=>{event.preventDefault();if(hasQuery){navigate(fullDestination);select();}}}>
        <Search size={23} aria-hidden="true"/><input ref={input} aria-label="Search the companion" data-testid="search-input" placeholder="Search vehicles, weapons, places…" value={q} maxLength={80} onChange={event=>setQ(event.target.value)} autoComplete="off" autoCorrect="off" enterKeyHint="search"/>
-       {q&&<button type="button" className="fs-search-reset" aria-label="Clear search" onClick={()=>{setQ('');setScope('all');input.current?.focus();}}><X size={17}/></button>}
+       {q&&<button type="button" className="fs-search-reset" aria-label="Clear search" onClick={clearQuery}><X size={17}/></button>}
       </form>
       {hasQuery&&<div className="fs-search-scopes" role="group" aria-label="Filter results by type">
        {scopes.map(([key,label,count])=><button key={key} type="button" aria-pressed={scope===key} onClick={()=>setScope(key)}>
@@ -222,11 +224,15 @@ export function SearchOverlay({ open, onClose }) {
        {history.length>0&&<section aria-label="Recent visits"><div className="fs-search-section-head">{heading('Recently viewed',recent.length)}<button type="button" data-testid="search-clear-recent" onClick={()=>{clearVisits();setHistory([]);}}>Clear</button></div>{recent.map(item=><SearchLink key={item.to} item={item} scope="recent" onClick={onClose}/>)}{!recent.length&&<p className="fs-search-message">No available recent pages.</p>}</section>}
        <section aria-label="Suggested searches">{heading('Suggested searches',SUGGESTED.length)}{SUGGESTED.map(item=>renderQuery(item.query,item.icon,'suggestion'))}</section>
       </>:<>
-       <section aria-label="Search results" className="fs-search-summary"><div className="fs-search-summary-main"><div role="status" aria-live="polite">{heading('Results',total)}{loading&&scope!=='pages'&&scope!=='cheats'&&<p data-testid="search-loading" className="fs-search-message">Searching records…</p>}</div><Link className="fs-search-all" data-testid="search-all-results" to={fullDestination} onClick={select}>View all results <ArrowUpRight size={17} aria-hidden="true"/></Link></div>
+       <section aria-label="Search results" className="fs-search-summary"><div className="fs-search-summary-main"><div role="status" aria-live="polite">{heading('Results',total)}<p className="fs-search-term">For <bdi>{q.trim()}</bdi></p>{loading&&scope!=='pages'&&scope!=='cheats'&&<p data-testid="search-loading" className="fs-search-message">Searching records…</p>}</div><Link className="fs-search-all" data-testid="search-all-results" to={fullDestination} onClick={select}>View all results <ArrowUpRight size={17} aria-hidden="true"/></Link></div>
        {error&&<p role="alert" data-testid="search-error" className="fs-search-message">Records could not be loaded. Page and cheat results are still available.</p>}
-       {(!loading||scope==='pages'||scope==='cheats')&&(!error||scope==='pages'||scope==='cheats')&&!total&&<p data-testid="search-no-results" className="fs-search-message">No {scope==='all'?'results':scope} for “{q.trim()}”. {scope==='all'?'Try a shorter name or another term.':'Try another type or select All.'}</p>}
+       {noResults&&<div className="fs-search-empty" data-testid="search-no-results">
+        <Search size={22} aria-hidden="true"/>
+        <div><p>No {scope==='all'?'results':scope} found.</p><span>{scope==='all'?'Try a shorter name or another term.':'See whether this term appears under another type.'}</span></div>
+        <button type="button" onClick={scope==='all'?clearQuery:()=>setScope('all')}>{scope==='all'?'Start a new search':'Search all types'}</button>
+       </div>}
        </section>
-       {best&&<section aria-label="Best match" className="fs-search-best">{heading('Best match',1)}{best.record?renderRecord(best.record):renderPage(best.page)}</section>}
+       {best&&<section aria-label="Best match" className="fs-search-best"><h2 className="fs-search-heading">Best match</h2>{best.record?renderRecord(best.record):renderPage(best.page)}</section>}
        {Array.from(groups,([name,items])=><section key={name} aria-label={name}>{heading(name,items.length)}{items.slice(0,4).map(renderRecord)}</section>)}
        {pageRows.length>0&&<section aria-label="Matching pages">{heading('Pages',pageRows.length)}{pageRows.slice(0,4).map(renderPage)}</section>}
        {visibleCheats.length>0&&<section aria-label="Matching cheats">{heading('Cheats',visibleCheats.length)}{visibleCheats.slice(0,4).map(item=><SearchLink key={item.to} item={item} query={q} onClick={select}/>)}</section>}
