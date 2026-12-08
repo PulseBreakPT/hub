@@ -55,6 +55,8 @@
 .sg-footer-refined .sg-footer-credit a {color:var(--sg-ref-lavender);}
 @media(max-width:690px){.sg-footer.sg-footer-index.sg-footer-refined{padding-bottom:calc(80px + env(safe-area-inset-bottom));}}
 
+/* Shared canvas tint for navigation and search. */
+.sg-menu-cinematic,.sg-search-overlay {--sg-overlay-wash:linear-gradient(157deg,var(--sg-ref-stage),var(--sg-ref-night));}
 /* Original Hub implementation: a stage and a single prioritised navigation pane. */
 .sg-menu.sg-menu-cinematic {
  position:fixed;display:grid;grid-template-columns:minmax(0,1fr);inset:0;
@@ -71,7 +73,7 @@
 .sg-cinema-stage strong {display:block;font:800 clamp(66px,8vw,130px)/.9 "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--sg-ref-cream);margin-block:12px;}
 .sg-cinema-stage p {margin:0;font-size:clamp(15px,1.8vw,22px);}
 .sg-cinema-drawer {display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-width:0;min-height:0;
- background:linear-gradient(157deg,var(--sg-ref-stage),var(--sg-ref-night));}
+ background:var(--sg-overlay-wash);}
 .sg-cinema-head,.sg-cinema-scroll,.sg-cinema-tools {padding-inline:clamp(17px,3vw,44px);}
 .sg-cinema-head {display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:calc(10px + env(safe-area-inset-top)) 10px;}
 .sg-cinema-head .sg-control {background:var(--sg-ref-video);color:var(--sg-ref-copy);border:0;}
@@ -130,13 +132,13 @@ body:has([data-signal-review]) .sg-menu.sg-menu-cinematic .sg-cinema-crumb butto
 @media(max-width:979px){.sg-cinema-stage picture {display:none;}}
 
 /* Search shares the menu's fullscreen surface, unboxed links and quiet counts. */
-body:has([data-signal-review]) .hub-fullscreen-search {
- background:linear-gradient(157deg,var(--sg-ref-stage),var(--sg-ref-night));border:0;border-radius:0;color:var(--sg-ref-lavender);
+body:has([data-signal-review]) .hub-fullscreen-search.sg-search-overlay[role=dialog] {
+ background:var(--sg-overlay-wash);border:0;border-radius:0;outline:0;box-shadow:none;color:var(--sg-ref-lavender);
 }
-body:has([data-signal-review]) .hub-fullscreen-search .fs-search-shell {background:transparent;}
-body:has([data-signal-review]) .hub-fullscreen-search .fs-search-divider {display:none;}
-body:has([data-signal-review]) .hub-fullscreen-search .fs-search-close {
- width:48px;height:48px;color:var(--sg-ref-copy);background:var(--sg-ref-video);border:0;box-shadow:none;
+body:has([data-signal-review]) .hub-fullscreen-search.sg-search-overlay .fs-search-shell {background:transparent;padding-block-start:env(safe-area-inset-top);}
+body:has([data-signal-review]) .hub-fullscreen-search.sg-search-overlay .fs-search-top {padding-block:10px;border:0;}
+body:has([data-signal-review]) .hub-fullscreen-search.sg-search-overlay .fs-search-close {
+ width:46px;height:46px;color:var(--sg-ref-copy);background:var(--sg-ref-video);border:0;box-shadow:none;
 }
 body:has([data-signal-review]) .hub-fullscreen-search .fs-search-close:hover {color:var(--sg-ref-cream);}
 body:has([data-signal-review]) .hub-fullscreen-search .fs-search-form:focus-within {border-color:var(--sg-ref-cream);box-shadow:none;}

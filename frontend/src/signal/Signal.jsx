@@ -47,6 +47,7 @@ function BannerArt({right=false}){
  </svg>;
 }
 function Mark(){return <span className="sg-mark" aria-hidden="true"><span/>H<span/></span>;}
+export function SignalOverlayBrand({label}) {return <><Mark/><span>{label}</span></>;}
 const nav=[
  ['/','Home',Compass],['/map','Map',Map],['/sitemap','Index',Grid2X2],['/progress','Progress',Flag],
 ];
@@ -108,7 +109,7 @@ export function SignalChrome({onSearch,open,setOpen}){
    <div className="sg-cinema-drawer">
     <div className="sg-cinema-head">
      {active?<div className="sg-cinema-crumb"><button type="button" ref={submenuBack} onClick={back}><ArrowRight size={17} aria-hidden="true"/>Back</button><span>{active.label}</span></div>:
-     <Link to="/" className="sg-cinema-brand" onClick={close} aria-label="Hub home"><Mark/><span>Leonida Companion</span></Link>}
+     <Link to="/" className="sg-cinema-brand" onClick={close} aria-label="Hub home"><SignalOverlayBrand label="Leonida Companion"/></Link>}
      <Dialog.Close asChild><button type="button" className="sg-control" aria-label="Close menu"><X size={25} aria-hidden="true"/></button></Dialog.Close>
     </div>
     <div className="sg-cinema-scroll" ref={menuBody}>

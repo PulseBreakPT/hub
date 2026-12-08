@@ -1,4 +1,5 @@
 import { SIGNAL } from '../signal/mode';
+import { SignalOverlayBrand } from '../signal/Signal';
 import { TierBadge } from './TierRanking';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -188,7 +189,7 @@ export function SearchOverlay({ open, onClose }) {
 
  return <Dialog open={open} onOpenChange={v=>!v&&onClose()}><DialogPortal>
    <DialogPrimitive.Overlay className="fs-search-backdrop"/>
-   <DialogPrimitive.Content className="hub-fullscreen-search" data-testid="search-overlay" onKeyDown={keyboard} onOpenAutoFocus={event=>{
+   <DialogPrimitive.Content className={`hub-fullscreen-search${SIGNAL?" sg-search-overlay":""}`} data-testid="search-overlay" onKeyDown={keyboard} onOpenAutoFocus={event=>{
     event.preventDefault();returnFocus.current=document.activeElement;
     if(window.matchMedia('(pointer:coarse)').matches)close.current?.focus({preventScroll:true});else input.current?.focus();
    }} onCloseAutoFocus={event=>{
@@ -209,7 +210,7 @@ export function SearchOverlay({ open, onClose }) {
     <DialogTitle className="sr-only">Search Leonida Companion</DialogTitle><DialogDescription className="sr-only">Find pages, locations, vehicles, cheats and your recent visits.</DialogDescription>
     <div className="fs-search-shell">
      <header className="fs-search-top">
-      <div className="fs-search-identity"><span className="fs-search-brand brand-monogram" aria-hidden="true">{SIGNAL?'HUB':'VI'}</span><span className="fs-search-divider" aria-hidden="true"/><span>Search</span></div>
+      <div className={SIGNAL?"fs-search-identity sg-cinema-brand":"fs-search-identity"}>{SIGNAL?<SignalOverlayBrand label="Search"/>:<><span className="fs-search-brand brand-monogram" aria-hidden="true">VI</span><span className="fs-search-divider" aria-hidden="true"/><span>Search</span></>}</div>
       <button ref={close} type="button" onClick={onClose} className="fs-search-close" aria-label="Close search" data-testid="search-overlay-close"><X size={25} strokeWidth={2}/></button>
      </header>
      <div className="fs-search-controls">
