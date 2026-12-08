@@ -88,12 +88,12 @@ export default function RadioPage({page,entries}){
  const total=stations.reduce((n,e)=>n+(e.radio_tracks?.length||0),0);
  const choose=()=>{const available=stations.filter(e=>e.radio_group==='Stations');const alternatives=available.filter(e=>e.slug!==spin?.slug);const pool=alternatives.length?alternatives:available;if(pool.length)setSpin(pool[Math.floor(Math.random()*pool.length)].slug);};
  return <div className="radio-page" data-testid="radio-directory"><PageHeading page={page} compact/><div className="directory-body">
-  {SIGNAL&&!q&&view==='stations'&&<SignalMusicLead/>}
   <div className="radio-toolbar">
    <label className="field">Search stations, songs or artists<div className="radio-input"><Search size={16} aria-hidden="true"/><input type="search" maxLength={200} value={q} onChange={e=>update('q',e.target.value)} placeholder="Search music…" data-testid="radio-query"/></div></label>
    <SiteSelectField label="Genre" testId="radio-genre" options={GENRES} value={filter} onValueChange={value=>update('genre',value==='All'?'':value)}/>
    <div className="radio-tabs" role="group" aria-label="Radio content">{[['stations','Stations & shows'],['tracks','All tracks']].map(([key,title])=><button type="button" aria-pressed={view===key} key={key} onClick={()=>update('view',key==='stations'?'':key)}>{title}</button>)}</div>
   </div>
+  {SIGNAL&&!q&&view==='stations'&&<SignalMusicLead/>}
   <section className="radio-tools" aria-label="Radio shortcuts">
    <p className="radio-inventory"><Radio size={18} aria-hidden="true"/><span><strong>{stations.filter(e=>e.radio_group==='Stations').length} stations</strong> · {total} track credits · {stations.filter(e=>e.radio_group==='Podcasts').length} podcasts</span></p>
    <div className="radio-utility-actions">

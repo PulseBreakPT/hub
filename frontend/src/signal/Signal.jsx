@@ -35,8 +35,19 @@ const cover={
 const officialImage=(file,width)=>`https://www.rockstargames.com/VI/_next/static/media/${file}?akim=1&imdensity=1&imwidth=${width}`;
 const artset=(file)=>[360,640,1024,1440,1920].map(w=>officialImage(file,w)+' '+w+'w').join(', ');
 const navSections=[
- ['/','Home'],['/media/videos','Watch'],['/editions','Editions'],['/explore','Explore Leonida'],['/media','Media'],['/radio','Music'],
+ {to:'/',label:'Home'},
+ {label:'Screen room',children:[['/media/videos','All videos'],['/media','Featured media']]},
+ {to:'/editions',label:'Editions & extras'},
+ {label:'Explore Leonida',children:[['/explore','Explore hub'],['/map','Interactive map'],['/locations','Places'],['/characters','People'],['/vehicles','Garage']]},
+ {label:'Media archive',children:[['/media','Media overview'],['/media/screenshots','Screenshot gallery'],['/media/artwork','Official artwork']]},
+ {to:'/radio',label:'Radio & music'},
 ];
+export function SignalSourceImage({subject,sizes,fallback,decorative=false,className,loading='lazy'}) {
+ const [failed,setFailed]=useState(false);
+ const image=officialSubject({dossier_subject_still:subject},sizes);
+ if(!image||failed)return fallback?photo(fallback,sizes,{className,loading,...(decorative?{alt:''}:{})}):null;
+ return <img {...image.props} alt={decorative?'':image.alt} className={className} loading={loading} decoding="async" onError={()=>setFailed(true)}/>;
+}
 function BannerArt({right=false}){
  return <svg className={`sg-banner-art ${right?'sg-banner-art--right':''}`} viewBox="0 0 310 66" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
   <path fill="currentColor" d="M-21 62Q45-5 111-13Q71 10 54 28Q100 4 175 2Q129 20 97 37Q171 25 245 51Q174 45 136 50Q196 53 239 77L44 77ZM24 69Q105 52 193 73L231 82H8Z"/>
@@ -49,9 +60,13 @@ const nav=[
 ];
 export function SignalChrome({onSearch,open,setOpen}){
  const {pathname}=useLocation();const st=useStore();const [group,setGroup]=useState(null);
- const opener=useRef(null);
+ const opener=useRef(null), jumpOrigin=useRef(null), submenuBack=useRef(null);
+ const [section,setSection]=useState(null);
+ const activeSection=navSections.find(item=>item.label===section);
+ const openSection=(event,item)=>{jumpOrigin.current=event.currentTarget;setSection(item.label);requestAnimationFrame(()=>submenuBack.current?.focus());};
+ const back=()=>{setSection(null);requestAnimationFrame(()=>jumpOrigin.current?.focus());};
  const close=()=>setOpen(false);
- const openMenu=event=>{opener.current=event.currentTarget;setGroup(null);setOpen(true);};
+ const openMenu=event=>{opener.current=event.currentTarget;setGroup(null);setSection(null);setOpen(true);};
  return <>
  <Link className="sg-sunset-banner" to="/news"><BannerArt/><span>GRAND THEFT AUTO VI <i>·</i> THE COMPANION</span><BannerArt right/></Link>
  <header className="sg-header" data-testid="signal-header">
@@ -81,9 +96,18 @@ export function SignalChrome({onSearch,open,setOpen}){
    <Dialog.Description className="sr-only">Browse Hub sections and preferences.</Dialog.Description>
    <div className="sg-menu-body">
     <div className="sg-menu-identity"><Mark/><span/>Grand Theft Auto VI</div>
-    <nav className="sg-launch-nav" aria-label="Explore the Hub">{navSections.map(([to,label])=><NavLink end={to==='/'} to={to} onClick={close} key={to}>{label}{to!=='/'&&<ChevronRight size={20} aria-hidden="true"/>}</NavLink>)}</nav>
+    <nav className="sg-launch-nav sg-menu-level" aria-label={activeSection?.label||'Explore the Hub'}>
+     {activeSection?<div id="sg-menu-subpage">
+      <button type="button" ref={submenuBack} className="sg-menu-back" onClick={back}><ArrowRight size={17} aria-hidden="true"/>Main menu</button>
+      <h2>{activeSection.label}</h2>
+      {activeSection.children.map(([to,label])=><NavLink to={to} onClick={close} key={to}>{label}<ArrowUpRight size={17} aria-hidden="true"/></NavLink>)}
+     </div>:null}<div hidden={!!activeSection}>{navSections.map(item=>item.children
+      ?<button type="button" key={item.label} aria-expanded={section===item.label} onClick={event=>openSection(event,item)}>{item.label}<ChevronRight size={21} aria-hidden="true"/></button>
+      :<NavLink end={item.to==='/'} to={item.to} onClick={close} key={item.to}>{item.label}</NavLink>)}</div>
+    </nav>
+    <div hidden={!!activeSection} className="sg-menu-root-tools">
     <div className="sg-menu-quick"><button type="button" onClick={onSearch}><Search size={18}/> Search</button><Link to="/sitemap" onClick={close}>Full index <ArrowUpRight size={17}/></Link><Link to="/workspace" onClick={close}>Profile <UserRound size={17}/></Link><Link to="/favorites" onClick={close}>Favorites <Heart size={17}/></Link></div>
-    <details className="sg-paged-directory"><summary>All sections</summary>
+    <details className="sg-paged-directory"><summary>Browse every section</summary>
     {SIDEBAR_NAV.filter(x=>x.children?.length).map(item=><section className="sg-menu-group" key={item.label}>
      <button type="button" aria-expanded={group===item.label} onClick={()=>setGroup(group===item.label?null:item.label)}>{labels[item.label]||item.label} <span>{group===item.label?'−':'›'}</span></button>
      {group===item.label&&<ul>{item.children.map(link=><li key={link.to}><Link to={link.to} onClick={close} aria-current={pathname===link.to?'page':undefined}>{link.label}<ArrowUpRight size={15}/></Link></li>)}</ul>}
@@ -94,6 +118,7 @@ export function SignalChrome({onSearch,open,setOpen}){
      <button type="button" aria-pressed={st.motion==='off'} onClick={()=>st.update('motion',st.motion==='off'?'on':'off')}>Reduce motion</button>
      {['ps5','xbox','pc'].map(value=><button type="button" key={value} aria-pressed={(st.platform||'ps5')===value} onClick={()=>st.update('platform',value)}>{value.toUpperCase()}</button>)}
     </div></details>
+    </div>
    </div>
   </Dialog.Content>
  </Dialog.Portal></Dialog.Root>
@@ -181,14 +206,22 @@ export function SignalMediaLead(){
   </Link>
  </section>;
 }
+const showcases=[
+ {title:'GTA VI: The Album',kind:'Soundtrack',tag:'Songs from across Leonida',to:'/radio/gta-vi-the-album',art:'gta-vi-album-deluxe-press-art'},
+ {title:'Original score by Justice',kind:'Game score',tag:'The music written for the story',to:'/radio/original-score-justice',art:'justice-score-press-art'},
+];
 export function SignalMusicLead(){
- return <section className="sg-pulse" aria-label="Music highlights">
-  {photo('music','(max-width: 700px) 90vw, 70vw',{loading:'eager'})}
-  <div><p className="sg-label">RADIO, SOUNDTRACK &amp; SCORE</p><h2>The sound of Leonida.</h2><p>Browse stations, credited tracks and the official releases.</p>
-   <nav className="sg-music-releases" aria-label="Official music releases">
-    <Link to="/radio/gta-vi-the-album"><span><small>SOUNDTRACK</small><strong>GTA VI: The Album</strong></span><ArrowUpRight size={17} aria-hidden="true"/></Link>
-    <Link to="/radio/original-score-justice"><span><small>ORIGINAL SCORE</small><strong>Score by Justice</strong></span><ArrowUpRight size={17} aria-hidden="true"/></Link>
-   </nav>
-  </div>
+ return <section className="sg-release-shelf" aria-labelledby="sg-releases-title">
+  <h2 id="sg-releases-title">Records from Leonida</h2>
+  <div className="sg-release-grid">{showcases.map(release=><article key={release.to} className="sg-release">
+   <div className="sg-release-art">
+    <strong aria-hidden="true">{release.title}</strong>
+    <SignalSourceImage subject={release.art} sizes="(max-width: 700px) 90vw, 45vw"/>
+   </div>
+   <div className="sg-release-copy">
+    <p className="sg-label">{release.kind}</p><h3>{release.title}</h3><p>{release.tag}</p>
+    <Link className="sg-release-action" to={release.to}>Explore the release<ArrowUpRight size={16} aria-hidden="true"/></Link>
+   </div>
+  </article>)}</div>
  </section>;
 }
