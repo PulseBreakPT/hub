@@ -406,11 +406,25 @@ def enrich_safehouse_editorials(catalogue):
         assert row.get("published") and not row.get("retired") and not row.get("spoiler"), slug
         assert all(ref != slug and catalogue[ref].get("published") and not catalogue[ref].get("spoiler")
                    and not catalogue[ref].get("retired") for ref in refs), slug
-        assert not row.get("editorial_article"), slug
-        row["editorial_article"] = {"lede": lede, "sections": [list(section) for section in sections]}
         row["sources"] = list(dict.fromkeys([*row["sources"], *sources]))
-        row["setup_refs"] = list(dict.fromkeys([*row.get("setup_refs", ()), *refs]))
-        if not row.get("setup_sections"):
-            row["setup_label"] = "Read next"
-            row["setup_sections"] = [("Related reference pages", "Open the named vehicle, pickup or activity for the details specific to that record.")]
+        if row.get("kind") == "vehicles":
+            # The dedicated vehicle dossier presents notes and acquisition, not generic articles.
+            row["vehicle_notes"] = list(dict.fromkeys([
+                *row.get("vehicle_notes", ()), lede, *(body for _, body in sections),
+            ]))
+            markers = {"crest-kayak": "collectibles-crest-kayak", "dinka-enduro-72": "dinka-enduro-1972"}
+            marker = catalogue[markers[slug]]["path"]
+            assert sum(place.get("guide") == marker for place in row["vehicle_locations"]) == 1, slug
+            side = "behind Jason’s house" if slug == "crest-kayak" else "in the driveway beneath Jason’s house"
+            row["vehicle_locations"] = [
+                {**place, "description": f"Reported Chapter 1 Ultimate Edition pickup {side}, Key Lento."}
+                if place.get("guide") == marker else place for place in row["vehicle_locations"]
+            ]
+        else:
+            assert not row.get("editorial_article"), slug
+            row["editorial_article"] = {"lede": lede, "sections": [list(section) for section in sections]}
+            row["setup_refs"] = list(dict.fromkeys([*row.get("setup_refs", ()), *refs]))
+            if not row.get("setup_sections"):
+                row["setup_label"] = "Read next"
+                row["setup_sections"] = [("Related reference pages", "Open the named vehicle, pickup or activity for the details specific to that record.")]
         row["checked_at"] = "2026-12-08"
