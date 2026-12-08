@@ -186,6 +186,7 @@ def add_field_articles(entries):
         row["sources"] = list(dict.fromkeys([*row["sources"], *AVIATION_ARTICLE_SOURCES.get(slug, ())]))
         row["checked_at"] = "2026-12-08"
     add_onboarding_editorials(catalogue)
+    enrich_weapon_variant_references(catalogue)
     return entries
 
 
@@ -297,3 +298,46 @@ def add_onboarding_editorials(catalogue):
             row["setup_label"] = "Read next"
             row["setup_sections"] = [("Related guides", "Open the reference for the setting or companion feature you want to use.")]
         row["checked_at"] = "2026-12-08"
+
+
+WEAPON_VARIANT_REFERENCES = {
+    "unique-weapon-peacock-estates-ouniqueweapon082": (
+        "baseball-bat", "Candy Suxxx Bat or the standard bat?",
+        "The signed Candy Suxxx Bat is the item associated with this Peacock Estates marker. "
+        "It is not the standard bat or one of the other signed bats. The link identifies the base model; "
+        "this marker is not a claim about a mission requirement.",
+        "https://www.youtube.com/watch?v=-tGxzUESkiE&t=8503s",
+        "https://gtaafterdark.com/guides/guide-candy-suxxx-bat/",
+    ),
+    "unique-weapon-north-balsero-ouniqueweapon049": (
+        "deever-tech-dsg", "Pocketblast DSG or the base DSG?",
+        "The Griffin Shooting Range footage shows the Pocketblast DSG as its own shop listing. "
+        "Check the full name in the shop. The linked Deever Tech DSG dossier identifies the base model, "
+        "not the variant at this marker.",
+        "https://www.youtube.com/watch?v=-tGxzUESkiE&t=4362s",
+        "https://meowdb.com/gta6/unique-weapons",
+    ),
+    "unique-weapon-big-pine-ouniqueweapon051": (
+        "wortham-w-14", "Shack Attack W-14 or the base W-14?",
+        "The recorded shop panel shows Shack Attack W-14 as a separate variant at Richardson Hunting Supplies. "
+        "Look for that full name in the game. The linked Wortham W-14 is the base model, "
+        "not a second pickup at this marker.",
+        "https://www.youtube.com/watch?v=-tGxzUESkiE&t=8386s",
+        "https://meowdb.com/gta6/unique-weapons",
+    ),
+}
+
+
+def enrich_weapon_variant_references(catalogue):
+    for slug, (base_slug, heading, body, *sources) in WEAPON_VARIANT_REFERENCES.items():
+        pin = catalogue[slug]
+        base = catalogue[base_slug]
+        assert pin["category"] == "collectibles" and pin.get("source_map"), slug
+        assert base.get("kind") == "weapons" and base.get("published") and not base.get("retired"), base_slug
+        assert not base.get("spoiler") or pin.get("spoiler"), (slug, base_slug)
+        if not pin.get("setup_sections"):
+            pin["setup_label"] = "Variant and base model"
+            pin["setup_sections"] = [(heading, body)]
+        pin["setup_refs"] = list(dict.fromkeys([*pin.get("setup_refs", ()), base_slug]))
+        pin["sources"] = list(dict.fromkeys([*pin["sources"], *sources]))
+        pin["checked_at"] = "2026-12-08"
