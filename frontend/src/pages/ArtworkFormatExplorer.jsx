@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { ArrowUpRight, Bookmark, Crop, Image as ImageIcon, Map, Monitor, Printer, RectangleVertical, Square } from 'lucide-react';
+import { ArrowUpRight, Bookmark, ChevronLeft, ChevronRight, Crop, Image as ImageIcon, Map, Monitor, Printer, RectangleVertical, Square } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import './artworkFormatExplorer.css';
 
@@ -69,13 +69,29 @@ export default function ArtworkFormatExplorer({startPrint=false}){
  },[startPrint]);
  const entries=artworks.filter(item=>item.lane===lane);
  const item=entries.find(entry=>entry.id===itemId)||entries[0];
+ const itemIndex=entries.indexOf(item);
  const variants=logo&&item.logo?item.logo:item.assets;
  const recommended=variants.find(asset=>asset[0]===recommendation)||variants.find(asset=>asset[0]==='portrait'&&recommendation==='phone')||variants[0];
  const asset=variants.find(option=>variantKey(option)===chosen)||recommended;
  const key=keyOf(item,asset);
  const isSaved=saved.includes(key);
  const switchLane=value=>{setLane(value);setItemId('');setLogo(false);setChosen(null);setFitted(false);};
- const switchItem=id=>{setItemId(id);setLogo(false);setChosen(null);setFitted(false);};
+ const switchItem=id=>{
+  const next=entries.find(entry=>entry.id===id);
+  if(!next||next===item)return;
+  // Browse one collection in the format already under comparison, if published.
+  const nextLogo=logo&&Boolean(next.logo?.length);
+  const nextOptions=nextLogo?next.logo:next.assets;
+  const previousType=nextOptions.find(option=>option[0]===asset[0]&&option[1]===asset[1]&&option[2]===asset[2])||
+    nextOptions.find(option=>option[0]===asset[0]);
+  setItemId(next.id);
+  setLogo(nextLogo);
+  setChosen(chosen&&previousType?variantKey(previousType):null);
+ };
+ const moveItem=step=>{
+  const next=entries[itemIndex+step];
+  if(next)switchItem(next.id);
+ };
  const saveVariation=()=>{
   const next=isSaved?saved.filter(value=>value!==key):[...saved,key].slice(-100);
   setSaved(next);
@@ -106,6 +122,13 @@ export default function ArtworkFormatExplorer({startPrint=false}){
     <figure>
      <VariantPreview key={key} asset={asset} fitted={fitted}/>
      <figcaption>{item.title} · {labels[asset[0]]} · {dimensions(asset)} source image</figcaption>
+     {entries.length>1&&<div className="sg-artwork-pager" role="group" aria-label="Browse this artwork collection" data-testid="artwork-collection-pager">
+      <button type="button" aria-label="Previous artwork" aria-disabled={itemIndex===0} onClick={()=>moveItem(-1)}><ChevronLeft size={22} aria-hidden="true"/></button>
+      <span role="status" aria-live="polite" aria-atomic="true">
+       <strong>{itemIndex+1} / {entries.length}</strong><span className="sr-only"> · {item.title} · {labels[asset[0]]}</span>
+      </span>
+      <button type="button" aria-label="Next artwork" aria-disabled={itemIndex===entries.length-1} onClick={()=>moveItem(1)}><ChevronRight size={22} aria-hidden="true"/></button>
+     </div>}
     </figure>
     {lane==='poster'&&<div className="sg-artwork-map-caption">
      <Map size={19} aria-hidden="true"/><p>The print uses Rockstar’s place-name grid. The Hub’s live map and the printed label index are separate.</p>
