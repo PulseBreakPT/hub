@@ -13,6 +13,8 @@ import CharacterStory from './CharacterStory';
 import { CharacterPhoto } from '../components/CharacterMedia';
 import { VehicleStats } from '../components/VehicleMedia';
 import GuideHeading from '../components/GuideHeading';
+import { CatalogueMapAction } from '../components/CatalogueMapAction';
+import { SIGNAL } from '../signal/mode';
 import CardSetChecklist, { CardSetReturn } from '../components/CardSetChecklist';
 import { RangeMedals } from '../components/RangeMedals';
 import { Counter, FavButton, Sources, VerifiedTag } from '../components/kit';
@@ -161,11 +163,13 @@ function Dossier({ e, entries }) {
  const references=resolveReferences(e.challenge_references);
  const fishingReferences=resolveReferences(e.fishing_references);
  const editorial=['noticias','guias','patches','fixes','reviews','sales','answers'].includes(e.category);
+ const exactSourceMap=SIGNAL&&e.source_map ? markerUrl(e) : null;
  const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);toast.success('Link copied');}catch{toast.error('Copy the link from your address bar.');}};
  return <article className={`dossier sss-dossier ${editorial?'editorial-dossier':''}`} data-signal-editorial={SIGNAL&&['noticias','community-news','industry-news','guide-updates','rumours'].includes(e.category) ? 'dispatch' : undefined} data-testid={`entry-page-${e.slug}`}>
   <GuideHeading catalogueReturn crumbs={[{label:'Home',to:'/'},{label:CAT_LABEL[e.category]||e.category,to:character?'/characters':CAT_ROUTES[e.category]||'/sitemap'}]}
     title={e.title} description={e.subtitle} meta={<VerifiedTag v={e.verified}/>}
     media={<DossierArtwork entry={e}/>}>
+   {exactSourceMap&&<CatalogueMapAction entry={e} href={exactSourceMap} placement="dossier"/>}
    {cardDeck&&<CardSetReturn card={e} deck={cardDeck}/>}
   </GuideHeading>
   <div className="dossier-content">

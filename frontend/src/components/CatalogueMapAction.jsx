@@ -12,14 +12,17 @@ function Preview({ plan, title }) {
  </figure>;
 }
 
-export function CatalogueMapAction({entry:e,href}) {
- const plan=dossierMapPlan(e.source_map);
- const testId=`entry-map-${e.slug}`;
- if(!plan)return <a href={href} target="_blank" rel="noreferrer" className="text-link-row" data-testid={testId}>Open on source map <MapPin size={15} aria-hidden="true"/></a>;
+export function CatalogueMapAction({entry:e,href,placement='catalogue'}) {
+ const candidate=dossierMapPlan(e.source_map);
+ const plan=candidate?.map===href?candidate:null;
+ const isDossier=placement==='dossier';
+ const actionClass=isDossier?'btn btn-peach sg-dossier-map-action':'text-link-row';
+ const testId=isDossier?'dossier-map-shortcut':`entry-map-${e.slug}`;
+ if(!plan)return <a href={href} target="_blank" rel="noreferrer" className={actionClass} data-testid={testId}>Open on source map <MapPin size={15} aria-hidden="true"/></a>;
  const place=[...new Set([e.source_area,e.source_county].filter(Boolean))].join(' · ');
  return <Sheet>
   <SheetTrigger asChild>
-   <button type="button" className="text-link-row catalogue-map-trigger" data-testid={testId}>Preview on map <MapPin size={15} aria-hidden="true"/></button>
+   <button type="button" className={isDossier?actionClass:actionClass+' catalogue-map-trigger'} data-testid={testId}>Preview on map <MapPin size={15} aria-hidden="true"/></button>
   </SheetTrigger>
   <SheetContent side="bottom" className="catalogue-map-sheet" overlayClassName="catalogue-map-overlay" data-testid="catalogue-map-sheet">
    <header className="catalogue-map-header">

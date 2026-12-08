@@ -119,3 +119,31 @@ body:has([data-signal-review]) :is(.companion-dialog,[role=tooltip],.glass-popov
  body:has([data-signal-review]) {--sg-ref-edge:16px;--sg-ref-panel-pad:12px;}
  [data-signal-review] .sg-heading-title {padding-inline:16px;}
 }
+
+/* Exact pin preview before the reading index; the original attribution stays in the dossier. */
+[data-signal-review] .sg-dossier-map-action {
+ margin-block-start:var(--sg-ref-gap);
+ min-block-size:44px;
+ max-inline-size:100%;
+}
+body:has([data-signal-review]) .catalogue-map-sheet {
+ color:var(--sg-ref-white);
+ background:var(--sg-ref-video);
+ border-color:var(--ui-border);
+ border-radius:var(--sg-ref-radius) var(--sg-ref-radius) 0 0;
+}
+body:has([data-signal-review]) .catalogue-map-sheet :is(.catalogue-map-header p,.catalogue-map-status) {
+ color:var(--sg-ref-copy);
+}
+body:has([data-signal-review]) .catalogue-map-open {
+ border-radius:var(--sg-pill);
+ color:var(--sg-action-ink);
+ background:var(--sg-action);
+}
+body:has([data-signal-review]) .catalogue-map-open:hover {
+ color:var(--sg-action-ink);
+ background:var(--sg-action-hover);
+}
+@media (min-width:760px) {
+ body:has([data-signal-review]) .catalogue-map-sheet {border-radius:var(--sg-ref-radius);}
+}

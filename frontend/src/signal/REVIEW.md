@@ -65,3 +65,6 @@ personal tools, progress and checklists, cheat rows, radio controls, forms,
 default cards, overlays and empty results. Their interaction models and
 content layouts are deliberately retained: the map still acts like a map,
 and cheats and story-mission lists do not gain individual item links.
+
+### Catalogue → dossier → map
+Generic dossiers now import the preview flag explicitly; missing it sent properties, locations and news to the error boundary. Mapped dossiers expose the existing attributed pin preview in the introduction. The shortcut is only available in the test design and only when the existing source resolver identifies a valid map target. The map sheet uses the exact native pin (never the illustrative Hub atlas), retains the external fallback and does not change catalogue history or data.
