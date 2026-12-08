@@ -5,6 +5,7 @@ SETTINGS = "https://support.rockstargames.com/articles/4jUHNdP22SmaKSF8DWqhXC/ho
 ACCESS = "https://support.rockstargames.com/articles/5g5CmDTne3WcpK7nsWsMR8/grand-theft-auto-vi-accessibility-features"
 SPACE = "https://support.rockstargames.com/articles/M6h7B5fJZMwG1dnzQkt4Z/grand-theft-auto-vi-installation-requirements"
 INSTALL = "https://support.rockstargames.com/articles/3t8W3cKfObijZuwZuqT2eM/issues-installing-grand-theft-auto-vi"
+GPS_FIXES = "rockstar-2026-11-30-interface"
 ERRORS = "https://support.rockstargames.com/articles/28kSeQ3zMV0PtXdGOoD8Jo/grand-theft-auto-vi-error-troubleshooting"
 PS5 = "https://www.playstation.com/support/games/troubleshoot-downloaded-playstation-game/"
 XBOX = "https://support.xbox.com/help/games-apps/troubleshooting/troubleshoot-game-or-app-installation-problems-on-xbox-one"
@@ -62,6 +63,29 @@ def enrich_setup_guides(entries, record):
             ("Separate an install problem from a game error", "If the download or installation fails, start with the console-specific instructions in the installation guide. If the game starts and displays an error, use the platform error lookup linked by Rockstar instead."),
         ], [INSTALL, ERRORS], [INSTALL_ID],
     )
+
+    # Link the two player-facing routes to the specific publisher changelog
+    # already in the HUB, not to a duplicate patch article.
+    if GPS_FIXES in public:
+        patch = public[GPS_FIXES]
+        comfort["setup_sections"].append((
+            "When route guidance is wrong, not just hard to read",
+            "A larger minimap can make a route easier to follow, but it does not correct a wrong destination. "
+            "Check the selected waypoint in the game and repeat a short route. If the voice calls the turn too "
+            "early or the line still does not appear, use the map and interface patch notes below before "
+            "resetting your accessibility settings.",
+        ))
+        comfort["setup_refs"].append(GPS_FIXES)
+        add_evidence(comfort, sources=patch["sources"])
+        troubleshooting = public["troubleshooting-checklist"]
+        troubleshooting["setup_sections"].append((
+            "Check a bad GPS cue without resetting everything",
+            "Rockstar's November 30 notes address early spoken directions, incorrect destinations and a missing "
+            "minimap route line. Check that the console has the update, then retry with a newly selected waypoint. "
+            "If the issue persists, note whether the destination, route line or spoken cue is wrong when reporting it.",
+        ))
+        troubleshooting["setup_refs"].extend(["best-settings", GPS_FIXES])
+        add_evidence(troubleshooting, sources=patch["sources"])
 
     assert INSTALL_ID not in {e["slug"] for e in entries}
     entries.append(record(
