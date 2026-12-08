@@ -68,3 +68,4 @@ and cheats and story-mission lists do not gain individual item links.
 
 ### Catalogue → dossier → map
 Generic dossiers now import the preview flag explicitly; missing it sent properties, locations and news to the error boundary. Mapped dossiers expose the existing attributed pin preview in the introduction. The shortcut is only available in the test design and only when the existing source resolver identifies a valid map target. The map sheet uses the exact native pin (never the illustrative Hub atlas), retains the external fallback and does not change catalogue history or data.
+The heading treats a tiled projection separately from cover art: square tiles stay aligned, with attribution below the uncropped preview.

@@ -147,3 +147,26 @@ body:has([data-signal-review]) .catalogue-map-open:hover {
 @media (min-width:760px) {
  body:has([data-signal-review]) .catalogue-map-sheet {border-radius:var(--sg-ref-radius);}
 }
+/* A tiled projection is not cover photography. Keep tiles square and attribution in flow. */
+[data-signal-review] .sg-heading-image:has(>.dossier-map-preview) {
+ display:grid;
+ align-content:center;
+ min-block-size:0;
+ aspect-ratio:auto;
+ background:var(--sg-ref-video);
+}
+[data-signal-review] .sg-heading-image>.dossier-map-preview {
+ position:relative;
+ inset:auto;
+ height:auto;
+}
+[data-signal-review] .sg-heading-image>.dossier-map-preview img {
+ height:auto;
+ object-fit:fill;
+}
+[data-signal-review] .sg-heading-image figcaption[data-image-scope=map] {
+ position:static;
+ overflow-wrap:anywhere;
+ color:var(--sg-ref-copy);
+ background:transparent;
+}
