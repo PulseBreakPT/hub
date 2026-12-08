@@ -10,6 +10,7 @@ add('/garage', 'Built for the getaway.', 'Your vehicle shortlist, weapon researc
 add('/story', 'Two lives. One story.', 'Meet the people of Leonida and keep track of your own journey. Spoilers stay hidden until you choose.', 'Story', 'hub', 'duo');
 add('/world', 'The goodtime state.', 'People, places and the culture that makes Leonida.', 'Explore', 'hub', 'boat');
 add('/style', 'Make it yours.', 'Outfit inspiration, a personal wardrobe and a little Vice City attitude.', 'Style', 'hub', 'style');
+add('/quiz', 'How Well Do You Know Leonida?', 'Play a GTA VI quiz with answers backed by Rockstar sources.', 'Guides', 'quiz', 'west-coast');
 add('/tools', 'Your next move.', 'Practical planning tools, built for your second screen.', 'Guides', 'hub', 'guide');
 add('/workspace', 'Your corner of Leonida.', 'Private notes, saved discoveries and plans. Stored on this device, not in an account.', 'You', 'hub', 'property');
 
@@ -228,6 +229,7 @@ export const pageLabel = ({ path }) => {
  if (path.startsWith('/vehicles/best/')) return 'best ' + label + ' vehicles';
  if (path.startsWith('/weapons/best/')) return 'best ' + label + ' weapons';
  if (path.startsWith('/tier-lists/')) return label + ' tier list';
+ if (path === '/quiz') return 'Quiz';
  if (path === '/map/3d') return '3D map';
  return label;
 };

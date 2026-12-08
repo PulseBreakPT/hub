@@ -180,6 +180,7 @@ export function HubPage({ page }) {
  const paths=HUB_DESTINATIONS[page.path]||groupLinks(page.group).map(n=>n.to).filter(p=>p!==page.path);
  const pages=paths.map(path=>CANONICAL_PAGES.find(p=>p.path===path)).filter(Boolean);
  const tooling=[
+  ['Play and practise',['/quiz']],
   ['Garage and loadout',['/garage/compare','/weapons/loadout','/tier-lists']],
   ['Plan a session',['/money','/notes','/pins']],
   ['Look it up',['/cheats','/guides','/answers']],

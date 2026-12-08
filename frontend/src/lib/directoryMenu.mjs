@@ -18,7 +18,7 @@ const firstInSection={
  Progress:['/progress','/progress/100-percent','/checklist','/trophies','/collectibles','/challenges'],
  Garage:['/vehicles','/weapons','/garage/compare','/garage/free-cars','/garage/builds','/garage/collections','/vehicles/scans'],
  Story:['/missions','/characters','/side-missions','/strangers-and-freaks','/encounters','/gangs','/robberies','/radio'],
- Guides:['/guides','/cheats','/tools','/money','/answers','/editions'],
+ Guides:['/guides','/cheats','/tools','/quiz','/money','/answers','/editions'],
  Style:['/style/clothes','/style/outfits','/style/stores','/style/hair-and-beauty','/style/tattoos'],
 };
 export const directoryGroups=directoryPriority.map(([key,label,to,art,note])=>{
