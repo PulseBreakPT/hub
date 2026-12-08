@@ -1,5 +1,5 @@
 /* GTA VI reference surfaces: distinguish controls with fill and spacing, not strokes.
-   Keep the focus outline, form boundaries, separators and map geometry functional. */
+   Keep the focus outline, form boundaries and map geometry functional. */
 [data-signal-review].page-bg {
  background:linear-gradient(180deg,var(--sg-ref-night),var(--sg-ref-stage) clamp(220px,32vw,460px));
 }
@@ -337,4 +337,20 @@ body:has([role=dialog][data-state=open]) .radio-selection-dock {visibility:hidde
 @media(max-width:350px) {
  [data-signal-review] .radio-selection-dock {grid-template-columns:34px minmax(0,1fr) auto 44px;gap:5px;}
  .radio-selection-art {width:34px;height:34px;}
+}
+
+/* Editorial sections use existing heading and spacing rhythms instead of rules.
+   Do not remove control outlines, active indicators, map lines or data grid borders. */
+[data-signal-review] :is(.sss-catalogue,.radio-page,.chapter-directory) :is(
+ .sg-heading-index,.sg-heading-main,.result-heading,.vehicle-result-bar,.section-heading,.vehicle-filter-heading
+) {
+ border-block-width:0;
+}
+[data-signal-review] :is(.sss-dossier,.vehicle-dossier,.weapon-dossier,.character-story,.radio-story) :is(
+ .sg-heading-index,.sg-heading-main,.dossier-section,.vd-section,.wd-section,.wd-block,
+ .character-story-tools,.character-story-footer,.radio-story-links,.radio-story-footer
+),
+[data-signal-review] .character-story .sg-heading[data-composition=portrait-feature] .sg-heading-title,
+[data-signal-review] .character-story .character-story-body>.character-story-tools:first-child>* {
+ border-block-width:0;
 }
