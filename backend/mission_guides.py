@@ -120,6 +120,18 @@ def enrich_mission_guides(entries, record):
         if slug == "ring-the-bell":
             facts.append(("Availability", "GTA Base flags this Chapter 1 objective as missable."))
             sources.append(GTABASE)
+        if slug == "dubious-provenance" and e.get("published") and e.get("spoiler"):
+            # This is an objective within the mission, not a second story dossier.
+            sources.append("https://playermanual.com/guides/explore-capri-together/")
+            e.setdefault("setup_label", "Mission guide")
+            if not e.get("setup_sections"):
+                e["setup_sections"] = [(
+                    "The optional stop in Capri",
+                    "After the first antique-shop visit, the game can give Jason and Lucia time to look around Capri. "
+                    "Enter a shop if you want to explore, or leave town if you want to move on. "
+                    "No purchase is required, and this stop is not a separate story mission.",
+                )]
+            e["setup_refs"] = list(dict.fromkeys([*e.get("setup_refs", ()), "mariana-capri"]))
         if sources or facts:
             add_evidence(e, facts=facts, sources=sources)
     existing_slugs = {e["slug"] for e in entries}

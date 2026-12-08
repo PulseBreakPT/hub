@@ -22,7 +22,11 @@ The script recognizes vehicles, weapons, cheats, trophies, missions and challeng
 An unmatched candidate still needs a global check across the HUB's guides,
 alternate names, variants, map links and other source references. An empty
 dataset in the report is not evidence that the upstream dataset is empty: check
-the sync report and HTTP status first.
+the sync report and HTTP status first. The current creator feeds wrap records in an
+`entries` array; older copies of the research tool must recognize this key in
+`records()` before attempting a fresh sync. Only the source link, slug and
+display name are needed for this audit. Do not retain or export the raw feed
+when running this identity check.
 
 ## Publication boundary
 
