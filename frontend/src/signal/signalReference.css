@@ -233,3 +233,57 @@ body:has([data-signal-review]) .catalogue-map-open:hover {
 [data-signal-review] .vehicle-dossier .vd-guide:focus-visible {
  outline-offset:4px;
 }
+
+/* The same section index follows readers into a long dossier. Wide generic
+   dossiers use the existing links as a rail; other layouts get one return. */
+[data-signal-review] .sg-weapon-sections {
+ display:flex;align-items:center;gap:var(--space-2);
+ padding:var(--space-3);margin-block:0 var(--space-4);
+ border:1px solid var(--ui-border);border-radius:var(--sg-ref-radius);
+ background:var(--sg-ref-video);color:var(--sg-ref-copy);
+}
+[data-signal-review] .sg-weapon-sections span {flex-basis:100%;font-size:var(--sg-ref-label);}
+[data-signal-review] .sg-weapon-sections a {min-height:44px;}
+[data-signal-review] :is(#dossier-sections,#vehicle-sections,#weapon-sections) {
+ scroll-margin-block-start:var(--space-4);
+}
+[data-signal-review] :is(#dossier-sections,#weapon-sections):focus-visible {
+ outline:2px solid var(--ui-focus-ring);outline-offset:2px;
+}
+[data-signal-review] .sg-section-return {
+ position:fixed;z-index:39;inset-inline-end:max(var(--sg-ref-edge),env(safe-area-inset-right));
+ inset-block-end:var(--space-5);min-height:44px;display:inline-flex;align-items:center;
+ gap:var(--space-2);padding-inline:var(--space-3);border:1px solid var(--sg-control-line);
+ border-radius:var(--sg-pill);background:var(--sg-ref-night);color:var(--sg-ref-copy);
+ font:700 var(--sg-ref-label)/1.2 var(--sg-font);box-shadow:0 6px 20px #0005;
+}
+[data-signal-review] .sg-section-return:hover {background:var(--sg-ref-raised);color:var(--sg-ref-white);}
+html[data-hub-keyboard] .sg-section-return,
+body:has([role=dialog][data-state=open]) .sg-section-return {display:none;}
+@media (max-width:690px) {
+ [data-signal-review] .sg-section-return {
+  inset-block-end:calc(64px + env(safe-area-inset-bottom,0px));
+ }
+}
+@media(min-width:1240px) and (min-height:600px){
+ [data-signal-review] .hub-page-frame .dossier-content:has(>.sg-reading-layout) {
+  max-inline-size:80rem;
+ }
+ [data-signal-review] .sg-reading-layout {
+  display:grid;grid-template-columns:clamp(10rem,15vw,13rem) minmax(0,1fr);
+  align-items:start;gap:var(--sg-ref-content-gap);margin-block-start:var(--space-4);
+ }
+ [data-signal-review] .sg-reading-layout .dossier-section-index {
+  position:sticky;inset-block-start:var(--space-4);
+  display:grid;gap:var(--space-1);margin-block:0;
+  max-block-size:calc(100dvh - var(--space-8));overflow-y:auto;scrollbar-width:thin;
+ }
+ [data-signal-review] .sg-reading-layout .dossier-columns {min-inline-size:0;margin-block-start:0;}
+ [data-signal-review] .sg-reading-layout .dossier-index-label {padding-block:var(--space-1);}
+ [data-signal-review] .sg-reading-layout .dossier-section-index a {
+  justify-content:flex-start;background:transparent;border-color:transparent;
+ }
+ [data-signal-review] .sg-reading-layout .dossier-section-index a:is(:hover,:focus-visible) {
+  border-color:var(--ui-border);outline-offset:-2px;
+ }
+}

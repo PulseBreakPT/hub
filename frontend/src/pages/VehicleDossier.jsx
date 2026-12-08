@@ -1,3 +1,4 @@
+import { DossierSectionsReturn } from '../signal/DossierSections';
 import { TierPanel } from '../components/TierRanking';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -115,5 +116,6 @@ export default function VehicleDossier({e,entries}) {
    <Block id="dossier-sources" title="Sources & corrections"><p className="catalogue-attribution" data-testid="record-attribution">{e.vehicle_source?<a href={safeExternal(e.vehicle_source)} target="_blank" rel="noreferrer">Data: GTA Town</a>:'Source-attributed vehicle record'}</p><Sources list={e.sources||[]}/><Link to={'/corrections?page='+encodeURIComponent(entryPath(e))} className="vd-text-link" data-testid="detail-correction">Suggest a correction <ArrowUpRight size={16}/></Link></Block>
    <nav className="vd-pagination" aria-label="Adjacent vehicles">{index>0&&<Link to={entryPath(peers[index-1])}><ChevronLeft size={18}/>Previous</Link>}{index>=0&&index<peers.length-1&&<Link to={entryPath(peers[index+1])}>Next<ChevronRight size={18}/></Link>}</nav>
   </div>
+  <DossierSectionsReturn target="vehicle-sections"/>
  </article>;
 }

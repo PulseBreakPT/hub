@@ -1,3 +1,4 @@
+import { DossierReadingLayout, DossierSectionsReturn } from '../signal/DossierSections';
 import { Link } from 'react-router-dom';
 import { Component, useState } from 'react';
 import RadioStory from './RadioStory';
@@ -173,6 +174,7 @@ function Dossier({ e, entries }) {
    {cardDeck&&<CardSetReturn card={e} deck={cardDeck}/>}
   </GuideHeading>
   <div className="dossier-content">
+   <DossierReadingLayout>
    <nav className="sss-dossier-nav dossier-section-index" id="dossier-sections" tabIndex={-1} aria-label="Dossier sections">
     <span className="dossier-index-label">On this page</span>
     <a href="#dossier-overview">{character?'Biography':'Overview'}</a>
@@ -343,8 +345,10 @@ function Dossier({ e, entries }) {
     {e.kind&&<Link className="aside-action" to={`/garage/compare?kind=${e.kind}&ids=${encodeURIComponent(e.slug)}`} data-testid="detail-compare">Compare this {e.kind==='vehicles'?'vehicle':'weapon'}<ArrowUpRight size={16}/></Link>}
     <Link className="aside-action" to={`/notes?entry=${encodeURIComponent(e.slug)}`} data-testid="detail-note"><FilePenLine size={16}/>Write a linked note</Link><button onClick={copy} className="aside-action" data-testid="detail-copy-link"><Copy size={16}/>Copy page link</button><Link to={`/corrections?page=${encodeURIComponent(entryPath(e))}`} className="small-link" data-testid="detail-correction">Suggest a correction</Link>
    </aside></div>
+   </DossierReadingLayout>
    {related.length>0&&<section className="related-dossiers" id="dossier-related" tabIndex={-1}><div className="section-heading"><h2>Keep exploring.</h2><span>{related.length} related records</span></div><div className="entry-collection">{related.map(x=><EntryCard key={x.slug} e={x} compact surface={recordSurface('',x,'grid')}/>)}</div></section>}{e.category!=='missoes'&&peerIndex>=0&&<nav className="chapter-pagination" aria-label="Adjacent records">{peerIndex>0&&<Link to={entryPath(peers[peerIndex-1])}>← Previous</Link>}{peerIndex<peers.length-1&&<Link to={entryPath(peers[peerIndex+1])}>Next →</Link>}</nav>}
   </div>
+  <DossierSectionsReturn/>
  </article>;
 }
 // Keep the catalogue navigable even if a specialised dossier encounters unexpected data.
