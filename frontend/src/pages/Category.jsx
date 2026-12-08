@@ -11,6 +11,8 @@ import { PageHeading, ContentNotice, EntryCard } from '../components/Directory';
 import { selectEntries, pathId, vehicleScanKey, wildlifeStudyKey } from '../lib/site';
 import { activityHasGuide, featuredSections, isMissionIndex, missionChapter, recordSurface } from '../lib/catalogueSurfaces.mjs';
 import { useStore } from '../lib/store';
+import { SIGNAL } from '../signal/mode';
+import { RegionalJourney } from '../components/RegionEditorial';
 import { fullCardSetMarked, gangOperationsMarked, meditationKey, standardIssueKey, vaultMarked, vaultProgressKey } from '../lib/completionProgress.mjs';
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '../components/ui/sheet';
 
@@ -176,6 +178,7 @@ missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({l
  return <div className={`catalogue-v2 generic-catalogue sss-catalogue sss-format-${profile.format} ${page.layout==='editorial'?'editorial-catalogue':''} ${page.kind==='vehicles'?'vehicle-catalogue':''} ${characterCatalogue?'character-catalogue':''}`} data-testid={`category-page-${pathId(page.path)}`}>
   <PageHeading page={page} compact={profile.compact}/>
   <div className="directory-body">
+   {SIGNAL&&regionalOverview&&!q&&group==='All'&&region==='All'&&status==='All'&&<RegionalJourney rows={base.filter(e=>e.category==='mapa'&&e.published&&!e.retired&&(!e.spoiler||st.spoilers))}/>}
    {['/style/hairstyles','/style/tattoos'].includes(page.path)&&<Link className="text-link-row" to="/collectibles/discovered-styles">See the in-game magazine and watch checklist <ArrowUpRight size={16} aria-hidden="true"/></Link>}
    {page.flamingoCatalogue&&<section className="dossier-factcard" aria-label="Local Flamingo progress" data-testid="flamingo-progress">
     <div className="entry-topline"><span>FLAMINGO FIGURINES</span><strong aria-live="polite">{Math.min(flamingosDone,100)} / 100 for game completion</strong></div>

@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, Check, Copy, FilePenLine } from 'lucide-react';
 import { toast } from 'sonner';
 import { DossierArtwork } from '../components/DossierArtwork';
+import { CharacterEditorialNote, CharacterEditorialScene, CharacterClipLink, CharacterRelationshipPortraits, CharacterRegionPostcard } from '../components/RegionEditorial';
 import { SpoilerGate } from '../components/Directory';
 import GuideHeading from '../components/GuideHeading';
 import { FavButton, Sources } from '../components/kit';
@@ -14,6 +15,12 @@ import { useStore } from '../lib/store';
 import './characterStory.css';
 
 const CREDITS='https://www.rockstargames.com/VI/credits#cast';
+const editorialNotes={
+ 'jason-duval':'Leaving the Keys behind is harder when the work that keeps you there also pays for a place to live.',
+ 'lucia-caminos':'Lucia has her own idea of a way out; the hope that Jason shares it is not the same as a guarantee.',
+ 'cal-hampton':'Cal’s friendship with Jason is one of the ways the story connects a quiet room in the Keys to the jobs outside it.',
+ 'brian-heder':'For Jason, the rent and the work are two parts of the same deal.',
+};
 const fact=(entry,key)=>(entry.facts||[]).find(([name])=>name===key)?.[1];
 const normalize=value=>String(value??'').normalize('NFKD').replace(/\p{Diacritic}/gu,'').replace(/[^a-z0-9]/gi,'').toLowerCase();
 const sentence=value=>/[.!?]$/.test(value)?value:value+'.';
@@ -45,7 +52,7 @@ export default function CharacterStory({entry,entries}) {
   // A named hidden character must not be introduced through another article.
   if(!target||target.slug===entry.slug||!visible(target)||connections.some(x=>x.key===target.slug))continue;
   const note=row.name?.startsWith(target.title)?row.name.slice(target.title.length).replace(/^\s*[-–·:]?\s*/, ''):null;
-  connections.push({key:target.slug,element:<Link to={entryPath(target)}>{target.title}</Link>,note});
+  connections.push({key:target.slug,record:target,element:<Link to={entryPath(target)}>{target.title}</Link>,note});
  }
  const places=[];
  for(const row of entry.character_locations||[]){
@@ -63,13 +70,15 @@ export default function CharacterStory({entry,entries}) {
  const alias=fact(entry,'Full name');
  const actorIsSelf=/\(self\)$/i.test(credit||'');
  const actorText=trimmedPerformer(credit);
+ const regionalRecord=SIGNAL&&entry.region?entries.find(record=>record.category==='mapa'&&record.slug===entry.region&&visible(record)):null;
  const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);toast.success('Link copied');}catch{toast.error('Copy the link from your address bar.');}};
  const deckRole=entry.sub_group==='Protagonists'?'The leads':entry.sub_group==='Main cast'?'The main cast':creditOnly&&!original?'Cast notes':'People of Leonida';
- return <article className="character-story" data-testid={`entry-page-${entry.slug}`} data-layout="character-editorial">
+ return <article className="character-story" data-testid={`entry-page-${entry.slug}`} data-layout="character-editorial" data-portrait={SIGNAL?(artwork?'documented':'type'):undefined}>
   <GuideHeading catalogueReturn composition={artwork?'portrait-feature':'compact-record'} crumbs={[{label:'Home',to:'/'},{label:'Characters',to:'/characters'}]}
     title={entry.title} description={heading} meta={<span>{deckRole}</span>}
     media={artwork?<DossierArtwork entry={entry} allowContext={!SIGNAL} sizes="(max-width: 700px) 100vw, 38vw"/>:null}>
    <p className="character-story-byline">Leonida Companion <span>· Character desk</span></p>
+   {SIGNAL&&artwork&&<CharacterClipLink entry={entry}/>}
   </GuideHeading>
   <div className="character-story-body">
    <nav id="dossier-sections" className="character-story-tools" aria-label="Profile navigation" tabIndex={-1}>
@@ -83,6 +92,7 @@ export default function CharacterStory({entry,entries}) {
      The <a href={primary?CREDITS:entry.character_source||sources[0]} target="_blank" rel="noreferrer">cast listing</a> credits {actorIsSelf&&normalize(actorText)===normalize(entry.title)?<><strong>{entry.title}</strong> as themself</>:<><strong>{actorText}</strong> as {creditedName||entry.title}</>}.
     </>:sentence(fallback||entry.title)}</p>}
     {followup&&<p>{phrase(followup,opening.includes(focus)?null:focus)}</p>}
+    {SIGNAL&&original?.[5]!==true&&<CharacterEditorialNote text={editorialNotes[entry.slug]}/>}
     {picked?.[5]&&!st.spoilers&&<SpoilerGate label={`Story context for ${entry.title} may contain spoilers.`}>
      <div className="character-story-spoiler"><h2>{picked[0]}</h2>
       <p>{phrase(picked[1],picked[3])}</p><p>{picked[2]}</p>
@@ -95,8 +105,10 @@ export default function CharacterStory({entry,entries}) {
      {where&&places.length===0&&opening&&!normalize(opening+' '+(followup||'')).includes(normalize(where))&&<p>The available location reference for {entry.title} points to {where}.</p>}
     </div>
    </div>
+   {SIGNAL&&!entry.spoiler&&<CharacterEditorialScene entry={entry}/>}
    {(connections.length>0||places.length>0||missionRows.length>0||linkedGuides.length>0)&&<section id="dossier-connections" tabIndex={-1} className="character-story-section">
     <h2>In the story</h2>
+    {SIGNAL&&<CharacterRelationshipPortraits records={connections.map(connection=>connection.record)}/>}
     {connections.some(x=>!x.note)&&<p>{entry.title} is linked in the character sources to {asList(connections.filter(x=>!x.note))}.</p>}
     {connections.some(x=>x.note)&&<ul className="character-story-relations">{connections.filter(x=>x.note).map(x=><li key={x.key}>{x.element}: {sentence(x.note)}</li>)}</ul>}
     {places.length>0&&<p>Documented locations for {entry.title} include {asList(places)}.</p>}
@@ -114,6 +126,7 @@ export default function CharacterStory({entry,entries}) {
     {sources.length>0&&<Sources list={sources}/>}
     {entry.checked_at&&<p className="character-story-byline" data-testid="source-checked-date">Sources reviewed {formatDate(entry.checked_at)}</p>}
    </section>
+   {SIGNAL&&<CharacterRegionPostcard entry={regionalRecord}/>}
    <footer className="character-story-tools character-story-footer" aria-label="Profile tools">
     <Link to="/characters">← Browse the cast</Link>
     <button type="button" className="btn btn-ghost" data-testid="detail-complete" aria-pressed={!!st.checks[entry.slug]} onClick={()=>st.toggleCheck(entry.slug)}><Check size={16}/>{st.checks[entry.slug]?'Marked complete':'Mark complete'}</button>

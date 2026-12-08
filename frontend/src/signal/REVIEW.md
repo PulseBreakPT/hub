@@ -96,3 +96,13 @@ build can set `REACT_APP_SIGNAL_REVIEW=false`; run the existing shell/dossier
 checks with `HUB_EXPECTED_DESIGN=classic` for that rollback only. The default
 smokes and evidence run exercise the new shell and keep WebGL assertions for
 the legacy material. CI workflow triggers and gates are unchanged.
+
+### Hub root palette
+
+`signalOwnerPalette.css` owns the colour roles at `:root` and is loaded by the Signal theme from the app shell. Its aliases feed both route-level components and portals; do not make route-specific copies. The legacy opt-out does not load this stylesheet.
+
+- Canvas `#0C0D1B`; navigation bars `#111222`; sidebars `#18182D`.
+- Cards `#1F1F38`; dropdowns `#252644`; modals `#2F2E52`; hover `#38365D`.
+- Headings `#FFF1DC`; primary reading `#FFFFFF`; secondary text `#CCCCCC`.
+- Primary actions and active icons `#FEC497`; selection `#E9639B`.
+- No decorative strokes or tinted shadows. Keyboard focus, functional form boundaries and source imagery retain their own purpose.
