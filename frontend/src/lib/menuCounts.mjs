@@ -1,7 +1,8 @@
 // Full-screen navigation counts use the same published records and filters as the site.
 import { PAGE_BY_PATH, selectEntries } from './site.js';
-import { OFFICIAL_STILLS, FEATURED_STILLS } from '../data/officialStills.mjs';
+import { FEATURED_STILLS } from '../data/officialStills.mjs';
 
+import { galleryKeys, mediaStill, OFFICIAL_CLIPS, OFFICIAL_VIDEOS, RELEASE_VIDEO } from '../pages/mediaCollection.mjs';
 const CHECKLIST_CATEGORIES = new Set(['missoes','trofeus','mapa','wildlife','side-missions','story-missions','collectibles','secrets','challenges']);
 const recordId = e => 'record:' + e.slug;
 const ids = rows => new Set(rows.filter(e=>e.slug).map(recordId));
@@ -9,8 +10,9 @@ const personalIds = (kind, rows) => new Set((rows || []).map(x=>kind+':'+(typeof
 
 function pageRecords(path, entries, state, cheats) {
  const page=PAGE_BY_PATH[path];
- if(path==='/media'||path==='/media/artwork') return new Set(FEATURED_STILLS.map(key=>'still:'+key));
- if(path==='/media/screenshots') return new Set(Object.keys(OFFICIAL_STILLS).map(key=>'still:'+key));
+ if(path==='/media/artwork') return new Set(FEATURED_STILLS.map(key=>'still:'+key));
+ if(path==='/media/screenshots') return new Set(galleryKeys('all').filter(key=>state.spoilers||!mediaStill(key)?.spoiler).map(key=>'still:'+key));
+ if(path==='/media/videos') return new Set([RELEASE_VIDEO,...OFFICIAL_VIDEOS,...OFFICIAL_CLIPS].map(({id})=>'video:'+id));
  if(path==='/cheats') return new Set(cheats.flatMap(g=>g.records.map((r,i)=>'cheat:'+g.id+':'+i)));
  if(path==='/favorites') return entries?new Set((state.favorites||[]).filter(slug=>entries.some(e=>e.slug===slug)).map(slug=>'record:'+slug)):null;
  if(path==='/notes') return personalIds('note',state.notes);

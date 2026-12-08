@@ -101,10 +101,9 @@
 }
 [data-signal-review] .sg-heading[data-composition=workbench] .sg-heading-title {padding-inline:0;}
 [data-signal-review] .catalogue-group h2 {
- display:flex;align-items:center;gap:var(--space-3);font-size:var(--sg-ref-section);
+ font-size:var(--sg-ref-section);
  margin-block:var(--space-6) var(--space-3);line-height:1.16;
 }
-[data-signal-review] .catalogue-group h2::after {content:"";block-size:1px;flex:1;background:var(--ui-border);}
 [data-signal-review] .catalogue-group {margin-block-end:clamp(20px,3vw,44px);}
 [data-signal-review] [data-testid=checklist] .catalogue-toolbar,
 [data-signal-review] [data-testid=compare-tool] :is(.tool-toolbar,.compare-picker),

@@ -83,10 +83,14 @@ def signal_navigation(page, path, width):
     assert header.get_by_role("link", name="Hub home").is_visible()
     assert header.get_by_role("button", name="Search", exact=True).is_visible()
     dock = page.get_by_role("navigation", name="Mobile shortcuts")
-    if width <= 690 and path != "/":
+    if width <= 690:
         assert dock.is_visible(), path
-        assert [x.strip() for x in dock.locator("a,button").all_inner_texts()] == ["Home","Map","Index","Progress","More"]
-        for target in dock.locator("a,button").all():
+        targets = dock.locator(":scope > :is(a,button)")
+        assert targets.evaluate_all("(els)=>els.map(el=>el.getAttribute('aria-label'))") == ["Home", "Map", "Index", "Progress", "More"]
+        assert dock.inner_text().strip() == ""
+        assert dock.locator("svg[aria-hidden=true]").count() == 5
+        assert targets.evaluate_all("(els)=>els.every(el=>getComputedStyle(el).backgroundColor===getComputedStyle(el.parentElement).backgroundColor)")
+        for target in targets.all():
             bounds = target.bounding_box()
             assert bounds and min(bounds["width"], bounds["height"]) >= 44, (path, target.inner_text(), bounds)
     if width >= 980:
@@ -99,14 +103,19 @@ def assert_active_directory(page):
     opener.click()
     menu = page.get_by_test_id("signal-menu")
     menu.wait_for(state="visible")
-    assert menu.get_by_role("navigation", name="Explore the Hub").get_by_role("link").count() == 6
+    main_nav=menu.get_by_role("navigation", name="Explore the Hub")
+    assert main_nav.locator(".sg-cinema-row").count() == 6
+    assert main_nav.get_by_role("link").count() == 5
+    main_nav.get_by_role("button", name="Media", exact=False).wait_for(state="visible")
     menu.get_by_text("Preferences", exact=True).click()
     spoiler=menu.get_by_test_id("spoiler-toggle")
     assert spoiler.is_visible() and spoiler.get_attribute("aria-pressed") == "false"
     spoiler.click()
     assert spoiler.get_attribute("aria-pressed") == "true"
     spoiler.click()
-    assert menu.get_by_role("link", name="Profile", exact=True).is_visible()
+    menu.get_by_role("button", name="Your Hub", exact=True).click()
+    profile=menu.get_by_role("navigation", name="Your Hub pages")
+    assert profile.locator('a[href$="/workspace"]').is_visible()
     menu.get_by_role("button", name="Close menu").click()
     menu.wait_for(state="hidden")
     page.wait_for_function("document.activeElement?.getAttribute('aria-label')==='Open directory'")
@@ -187,7 +196,7 @@ with tempfile.TemporaryDirectory() as directory:
                     if path == "/":
                         check_contrast(page, ".sg-header .sg-search")
                     elif width <= 690:
-                        check_contrast(page, ".sg-dock a span, .sg-dock button span")
+                        check_contrast(page, ".sg-dock > a, .sg-dock > button")
                 else:
                     page.get_by_test_id("header-context").wait_for(state="visible", timeout=20000)
                     assert page.get_by_test_id("header-context").inner_text() == label, path

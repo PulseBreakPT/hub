@@ -69,3 +69,47 @@ body:has(.page-bg[data-site-motion=off]) .hub-fullscreen-search :is(.fs-search-r
 .hub-fullscreen-search :is(.fs-search-row,.search-result-row),
 .hub-fullscreen-search :is(.fs-search-row,.search-result-row):is(:hover,:focus-visible),
 .hub-fullscreen-search .search-result-row>div>span {color:var(--white-reading)}
+
+/* Search types are one calm row, independent of the scrolling ranked results. */
+.fs-search-scopes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:9px 0 0}
+.fs-search-scopes button{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:44px;padding:4px 5px;border:0;border-radius:var(--radius-control);background:var(--surface-raised);color:var(--white-reading);font-size:clamp(11px,2.7vw,14px);font-weight:700;line-height:1.15;cursor:pointer}
+.fs-search-scopes button small{font-size:.875em;font-variant-numeric:tabular-nums}
+.fs-search-scopes button[aria-pressed=true]{background:var(--cream);color:var(--navy)}
+.fs-search-scopes button:not([aria-pressed=true]):hover{background:var(--ui-hover)}
+.fs-search-scopes button:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+.fs-search-summary-main{display:flex;align-items:start;justify-content:space-between;gap:8px 14px;flex-wrap:wrap}
+.fs-search-summary-main .fs-search-heading{min-height:44px;align-items:center}
+.fs-search-summary-main .fs-search-all{min-height:44px;gap:6px;padding:0 2px;font-size:clamp(12px,2.7vw,14px)}
+.fs-search-summary-main .fs-search-message{padding-block:0 8px}
+@media(max-width:480px){.fs-search-scopes button{flex-direction:column;gap:2px;white-space:nowrap}}
+.hub-fullscreen-search .fs-search-scopes button>small{color:inherit}
+body:has([data-signal-review]) .hub-fullscreen-search .fs-search-scopes button>small{color:inherit}
+
+/* Editorial search: hierarchy comes from scale, spacing and filled surfaces. */
+.hub-fullscreen-search .fs-search-term{color:var(--ui-muted);font:500 13px/1.35 var(--font-body);overflow-wrap:anywhere;margin:0 0 7px}
+.hub-fullscreen-search .fs-search-term bdi{color:var(--white-reading);font-weight:650}
+.hub-fullscreen-search .fs-search-summary-main{align-items:center}
+.hub-fullscreen-search .fs-search-summary-main .fs-search-heading{min-height:32px}
+.hub-fullscreen-search .fs-search-scroll:not(.fs-search-discovery) section+section{margin-block-start:clamp(14px,3vw,26px)}
+.hub-fullscreen-search .fs-search-scroll:not(.fs-search-discovery) :is(.fs-search-row,.search-result-row),
+body:has([data-signal-review]) .hub-fullscreen-search .fs-search-scroll:not(.fs-search-discovery) :is(.fs-search-row,.search-result-row){
+ border:0;border-radius:var(--radius-control);padding-inline:10px;
+}
+.hub-fullscreen-search .fs-search-best :is(.fs-search-row,.search-result-row),
+body:has([data-signal-review]) .hub-fullscreen-search .fs-search-best :is(.fs-search-row,.search-result-row){
+ min-height:clamp(80px,11vw,108px);padding-inline:clamp(12px,2.4vw,25px);
+ background:var(--surface-raised);
+}
+.hub-fullscreen-search .fs-search-best :is(.fs-search-row,.search-result-row):is(:hover,:focus-visible),
+body:has([data-signal-review]) .hub-fullscreen-search .fs-search-best :is(.fs-search-row,.search-result-row):is(:hover,:focus-visible){background:var(--ui-hover)}
+.hub-fullscreen-search .fs-search-best :is(.fs-search-copy,.search-result-row>div)>strong{font-size:clamp(26px,4.7vw,43px)}
+.hub-fullscreen-search .fs-search-best .search-result-row>img,
+.hub-fullscreen-search .fs-search-best .search-result-row>[role=img],
+.hub-fullscreen-search .fs-search-best .search-result-row>:is(.wd-photo-placeholder,.character-photo-placeholder){width:clamp(58px,9vw,100px);height:clamp(48px,7vw,76px);flex-basis:clamp(58px,9vw,100px)}
+.hub-fullscreen-search .fs-search-empty{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:clamp(14px,3vw,24px);margin-block:12px;border-radius:var(--radius-control);background:var(--surface-raised);color:var(--white-reading)}
+.fs-search-empty>svg{flex:none}
+.fs-search-empty>div{flex:1;min-width:12ch}
+.fs-search-empty p{margin:0 0 3px;font-weight:700}
+.fs-search-empty span{color:var(--ui-muted);font-size:13px}
+.fs-search-empty button{min-height:44px;padding-inline:12px;border-radius:var(--radius-control);background:var(--cream);color:var(--navy);font-size:13px;font-weight:700;cursor:pointer}
+.fs-search-empty button:focus-visible{outline:2px solid var(--cream);outline-offset:3px}

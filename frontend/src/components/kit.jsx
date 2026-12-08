@@ -83,7 +83,7 @@ export const Counter = ({ slug, total, required }) => {
   );
 };
 
-export const Bar = ({ pct, tone = "var(--pink)", testid='progress-bar' }) => <Progress data-testid={testid} value={Number.isFinite(pct)?Math.min(100,Math.max(0,Math.round(pct))):0} tone={tone} className="h-1.5 bg-white/10"/>;
+export const Bar = ({ pct, tone = "var(--pink)", testid='progress-bar', label='Completion progress' }) => <Progress aria-label={label} data-testid={testid} value={Number.isFinite(pct)?Math.min(100,Math.max(0,Math.round(pct))):0} tone={tone} className="h-1.5 bg-white/10"/>;
 
 export const VerifiedTag = ({ v, testid = 'verified-tag' }) => (
   <span className={`content-label ${v === 'example' ? 'is-example' : ''}`} data-testid={testid}>

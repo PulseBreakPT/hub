@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import * as Dialog from '@radix-ui/react-dialog';
-import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, AudioLines, ChevronRight, Globe, BookOpen, CarFront, Crosshair, Compass, Flag, Grid2X2, Heart, Map, Menu, Search, UserRound, X } from 'lucide-react';
+import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUp, ArrowUpRight, AudioLines, ChevronRight, Globe, BookOpen, CarFront, Crosshair, Compass, Flag, Grid2X2, Heart, House, Map, Menu, Search, UserRound, X } from 'lucide-react';
 import { computeProgress, useStore } from '../lib/store';
 import { entryPath, formatDate, useApi } from '../lib/api';
 import { homeFeeds } from '../lib/homeFeed.mjs';
 import { still, stillProps } from '../lib/images';
 import { officialSubject } from '../lib/officialSubject.mjs';
-import { SIDEBAR_NAV } from '../lib/site';
+import { directoryByKey, directoryCounts, directoryGroups, nestedKeys, rootKeys } from '../lib/directoryMenu.mjs';
+import cheats from '../data/cheats.json';
 
 const editorial=[
  ['/map','Map','Regions, points of interest and your waypoints.',Map,'map'],
@@ -24,7 +25,6 @@ const regions=[
  ['/locations/leonida-keys','Leonida Keys','map'],
  ['/locations/grassrivers','Grassrivers','grassrivers'],
 ];
-const labels={You:'Profile'};
 const photo=(key,sizes,props={})=><img {...stillProps(key,sizes)} alt={still(key).alt} {...props}/>;
 const credit='https://www.rockstargames.com/VI/media/screenshots';
 const cover={
@@ -34,14 +34,6 @@ const cover={
 };
 const officialImage=(file,width)=>`https://www.rockstargames.com/VI/_next/static/media/${file}?akim=1&imdensity=1&imwidth=${width}`;
 const artset=(file)=>[360,640,1024,1440,1920].map(w=>officialImage(file,w)+' '+w+'w').join(', ');
-const navSections=[
- {to:'/',label:'Home'},
- {to:'/media/videos',label:'Screen room',children:[['/media/videos','All videos'],['/media','Featured media']]},
- {to:'/editions',label:'Editions & extras'},
- {to:'/explore',label:'Explore Leonida',children:[['/explore','Explore hub'],['/map','Interactive map'],['/locations','Places'],['/characters','People'],['/vehicles','Garage']]},
- {to:'/media',label:'Media archive',children:[['/media','Media overview'],['/media/screenshots','Screenshot gallery'],['/media/artwork','Official artwork']]},
- {to:'/radio',label:'Radio & music'},
-];
 export function SignalSourceImage({subject,sizes,fallback,decorative=false,className,loading='lazy'}) {
  const [failed,setFailed]=useState(false);
  const image=officialSubject({dossier_subject_still:subject},sizes);
@@ -55,35 +47,52 @@ function BannerArt({right=false}){
  </svg>;
 }
 function Mark(){return <span className="sg-mark" aria-hidden="true"><span/>H<span/></span>;}
+export function SignalOverlayBrand({label}) {return <><Mark/><span>{label}</span></>;}
 const nav=[
- ['/','Home',Compass],['/map','Map',Map],['/sitemap','Index',Grid2X2],['/progress','Progress',Flag],
+ ['/','Home',House],['/map','Map',Map],['/sitemap','Index',Grid2X2],['/progress','Progress',Flag],
 ];
+const formatMenuCount=new Intl.NumberFormat('en-US');
+const STATIC_MENU=process.env.REACT_APP_STATIC_CATALOGUE==='true';
+function DirectoryCount({value}){
+ return Number.isInteger(value)?<span className="sg-cinema-count" data-count={value}>{formatMenuCount.format(value)}<span className="sr-only"> items</span></span>:null;
+}
 export function SignalChrome({onSearch,open,setOpen}){
- const {pathname}=useLocation();const st=useStore();const [group,setGroup]=useState(null);
- const opener=useRef(null), jumpOrigin=useRef(null), submenuBack=useRef(null);
- const [section,setSection]=useState(null);
- const activeSection=navSections.find(item=>item.label===section);
- const openSection=(event,item)=>{jumpOrigin.current=event.currentTarget;setSection(item.label);requestAnimationFrame(()=>submenuBack.current?.focus());};
- const back=()=>{setSection(null);requestAnimationFrame(()=>jumpOrigin.current?.focus());};
+ const st=useStore();
+ const [levels,setLevels]=useState([]), [preview,setPreview]=useState('Explore');
+ const group=levels.at(-1);
+ const opener=useRef(null), directoryOrigins=useRef([]), submenuBack=useRef(null), menuBody=useRef(null);
+ const index=useApi(STATIC_MENU&&open?'/menu-counts':null);
+ const records=useApi(!STATIC_MENU&&open?'/entries':null);
+ const counts=useMemo(()=>!open?null:STATIC_MENU?index.data?.[st.spoilers?'full':'public']:
+  records.data?directoryCounts(records.data,st.spoilers,cheats):null,[open,index.data,records.data,st.spoilers]);
+ const active=directoryGroups.find(item=>item.key===group);
+ const scene=active||directoryGroups.find(item=>item.key===preview)||directoryGroups[0];
+ const openDirectorySection=(event,item,replace=false)=>{
+  directoryOrigins.current=replace?[event.currentTarget]:[...directoryOrigins.current,event.currentTarget];
+  setLevels(replace?[item.key]:[...levels,item.key]);setPreview(item.key);
+  menuBody.current?.scrollTo({top:0});requestAnimationFrame(()=>submenuBack.current?.focus({preventScroll:true}));
+ };
+ const back=()=>{const origin=directoryOrigins.current.pop();setLevels(levels.slice(0,-1));menuBody.current?.scrollTo({top:0});requestAnimationFrame(()=>origin?.focus());};
  const close=()=>setOpen(false);
- const openMenu=event=>{opener.current=event.currentTarget;setGroup(null);setSection(null);setOpen(true);};
+ const openMenu=event=>{opener.current=event.currentTarget;directoryOrigins.current=[];setLevels([]);setPreview('Explore');setOpen(true);};
  return <>
- <Link className="sg-sunset-banner" to="/news"><BannerArt/><span>GRAND THEFT AUTO VI <i>·</i> THE COMPANION</span><BannerArt right/></Link>
+ <aside className="sg-banner-slot" aria-label="Companion news"><Link className="sg-sunset-banner" to="/news"><BannerArt/><span>GRAND THEFT AUTO VI <i>·</i> THE COMPANION</span><BannerArt right/></Link></aside>
  <header className="sg-header" data-testid="signal-header">
-  <Link to="/" className="sg-brand" aria-label="Hub home"><Mark/><span><strong>HUB<span>.</span></strong><small>LEONIDA COMPANION</small></span></Link>
+  <Link to="/" className="sg-brand"><Mark/><span><strong>HUB<span>.</span></strong><small>LEONIDA COMPANION</small><span className="sr-only">Hub home</span></span></Link>
   <nav className="sg-top-nav" aria-label="Primary navigation">{editorial.slice(0,4).map(([to,label])=><NavLink key={to} to={to}>{label}</NavLink>)}</nav>
   <div className="sg-top-actions">
    <Link to="/favorites" className="sg-control sg-top-fav" aria-label="Favorites"><Heart size={20}/></Link>
-   <button type="button" className="sg-control sg-search" data-testid="search-open-btn" aria-label="Search" onClick={onSearch}><Search size={16} aria-hidden="true"/><span>Search</span><kbd>Ctrl K</kbd></button>
+   <button type="button" className="sg-control sg-search" data-testid="search-open-btn" onClick={onSearch}><Search size={16} aria-hidden="true"/><span>Search</span><kbd aria-hidden="true">Ctrl K</kbd></button>
    <button type="button" className="sg-control sg-menu-button" onClick={openMenu} aria-label="Open directory" aria-haspopup="dialog" aria-expanded={open}><span className="sg-menu-glyph" aria-hidden="true"><i/><i/></span></button>
   </div>
  </header>
- <nav className="sg-dock" aria-label="Mobile shortcuts">{nav.map(([to,label,Icon])=><NavLink to={to} key={to} end={to==='/'}><Icon size={20}/><span>{label}</span></NavLink>)}
-  <button type="button" data-testid="signal-menu-mobile" onClick={openMenu} aria-haspopup="dialog" aria-expanded={open}><Menu size={20}/><span>More</span></button>
+ <nav className="sg-dock sg-dock-unified" aria-label="Mobile shortcuts" data-testid="signal-mobile-dock">
+  {nav.map(([to,label,Icon])=><NavLink to={to} key={to} end={to==='/'} aria-label={label}><Icon size={21} strokeWidth={2} aria-hidden="true"/></NavLink>)}
+  <button type="button" aria-label="More" data-testid="signal-menu-mobile" onClick={openMenu} aria-haspopup="dialog" aria-expanded={open}><Menu size={21} strokeWidth={2} aria-hidden="true"/></button>
  </nav>
  <Dialog.Root open={open} onOpenChange={setOpen}><Dialog.Portal>
   <Dialog.Overlay className="sg-veil"/>
-  <Dialog.Content id="site-menu" className="sg-menu" data-testid="signal-menu" onCloseAutoFocus={event=>{
+  <Dialog.Content id="site-menu" className="sg-menu sg-menu-cinematic" data-testid="signal-menu" onCloseAutoFocus={event=>{
    event.preventDefault();
    const active=document.activeElement;
    requestAnimationFrame(()=>{if(!document.querySelector('[role=dialog][data-state=open]')&&!document.activeElement?.closest('main')){
@@ -92,33 +101,47 @@ export function SignalChrome({onSearch,open,setOpen}){
      (active?.closest?.('main')?null:source?.getClientRects().length?source:dock?.getClientRects().length?dock:document.querySelector('.sg-menu-button'))?.focus({preventScroll:true});
    }});
   }}>
-   <div className="sg-menu-head"><Dialog.Title className="sr-only">Navigation menu</Dialog.Title><div className="sg-menu-controls"><span><Globe size={17} aria-hidden="true"/> English</span><button type="button" aria-pressed={st.motion==='off'} onClick={()=>st.update('motion',st.motion==='off'?'on':'off')}>Motion <ChevronRight size={17} aria-hidden="true"/></button></div><Dialog.Close asChild><button type="button" className="sg-control" aria-label="Close menu"><X size={25}/></button></Dialog.Close></div>
-   <Dialog.Description className="sr-only">Browse Hub sections and preferences.</Dialog.Description>
-   <div className="sg-menu-body">
-    <div className="sg-menu-identity"><Mark/><span/>Grand Theft Auto VI</div>
-    <nav className="sg-launch-nav sg-menu-level" data-secondary={!!activeSection} aria-label="Explore the Hub">
-     {activeSection?<div id="sg-menu-subpage" role="group" aria-labelledby="sg-menu-subpage-title">
-      <button type="button" ref={submenuBack} className="sg-menu-back" onClick={back}><ArrowRight size={17} aria-hidden="true"/>Main menu</button>
-      <h2 id="sg-menu-subpage-title">{activeSection.label}</h2>
-      {activeSection.children.map(([to,label])=><NavLink to={to} onClick={close} key={to}>{label}<ArrowUpRight size={17} aria-hidden="true"/></NavLink>)}
-     </div>:null}<div className="sg-menu-main-links">{navSections.map(item=><div className="sg-menu-link-row" key={item.to}>
-      <NavLink end={item.to==='/'} to={item.to} onClick={close}>{item.label}</NavLink>
-      {item.children&&<button type="button" aria-label={'Browse '+item.label+' sections'} aria-expanded={section===item.label} onClick={event=>openSection(event,item)}><ChevronRight size={21} aria-hidden="true"/></button>}
-     </div>)}</div>
-    </nav>
-    <div hidden={!!activeSection} className="sg-menu-root-tools">
-    <div className="sg-menu-quick"><button type="button" onClick={onSearch}><Search size={18}/> Search</button><Link to="/sitemap" onClick={close}>Full index <ArrowUpRight size={17}/></Link><Link to="/workspace" onClick={close}>Profile <UserRound size={17}/></Link><Link to="/favorites" onClick={close}>Favorites <Heart size={17}/></Link></div>
-    <details className="sg-paged-directory"><summary>Browse every section</summary>
-    {SIDEBAR_NAV.filter(x=>x.children?.length).map(item=><section className="sg-menu-group" key={item.label}>
-     <button type="button" aria-expanded={group===item.label} onClick={()=>setGroup(group===item.label?null:item.label)}>{labels[item.label]||item.label} <span>{group===item.label?'−':'›'}</span></button>
-     {group===item.label&&<ul>{item.children.map(link=><li key={link.to}><Link to={link.to} onClick={close} aria-current={pathname===link.to?'page':undefined}>{link.label}<ArrowUpRight size={15}/></Link></li>)}</ul>}
-    </section>)}
-    </details>
-    <details className="sg-settings"><summary>Preferences</summary><div>
-     <button type="button" aria-pressed={st.spoilers} data-testid="spoiler-toggle" onClick={()=>st.update('spoilers',!st.spoilers)}>Spoilers {st.spoilers?'shown':'hidden'}</button>
-     <button type="button" aria-pressed={st.motion==='off'} onClick={()=>st.update('motion',st.motion==='off'?'on':'off')}>Reduce motion</button>
-     {['ps5','xbox','pc'].map(value=><button type="button" key={value} aria-pressed={(st.platform||'ps5')===value} onClick={()=>st.update('platform',value)}>{value.toUpperCase()}</button>)}
-    </div></details>
+   <Dialog.Title className="sr-only">Navigation menu</Dialog.Title>
+   <Dialog.Description className="sr-only">Browse the Hub’s pages, subcategories and preferences.</Dialog.Description>
+   <div className="sg-cinema-stage" aria-hidden="true">
+    <picture><source media="(min-width: 980px)" sizes="60vw" srcSet={stillProps(scene.art,'60vw').srcSet}/><img src={`${process.env.PUBLIC_URL || ''}/gta-vi-stills/${still(scene.art).local[0].name}`} alt="" loading="lazy" decoding="async"/></picture>
+    <div><small>LEONIDA COMPANION</small><strong>{scene.label}</strong><p>{scene.note}</p></div>
+   </div>
+   <div className="sg-cinema-drawer">
+    <div className="sg-cinema-head">
+     {active?<div className="sg-cinema-crumb"><button type="button" ref={submenuBack} onClick={back}><ArrowRight size={17} aria-hidden="true"/>Back</button><span>{active.label}</span></div>:
+     <Link to="/" className="sg-cinema-brand" onClick={close} aria-label="Hub home"><SignalOverlayBrand label="Leonida Companion"/></Link>}
+     <Dialog.Close asChild><button type="button" className="sg-control" aria-label="Close menu"><X size={25} aria-hidden="true"/></button></Dialog.Close>
+    </div>
+    <div className="sg-cinema-scroll" ref={menuBody}>
+     <nav className="sg-cinema-primary" hidden={!!active} aria-label="Explore the Hub">
+      {rootKeys.map(key=>directoryByKey.get(key)).map(item=><div key={item.key} className="sg-cinema-row" onPointerEnter={()=>setPreview(item.key)} onFocus={()=>setPreview(item.key)}>
+       {item.to?<NavLink to={item.to} onClick={close} end><span className="sg-cinema-item-title"><strong>{item.label}</strong><DirectoryCount value={counts?.groups[item.key]}/></span><small>{item.note}</small></NavLink>:
+        <button className="sg-cinema-row-full" type="button" aria-expanded={group===item.key} aria-controls={`sg-cinema-${item.key.toLowerCase()}`} onClick={event=>openDirectorySection(event,item)}><span className="sg-cinema-item-title"><strong>{item.label}</strong><DirectoryCount value={counts?.groups[item.key]}/></span><small>{item.note}</small><ChevronRight size={20} aria-hidden="true"/></button>}
+       {item.to&&<button type="button" className="sg-cinema-next" aria-label={`Browse ${item.label} pages`} aria-expanded={group===item.key}
+        aria-controls={`sg-cinema-${item.key.toLowerCase()}`} onClick={event=>openDirectorySection(event,item)}>
+        <ChevronRight size={20} aria-hidden="true"/>
+       </button>}
+      </div>)}
+     </nav>
+     {directoryGroups.map(item=><nav key={item.key} hidden={group!==item.key} className="sg-cinema-sub"
+      id={`sg-cinema-${item.key.toLowerCase()}`} aria-label={`${item.label} pages`}>
+       {item.children.slice(0,3).map(link=><NavLink key={link.to} end to={link.to} onClick={close}><span className="sg-cinema-item-title"><span className="sg-cinema-sub-label">{link.label}</span><DirectoryCount value={counts?.pages[link.to]}/></span><ArrowUpRight size={17} aria-hidden="true"/></NavLink>)}
+       {(nestedKeys[item.key]||[]).map(key=>{const target=directoryByKey.get(key);return <button key={key} type="button" className="sg-cinema-nested" aria-controls={`sg-cinema-${key.toLowerCase()}`} onClick={event=>openDirectorySection(event,target)}><span className="sg-cinema-item-title"><span className="sg-cinema-sub-label">{target.label}</span><DirectoryCount value={counts?.groups[key]}/></span><ChevronRight size={20} aria-hidden="true"/></button>;})}
+       {item.children.slice(3).map(link=><NavLink key={link.to} end to={link.to} onClick={close}><span className="sg-cinema-item-title"><span className="sg-cinema-sub-label">{link.label}</span><DirectoryCount value={counts?.pages[link.to]}/></span><ArrowUpRight size={17} aria-hidden="true"/></NavLink>)}
+     </nav>)}
+    </div>
+    <div className="sg-cinema-tools">
+     <div className="sg-cinema-jumps">
+      <button type="button" onClick={onSearch}><Search size={16} aria-hidden="true"/> Search</button>
+      {['You','About'].map(key=><button type="button" key={key} aria-controls={`sg-cinema-${key.toLowerCase()}`} aria-expanded={group===key} onClick={event=>{if(group!==key)openDirectorySection(event,directoryByKey.get(key),true);}}>{directoryByKey.get(key).label}</button>)}
+      <Link to="/sitemap" onClick={close}>Full index</Link>
+     </div>
+     <details className="sg-settings"><summary>Preferences</summary><div>
+      <button type="button" aria-pressed={st.spoilers} data-testid="spoiler-toggle" onClick={()=>st.update('spoilers',!st.spoilers)}>Spoilers {st.spoilers?'shown':'hidden'}</button>
+      <button type="button" aria-pressed={st.motion==='off'} onClick={()=>st.update('motion',st.motion==='off'?'on':'off')}>Reduce motion</button>
+      {['ps5','xbox','pc'].map(value=><button type="button" key={value} aria-pressed={(st.platform||'ps5')===value} onClick={()=>st.update('platform',value)}>{value.toUpperCase()}</button>)}
+     </div></details>
     </div>
    </div>
   </Dialog.Content>
@@ -199,20 +222,35 @@ export function SignalHome(){
  </div>;
 }
 const footerSections=[
- {label:'The companion',links:[['/news','Dispatches'],['/sitemap','Complete index'],['/about','About the Hub'],['/contact','Contact']]},
+ {label:'The companion',links:[['/news','Dispatches'],['/about','About the Hub'],['/contact','Contact']]},
  {label:'Sources and trust',links:[['/methodology','How we verify'],['/credits','Credits'],['/corrections','Corrections']]},
- {label:'Site policies',links:[['/privacy','Privacy'],['/terms','Terms'],['/editorial-policy','Editorial policy']]},
 ];
 export function SignalFooter(){
- return <footer className="sg-footer sg-footer-index" data-testid="signal-footer">
+ const backToTop=()=>{
+  const header=document.querySelector('[data-testid="signal-header"]');
+  const first=header?.querySelector('a');
+  window.scrollTo({top:0,behavior:'instant'});
+  first?.focus({preventScroll:true});
+ };
+ return <footer className="sg-footer sg-footer-index sg-footer-refined" data-testid="signal-footer">
+  <Link to="/sitemap" className="sg-footer-feature">
+   <span><small>THE HUB DIRECTORY</small><strong>Find your next stop.</strong><span>Every guide, catalogue and tool in one index.</span></span>
+   <span className="sg-footer-feature-arrow" aria-hidden="true"><ArrowUpRight size={24}/></span>
+  </Link>
   <div className="sg-footer-brand">
-   <Link to="/" className="sg-brand" aria-label="Hub home"><Mark/><span><strong>HUB<span>.</span></strong><small>LEONIDA COMPANION</small></span></Link>
+   <Link to="/" className="sg-brand"><Mark/><span><strong>HUB<span>.</span></strong><small>LEONIDA COMPANION</small><span className="sr-only">Hub home</span></span></Link>
    <p>Independent fan guide, not affiliated with Rockstar Games.</p>
   </div>
   <div className="sg-footer-groups">{footerSections.map(({label,links})=><nav key={label} aria-label={label}>
    <h2>{label}</h2><ul>{links.map(([to,name])=><li key={to}><Link to={to}>{name}</Link></li>)}</ul>
   </nav>)}</div>
-  <div className="sg-footer-credit"><a href={credit}>Official GTA VI imagery: Rockstar Games <ArrowUpRight size={14} aria-hidden="true"/></a></div>
+  <nav className="sg-footer-policies" aria-label="Site policies">
+   <Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/editorial-policy">Editorial policy</Link>
+  </nav>
+  <div className="sg-footer-credit">
+   <a href={credit}>Official GTA VI imagery: Rockstar Games <ArrowUpRight size={14} aria-hidden="true"/></a>
+   <button type="button" onClick={backToTop}><ArrowUp size={16} aria-hidden="true"/> Back to top</button>
+  </div>
  </footer>;
 }
 
