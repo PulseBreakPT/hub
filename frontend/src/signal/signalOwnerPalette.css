@@ -118,7 +118,9 @@ body:has([data-signal-review]) {--sg-ref-active:var(--hub-palette-active);}
 [data-signal-review] .sg-dock a[aria-current=page]>svg {color:var(--hub-palette-primary);}
 [data-signal-review] .collection-filters [aria-pressed=true] {background:var(--hub-palette-active);color:var(--hub-palette-bg);}
 [data-signal-review] .collection-thumbs button[aria-current=true] {outline:2px solid var(--hub-palette-active);outline-offset:2px;}
-body:has([data-signal-review]) .hub-select-menu {
- background:var(--hub-palette-dropdown);border:0;
+/* Portalled selects previously received the late optical material. Keep role fills solid. */
+body:has([data-signal-review]) :is(.hub-select-menu,.glass-popover,.glass-dropdown,[data-slot=dropdown-menu-content])[data-state=open] {
+ background:var(--hub-palette-dropdown)!important;border:0;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 }
 body:has([data-signal-review]) .hub-select-menu [role=listbox] {background:transparent;}
