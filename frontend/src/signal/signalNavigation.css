@@ -56,7 +56,13 @@
 @media(max-width:690px){.sg-footer.sg-footer-index.sg-footer-refined{padding-bottom:calc(80px + env(safe-area-inset-bottom));}}
 
 /* Shared canvas tint for navigation and search. */
-.sg-menu-cinematic,.sg-search-overlay {--sg-overlay-wash:linear-gradient(157deg,var(--sg-ref-stage),var(--sg-ref-night));}
+.sg-menu-cinematic,.sg-search-overlay {
+ --sg-overlay-wash:linear-gradient(157deg,var(--sg-ref-stage),var(--sg-ref-night));
+ --sg-overlay-display:"Barlow Condensed",sans-serif;
+ --sg-overlay-primary-size:clamp(31px,4vw,65px);
+ --sg-overlay-secondary-size:clamp(28px,3.8vw,57px);
+ --sg-overlay-tracking:-.015em;
+}
 /* Original Hub implementation: a stage and a single prioritised navigation pane. */
 .sg-menu.sg-menu-cinematic {
  position:fixed;display:grid;grid-template-columns:minmax(0,1fr);inset:0;
@@ -86,11 +92,11 @@
 .sg-cinema-row {display:grid;grid-template-columns:minmax(0,1fr) 44px;min-width:0;}
 .sg-cinema-row > :first-child {display:flex;align-items:baseline;align-content:center;flex-wrap:wrap;gap:2px 10px;min-height:54px;padding:4px 6px;border:0;text-align:left;}
 .sg-cinema-row :is(a,button),.sg-cinema-sub :is(a,button) {color:var(--sg-ref-lavender);border-radius:8px;}
-.sg-cinema-row strong,.sg-cinema-sub-label {font:800 clamp(31px,4vw,65px)/.98 "Barlow Condensed",sans-serif;letter-spacing:-.015em;text-transform:uppercase;overflow-wrap:anywhere;}
+.sg-cinema-row strong,.sg-cinema-sub-label {font:800 var(--sg-overlay-primary-size)/.98 var(--sg-overlay-display);letter-spacing:var(--sg-overlay-tracking);text-transform:uppercase;overflow-wrap:anywhere;}
 .sg-cinema-row small {font-size:clamp(10px,1vw,13px);line-height:1.35;color:var(--sg-ref-lavender);}
 .sg-cinema-row .sg-cinema-next {display:grid;place-items:center;min-width:44px;min-height:44px;border:0;}
 .sg-cinema-sub :is(a,button) {display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:6px;border:0;text-align:left;}
-.sg-cinema-sub-label {font-size:clamp(28px,3.8vw,57px);}
+.sg-cinema-sub-label {font-size:var(--sg-overlay-secondary-size);}
 .sg-cinema-item-title {display:flex;align-items:baseline;gap:8px;min-width:0;}
 .sg-cinema-sub .sg-cinema-item-title {flex:1;}
 .sg-cinema-item-title > :is(strong,.sg-cinema-sub-label) {min-width:0;}
@@ -142,21 +148,38 @@ body:has([data-signal-review]) .hub-fullscreen-search.sg-search-overlay .fs-sear
 }
 body:has([data-signal-review]) .hub-fullscreen-search .fs-search-close:hover {color:var(--sg-ref-cream);}
 body:has([data-signal-review]) .hub-fullscreen-search .fs-search-form:focus-within {border-color:var(--sg-ref-cream);box-shadow:none;}
-body:has([data-signal-review]) .hub-fullscreen-search :is(.fs-search-row,.search-result-row) {
+body:has([data-signal-review]) .hub-fullscreen-search.sg-search-overlay :is(.fs-search-row,.search-result-row) {
  background:transparent;border:0;color:var(--sg-ref-lavender);box-shadow:none;
 }
-body:has([data-signal-review]) .hub-fullscreen-search .fs-search-best :is(.fs-search-row,.search-result-row) {
- background:var(--sg-ref-video);border:0;box-shadow:none;
+body:has([data-signal-review]) .hub-fullscreen-search.sg-search-overlay :is(.fs-search-copy,.search-result-row>div)>strong {
+ font:800 var(--sg-overlay-secondary-size)/.98 var(--sg-overlay-display);
+ letter-spacing:var(--sg-overlay-tracking);text-transform:uppercase;overflow-wrap:anywhere;color:inherit;
 }
-body:has([data-signal-review]) .hub-fullscreen-search :is(.fs-search-row,.search-result-row):is(:hover,:focus-visible) {
- color:var(--sg-ref-cream);background:transparent;box-shadow:none;
+body:has([data-signal-review]) .hub-fullscreen-search.sg-search-overlay .fs-search-jump .fs-search-copy>strong {font-size:var(--sg-overlay-primary-size);}
+body:has([data-signal-review]) .hub-fullscreen-search.sg-search-overlay .fs-search-heading {font-family:var(--sg-overlay-display);font-weight:800;color:var(--sg-ref-lavender);}
+body:has([data-signal-review]) .hub-fullscreen-search.sg-search-overlay .fs-search-best :is(.fs-search-row,.search-result-row) {
+ background:transparent;border:0;box-shadow:none;padding-inline:10px;
 }
-body:has([data-signal-review]) .hub-fullscreen-search .fs-search-best :is(.fs-search-row,.search-result-row):is(:hover,:focus-visible) {
- background:var(--sg-ref-video);
+body:has([data-signal-review]) .hub-fullscreen-search.sg-search-overlay :is(.fs-search-row,.search-result-row) > svg {color:inherit;}
+body:has([data-signal-review]) .hub-fullscreen-search.sg-search-overlay :is(.fs-search-copy small,.search-result-row small,.fs-search-highlight) {color:inherit;}
+body:has([data-signal-review]) .hub-fullscreen-search.sg-search-overlay .fs-search-count {color:var(--sg-ref-lavender);font-variant-numeric:tabular-nums;}
+body:has([data-signal-review]) .hub-fullscreen-search.sg-search-overlay :is(.fs-search-scopes button,.fs-search-reset,.fs-search-all,.fs-search-empty button,.fs-search-section-head button) {
+ background:transparent;color:var(--sg-ref-lavender);border:0;box-shadow:none;
 }
-body:has([data-signal-review]) .hub-fullscreen-search :is(.fs-search-row,.search-result-row) > svg {color:inherit;}
-body:has([data-signal-review]) .hub-fullscreen-search .fs-search-count {color:var(--sg-ref-lavender);font-variant-numeric:tabular-nums;}
-body:has([data-signal-review]) .hub-fullscreen-search :is(a,button):focus-visible {outline:2px solid var(--sg-ref-cream);outline-offset:-2px;box-shadow:none;}
+body:has([data-signal-review]) .hub-fullscreen-search.sg-search-overlay .fs-search-scopes button[aria-pressed=true] {
+ color:var(--sg-ref-cream);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em;
+}
+body:has([data-signal-review]) .hub-fullscreen-search.sg-search-overlay :is(a,button):focus-visible {
+ outline:2px solid var(--sg-ref-cream);outline-offset:-2px;box-shadow:none;
+}
+body:has([data-signal-review]) .hub-fullscreen-search.sg-search-overlay :is(.fs-search-row,.search-result-row):focus-visible {
+ color:var(--sg-ref-cream);background:transparent;
+}
+@media (hover:hover) and (pointer:fine) {
+ body:has([data-signal-review]) .hub-fullscreen-search.sg-search-overlay :is(.fs-search-row,.search-result-row,.fs-search-scopes button,.fs-search-reset,.fs-search-all,.fs-search-empty button,.fs-search-section-head button):hover {
+  color:var(--sg-ref-cream);background:transparent;border:0;box-shadow:none;
+ }
+}
 .sg-footer-refined :is(a,button):focus-visible {outline:2px solid var(--sg-ref-cream);outline-offset:3px;box-shadow:none;}
 
 .sg-cinema-row > .sg-cinema-row-full {grid-column:1/-1;position:relative;padding-inline-end:44px;}
