@@ -348,9 +348,10 @@ body:has([role=dialog][data-state=open]) .radio-selection-dock {visibility:hidde
 }
 [data-signal-review] :is(.sss-dossier,.vehicle-dossier,.weapon-dossier,.character-story,.radio-story) :is(
  .sg-heading-index,.sg-heading-main,.dossier-section,.vd-section,.wd-section,.wd-block,
- .character-story-tools,.character-story-footer,.radio-story-links,.radio-story-footer
+ .character-story-tools,.character-story-section,.radio-story-links,.radio-story-section,.radio-story-footer
 ),
 [data-signal-review] .character-story .sg-heading[data-composition=portrait-feature] .sg-heading-title,
+[data-signal-review] .character-story .character-story-body>.character-story-tools:first-child,
 [data-signal-review] .character-story .character-story-body>.character-story-tools:first-child>* {
  border-block-width:0;
 }
