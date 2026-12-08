@@ -23,6 +23,6 @@ export default function DossierReturn() {
   }
  };
  return <button type="button" className="btn btn-ghost" data-testid="dossier-back-to-results" onClick={back}>
-  <ArrowLeft size={16} aria-hidden="true"/>{origin.from==='/search'?'Back to search':'Back to results'}
+  <ArrowLeft size={16} aria-hidden="true"/>{origin.from==='/search'?'Back to search':origin.from==='/checklist'?'Back to checklist':'Back to results'}
  </button>;
 }

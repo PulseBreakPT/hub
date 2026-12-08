@@ -2,7 +2,7 @@
 const appPath=/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\/?$/i;
 let restoreFocus=null,lastFallbackKey=null;
 const cleanPath=value=>typeof value==='string'&&appPath.test(value)?value.replace(/\/$/,''):null;
-const isResultPage=(path,page)=>page?.type==='catalogue'||(path==='/search'&&page?.type==='search');
+const isResultPage=(path,page)=>page?.type==='catalogue'||(path==='/search'&&page?.type==='search')||(path==='/checklist'&&page?.type==='checklist');
 
 export function dossierNavigationState(location,page,entryPath,slug,index,scrollY) {
  const from=cleanPath(location.pathname), target=cleanPath(entryPath);
@@ -48,4 +48,22 @@ export function claimResultFocus(location,slug,onPosition) {
  restoreFocus=null;
  onPosition?.(top);
  return true;
+}
+
+export function missingChecklistResult(location, rendered) {
+ const slug=location.state?.restoreDossierFocus
+  ||(restoreFocus?.key===location.key&&restoreFocus.path==='/checklist'?restoreFocus.slug:null);
+ if(cleanPath(location.pathname)!=='/checklist'||!slug||rendered.some(row=>row.slug===slug))return false;
+ return claimResultFocus(location,slug);
+}
+
+export function restoreResultAnchor(row, previousTop) {
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(!row.isConnected||document.activeElement!==row)return;
+  if(Number.isFinite(previousTop)&&previousTop>=0&&previousTop<window.innerHeight){
+   window.scrollBy({top:row.getBoundingClientRect().top-previousTop,behavior:'instant'});
+  }else if(row.getBoundingClientRect().bottom<0||row.getBoundingClientRect().top>=window.innerHeight){
+   row.scrollIntoView({block:'center',behavior:'instant'});
+  }
+ }));
 }

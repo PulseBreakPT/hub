@@ -3,8 +3,8 @@ import { Input } from '../components/ui/input';
 import { Empty,EmptyDescription } from '../components/ui/empty';
 import { NumberTicker } from '../components/premium/NumberTicker';
 import { SiteSelectField } from '../components/SiteSelect';
-import { useDeferredValue, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useDeferredValue, useLayoutEffect, useRef, useState } from "react";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { RotateCcw } from "lucide-react";
 import { CAT_LABEL } from "../lib/api";
@@ -13,6 +13,8 @@ import { ConfirmDialog, BackupTools } from './Workspace';
 import { computeProgress, PROGRESS_GROUPS, useStore } from "../lib/store";
 import { Bar } from "../components/kit";
 import { normalize } from '../lib/searchRank.mjs';
+import { SIGNAL } from '../signal/mode';
+import { missingChecklistResult } from '../lib/dossierReturn.mjs';
 import { recordSurface } from '../lib/catalogueSurfaces.mjs';
 import './progressPage.css';
 
@@ -38,6 +40,9 @@ const PROGRESS_STATES=['All','Incomplete','Complete'];
 export function Checklist({ entries }) {
  const st=useStore();
  const [params,setParams]=useSearchParams();
+ const location=useLocation();
+ const statusNode=useRef(null);
+ const [returnedScope,setReturnedScope]=useState(null);
  const track=PROGRESS_GROUPS.find(([key])=>key===params.get('track'));
  const categories=track?track[2]:CHECKLIST_CATEGORIES;
  const category=categories.includes(params.get('category'))?params.get('category'):'All';
@@ -61,6 +66,22 @@ export function Checklist({ entries }) {
  const shown=visibleCategory.filter(e=>(state==='All'||done(e)===(state==='Complete'))&&
   (!term||(!e.spoiler||st.spoilers)&&normalize(`${e.title} ${e.subtitle||''}`).includes(term)));
  const completed=visibleCategory.filter(done).length;
+ const rendered=shown.slice(0,limit);
+ const leftView=returnedScope===location.key;
+ useLayoutEffect(()=>{
+  if(!SIGNAL||deferred!==q||!missingChecklistResult(location,rendered))return;
+  setReturnedScope(location.key);
+ },[location,deferred,q,rendered]);
+ useLayoutEffect(()=>{
+  if(!leftView)return;
+  const frame=requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   const el=statusNode.current;
+   if(!el)return;
+   el.focus({preventScroll:true});
+   el.scrollIntoView({block:'center',behavior:'instant'});
+  }));
+  return ()=>cancelAnimationFrame(frame);
+ },[leftView]);
  return <section data-testid="checklist">
   {track&&<div className="section-heading">
    <h2>{track[1]}</h2><Link to="/checklist" className="btn btn-ghost">All tracker groups</Link>
@@ -73,9 +94,12 @@ export function Checklist({ entries }) {
    <SiteSelectField label="Progress" testId="checklist-state" value={state}
     onValueChange={value=>update('progress',value==='All'?value:value.toLowerCase())} options={PROGRESS_STATES}/>
   </div>
-  <p className="muted mb-5" data-testid="checklist-count" role="status">{shown.length} shown · {completed} of {visibleCategory.length} records complete in this scope</p>
+  <p ref={statusNode} tabIndex={SIGNAL?-1:undefined} className="muted mb-5 checklist-summary" data-testid="checklist-count" role="status">
+   {shown.length} shown · {completed} of {visibleCategory.length} records complete in this scope
+   {leftView&&<span className="checklist-return-note">The item you opened is no longer in these results. Your filters are unchanged.</span>}
+  </p>
   <div aria-busy={deferred!==q} className="entry-collection list-view">
-   {shown.slice(0,limit).map(e=><EntryCard key={e.slug} e={e} list surface={recordSurface('/checklist',e,'list')} checkable={!e.total}/>)}
+   {rendered.map(e=><EntryCard key={e.slug} e={e} list surface={recordSurface('/checklist',e,'list')} checkable={!e.total}/>)}
   </div>
   {shown.length>limit&&<button type="button" className="btn btn-ghost" onClick={showMore}>Show more ({shown.length-limit} remaining)</button>}
   {!shown.length&&<Empty className="empty-directory" data-testid="checklist-empty">

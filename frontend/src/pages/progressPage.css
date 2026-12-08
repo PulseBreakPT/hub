@@ -8,3 +8,14 @@
 .progress-track:hover .progress-track-hint{
  text-decoration:underline;
 }
+
+[data-signal-review] .checklist-summary:focus{
+ outline:var(--ui-focus);
+ outline-offset:var(--space-1);
+ border-radius:var(--radius-control);
+}
+[data-signal-review] .checklist-return-note{
+ display:block;
+ margin-block-start:var(--space-2);
+ color:var(--ui-text);
+}

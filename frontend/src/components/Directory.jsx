@@ -8,7 +8,7 @@ import GuideHeading from './GuideHeading';
 import { CatalogueMapAction } from './CatalogueMapAction';
 import { navigationContext } from '../lib/navigationContext.mjs';
 import { useLayoutEffect, useRef, useState } from 'react';
-import { claimResultFocus, dossierNavigationState } from '../lib/dossierReturn.mjs';
+import { claimResultFocus, dossierNavigationState, restoreResultAnchor } from '../lib/dossierReturn.mjs';
 import { Link, useLocation } from 'react-router-dom';
 import { useCatalogueWindow, useRouteViewState } from '../hooks/useFrontendPolicy';
 import { FRONTEND_POLICY } from '../lib/frontendPolicy.mjs';
@@ -77,9 +77,20 @@ export function EntryCard({ e, list = false, checkable = false, compact = false,
  const st=useStore();
  const location=useLocation(),resultTitle=useRef(null);
  const origin=PAGE_BY_PATH[location.pathname.replace(/\/$/,'')];
- const returnState=dossierNavigationState(location,origin,entryPath(e),e.slug,window.history.state?.idx,window.scrollY);
- const captureResultScroll=()=>{if(returnState)returnState.dossierReturn.scrollY=window.scrollY;};
- useLayoutEffect(()=>{if(resultTitle.current&&claimResultFocus(location,e.slug))resultTitle.current.focus({preventScroll:true});},[location,e.slug]);
+ const checklist=SIGNAL&&origin?.path==='/checklist';
+ const returnState=origin?.path==='/checklist'&&!checklist?undefined:dossierNavigationState(location,origin,entryPath(e),e.slug,window.history.state?.idx,window.scrollY);
+ const captureResultScroll=()=>{
+  if(!returnState)return;
+  returnState.dossierReturn.scrollY=window.scrollY;
+  if(checklist)returnState.dossierReturn.resultTop=resultTitle.current?.getBoundingClientRect().top;
+ };
+ useLayoutEffect(()=>{
+  const title=resultTitle.current;
+  let previousTop;
+  if(!title||!claimResultFocus(location,e.slug,top=>{previousTop=top;}))return;
+  title.focus({preventScroll:true});
+  if(checklist)restoreResultAnchor(title,previousTop);
+ },[checklist,location,e.slug]);
  const hidden=e.spoiler&&!st.spoilers;
  const vehicle=e.kind==='vehicles';
  const character=e.category==='personagens';
