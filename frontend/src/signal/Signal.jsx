@@ -171,7 +171,7 @@ function SignalBulletin({all,st}){
    <SignalDispatch rows={news} title="Latest news" to="/news" all={all}/>
    <SignalDispatch rows={recent} title="Recent additions" to="/sitemap" all={all}/>
   </div>
-  <div className="sg-next"><Link to="/cheats">Console cheats <ArrowUpRight size={19}/></Link><Link to="/collectibles">Collectibles <ArrowUpRight size={19}/></Link><Link to="/style">Style <ArrowUpRight size={19}/></Link><Link to="/methodology">How we verify sources <ArrowUpRight size={19}/></Link></div>
+
  </section>;
 }
 export function SignalHome(){
@@ -203,6 +203,9 @@ export function SignalHome(){
   <section className="sg-index" aria-labelledby="sg-index-title">
    <div className="sg-section-bar"><div><p className="sg-label">LEONIDA ARCHIVE</p><h2 id="sg-index-title">Where will you go next?</h2></div><Link to="/sitemap">View index <ArrowUpRight size={19}/></Link></div>
    <div className="sg-index-grid">{editorial.map(([to,title,,Icon])=><Link className="sg-index-link" key={to} to={to}><Icon size={23} strokeWidth={1.7}/><span><strong>{title}</strong></span><ArrowUpRight size={17}/></Link>)}</div>
+  </section>
+  <section className="sg-index" aria-label="Jump in" data-testid="home-jump-in"><div className="sg-section-bar"><h2>Jump in</h2></div>
+  <div className="sg-next"><Link to="/cheats">Console cheats <ArrowUpRight size={19}/></Link><Link to="/collectibles">Collectibles <ArrowUpRight size={19}/></Link><Link to="/style">Style <ArrowUpRight size={19}/></Link><Link to="/methodology">How we verify sources <ArrowUpRight size={19}/></Link></div>
   </section>
   <section className="sg-screenings" aria-label="Game media and editions">
    <Link to="/media/screenshots" className="sg-feature-panel">

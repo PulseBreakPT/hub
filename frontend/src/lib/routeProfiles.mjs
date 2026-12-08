@@ -23,7 +23,7 @@ export function routeProfile(page) {
  if(HUB_DESTINATIONS[path]&&page.type==='hub')return {format:'hub',compact:path==='/workspace'||path==='/tools'};
  if(page.type==='catalogue'){
   const surface=catalogueView(path);
-  if(surface)return {format:surface.format,view:surface.view,locked:true,compact:true,columns:1};
+  if(surface)return {format:surface.format,view:surface.view,locked:true,compact:true,columns:surface.columns??1};
   if(EDITORIAL.has(path))return {format:'editorial',view:'grid',locked:true,compact:true,columns:3};
   return {format:'grid',view:'grid',locked:true,compact:true,columns:DENSE.has(path)?5:GEAR.has(path)?4:3};
  }

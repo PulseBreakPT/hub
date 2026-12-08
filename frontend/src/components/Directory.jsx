@@ -1,3 +1,4 @@
+import { RouteFamilyNav, GARAGE_INDEX, STORY_INDEX } from './RouteFamilies';
 import { SIGNAL } from '../signal/mode';
 import { TierBadge } from './TierRanking';
 import { Alert } from './ui/alert';
@@ -5,6 +6,7 @@ import { Input } from './ui/input';
 import { Spinner } from './ui/spinner';
 import { SiteSelectField } from './SiteSelect';
 import GuideHeading from './GuideHeading';
+import { textOnlyIndex } from '../lib/catalogueSurfaces.mjs';
 import { CatalogueMapAction } from './CatalogueMapAction';
 import { navigationContext } from '../lib/navigationContext.mjs';
 import { cloneElement, useLayoutEffect, useRef, useState } from 'react';
@@ -32,12 +34,13 @@ export function PageHeading({ page, children, compact = false }) {
  if (group.to !== '/') crumbs.push({label:group.label, to:group.to === page.path ? undefined : group.to});
  const heroGroup=['/vehicles','/characters','/locations','/properties'].includes(page.path);
  const tool=['checklist','search','progress','game-completion','compare'].includes(page.type);
- const composition=SIGNAL?(tool?'workbench':page.type==='catalogue'?heroGroup?'catalogue-feature':'catalogue-index':undefined):undefined;
- const artwork = page.image&&(SIGNAL?heroGroup||!compact&&!tool:!compact);
- return <GuideHeading crumbs={crumbs} title={page.title} description={page.description}
+ const browseFeature=page.path==='/shops'?'shops-feature':page.path==='/missions/all'?'story-list-feature':['/explore','/garage','/style','/story','/news','/progress','/progress/100-percent','/checklist','/wildlife'].includes(page.path)?'browse-family-feature':null;
+ const composition=SIGNAL?(browseFeature|| (tool?'workbench':page.type==='catalogue'?heroGroup?'catalogue-feature':'catalogue-index':undefined)):undefined;
+ const artwork = !textOnlyIndex(page.path)&&page.image&&(SIGNAL?browseFeature||heroGroup||!compact&&!tool:!compact);
+ return <><GuideHeading crumbs={crumbs} title={page.title} description={page.description}
    composition={composition} testId="directory-heading"
    media={artwork && <img {...stillProps(page.image,"(max-width: 700px) 100vw, 45vw")} alt={still(page.image).alt}/>}
-   credit={artwork && still(page.image).title}>{children}</GuideHeading>;
+   credit={artwork && still(page.image).title}>{children}</GuideHeading>{SIGNAL&&<RouteFamilyNav path={page.path}/>}</>;
 }
 export function PageLoading() {
  const {pathname}=useLocation();
@@ -163,13 +166,28 @@ export function EntryCard({ e, list = false, checkable = false, compact = false,
   {recordArt}{details}
  </article>;
 }
-export function HubLinks({ pages, id='hub' }) {
- return <div className="hub-destinations">{pages.map((p,i)=><Link to={p.path} key={p.path} className={`hub-destination ${i===0?'lead rb-glare':''}`} data-testid={`${id}-link-${pathId(p.path)}`}><img {...stillProps(p.image)} alt="" loading="lazy"/><div><h2>{p.path.split('/').pop().replace(/-/g,' ')}</h2><p>{p.description}</p><span className="round-arrow"><ArrowUpRight size={22}/></span></div></Link>)}</div>;
+export function HubLinks({ pages, id='hub', variant='default' }) {
+ const text=variant==='text';
+ const card=(p,i)=><Link key={p.path} to={p.path} className={`hub-destination ${!text&&variant!=='two'&&i===0?'lead rb-glare':''}`} data-testid={`${id}-link-${pathId(p.path)}`}>
+  {!text&&<img {...stillProps(p.image)} alt="" loading="lazy"/>}
+  <div><h2>{p.path.split('/').pop().replace(/-/g,' ')}</h2><p>{p.description}</p><span className="round-arrow"><ArrowUpRight size={22} aria-hidden="true"/></span></div>
+ </Link>;
+ if(text)return <ul className="hub-destinations hub-destinations-text" data-hub-format="list">{pages.map((p,i)=><li key={p.path}>{card(p,i)}</li>)}</ul>;
+ return <div className="hub-destinations" data-hub-format={variant==='two'?'two-column':undefined}>{pages.map(card)}</div>;
 }
+
 export function HubPage({ page }) {
  const paths=HUB_DESTINATIONS[page.path]||groupLinks(page.group).map(n=>n.to).filter(p=>p!==page.path);
  const pages=paths.map(path=>CANONICAL_PAGES.find(p=>p.path===path)).filter(Boolean);
- return <div className="sss-hub" data-testid="hub-page"><PageHeading page={page} compact={page.presentation?.compact}/><div className="directory-body"><div className="section-heading"><h2>Browse this section</h2><span data-testid="hub-section-count">{pages.length} destinations</span></div><HubLinks pages={pages}/><ContentNotice/></div></div>;
+ const tooling=[
+  ['Garage and loadout',['/garage/compare','/weapons/loadout','/tier-lists']],
+  ['Plan a session',['/money','/notes','/pins']],
+  ['Look it up',['/cheats','/guides','/answers']],
+ ];
+ const groupOrder=page.path==='/garage'?GARAGE_INDEX:page.path==='/story'?STORY_INDEX:page.path==='/tools'?tooling:null;
+ const groups=groupOrder?.map(([label,links])=>[label,links.map(path=>pages.find(p=>p.path===path)).filter(Boolean)]);
+ const variant=page.path==='/garage'?'two':textOnlyIndex(page.path)?'text':'default';
+ return <div className="sss-hub" data-testid="hub-page"><PageHeading page={page} compact={page.presentation?.compact}/><div className="directory-body"><div className="section-heading"><h2>Browse this section</h2><span data-testid="hub-section-count">{pages.length} destinations</span></div>{page.path==='/explore'&&<Link className="btn btn-peach" to="/map"><MapPin size={16}/> Open map <ArrowUpRight size={15}/></Link>}{groups?groups.map(([label,items])=>items.length>0&&<section key={label} className="route-destination-group"><h3>{label}</h3><HubLinks pages={items} variant={variant}/></section>):<HubLinks pages={pages} variant={variant}/>}<ContentNotice/></div></div>;
 }
 
 export function DirectoryPage({ entries }) {

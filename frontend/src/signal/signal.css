@@ -302,7 +302,7 @@ body:has([data-signal-review]) {
 [data-signal-review] .tier-badge {color:var(--sg-petrol);}
 [data-signal-review] .entry-collection .sg-record .directory-card-copy {min-width:0;}
 @media (max-width:690px) {
- [data-signal-review] .vehicle-catalogue .entry-collection.vehicle-grid {grid-template-columns:minmax(0,1fr)!important;}
+ [data-signal-review] .vehicle-catalogue:not([data-collection-columns]) .entry-collection.vehicle-grid {grid-template-columns:minmax(0,1fr)!important;}
  [data-signal-review] .vehicle-catalogue .entry-collection.vehicle-grid>.sg-record[data-signal-record=motor] {
   grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);min-block-size:150px;overflow:hidden;
  }

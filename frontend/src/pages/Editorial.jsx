@@ -18,7 +18,34 @@ const STATUS='https://support.rockstargames.com/servicestatus';
 const Ext=({href,children,id})=><a href={href} target="_blank" rel="noopener noreferrer" className="external-link" data-testid={id}>{children}<ExternalLink size={14}/></a>;
 
 export function ChaptersPage({ entries }) {
- return <div className="chapter-directory" data-testid="chapters-page"><aside><span className="eyebrow">THE STORY JOURNAL</span><strong>05</strong><p>Chapters in the source walkthrough. Your counters are saved on this device.</p><ContentNotice text="Chapter names and counts are attributed to GTA Town's walkthrough, reviewed December 3, 2026."/></aside><div className="chapter-records glass-chapter-timeline"><Link className="btn btn-ghost" to="/missions/all">Browse all missions and story tasks <ArrowUpRight size={16}/></Link>{entries.filter(e=>e.category==='missoes').sort((a,b)=>a.chapter-b.chapter).map(e=><article key={e.slug} className="chapter-record" data-testid={`chapter-${e.chapter}`}><div><span className="chapter-number glass-chapter-step">0{e.chapter}</span><Link to={`/missions/chapter-${e.chapter}`} data-testid={`chapter-open-${e.chapter}`}><SafeTitle e={e}/><ArrowUpRight size={20}/></Link><p>{e.total} source-listed missions</p></div><Counter slug={e.slug} total={e.total}/></article>)}</div></div>;
+ const {checks}=useStore();
+ const chapters=entries.filter(e=>e.category==='missoes'&&e.published&&!e.retired).sort((a,b)=>a.chapter-b.chapter);
+ const main=new Map();
+ for(const entry of entries){
+  if(entry.category!=='story-missions'||entry.mission_kind!=='Story mission'||!entry.published||entry.retired)continue;
+  const n=Number(entry.chapter);
+  if(!Number.isInteger(n))continue;
+  const previous=main.get(n)||[0,0];
+  main.set(n,[previous[0]+Number(!!checks[entry.slug]),previous[1]+1]);
+ }
+ return <div className="chapter-directory" data-testid="chapters-page">
+  <aside><span className="eyebrow">THE STORY JOURNAL</span><strong>{String(chapters.length).padStart(2,'0')}</strong>
+   <p>Chapters in the source walkthrough. Your counters are saved on this device.</p>
+   <ContentNotice text="Chapter names and counts are attributed to GTA Town's walkthrough, reviewed December 3, 2026."/>
+  </aside>
+  <div className="chapter-records glass-chapter-timeline">
+   <Link className="btn btn-ghost" to="/missions/all">Browse all missions and story tasks <ArrowUpRight size={16}/></Link>
+   <nav className="chapter-jump" aria-label="Story mission checklists by chapter" data-testid="chapter-checklist-index">
+    <h2>Story mission checklists</h2><p>Open the checklist for a chapter. These totals count individual mission marks, not the manual chapter counters below.</p>
+    <ul>{chapters.map(e=>{const [done,total]=main.get(e.chapter)||[0,0];return <li key={e.slug}><Link to={'/missions/all?group='+encodeURIComponent('Chapter '+e.chapter)}><span>Chapter {e.chapter}</span><small>{done}/{total} marked</small><ArrowUpRight size={15} aria-hidden="true"/></Link></li>;})}</ul>
+   </nav>
+   {chapters.map(e=><article key={e.slug} className="chapter-record" data-testid={`chapter-${e.chapter}`}>
+    <div><span className="chapter-number glass-chapter-step">{String(e.chapter).padStart(2,'0')}</span>
+     <Link to={`/missions/chapter-${e.chapter}`} data-testid={`chapter-open-${e.chapter}`}><SafeTitle e={e}/><ArrowUpRight size={20}/></Link><p>{e.total} source-listed missions</p></div>
+    <Counter slug={e.slug} total={e.total}/>
+   </article>)}
+  </div>
+ </div>;
 }
 export function AnswersPage({ entries }) {
  const [q,setQ]=useRouteViewState('answers:q','');const answers=entries.filter(e=>e.category==='answers'&&e.title.toLowerCase().includes(q.toLowerCase()));

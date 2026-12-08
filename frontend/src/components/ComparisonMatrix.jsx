@@ -19,7 +19,9 @@ function valueFor(e,field) {
 export default function ComparisonMatrix({ entries, kind, onRemove }) {
  const area=useRef(null),id=useId(),hintId=id+'-help';
  const [edges,setEdges]=useState({wide:false,prev:false,next:false});
+ const [differences,setDifferences]=useState(false);
  const fields=['Category','Manufacturer',...new Set(entries.flatMap(e=>Object.keys(e.stats||{})).filter(k=>!['Category','Manufacturer','Evidence'].includes(k))),'Evidence'];
+ const visibleFields=differences&&entries.length>1?fields.filter(field=>new Set(entries.map(e=>valueFor(e,field))).size>1):fields;
  const updateEdges=useCallback(()=>{
   const el=area.current;if(!el)return;
   const max=el.scrollWidth-el.clientWidth;
@@ -60,6 +62,7 @@ export default function ComparisonMatrix({ entries, kind, onRemove }) {
  return <section className="comparison-matrix" data-testid="comparison-matrix">
   <div className="comparison-matrix-heading">
    <div><h2>{name}</h2><p id={hintId}>{entries.length} {entries.length===1?'record':'records'}{edges.wide?' · Swipe or use the arrows to see more. Row labels stay visible.':''}</p></div>
+   {entries.length>1&&<label className="compare-difference"><input type="checkbox" checked={differences} onChange={e=>setDifferences(e.target.checked)}/>Differences only</label>}
    {edges.wide&&<div className="comparison-matrix-controls" role="group" aria-label="Scroll comparison">
     <button type="button" className="btn btn-ghost" aria-controls={id} aria-label="Previous comparison column" aria-disabled={!edges.prev} data-testid="compare-scroll-prev" onClick={()=>move(-1)}><ChevronLeft size={17} aria-hidden="true"/></button>
     <button type="button" className="btn btn-ghost" aria-controls={id} aria-label="Next comparison column" aria-disabled={!edges.next} data-testid="compare-scroll-next" onClick={()=>move(1)}><ChevronRight size={17} aria-hidden="true"/></button>
@@ -77,7 +80,7 @@ export default function ComparisonMatrix({ entries, kind, onRemove }) {
       <Link to={entryPath(e)} data-testid={`compare-detail-${e.slug}`}>{e.title}</Link><TierBadge e={e}/>
       <button type="button" aria-label={`Remove ${e.title} from comparison`} data-testid={`compare-remove-${e.slug}`} onClick={()=>onRemove(e.slug)}>Remove</button>
      </TableHead>)}</TableRow></TableHeader>
-    <TableBody>{fields.map(field=><TableRow key={field}><TableHead scope="row">{field}</TableHead>
+    <TableBody>{visibleFields.length===0&&<TableRow><TableCell colSpan={entries.length+1}>No differences in the documented comparison fields.</TableCell></TableRow>}{visibleFields.map(field=><TableRow key={field}><TableHead scope="row">{field}</TableHead>
      {entries.map(e=>{const value=valueFor(e,field);return <TableCell key={e.slug} data-missing={value==='Not documented'||undefined} data-testid={`compare-value-${e.slug}-${rowId(field)}`}>{value}</TableCell>;})}
     </TableRow>)}</TableBody>
    </table>

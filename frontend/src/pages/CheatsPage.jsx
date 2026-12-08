@@ -43,17 +43,18 @@ export default function CheatsPage() {
     <h2>Before entering a code</h2>
     <p>Finish the main story, then open <strong>Progress → Cheats</strong> to check individual unlocks. Open the in-game phone with D-pad Up. Hold <strong>{selected.keys}</strong> and enter the arrows in order. The directional sequence is the same on both consoles.</p>
    </div>
+
+  </div>
+  <aside className="content-notice"><Info size={18} aria-hidden="true"/><p><strong>Save first.</strong> Activating a cheat prevents saving and earning {selected.award} in that session. Quit and reload your clean save to resume normal progress.</p></aside>
+  <div className="catalogue-toolbar cheat-toolbar">
+   <label className="field search-field">Find a cheat<InputGroup><InputGroupAddon><Search size={16} aria-hidden="true"/></InputGroupAddon><InputGroupInput type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Money, weather, tank…"/></InputGroup></label>
+   <SiteSelectField label="Category" testId="cheat-category" value={category} onValueChange={setCategory} options={[{value:'',label:'All categories'},...groups.map(group=>({value:group.id,label:group.title}))]}/>
    <fieldset className="cheat-platform">
     <legend>Choose console</legend>
     <RadioGroup className="cheat-platform-options" aria-label="Choose console" value={platform} onValueChange={setPlatform}>
      {Object.entries(platforms).map(([id, value]) => <label key={id} htmlFor={`cheat-console-${id}`}><RadioGroupItem id={`cheat-console-${id}`} value={id}/><span>{value.title}</span></label>)}
     </RadioGroup>
    </fieldset>
-  </div>
-  <aside className="content-notice"><Info size={18} aria-hidden="true"/><p><strong>Save first.</strong> Activating a cheat prevents saving and earning {selected.award} in that session. Quit and reload your clean save to resume normal progress.</p></aside>
-  <div className="catalogue-toolbar cheat-toolbar">
-   <label className="field search-field">Find a cheat<InputGroup><InputGroupAddon><Search size={16} aria-hidden="true"/></InputGroupAddon><InputGroupInput type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Money, weather, tank…"/></InputGroup></label>
-   <SiteSelectField label="Category" testId="cheat-category" value={category} onValueChange={setCategory} options={[{value:'',label:'All categories'},...groups.map(group=>({value:group.id,label:group.title}))]}/>
    <p role="status" className="result-total">{count} of {total} cheats</p>
   </div>
   {!count && <p className="card-glass cheat-empty">No cheats match. Try another search or category.</p>}

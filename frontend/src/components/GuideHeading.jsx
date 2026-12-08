@@ -19,7 +19,7 @@ export default function GuideHeading({ crumbs, title, description, media, credit
       </div>
     </div>
   </header>;
-  if (SIGNAL && composition === 'news-feature') return <header className="sg-heading sg-news-heading" data-testid={testId} data-composition={composition}>
+  if (SIGNAL && ['news-feature','beginner-feature','shops-feature','story-list-feature','browse-family-feature'].includes(composition)) return <header className="sg-heading sg-news-heading" data-testid={testId} data-composition={composition}>
     {media&&<figure className="sg-news-image">{media}{credit&&<figcaption>{credit} · Rockstar Games</figcaption>}</figure>}
     <div className="sg-news-opening">
       <div className="sg-heading-index"><Breadcrumb items={crumbs}/>{catalogueReturn&&<DossierReturn/>}</div>

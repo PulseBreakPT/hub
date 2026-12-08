@@ -1,3 +1,4 @@
+import { FacetRail } from '../components/FacetRail';
 import { SIGNAL } from '../signal/mode';
 import { SignalMusicLead } from '../signal/Signal';
 import { useRouteViewState } from '../hooks/useFrontendPolicy';
@@ -138,6 +139,7 @@ export default function RadioPage({page,entries}){
  const total=stations.reduce((n,e)=>n+(e.radio_tracks?.length||0),0);
  const choose=()=>{const available=stations.filter(e=>e.radio_group==='Stations');const alternatives=available.filter(e=>e.slug!==spin?.slug);const pool=alternatives.length?alternatives:available;if(pool.length)setSpin(pool[Math.floor(Math.random()*pool.length)].slug);};
  return <div className="radio-page" data-testid="radio-directory"><PageHeading page={page} compact/><div className="directory-body">
+  <FacetRail label="Browse stations by genre" rows={stations} keyOf={e=>e.radio_filter} active={filter} onChange={v=>update('genre',v==='All'?'':v)} options={FILTERS}/>
   <div className="radio-toolbar">
    <label className="field">Search stations, songs or artists<div className="radio-input"><Search size={16} aria-hidden="true"/><input type="search" maxLength={200} value={q} onChange={e=>update('q',e.target.value)} placeholder="Search music…" data-testid="radio-query"/></div></label>
    <SiteSelectField label="Genre" testId="radio-genre" options={GENRES} value={filter} onValueChange={value=>update('genre',value==='All'?'':value)}/>
