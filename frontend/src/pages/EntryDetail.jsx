@@ -10,6 +10,7 @@ import { useStore } from '../lib/store';
 import { entryPath, CAT_LABEL, CAT_ROUTES, formatDate } from '../lib/api';
 import { DossierArtwork, dossierArtworkKind } from '../components/DossierArtwork';
 import { RegionMapBridge } from '../components/RegionEditorial';
+import RegionScenes, { hasRegionScenes } from '../components/RegionScenes';
 import { OfficialMapViewer } from "../components/OfficialMapViewer";
 import CharacterStory from './CharacterStory';
 import { CharacterPhoto } from '../components/CharacterMedia';
@@ -166,6 +167,7 @@ function Dossier({ e, entries }) {
  const fishingReferences=resolveReferences(e.fishing_references);
  const editorial=['noticias','guias','patches','fixes','reviews','sales','answers'].includes(e.category);
  const exactSourceMap=SIGNAL&&e.source_map ? markerUrl(e) : null;
+ const regionScenes=SIGNAL&&hasRegionScenes(e);
  const dispatch=SIGNAL&&['noticias','community-news','industry-news','guide-updates','rumours'].includes(e.category);
  const composition=dispatch?'news-feature':SIGNAL&&['locations','districts','mapa','propriedades','wildlife','gangues'].includes(e.category)?
   dossierArtworkKind(e)==='subject'?'place-feature':dossierArtworkKind(e)==='map'?'map-record':'compact-record':undefined;
@@ -194,12 +196,14 @@ function Dossier({ e, entries }) {
     {!!e.source_map&&<a href="#dossier-location">Map location</a>}
     {e.setup_sections?.length>0&&<a href="#dossier-console-setup">{e.setup_label||"Console setup"}</a>}
     {televisionReferences.length>0&&<a href="#dossier-television">Television</a>}
+    {regionScenes&&<a href="#dossier-region-scenes">Regional photos</a>}
     <a href="#dossier-facts">Details</a>
     {related.length>0&&<a href="#dossier-related">Related</a>}<a href="#dossier-sources">Sources</a>
    </nav><div className="dossier-columns" id="dossier-overview" tabIndex={-1}><div className="dossier-main">
     {e.retired&&<ContentNotice text="This earlier record has been withdrawn from public listings because its claims were not verified. Your bookmark is preserved; it is not a published game fact."/>}
     {character&&<h2>Biography</h2>}
     <p className="dossier-summary" data-testid="entry-summary">{e.summary}</p>
+    {regionScenes&&<RegionScenes key={e.slug} entry={e} entries={entries}/>}
     {connections&&<CharacterConnections entry={e} characterLink={characterLink} internalLink={internalLink}/>}
     {e.radio_release_path&&<Link className="text-link-row" to={e.radio_release_path}>Read the Vice City Dreamin’ announcement <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {e.radio_release_station&&resolveReferences([e.radio_release_station]).map(station=><div key={station.slug} className="dossier-section">
@@ -351,7 +355,7 @@ function Dossier({ e, entries }) {
     <Link className="aside-action" to={`/notes?entry=${encodeURIComponent(e.slug)}`} data-testid="detail-note"><FilePenLine size={16}/>Write a linked note</Link><button onClick={copy} className="aside-action" data-testid="detail-copy-link"><Copy size={16}/>Copy page link</button><Link to={`/corrections?page=${encodeURIComponent(entryPath(e))}`} className="small-link" data-testid="detail-correction">Suggest a correction</Link>
    </aside></div>
    </DossierReadingLayout>
-   {related.length>0&&<section className="related-dossiers" id="dossier-related" tabIndex={-1}><div className="section-heading"><h2>Keep exploring.</h2><span>{related.length} related records</span></div><div className="entry-collection">{related.map(x=><EntryCard key={x.slug} e={x} compact surface={recordSurface('',x,'grid')}/>)}</div></section>}{e.category!=='missoes'&&peerIndex>=0&&<nav className="chapter-pagination" aria-label="Adjacent records">{peerIndex>0&&<Link to={entryPath(peers[peerIndex-1])}>← Previous</Link>}{peerIndex<peers.length-1&&<Link to={entryPath(peers[peerIndex+1])}>Next →</Link>}</nav>}
+   {related.length>0&&<section className="related-dossiers" id="dossier-related" tabIndex={-1}><div className="section-heading"><h2>Keep exploring.</h2><span>{related.length} related records</span></div><div className="entry-collection">{related.map(x=><EntryCard key={x.slug} e={x} compact surface={recordSurface('',x,'grid')}/>)}</div></section>}{e.category!=='missoes'&&!regionScenes&&peerIndex>=0&&<nav className="chapter-pagination" aria-label="Adjacent records">{peerIndex>0&&<Link to={entryPath(peers[peerIndex-1])}>← Previous</Link>}{peerIndex<peers.length-1&&<Link to={entryPath(peers[peerIndex+1])}>Next →</Link>}</nav>}
   </div>
   <DossierSectionsReturn/>
  </article>;
