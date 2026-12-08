@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import * as Dialog from '@radix-ui/react-dialog';
-import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, AudioLines, BookOpen, CarFront, Crosshair, Compass, Flag, Grid2X2, Heart, Map, Menu, Search, UserRound, X } from 'lucide-react';
+import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, AudioLines, ChevronRight, Globe, BookOpen, CarFront, Crosshair, Compass, Flag, Grid2X2, Heart, Map, Menu, Search, UserRound, X } from 'lucide-react';
 import { computeProgress, useStore } from '../lib/store';
 import { entryPath, formatDate, useApi } from '../lib/api';
 import { homeFeeds } from '../lib/homeFeed.mjs';
@@ -19,7 +19,6 @@ const editorial=[
  ['/guides','Guides','Find your next step.',BookOpen,'west-coast'],
  ['/progress','Progress','Your progress, saved on this device.',Compass,'property']
 ];
-const scenes=[['grassrivers','Grassrivers'],['hero','Vice City','vice-city'],['map','Leonida Keys','leonida-keys'],['west-coast','Port Gellhorn','port-gellhorn']];
 const regions=[
  ['/locations/vice-city','Vice City','vice-city'],
  ['/locations/leonida-keys','Leonida Keys','map'],
@@ -28,6 +27,22 @@ const regions=[
 const labels={You:'Profile'};
 const photo=(key,sizes,props={})=><img {...stillProps(key,sizes)} alt={still(key).alt} {...props}/>;
 const credit='https://www.rockstargames.com/VI/media/screenshots';
+const cover={
+ desktop:"poster_full.0az_iud2g3y4j.jpg",
+ portrait:"poster_full.02ig6s_80ei58.jpg",
+ square:"poster_full.17aay~zardo52.jpg",
+};
+const officialImage=(file,width)=>`https://www.rockstargames.com/VI/_next/static/media/${file}?akim=1&imdensity=1&imwidth=${width}`;
+const artset=(file)=>[360,640,1024,1440,1920].map(w=>officialImage(file,w)+' '+w+'w').join(', ');
+const navSections=[
+ ['/','Home'],['/media/videos','Watch'],['/editions','Editions'],['/explore','Only in Leonida'],['/media','Media'],['/radio','Music'],
+];
+function BannerArt({right=false}){
+ return <svg className={`sg-banner-art ${right?'sg-banner-art--right':''}`} viewBox="0 0 310 66" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+  <path fill="currentColor" d="M-21 62Q45-5 111-13Q71 10 54 28Q100 4 175 2Q129 20 97 37Q171 25 245 51Q174 45 136 50Q196 53 239 77L44 77ZM24 69Q105 52 193 73L231 82H8Z"/>
+  <path fill="currentColor" d="M201 24q16-10 42-9q-13 6-21 12l-22 8 6-7-8 1z" opacity=".66"/>
+ </svg>;
+}
 function Mark(){return <span className="sg-mark" aria-hidden="true"><span/>H<span/></span>;}
 const nav=[
  ['/','Home',Compass],['/map','Map',Map],['/sitemap','Index',Grid2X2],['/progress','Progress',Flag],
@@ -37,7 +52,7 @@ export function SignalChrome({onSearch,open,setOpen}){
  const close=()=>setOpen(false);
  const openMenu=()=>{setGroup(null);setOpen(true);};
  return <>
- <Link className="sg-sunset-banner" to="/news">GRAND THEFT AUTO VI <span>·</span> UNOFFICIAL COMPANION</Link>
+ <Link className="sg-sunset-banner" to="/news"><BannerArt/><span>GRAND THEFT AUTO VI <i>·</i> THE COMPANION</span><BannerArt right/></Link>
  <header className="sg-header" data-testid="signal-header">
   <Link to="/" className="sg-brand" aria-label="Hub home"><Mark/><span><strong>HUB<span>.</span></strong><small>LEONIDA COMPANION</small></span></Link>
   <nav className="sg-top-nav" aria-label="Primary navigation">{editorial.slice(0,4).map(([to,label])=><NavLink key={to} to={to}>{label}</NavLink>)}</nav>
@@ -60,15 +75,18 @@ export function SignalChrome({onSearch,open,setOpen}){
      (active?.closest?.('main')?null:dock?.getClientRects().length?dock:document.querySelector('.sg-menu-button'))?.focus({preventScroll:true});
    }});
   }}>
-   <div className="sg-menu-head"><div><p className="sg-label">HUB / GRAND THEFT AUTO VI</p><Dialog.Title>Menu</Dialog.Title></div><Dialog.Close asChild><button type="button" className="sg-control" aria-label="Close menu"><X size={25}/></button></Dialog.Close></div>
+   <div className="sg-menu-head"><Dialog.Title className="sr-only">Navigation menu</Dialog.Title><div className="sg-menu-controls"><span><Globe size={17} aria-hidden="true"/> English</span><button type="button" aria-pressed={st.motion==='off'} onClick={()=>st.update('motion',st.motion==='off'?'on':'off')}>Motion <ChevronRight size={17} aria-hidden="true"/></button></div><Dialog.Close asChild><button type="button" className="sg-control" aria-label="Close menu"><X size={25}/></button></Dialog.Close></div>
    <Dialog.Description className="sr-only">Browse Hub sections and preferences.</Dialog.Description>
    <div className="sg-menu-body">
+    <div className="sg-menu-identity"><Mark/><span/>Grand Theft Auto VI</div>
+    <nav className="sg-launch-nav" aria-label="Explore the Hub">{navSections.map(([to,label])=><NavLink end={to==='/'} to={to} onClick={close} key={to}>{label}{to!=='/'&&<ChevronRight size={20} aria-hidden="true"/>}</NavLink>)}</nav>
     <div className="sg-menu-quick"><button type="button" onClick={onSearch}><Search size={18}/> Search</button><Link to="/sitemap" onClick={close}>Full index <ArrowUpRight size={17}/></Link><Link to="/workspace" onClick={close}>Profile <UserRound size={17}/></Link><Link to="/favorites" onClick={close}>Favorites <Heart size={17}/></Link></div>
-    <Link to="/" className="sg-menu-home" onClick={close}>Home</Link>
+    <details className="sg-paged-directory"><summary>All sections</summary>
     {SIDEBAR_NAV.filter(x=>x.children?.length).map(item=><section className="sg-menu-group" key={item.label}>
      <button type="button" aria-expanded={group===item.label} onClick={()=>setGroup(group===item.label?null:item.label)}>{labels[item.label]||item.label} <span>{group===item.label?'−':'›'}</span></button>
      {group===item.label&&<ul>{item.children.map(link=><li key={link.to}><Link to={link.to} onClick={close} aria-current={pathname===link.to?'page':undefined}>{link.label}<ArrowUpRight size={15}/></Link></li>)}</ul>}
     </section>)}
+    </details>
     <details className="sg-settings"><summary>Preferences</summary><div>
      <button type="button" aria-pressed={st.spoilers} data-testid="spoiler-toggle" onClick={()=>st.update('spoilers',!st.spoilers)}>Spoilers {st.spoilers?'shown':'hidden'}</button>
      <button type="button" aria-pressed={st.motion==='off'} onClick={()=>st.update('motion',st.motion==='off'?'on':'off')}>Reduce motion</button>
@@ -93,31 +111,30 @@ function SignalBulletin({all,st}){
  </section>;
 }
 export function SignalHome(){
- const [active,setActive]=useState(0);
- const [key,,region]=scenes[active];
  const all=useApi('/entries');
  const st=useStore();
  useEffect(()=>{document.title='HUB · Leonida Companion | GTA VI';},[]);
  return <div className="sg-home" data-testid="signal-home">
-  <section className="sg-hero" aria-labelledby="sg-title">
+  <section className="sg-hero sg-launch-cover" aria-labelledby="sg-title">
    <div className="sg-cover-copy">
-    <p className="sg-label">GRAND THEFT AUTO VI / COMPANION</p>
-    <h1 id="sg-title">Welcome to Leonida.</h1>
+    <h1 id="sg-title">Welcome to Leonida</h1>
+    <p className="sg-label">Your unofficial GTA VI companion</p>
    </div>
    <figure className="sg-cover-photo">
-    <div className="sg-cover-mosaic" aria-label="GTA VI screenshots">
-     {[['a',active?key:'map'],['b','duo'],['c','boat'],['d','crew'],['e','car'],['f','grassrivers'],['g','hero'],['h','style']].map(([tile,art])=><div key={tile} className={'sg-plate sg-plate-'+tile}>{photo(art,'(max-width: 720px) 57vw, 40vw',tile==='b'?{fetchPriority:'high'}:{})}</div>)}
-    </div>
-    <div className="sg-cover-brand" aria-label="HUB Leonida"><strong>HUB<span>.</span></strong><small>LEONIDA</small></div>
-    <figcaption><a href={credit}>Images © Rockstar Games</a></figcaption>
+    <picture className="sg-official-cover">
+     <source media="(max-width: 700px) and (max-aspect-ratio: 3/5)" srcSet={artset(cover.portrait)} sizes="78vw"/>
+     <source media="(max-width: 700px) and (max-aspect-ratio: 1/1)" srcSet={artset(cover.square)} sizes="78vw"/>
+     <img src={officialImage(cover.desktop,1024)} srcSet={artset(cover.desktop)} sizes="(max-width: 700px) 90vw, 82vw" alt="Official Grand Theft Auto VI cover art, featuring the cast, vehicles and scenes from Leonida" fetchPriority="high"/>
+    </picture>
+    <figcaption className="sr-only"><a href={credit}>Official cover art © Rockstar Games</a></figcaption>
    </figure>
    <div className="sg-cover-actions">
-    <p>Maps, stories and progress for your next session.</p>
-    <Link to={active?"/map?region="+(region||key):"/map"} className="sg-emphasis">Explore the map <ArrowUpRight size={20}/></Link>
+    <p>Maps <b>·</b> Stories <b>·</b> Progress</p>
+    <Link to="/map" className="sg-emphasis">Explore the map <ArrowUpRight size={18}/></Link>
+    <a className="sg-cover-credit-link" href={credit}>Cover art © Rockstar Games</a>
     <a className="sg-cover-scroll" href="#sg-index-title" aria-label="Scroll to the quick links"><ArrowDown size={25}/></a>
    </div>
   </section>
-  <div className="sg-scene-switch" aria-label="Choose a regional image" role="group">{scenes.map(([,label],i)=><button type="button" aria-pressed={i===active} onClick={()=>setActive(i)} key={label}>{label}</button>)}</div>
   <section className="sg-index" aria-labelledby="sg-index-title">
    <div className="sg-section-bar"><div><p className="sg-label">LEONIDA ARCHIVE</p><h2 id="sg-index-title">Where will you go next?</h2></div><Link to="/sitemap">View index <ArrowUpRight size={19}/></Link></div>
    <div className="sg-index-grid">{editorial.map(([to,title,desc,Icon])=><Link className="sg-index-link" key={to} to={to}><Icon size={23} strokeWidth={1.7}/><span><strong>{title}</strong><small>{desc}</small></span><ArrowUpRight size={17}/></Link>)}</div>

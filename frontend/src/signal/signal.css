@@ -536,3 +536,81 @@ body:has([data-signal-review]) .hub-fullscreen-search .fs-search-row:hover {back
  .sg-watch-lead h1 {font-size:clamp(29px,9vw,50px);}
  [data-signal-review] .sg-watch-grid {grid-template-columns:minmax(0,1fr);}
 }
+/* Values observed on Rockstar's live page; independent implementation and explicit art attribution. */
+body:has([data-signal-review]) {
+ --sg-paper:#0c0d1b;--sg-sheet:#1b1b2f;--sg-petrol:#fff;--sg-sea:#ccc2f5;
+ --sg-bright:#ffb2c6;--sg-flare:#ffb2c6;--sg-rule:#49415f;
+ --ui-bg:#0c0d1b;--ui-accent:#ffb2c6;--ui-on-accent:#0c0d1b;--pink:#ffb2c6;--lav:#ccc2f5;
+ --sg-sunset:linear-gradient(100deg in oklch,#9574ba 0%,#c47eac 17%,#f3a5ab 40%,#ffc3a0 55%,#e493a9 77%,#8d70b2 100%);
+}
+.sg-sunset-banner {min-height:48px;display:grid;place-items:center;isolation:isolate;}
+.sg-sunset-banner>span {position:relative;z-index:1;letter-spacing:.14em;}
+.sg-sunset-banner i {font-style:normal;}
+.sg-banner-art {position:absolute;inset:auto auto 0 0;width:min(34%,310px);height:100%;color:#512d51;opacity:.63;z-index:-1;}
+.sg-banner-art--right {inset:auto 0 0 auto;transform:scaleX(-1);}
+.sg-header {min-block-size:70px;}
+.sg-menu-button {background:transparent;}
+[data-signal-review].page-bg :is(main[data-testid=hub-page-frame],#conteudo){background:#0c0d1b;}
+.sg-launch-cover {grid-template-areas:"collage" "title" "cta";padding-bottom:18px;}
+.sg-launch-cover .sg-cover-photo {aspect-ratio:auto;background:transparent;border:0;width:min(1120px,100%);overflow:visible;}
+.sg-launch-cover .sg-cover-photo::after {display:none;}
+.sg-official-cover {width:100%;display:block;}
+.sg-official-cover img {width:100%;height:auto;max-height:min(67vh,630px);object-fit:contain;display:block;}
+.sg-launch-cover .sg-cover-copy {padding:16px 0 0;}
+.sg-launch-cover h1 {font:700 clamp(24px,3vw,39px)/1.04 var(--sg-font);text-transform:uppercase;letter-spacing:-.009em;color:white;margin:0;}
+.sg-launch-cover .sg-cover-copy .sg-label {font:700 clamp(10px,1.45vw,18px)/1.2 var(--sg-font);color:#ccc2f5;text-transform:uppercase;letter-spacing:.035em;margin-top:8px;}
+.sg-launch-cover .sg-cover-actions {gap:11px;padding-top:14px;}
+.sg-launch-cover .sg-cover-actions>p {font:700 13px/1.2 var(--sg-font);color:#e8e2fa;text-transform:uppercase;letter-spacing:.065em;}
+.sg-launch-cover .sg-cover-actions>p b {color:#ffb2c6;margin-inline:4px;}
+.sg-launch-cover .sg-emphasis {background:#ffb2c6;color:#0c0d1b;min-height:52px;padding-inline:24px;}
+.sg-cover-credit-link {color:#bdb2df;font-size:10px;}
+.sg-cover-scroll {min-height:38px;color:#ffb2c6;}
+.sg-menu {background:linear-gradient(#1b1b30,#11121f);width:min(78vw,690px);}
+.sg-menu-head {border:0;align-items:center;padding:clamp(16px,3vw,32px) clamp(17px,4vw,47px) 5px;}
+.sg-menu-controls {display:flex;align-items:center;gap:14px;color:#f0e9fb;}
+.sg-menu-controls :is(span,button) {display:inline-flex;align-items:center;gap:6px;min-height:44px;font:700 16px/1 var(--sg-font);}
+.sg-menu-controls button svg {transform:rotate(90deg);}
+.sg-menu-head .sg-control {background:#24243e;color:#ccc2f5;}
+.sg-menu-body {padding:20px clamp(17px,4vw,47px);overflow:auto;}
+.sg-menu-identity {display:flex;align-items:center;gap:14px;color:#e3daf7;font:700 16px/1.2 var(--sg-font);padding:3px 4px 20px;}
+.sg-menu-identity>span:not(.sg-mark) {height:29px;width:1px;background:#a28bcd;}
+.sg-menu-identity .sg-mark {width:31px;height:31px;}
+.sg-launch-nav {display:grid;gap:0;margin:3px 0 19px;}
+.sg-launch-nav a {display:flex;align-items:center;justify-content:space-between;gap:7px;min-height:clamp(47px,11vw,71px);padding:0 4px;color:#ccc2f5;
+ font:700 clamp(34px,10.5vw,55px)/.93 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.002em;text-transform:uppercase;}
+.sg-launch-nav a:is([aria-current],:hover) {color:#fff3b9;}
+.sg-launch-nav svg {color:#ccc2f5;}
+.sg-paged-directory>summary {min-height:44px;display:flex;align-items:center;cursor:pointer;color:#d9c9f3;font-weight:650;}
+.sg-paged-directory .sg-menu-group>button {font-size:23px;}
+@media (max-width:690px) {
+ .sg-sunset-banner {min-height:44px;}
+ .sg-header {min-block-size:63px;}
+ .sg-header .sg-brand small {display:none;}
+ .sg-header .sg-brand .sg-mark {display:none;}
+ .sg-header .sg-top-actions{gap:4px;}
+ [data-signal-review]:has(.sg-launch-cover) .sg-dock,[data-signal-review]:has(.sg-watch-page) .sg-dock{display:none;}
+ .sg-launch-cover {grid-template-areas:"title" "collage" "cta";padding-bottom:12px;}
+ .sg-launch-cover .sg-cover-copy {padding:11px 0 19px;}
+ .sg-launch-cover .sg-cover-photo {width:min(77vw,420px);}
+ .sg-official-cover img {max-height:70vh;}
+ .sg-launch-cover .sg-cover-actions {padding-top:25px;}
+ .sg-launch-cover .sg-emphasis {margin-top:5px;min-height:48px;}
+ .sg-cover-scroll {min-height:34px;}
+ .sg-menu {width:85vw;}
+ .sg-menu-controls {gap:14px;}
+ .sg-menu-controls :is(span,button) {font-size:13px;}
+}
+.sg-watch-date {color:#ccc2f5;font-weight:650;margin-bottom:12px;}
+[data-signal-review] .sg-watch-grid button>span>span {display:grid;gap:4px;padding:0;}
+[data-signal-review] .sg-watch-grid button>span>span small {color:#ccc2f5;font:400 12px/1.2 var(--sg-font);}
+@media(min-width:1040px){[data-signal-review] .sg-watch-grid {grid-template-columns:repeat(4,minmax(0,1fr));}}
+/* The launch ribbon stays above the navigation panel, as on the reference. */
+.sg-veil {top:48px;}
+.sg-menu {top:48px;}
+[data-signal-review]:has(.sg-watch-page) .sg-sunset-banner {display:none;}
+[data-signal-review]:has(.sg-watch-page) .sg-header {background:#08080d;}
+body:has([data-signal-review] .sg-watch-page) :is(.sg-veil,.sg-menu) {top:0;}
+@media (max-width:690px) {
+ .sg-veil,.sg-menu {top:44px;}
+ [data-signal-review] .sg-watch-screen {width:calc(100% + 2 * var(--sg-side));margin-inline:calc(-1 * var(--sg-side));}
+}

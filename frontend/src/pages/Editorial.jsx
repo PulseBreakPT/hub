@@ -114,27 +114,34 @@ const OFFICIAL_VIDEOS=[
 ];
 function OfficialVideos() {
  const [selected,setSelected]=useState(null);
- const lead=OFFICIAL_VIDEOS[0];
+ const lead={
+  id:'55kss26g',title:'Grand Theft Auto VI: Out Now',duration:'0:30',date:'November 19, 2026',
+  url:'https://www.rockstargames.com/VI/out-now',
+  player:'https://www.rockstargames.com/videoplayer?autoplay=false&embed=&id=55kss26g&locale=en_us',
+  poster:'https://www.rockstargames.com/VI/_next/static/media/pre-load.0zuzm7cd1f3h1.jpg?akim=1&imdensity=1&imwidth=1440',
+ };
+ const dates=['October 15, 2026','August 27, 2026','May 6, 2025','December 4, 2023'];
+ const duration=['1:29','26:48','2:47','1:31'];
  return <>
   {SIGNAL&&<section className="sg-watch-lead" aria-labelledby="sg-watch-title">
    <button type="button" className="sg-watch-screen" onClick={()=>setSelected(lead)} aria-label={'Play '+lead.title}>
-    <img {...stillProps(lead.art,'(max-width: 700px) 100vw, 75vw')} alt="" fetchPriority="high"/>
+    <img src={lead.poster} alt="" fetchPriority="high"/>
     <span><Play size={29} fill="currentColor" aria-hidden="true"/></span>
    </button>
-   <div><p className="sg-label">ROCKSTAR GAMES / OFFICIAL VIDEO</p><h1 id="sg-watch-title">Grand Theft Auto VI: {lead.title}</h1>
-   <p>Watch the official launch trailer and explore more footage from Rockstar Games.</p></div>
+   <div><p className="sg-label">ROCKSTAR GAMES / OFFICIAL VIDEO</p><h1 id="sg-watch-title">{lead.title}</h1><p className="sg-watch-date">{lead.date}</p>
+   <p>Watch the release video from Rockstar Games, then explore more official GTA VI footage.</p></div>
   </section>}
   <div className="still-gallery-sources"><p>Videos from Rockstar Games. Covers are official GTA VI artwork. The player loads only when you choose a video.</p>
    <Ext href={ROCKSTAR_VIDEOS} id="media-official-rockstar">Rockstar’s official media</Ext><Ext href={PS} id="media-official-playstation">PlayStation media</Ext>
   </div>
   {SIGNAL&&<h2 className="sg-watch-more">Watch more</h2>}
-  <div className={SIGNAL?'media-gallery sg-watch-grid':'media-gallery'} data-testid="official-video-grid">{(SIGNAL?OFFICIAL_VIDEOS.slice(1):OFFICIAL_VIDEOS).map(video=><button type="button" key={video.id} aria-label={'Play '+video.title} onClick={()=>setSelected(video)}>
-   <img {...stillProps(video.art,'(max-width: 700px) 90vw, 32vw')} alt="" loading="lazy"/>{SIGNAL?<><small className="sg-watch-duration">{video.duration}</small><span><strong>{video.title}</strong><ArrowUpRight size={17} aria-hidden="true"/></span></>:<span>{video.title} · {video.duration}<ArrowUpRight size={17} aria-hidden="true"/></span>}
+  <div className={SIGNAL?'media-gallery sg-watch-grid':'media-gallery'} data-testid="official-video-grid">{OFFICIAL_VIDEOS.map((video,i)=><button type="button" key={video.id} aria-label={'Play '+video.title} onClick={()=>setSelected(video)}>
+   <img {...stillProps(video.art,'(max-width: 700px) 90vw, 32vw')} alt="" loading="lazy"/>{SIGNAL?<><small className="sg-watch-duration">{duration[i]}</small><span><span><strong>{video.title}</strong><small>{dates[i]}</small></span><ArrowUpRight size={17} aria-hidden="true"/></span></>:<span>{video.title} · {video.duration}<ArrowUpRight size={17} aria-hidden="true"/></span>}
   </button>)}</div>
   <Dialog open={selected!==null} onOpenChange={open=>!open&&setSelected(null)}>
    <DialogContent className="companion-dialog media-lightbox glass-lightbox" data-testid="official-video-player">
-    {selected&&<><DialogTitle>{selected.title}</DialogTitle><DialogDescription>Official Rockstar Games video, delivered by YouTube.</DialogDescription>
-     <iframe className="media-video-frame" title={selected.title} src={'https://www.youtube-nocookie.com/embed/'+selected.id} allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>
+    {selected&&<><DialogTitle>{selected.title}</DialogTitle><DialogDescription>Official video from Rockstar Games.</DialogDescription>
+     <iframe className="media-video-frame" title={selected.title} src={selected.player||'https://www.youtube-nocookie.com/embed/'+selected.id} allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>
      <Ext href={selected.url||'https://www.youtube.com/watch?v='+selected.id} id="official-video-fallback">Watch at the official source</Ext></>}
    </DialogContent>
   </Dialog>
