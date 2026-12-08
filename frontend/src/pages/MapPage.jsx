@@ -56,7 +56,20 @@ export default function MapPage({ page, entries }) {
   if(!page.perspective&&hash==='#atlas-map'&&pin)center(pin,false);
  },[hash,page.perspective,pin,center]);
  const begin=e=>{if(e.target.closest('button')){if(SIGNAL)moved.current=false;return;}if(adding)return;drag.current={x:e.clientX,y:e.clientY,pan};moved.current=false;e.currentTarget.setPointerCapture(e.pointerId);};
- const move=e=>{if(!drag.current)return;const dx=e.clientX-drag.current.x,dy=e.clientY-drag.current.y;if(Math.abs(dx)+Math.abs(dy)>4)moved.current=true;setPan({x:drag.current.pan.x+dx,y:drag.current.pan.y+dy});};
+ const move=e=>{
+  if(!drag.current)return;
+  const dx=e.clientX-drag.current.x,dy=e.clientY-drag.current.y;
+  if(Math.abs(dx)+Math.abs(dy)>4)moved.current=true;
+  const origin=drag.current.pan;
+  if(!SIGNAL||!canvas.current||!stage.current){setPan({x:origin.x+dx,y:origin.y+dy});return;}
+  // A fitted atlas cannot be dragged into empty space. A deliberately centred
+  // waypoint remains reachable, even when it lies near the edge of the grid.
+  const bound=(viewportSize,stageSize,from)=>Math.max(Math.abs(from),0,(stageSize*zoom-viewportSize)/2);
+  const x=bound(canvas.current.clientWidth,stage.current.offsetWidth,origin.x);
+  const y=bound(canvas.current.clientHeight,stage.current.offsetHeight,origin.y);
+  const clamp=(value,limit)=>Math.max(-limit,Math.min(limit,value));
+  setPan({x:clamp(origin.x+dx,x),y:clamp(origin.y+dy,y)});
+ };
  const place=(x,y)=>{if(x>=0&&x<=100&&y>=0&&y<=100){setDraft({title:'',body:'',x,y});setAdding(false);}};
  const drop=e=>{if(!adding||page.perspective)return;const rect=plane.current.getBoundingClientRect();const x=Math.round((e.clientX-rect.left)/rect.width*1000)/10,y=Math.round((e.clientY-rect.top)/rect.height*1000)/10;place(x,y);};
  const mapUrl=path=>SIGNAL?{pathname:path,search:params.toString()}:path;
@@ -66,9 +79,11 @@ export default function MapPage({ page, entries }) {
   <button type="button" data-testid="map-zoom-in" aria-label="Zoom in" onClick={()=>setZoom(z=>Math.min(3,z+.2))}><Plus size={20}/></button>
   <button type="button" data-testid="map-recenter" aria-label="Recenter map" onClick={()=>{setPan({x:0,y:0});setZoom(1);moved.current=false;}}><LocateFixed size={20}/></button>
  </div>;
- const toolbar=<div className="map-toolbar"><div className="seg"><Link data-testid="map-2d-link" to={mapUrl('/map')} aria-current={!page.perspective?'page':undefined} className={!page.perspective?'active':''}>2D atlas</Link><Link data-testid="map-3d-link" to={mapUrl('/map/3d')} aria-current={page.perspective?'page':undefined} className={page.perspective?'active':''}>Perspective</Link></div><Link to="/pins" className="btn btn-ghost" data-testid="map-saved-pins">Saved waypoints ({st.pins.length})</Link><button type="button" disabled={page.perspective} aria-pressed={SIGNAL?adding:undefined} className={`btn ${adding?'btn-lime':'btn-peach'}`} data-testid="map-add-pin" onClick={()=>setAdding(!adding)}>{adding?(SIGNAL?'Cancel waypoint':'Tap the grid to place a pin'):'Add waypoint'}</button></div>;
+ const savedWaypoints=<Link to="/pins" className="btn btn-ghost" data-testid="map-saved-pins">Saved waypoints ({st.pins.length})</Link>;
+ const toolbar=<div className="map-toolbar"><div className="seg"><Link data-testid="map-2d-link" to={mapUrl('/map')} aria-current={!page.perspective?'page':undefined} className={!page.perspective?'active':''}>2D atlas</Link><Link data-testid="map-3d-link" to={mapUrl('/map/3d')} aria-current={page.perspective?'page':undefined} className={page.perspective?'active':''}>Perspective</Link></div>{!SIGNAL&&savedWaypoints}<button type="button" disabled={page.perspective} aria-pressed={SIGNAL?adding:undefined} className={`btn ${adding?'btn-lime':'btn-peach'}`} data-testid="map-add-pin" onClick={()=>setAdding(!adding)}>{adding?(SIGNAL?'Cancel waypoint':'Tap the grid to place a pin'):'Add waypoint'}</button></div>;
  const caption=<p className="atlas-caption" data-testid="map-disclaimer">Atlas grid · Approximate positions · Drag to pan</p>;
  const sidebar=<aside className="atlas-sidebar" aria-label="Regions, layers and waypoints"><label className="field">Find a region or waypoint<input ref={mapSearch} data-testid="map-search" value={q} onChange={e=>setQ(e.target.value)} placeholder="Vice City, Keys…"/></label><SiteSelectField label="Layers" testId="map-layer" value={layer} onValueChange={setLayer} options={['All','Regions','My waypoints','Unvisited regions']}/><div className="atlas-region-list">{visibleRegions.map(r=><button key={r.slug} className={selected?.slug===r.slug?'active':''} data-testid={`map-region-${r.slug}`} aria-pressed={SIGNAL?selected?.slug===r.slug:undefined} onClick={()=>select(r)}><MapPin size={14}/>{r.title}{st.checks[r.slug]&&<Check size={14}/>}</button>)}{visiblePins.map(p=><button key={p.id} className={p.id===pin?.id?'active':undefined} aria-pressed={p.id===pin?.id} data-testid={`map-pin-list-${p.id}`} onClick={()=>select(p)}><MapPin size={14}/>{p.title}</button>)}</div>
+ {SIGNAL&&savedWaypoints}
  {draft?<PinEditor draft={draft} setDraft={setDraft} onCancel={()=>setDraft(null)} onSave={()=>{const id=crypto.randomUUID();st.saveItem('pins',{...draft,id,title:draft.title.trim()});setDraft(null);setParams({pin:id});}}/>:requestedPin&&!pin?<p className="muted" role="status" data-testid="map-missing-pin">This waypoint isn’t saved in this browser.</p>:selected&&<div className="atlas-selected" data-testid="region-panel"><span>{selected.id?'YOUR WAYPOINT':'REGION DOSSIER'}</span><h2 data-testid="region-title">{selected.title}</h2><p>{selected.summary||selected.body}</p>
  {pin&&(page.perspective?<Link className="btn btn-ghost" to={`/map?pin=${encodeURIComponent(pin.id)}#atlas-map`}>Center in the 2D atlas</Link>:<button type="button" className="btn btn-ghost" data-testid="map-focus-waypoint" onClick={()=>center(pin,true)}><LocateFixed size={15} aria-hidden="true"/>Center on waypoint</button>)}
  {pin&&(!pinLayer||!matches(pin))&&<p className="muted">The selected waypoint stays visible while you filter the map.</p>}

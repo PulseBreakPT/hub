@@ -1,0 +1,37 @@
+/* Editorial surfaces: use the fill to group content, not a light frame.
+   Keep the established card/feature radii and leave fields, map geometry and
+   text-only rows out of this contract. */
+[data-signal-review].page-bg .hub-page-frame :is(
+ .progress-overview,.progress-track,.progress-milestones li>a,.backup-panel,
+ .dossier-main,.dossier-factcard,.content-notice,.empty-directory,.spoiler-gate,
+ .entry-collection.list-view,.hub-rank-panel,.rank-option,
+ .cheat-start,.cheat-row,.perspective-controls,.music-single-list>li
+) {
+ border:0;
+ border-radius:var(--reference-card-radius);
+ box-shadow:none;
+}
+
+[data-signal-review].page-bg .hub-page-frame .hub-destination {
+ border:0;
+ border-radius:var(--reference-feature-radius);
+ box-shadow:none;
+ overflow:hidden;
+}
+
+[data-signal-review].page-bg .hub-page-frame .content-notice {
+ padding:var(--space-4);
+}
+
+[data-signal-review].page-bg .hub-page-frame :is(
+ .progress-track,.progress-milestones li>a,.hub-destination
+):focus-visible {
+ outline:3px solid var(--ui-focus-ring);
+ outline-offset:3px;
+}
+
+@media (forced-colors:active) {
+ [data-signal-review].page-bg .hub-page-frame :is(
+  .progress-track,.progress-milestones li>a,.hub-destination
+ ):focus-visible {outline-color:Highlight;}
+}

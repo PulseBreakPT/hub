@@ -1,0 +1,108 @@
+/* Shared editorial grid; composition tracks do not dictate catalogue density.
+   Lists, data tables, atlas geometry, image-led heroes and reading widths stay
+   in the hands of their existing route templates. */
+[data-signal-review] {
+ --hub-grid-columns:4;
+ --hub-grid-gap:var(--space-5);
+ --hub-grid-max:1200px;
+ --hub-grid-card-span:2;
+ --hub-grid-shortcut-span:4;
+}
+@media(min-width:640px) {
+ [data-signal-review] {--hub-grid-shortcut-span:2;}
+}
+@media(min-width:768px) {
+ [data-signal-review] {
+  --hub-grid-columns:8;
+  --hub-grid-card-span:4;
+  --hub-grid-shortcut-span:4;
+ }
+}
+@media(min-width:1024px) {
+ [data-signal-review] {
+  --hub-grid-columns:12;
+  --hub-grid-gap:var(--space-7);
+  --hub-grid-shortcut-span:3;
+ }
+}
+
+[data-signal-review].page-bg .hub-page-frame :is(
+ .sss-hub .hub-destinations,.progress-milestones ul
+) {
+ display:grid;
+ grid-template-columns:repeat(var(--hub-grid-columns), minmax(0,1fr));
+ gap:var(--hub-grid-gap);
+ max-inline-size:var(--hub-grid-max);
+ margin-inline:auto;
+}
+
+[data-signal-review].page-bg .hub-page-frame .sss-hub .hub-destinations {
+ padding-inline:0;
+}
+
+[data-signal-review].page-bg .hub-page-frame .sss-hub .hub-destinations>.hub-destination {
+ grid-column:span var(--hub-grid-card-span);
+ min-inline-size:0;
+}
+[data-signal-review].page-bg .hub-page-frame .progress-milestones li {
+ grid-column:span var(--hub-grid-shortcut-span);
+}
+
+/* The atlas stage and viewport share a fitted size; rounding is visual and
+   never changes grid coordinates or the 2D/3D transform. */
+[data-signal-review].page-bg .hub-page-frame .sg-atlas-map {
+ container-type:inline-size;
+ --hub-atlas-stage:min(calc(100cqw - 24px),460px,calc((var(--sg-atlas-h) - 24px) * .7077));
+}
+[data-signal-review].page-bg .hub-page-frame .sg-atlas-map .atlas-viewport {
+ block-size:calc(var(--hub-atlas-stage) * 650 / 460 + 24px);
+ border:0;
+ border-radius:var(--reference-feature-radius);
+}
+[data-signal-review].page-bg .hub-page-frame .sg-atlas-map .atlas-stage {
+ inset:0;
+ inline-size:var(--hub-atlas-stage);
+ block-size:calc(var(--hub-atlas-stage) * 650 / 460);
+ margin:auto;
+}
+[data-signal-review].page-bg .hub-page-frame .sg-atlas-map .atlas-plane {
+ border-radius:var(--reference-card-radius);
+ box-shadow:none;
+}
+[data-signal-review].page-bg .hub-page-frame .sg-atlas-map .atlas-plane>:is(img,.atlas-coordinate-grid) {
+ border:0;
+ border-radius:inherit;
+}
+[data-signal-review].page-bg .hub-page-frame .sg-atlas-map .atlas-coordinate-grid {
+ clip-path:inset(1px round var(--reference-card-radius));
+}
+
+[data-signal-review].page-bg .hub-page-frame [data-testid=map-page] :is(
+ .atlas-sidebar,.atlas-selected,.atlas-region-list button,.map-toolbar,
+ .map-toolbar .seg,.atlas-controls
+) {border:0;box-shadow:none;}
+
+[data-signal-review].page-bg .hub-page-frame [data-testid=map-page] :is(
+ .atlas-sidebar,.atlas-selected,.map-toolbar
+) {border-radius:var(--reference-card-radius);}
+[data-signal-review].page-bg .hub-page-frame [data-testid=map-page] .atlas-selected {
+ padding:var(--sg-ref-panel-pad);
+}
+[data-signal-review].page-bg .hub-page-frame [data-testid=map-page] .atlas-selected>span {
+ font-size:var(--type-meta);
+}
+[data-signal-review].page-bg .hub-page-frame [data-testid=map-page] .atlas-region-list button {
+ border-radius:var(--radius-control);
+}
+[data-signal-review].page-bg .hub-page-frame [data-testid=map-page] .map-toolbar {
+ padding:var(--space-2);
+}
+[data-signal-review].page-bg .hub-page-frame [data-testid=map-page] .map-toolbar .seg {
+ margin-block:0;
+}
+[data-signal-review].page-bg .hub-page-frame [data-testid=map-page] .map-toolbar .seg a {
+ padding-inline:var(--space-3);
+}
+[data-signal-review].page-bg .hub-page-frame [data-testid=map-page] .atlas-sidebar>[data-testid=map-saved-pins] {
+ margin-block-start:var(--space-4);
+}

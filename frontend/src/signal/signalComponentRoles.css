@@ -1,0 +1,123 @@
+/* States and geometry follow the role, not the route. Inline links, icon-only
+   chrome, destructive dialogs and native map controls remain distinct roles. */
+[data-signal-review] {
+ --hub-action-size:14px;
+ --hub-reading-size:clamp(15px,1.15vw,17px);
+ --hub-reading-line:1.65;
+}
+
+[data-signal-review].page-bg .hub-page-frame :is(
+ .btn.btn-peach:not(.btn-circle),
+ .btn.btn-ghost:not(.btn-circle),
+ .vehicle-mobile-trigger,.catalogue-filter-trigger
+) {
+ min-block-size:var(--control-touch);
+ padding-inline:var(--space-5);
+ border:0;
+ border-radius:var(--sg-pill);
+ font:600 var(--hub-action-size)/1.3 var(--font-body);
+}
+
+[data-signal-review].page-bg .hub-page-frame :is(.vehicle-mobile-trigger,.catalogue-filter-trigger) {
+ background:var(--sg-control-bg);
+ color:var(--sg-control-text);
+}
+@media (hover:hover) {
+ [data-signal-review].page-bg .hub-page-frame :is(.vehicle-mobile-trigger,.catalogue-filter-trigger):hover {
+  background:var(--sg-control-hover);
+ }
+}
+
+[data-signal-review].page-bg .hub-page-frame :is(
+ .dossier-section>h2,.vd-section>h2,.wd-section>h2,.wd-block>h2,
+ .character-story-section>h2,.radio-story-section>h2
+) {
+ color:var(--ui-heading);
+ font:700 var(--type-section)/1.13 var(--font-display);
+ letter-spacing:normal;
+}
+[data-signal-review].page-bg .hub-page-frame :is(
+ .dossier-summary,.vd-summary,.wd-description,.character-story-copy>p,
+ .character-story-section>p,.radio-story-copy>p,.radio-story-section>p
+) {
+ max-inline-size:var(--reading-measure);
+ font:400 var(--hub-reading-size)/var(--hub-reading-line) var(--font-body);
+}
+
+[data-signal-review].page-bg .hub-page-frame :is(
+ .sg-heading-index,.guide-heading-meta,.sg-heading-meta,.directory-kicker,
+ .section-heading,.section-title,.dossier-section,.vd-section,.wd-section,
+ .character-story-section,.radio-story-section,.character-story-tools,
+ .dossier-sections,.region-editorial-next,.content-notice
+) {
+ border-block-width:0;
+}
+[data-signal-review].page-bg .hub-page-frame :is(
+ .section-heading>h2,.section-title,.eyebrow,.directory-kicker,.guide-heading-meta,.sg-heading-meta
+)::before,
+[data-signal-review].page-bg .hub-page-frame :is(
+ .section-heading>h2,.section-title,.eyebrow,.directory-kicker,.guide-heading-meta,.sg-heading-meta
+)::after {
+ content:none;
+}
+[data-signal-review].page-bg .hub-page-frame :is(
+ .dossier-main,.character-story-body,.radio-story-body,.money-result
+) hr {
+ display:none;
+}
+
+/* The rendered audit caught local 8–11px text below the shared type scale.
+   Let metadata wrap before shrinking meaningful labels or photo credits. */
+[data-signal-review].page-bg .hub-page-frame :is(
+ .entry-topline>span,.vehicle-photo-placeholder>span,
+ .sg-heading-image figcaption,.progress-overview .eyebrow,
+ .progress-overview [role=progressbar] .eyebrow,.guide-photo-note
+) {
+ font-size:var(--type-meta);
+ line-height:1.35;
+}
+[data-signal-review].page-bg .hub-page-frame :is(.content-notice,.reset-section p) {
+ font:400 14px/1.55 var(--font-body);
+}
+[data-signal-review].page-bg .hub-page-frame :is(
+ .progress-overview h2,.progress-milestones h2,.section-heading>h2
+) {text-wrap:balance;}
+body:has([data-signal-review]) :is(.sg-sunset-banner>span,.sg-footer-refined .sg-footer-brand .sg-brand small) {
+ font-size:var(--type-meta);
+}
+body:has([data-signal-review]) .sg-footer-brand>p {text-wrap:pretty;}
+
+/* These portal overlays live outside the page frame. The overlay separates
+   them from the page; the inner fields keep their functional boundaries. */
+body:has([data-signal-review]) :is(.vehicle-filter-sheet,.catalogue-filter-sheet) button:focus-visible {
+ outline:2px solid var(--ui-text);
+ outline-offset:2px;
+}
+@media (forced-colors:active) {
+ body:has([data-signal-review]) :is(.vehicle-filter-sheet,.catalogue-filter-sheet) button:focus-visible {
+  outline-color:Highlight;
+ }
+}
+
+/* Dialogs share an opaque surface and a safe boundary from the backdrop.
+   Keep the full-screen search/menu and interactive maps as separate roles. */
+body:has([data-signal-review]) :is(.companion-dialog,.catalogue-map-sheet):is([role=dialog],[role=alertdialog]) {
+ border:0;
+ box-shadow:none;
+}
+body:has([data-signal-review]) .catalogue-map-sheet[role=dialog] {
+ border-radius:20px 20px 0 0;
+}
+body:has([data-signal-review]) .companion-dialog :is(h2,[data-slot=dialog-title],[data-slot=alert-dialog-title]) {
+ font:700 var(--type-section)/1.14 var(--font-display);
+ text-wrap:balance;
+}
+body:has([data-signal-review]) :is(.sg-header .sg-brand small,.sg-heading figcaption) {
+ font-size:var(--type-meta);
+}
+[data-signal-review].page-bg .hub-page-frame :is(
+ .spoiler-gate>h2,.character-story-section>h2,.radio-story-section>h2
+) {text-wrap:balance;}
+[data-signal-review].page-bg .hub-page-frame :is(
+ .character-story-section>p,.radio-story-section>p,.hub-destination p
+) {text-wrap:pretty;}

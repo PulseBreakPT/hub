@@ -60,8 +60,10 @@
   --control-touch: 44px;
   --guide-width: 1360px;
   --reading-width: 1080px;
-  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  --font-body: 'Outfit', system-ui, sans-serif;
+  --font-editorial-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-editorial-body: 'Outfit', system-ui, sans-serif;
+  --font-display: var(--font-editorial-display);
+  --font-body: var(--font-editorial-body);
   --font-data: ui-monospace, 'SFMono-Regular', Consolas, monospace;
   --type-title: clamp(2.4rem, 5vw, 4.5rem);
   --type-section: clamp(1.45rem, 2.5vw, 2.25rem);
