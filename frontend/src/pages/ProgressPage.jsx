@@ -4,7 +4,7 @@ import { Empty,EmptyDescription } from '../components/ui/empty';
 import { NumberTicker } from '../components/premium/NumberTicker';
 import { SiteSelectField } from '../components/SiteSelect';
 import { useDeferredValue, useLayoutEffect, useRef, useState } from "react";
-import { Link, useLocation, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigationType, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowUpRight, RotateCcw } from "lucide-react";
 import { CAT_LABEL } from "../lib/api";
@@ -116,11 +116,30 @@ const MILESTONE_SHORTCUTS=[
  ['/activities/shooting-range#range-medals','Shooting range','Story Mode gold medal checklist'],
 ];
 
+const milestoneOrigins=new Map();
 function MilestoneShortcuts(){
- return <section className="progress-milestones" aria-labelledby="progress-milestones-heading">
+ const {key}=useLocation(), action=useNavigationType(), section=useRef(null);
+ useLayoutEffect(()=>{
+  if(!SIGNAL||action!=='POP')return undefined;
+  const path=milestoneOrigins.get(key);
+  if(!path)return undefined;
+  milestoneOrigins.delete(key);
+  const frame=requestAnimationFrame(()=>{
+   const link=[...section.current?.querySelectorAll('[data-milestone-path]')||[]].find(el=>el.dataset.milestonePath===path);
+   link?.focus({preventScroll:true});
+  });
+  return ()=>cancelAnimationFrame(frame);
+ },[action,key]);
+ const remember=(event,path)=>{
+  if(!SIGNAL||event.defaultPrevented||event.button!==0||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+  milestoneOrigins.delete(key);
+  milestoneOrigins.set(key,path);
+  if(milestoneOrigins.size>32)milestoneOrigins.delete(milestoneOrigins.keys().next().value);
+ };
+ return <section ref={section} className="progress-milestones" aria-labelledby="progress-milestones-heading">
   <h2 id="progress-milestones-heading">Track an in-game goal</h2>
   <ul>{MILESTONE_SHORTCUTS.map(([path,label,detail])=><li key={path}>
-   <Link to={path}><div><strong>{label}</strong><span>{detail}</span></div><ArrowUpRight size={17} aria-hidden="true"/></Link>
+   <Link to={path} data-milestone-path={path} state={SIGNAL&&path.includes('#')?{focusRouteAnchor:path.split('#')[1]}:undefined} onClick={event=>remember(event,path)}><div><strong>{label}</strong><span>{detail}</span></div><ArrowUpRight size={17} aria-hidden="true"/></Link>
   </li>)}</ul>
  </section>;
 }

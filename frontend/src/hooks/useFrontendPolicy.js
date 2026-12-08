@@ -42,7 +42,11 @@ export function useRouteExperience(frame) {
      if(!root?.isConnected){stop();return;}
      if(applyHash){
        const el=document.getElementById(target);
-       if(el){el.scrollIntoView({block:'start',behavior:'instant'});y=window.scrollY;stop();return;}
+       if(el){
+         el.scrollIntoView({block:'start',behavior:'instant'});
+         if(action!=='POP'&&state?.focusRouteAnchor===target&&root.contains(el)&&el.getAttribute('tabindex')==='-1')el.focus({preventScroll:true});
+         y=window.scrollY;stop();return;
+       }
        if(saved===undefined)return;
        applyHash=false;
      }
