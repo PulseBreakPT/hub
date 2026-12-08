@@ -14,6 +14,11 @@ function fail(status, message) {
   throw error;
 }
 async function request(method, path, body, config = {}) {
+  if (method === "GET" && path === "/menu-counts") {
+    const response=await fetch(`${process.env.PUBLIC_URL}/menu-counts.json`);
+    if(!response.ok) fail(response.status,"Menu counts unavailable");
+    return {data:await response.json(),status:200};
+  }
   const data = await snapshot();
   if (config.signal?.aborted) throw new DOMException("Aborted", "AbortError");
   const url = new URL(path, "https://catalogue.invalid");

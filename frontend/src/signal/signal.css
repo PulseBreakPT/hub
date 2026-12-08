@@ -182,9 +182,12 @@ body:has([data-signal-review]) .hub-fullscreen-search :is(input,h2,h3,small,stro
 body:has([data-signal-review]) .hub-fullscreen-search .fs-search-row:hover {background:#ccded0;}
 @media (max-width:880px){
  .sg-header {grid-template-columns:minmax(0,1fr) auto;min-height:68px;gap:8px;}
- .sg-top-nav,.sg-search kbd {display:none;} .sg-search span {display:none;}
+ .sg-top-nav,.sg-search kbd {display:none;}
  .sg-index-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
  .sg-heading--illustrated .sg-heading-main {grid-template-columns:minmax(0,1fr) minmax(0,.8fr);}
+}
+@media (min-width:691px) and (max-width:880px) {
+ .sg-search>span {position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
 }
 @media (max-width:690px){
  .sg-header {min-height:61px;} .sg-top-actions {gap:5px;} .sg-top-fav {display:none;}
@@ -607,7 +610,7 @@ body:has([data-signal-review]) {
 /* The launch ribbon stays above the navigation panel, as on the reference. */
 .sg-veil {top:48px;}
 .sg-menu {top:48px;}
-[data-signal-review]:has(.sg-watch-page) .sg-sunset-banner {display:none;}
+[data-signal-review]:has(.sg-watch-page) .sg-banner-slot {display:none;}
 [data-signal-review]:has(.sg-watch-page) .sg-header {background:#08080d;}
 body:has([data-signal-review] .sg-watch-page) :is(.sg-veil,.sg-menu) {top:0;}
 @media (max-width:690px) {
