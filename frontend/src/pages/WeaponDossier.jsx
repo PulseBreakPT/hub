@@ -1,5 +1,5 @@
 import { SIGNAL } from '../signal/mode';
-import { DossierSectionsReturn } from '../signal/DossierSections';
+import { DossierSectionIndex, DossierSectionsReturn } from '../signal/DossierSections';
 import { TierPanel } from '../components/TierRanking';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -54,12 +54,11 @@ export default function WeaponDossier({e,entries}){
   </section></div>}
 
   <div className="wd-container">
-   {SIGNAL&&<nav id="weapon-sections" className="sss-dossier-nav sg-weapon-sections" tabIndex={-1} aria-label="Weapon sections">
-    <span>On this weapon</span>
+   {SIGNAL&&<DossierSectionIndex id="weapon-sections" className="sss-dossier-nav sg-weapon-sections" tabIndex={-1} aria-label="Weapon sections">
     <a href="#weapon-stats">Stats</a><a href="#dossier-facts">Details</a>
     <a href="#weapon-acquisition">How to get it</a><a href="#weapon-tier">Your tier</a>
     <a href="#dossier-sources">Sources</a>
-   </nav>}
+   </DossierSectionIndex>}
    <TierPanel e={e} entries={entries}/>
    <details className="wd-garage-switch"><summary><span className="wd-garage-title"><Crosshair size={21}/><strong>Weapons</strong><span data-testid="weapon-count">{weapons.length}</span></span><span className="wd-garage-more">{garage.length} more in Garage <ChevronDown size={20}/></span></summary><nav aria-label="Garage sections"><Link to="/garage">Garage home <ChevronRight size={16}/></Link>{garage.map(path=>{const p=PAGE_BY_PATH[path];return <Link key={path} to={path}><span>{pageLabel(p)}{p.categories&&<small> {selectEntries(visible,p).length}</small>}</span><ChevronRight size={16}/></Link>;})}</nav></details>
    <Section id="weapon-stats" title="Stats">
