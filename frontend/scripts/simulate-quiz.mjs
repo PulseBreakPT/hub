@@ -25,7 +25,8 @@ const strong=levels.map((difficulty)=>({...wrong,difficulty,correct:true}));
 const smart=learnAnswers(baseKnowledge,[...strong,...strong,...strong,...strong],'training',clock).knowledge;
 assert(levels.indexOf(playerRecommendation({knowledge:smart},speech.category))>levels.indexOf(recStart));
 assert(playerRecommendation({knowledge:learnAnswers(smart,Array.from({length:16},()=>wrong),'later',clock+15).knowledge},speech.category)!==playerRecommendation({knowledge:smart},speech.category));
-const runModes={};
+const runModes={},positions={tf:[0,0],mcq:[0,0,0,0]},ranksByMode={};
+let freshAdaptive=0;
 const stateStore={value:'',getItem:()=>stateStore.value,setItem:(_,value)=>{stateStore.value=value;}};
 const seen=new Set(), totals={answered:0,correct:0,timeouts:0,skips:0,pauses:0,restores:0,spoilers:0,engineErrors:0};
 let profile=defaultProfile();
@@ -44,11 +45,18 @@ for(let i=0;i<total;i++){
  assert.equal(session.order.length,m.count);
  assert.equal(new Set(session.order).size,m.count);
  if(!spoilerAllowed||mode==='daily')assert(session.order.every(id=>!qById.get(id).spoiler));
- for(const id of session.order)seen.add(id);
+ const originalPlan=new Set(session.order),answered=new Set();
  let answerCount=0;
  while(session.phase!=='complete'){
   const q=currentQuestion(questions,session);
   assert(q);
+  assert(!answered.has(q.id),'Repeated served question');
+  if(!spoilerAllowed||mode==='daily')assert.equal(q.spoiler,false);
+  answered.add(q.id);seen.add(q.id);
+  if(!originalPlan.has(q.id)){assert(session.adaptive);freshAdaptive++;}
+  positions[q.type][q.answer]++;
+  const grades=ranksByMode[mode]??=Array(5).fill(0);
+  grades[levels.indexOf(q.difficulty)]++;
   if(!session.clockArmed){
    assert.equal(remainingMs(session,now),null);
    assert.equal(submitAnswer(questions,session,q.answer,now),session);
@@ -105,5 +113,9 @@ for(let i=0;i<total;i++){
 }
 assert.equal(seen.size,questions.length);
 assert(Object.keys(runModes).length>=11);
-assert(totals.timeouts>0&&totals.skips>0&&totals.restores>0);
-console.log(JSON.stringify({sessions:total,questionBank:questions.length,uniqueSeen:seen.size,runModes,...totals},null,2));
+assert(totals.timeouts>0&&totals.skips>0&&totals.restores>0&&freshAdaptive>0);
+for(const counts of Object.values(positions)){
+ const expected=counts.reduce((sum,n)=>sum+n,0)/counts.length;
+ assert(counts.every(n=>Math.abs(n-expected)/expected<.05),'Positional distribution skew exceeded 5%');
+}
+console.log(JSON.stringify({sessions:total,questionBank:questions.length,uniqueSeen:seen.size,runModes,positions,ranksByMode,freshAdaptive,...totals},null,2));

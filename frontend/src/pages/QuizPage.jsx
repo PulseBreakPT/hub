@@ -8,7 +8,7 @@ import { SiteSelectField } from '../components/SiteSelect';
 import { useStore } from '../lib/store';
 import {
   ACHIEVEMENTS, DIFFICULTIES, MODES, advanceSession, armQuestion, canResume, createSession, currentQuestion, loadQuizState, modeAvailability, noteQuizExposure,
-  pauseSession, playerRecommendation, recordResult, remainingMs, resumeSession, saveQuizState, skipQuestion, submitAnswer, summarizeSession,
+  pauseSession, playerInsights, playerRecommendation, recordResult, remainingMs, resumeSession, saveQuizState, skipQuestion, submitAnswer, summarizeSession,
 } from '../quiz/engine.mjs';
 import { questions } from '../quiz/questions/bank.mjs';
 import './quizPage.css';
@@ -123,7 +123,7 @@ function QuestionPanel({ question, session, submit, skip, next, pause, restart, 
   const panel=useRef(null);
   const feedback=session.phase==='feedback';
   const answer=feedback?session.answers.at(-1):null;
-  const expire=useCallback(()=>submit(null),[submit]);
+  const expire=useCallback(()=>submit(null,session.id,question.id),[submit,session.id,question.id]);
   const ready=session.clockArmed!==false;
   useEffect(()=>{
     if(ready||feedback||blocked)return;
@@ -169,8 +169,8 @@ function QuestionPanel({ question, session, submit, skip, next, pause, restart, 
       })}
     </fieldset>
     {!feedback&&<div className="quiz-actions">
-      <Button type="button" variant="ghost" className="quiz-primary" disabled={picked===null||!ready} onClick={()=>submit(picked)}><Check size={17} aria-hidden="true"/> Confirm Answer</Button>
-      <Button type="button" variant="ghost" disabled={!ready} onClick={skip}>Skip question <ArrowRight size={17} aria-hidden="true"/></Button>
+      <Button type="button" variant="ghost" className="quiz-primary" disabled={picked===null||!ready} onClick={()=>submit(picked,session.id,question.id)}><Check size={17} aria-hidden="true"/> Confirm Answer</Button>
+      <Button type="button" variant="ghost" disabled={!ready} onClick={()=>skip(session.id,question.id)}>Skip question <ArrowRight size={17} aria-hidden="true"/></Button>
     </div>}
     {answer&&<section aria-labelledby="quiz-feedback-title" className="quiz-feedback">
       <h3 id="quiz-feedback-title" tabIndex={-1} ref={headingRef}>{answer.skipped?'Skipped':answer.timedOut?'Time is up':answer.correct?'Correct':'Incorrect'} <span>+{fmt(answer.score)} pts</span></h3>
@@ -229,6 +229,7 @@ function Results({ result, awardedXp, review, again, menu, share, spoilers, head
 
 function PersonalHistory({ profile, spoilers, review }) {
   const titleId=useId();
+  const insights=playerInsights(profile).filter(x=>spoilers||questions.some(q=>!q.spoiler&&q.category===x.category));
   return <section className="quiz-panel quiz-history" aria-labelledby={titleId}>
     <div className="quiz-section-head"><div><h2 id={titleId}>Your record</h2><p>Scores and progress stay in this browser.</p></div><Trophy size={23} aria-hidden="true"/></div>
     <dl className="quiz-stat-grid">
@@ -237,6 +238,13 @@ function PersonalHistory({ profile, spoilers, review }) {
       <div><dt>Best score</dt><dd>{fmt(profile.record)}</dd></div>
     </dl>
     {!!profile.totalAnswered&&<p>Recommended practice difficulty: <strong>{playerRecommendation(profile)}</strong></p>}
+    {!!insights.length&&<div className="quiz-review">
+      <h3>Knowledge profile</h3>
+      <ul className="quiz-category-list">
+        {insights.slice(0,6).map(item=><li key={item.category}><span>{item.category} · {item.focus}</span>
+          <strong>{Math.round(item.accuracy*100)}% · {formatTime(item.averageMs)} avg.</strong></li>)}
+      </ul>
+    </div>}
     {!!profile.achievements?.length&&<div className="quiz-achievements">
       <h3>Achievements</h3><ul>{profile.achievements.map(id=>{
         const item=Array.isArray(ACHIEVEMENTS)?ACHIEVEMENTS.find(x=>x.id===id):ACHIEVEMENTS[id];
@@ -372,16 +380,16 @@ export default function QuizPage() {
       return nextSession===s?previous:{session:nextSession,profile:noteQuizExposure(previous.profile,nextSession)};
     });
   },[]);
-  const submit=useCallback(choice=>{
+  const submit=useCallback((choice,runId,questionId)=>{
     setSnapshot(previous=>{
-      if(!isEligible(previous.session,spoilers)||previous.session.phase!=='question') return previous;
-      const next = submitAnswer(questions,previous.session,choice,Date.now());
+      if((runId!=null&&previous.session?.id!==runId)||!isEligible(previous.session,spoilers)||previous.session.phase!=='question') return previous;
+      const next = submitAnswer(questions,previous.session,choice,Date.now(),questionId);
       return next===previous.session?previous:{...previous,session:next};
     });
   },[spoilers]);
-  const skip=()=>setSnapshot(previous=>{
-    if(!isEligible(previous.session,spoilers)||previous.session.phase!=='question')return previous;
-    return {...previous,session:skipQuestion(questions,previous.session,Date.now())};
+  const skip=(runId,questionId)=>setSnapshot(previous=>{
+    if(previous.session?.id!==runId||!isEligible(previous.session,spoilers)||previous.session.phase!=='question')return previous;
+    return {...previous,session:skipQuestion(questions,previous.session,Date.now(),questionId)};
   });
   const next=()=>{
     setSnapshot(previous=>{

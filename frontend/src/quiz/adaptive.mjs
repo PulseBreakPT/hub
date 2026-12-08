@@ -77,56 +77,81 @@ export function learnAnswers(knowledge,answers,run,now,{awardXP=true}={}) {
  return {knowledge:next,xp,awardCount};
 }
 
+const sufficientMastery=data=>data?.tries>=4&&(data.correct+1)/(data.tries+2)>=.72;
+
+export function categoryProfile(knowledge,category) {
+ const stats=own(knowledge?.byCategory,category);
+ if(!stats?.tries)return null;
+ const n=stats.recent.length;
+ const streak=stats.recent.filter(Boolean).length;
+ return {attempts:stats.tries,accuracy:stats.correct/stats.tries,averageMs:stats.elapsed/stats.tries,
+  recentAccuracy:n?streak/n:null,sample:n,consistency:n>=4?1-4*(streak/n)*(1-streak/n):null};
+}
+
 export function recommendation(knowledge={byCategory:{},ranks:{}},category,priorAnswers=[]){
- const cat=own(knowledge.byCategory,category);
- let rank=0;
+ let rank=-1;
  for(const [i,level] of LEVELS.entries()){
-  const data=own(knowledge.ranks,level);
-  if(data?.tries>=4&&data.correct/data.tries>=.72)rank=i;
+  if(sufficientMastery(own(knowledge.ranks,level)))rank=i;
  }
- // One level higher is investigated, but a small sample never leaps multiple bands.
- let desired=Math.min(LEVELS.length-1,rank+1);
- if(cat?.recent?.length>=4){
-  const accuracy=cat.recent.filter(Boolean).length/cat.recent.length;
-  if(accuracy<.45)desired--;
+ // Start at Medium without a profile; otherwise probe one step above demonstrated mastery.
+ let desired=rank<0?1:Math.min(4,rank+1);
+ const cat=categoryProfile(knowledge,category);
+ if(cat?.sample>=4){
+  const posterior=(cat.recentAccuracy*cat.sample+2)/(cat.sample+4);
+  if(posterior<=.45)desired--;
+  else if(posterior>=.8)desired++;
  }
- const recent=priorAnswers.slice(-6);
- if(recent.length>=3){
-  const accuracy=recent.filter(a=>a.correct).length/recent.length;
-  if(accuracy>=.83)desired++;
-  else if(accuracy<.45)desired--;
+ // Use the last served level as the anchor. Three consecutive correct answers
+ // can move up one band; two misses in the last three can move down one band.
+ // Reset the window after a level change so the same answers cannot move twice.
+ const last=priorAnswers.at(-1), lastRank=LEVELS.indexOf(last?.difficulty);
+ if(lastRank>=0){
+  const recent=[];
+  for(let i=priorAnswers.length-1;i>=0&&recent.length<3;i--){
+   if(priorAnswers[i].difficulty!==last.difficulty)break;
+   recent.push(priorAnswers[i]);
+  }
+  if(recent.length===3&&recent.every(a=>a.correct))desired=lastRank+1;
+  else if(recent.filter(a=>!a.correct).length>=2)desired=lastRank-1;
+  else desired=lastRank;
  }
  return LEVELS[clamp(desired,0,4)];
 }
 
 const clueCache=new WeakMap();
 function clueWords(q){
- if(!Object.isFrozen(q))return {answer:clean(q.options?.[q.answer]),clue:tokens(q.explanation)};
+ if(!Object.isFrozen(q))return {answer:clean(q.options?.[q.answer]),clue:tokens([q.prompt,q.explanation,q.source?.evidence,q.options?.[q.answer]].filter(Boolean).join(' '))};
  let item=clueCache.get(q);
- if(!item){item={answer:clean(q.options?.[q.answer]),clue:tokens(q.explanation)};clueCache.set(q,item);}
+ if(!item){item={answer:clean(q.options?.[q.answer]),clue:tokens([q.prompt,q.explanation,q.source?.evidence,q.options?.[q.answer]].filter(Boolean).join(' '))};clueCache.set(q,item);}
  return item;
 }
+export function legacyDailyClue(previous,next){
+ if(!previous||!next)return false;
+ const {answer}=clueWords(next);
+ return notGeneric(answer)&&tokens(previous.explanation).includes(' '+answer+' ');
+}
+
 export function announcesAnswer(previous,next){
  if(!previous||!next)return false;
  const {answer}=clueWords(next);
  if(!notGeneric(answer))return false;
- return clueWords(previous).clue.includes(' '+answer+' ');
+ return (Array.isArray(previous)?previous:[previous]).some(q=>q&&clueWords(q).clue.includes(' '+answer+' '));
 }
 
 function priority(question,knowledge,now,prior){
  const item=own(knowledge.seen,question.id);
  const desired=LEVELS.indexOf(recommendation(knowledge,question.category,prior));
  const distance=Math.abs(desired-LEVELS.indexOf(question.difficulty));
- const difficult=Math.pow(.61,distance);
- let recency=6;
- if(item?.lastCorrect===false&&item.due<=now)recency=4.5;
+ const difficult=Math.pow(.53,distance);
+ let recency=7;
+ if(item?.lastCorrect===false&&item.due<=now)recency=6;
  else if(item?.shown)recency=item.lastShown+30*MINUTE>now?.08:!item.tries?5:item.due<=now?1.4:.38;
- const category=own(knowledge.byCategory,question.category);
- const weakness=category?.tries>=4?1+(1-category.correct/category.tries)*.6:1;
+ const category=categoryProfile(knowledge,question.category);
+ const weakness=category?.attempts>=4?1+(1-category.accuracy)*.6:1;
  return Math.max(.001,difficult*recency*weakness);
 }
 
-export function chooseAdaptive(questions,{count,knowledge,now,random,prior=[],last=null}){
+export function chooseAdaptive(questions,{count,knowledge,now,random,prior=[],last=null,revealed=[]}){
  const k=knowledge??knowledgeFromStorage(null);
  const remaining=questions.slice();
  const usedByCategory=Object.create(null),picked=[];
@@ -134,8 +159,12 @@ export function chooseAdaptive(questions,{count,knowledge,now,random,prior=[],la
  while(picked.length<count&&remaining.length){
   const min=remaining.reduce((v,q)=>Math.min(v,usedByCategory[q.category]??0),Infinity);
   const cleanIndices=remaining.map((q,i)=>({i,q})).filter(({q})=>(usedByCategory[q.category]??0)===min);
-  const constrained=cleanIndices.filter(({q})=>!announcesAnswer(picked.at(-1)??last,q));
-  const candidates=constrained.length?constrained:cleanIndices;
+  const clues=[...revealed.slice(-8),...picked.slice(-8),last].filter(Boolean);
+  const adjacent=picked.at(-1)??last;
+  const tier=indices=>indices.filter(({q})=>!announcesAnswer(clues,q));
+  const nearby=cleanIndices.filter(({q})=>!announcesAnswer(adjacent,q));
+  const best=tier(nearby);
+  const candidates=best.length?best:nearby.length?nearby:cleanIndices;
   const tagged=candidates.map(({q,i})=>({i,w:weights.get(q.id)}));
   const sum=tagged.reduce((s,x)=>s+x.w,0);
   let split=clamp(random(),0,.999999999)*sum;
