@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import * as Dialog from '@radix-ui/react-dialog';
 import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, AudioLines, ChevronRight, Globe, BookOpen, CarFront, Crosshair, Compass, Flag, Grid2X2, Heart, Map, Menu, Search, UserRound, X } from 'lucide-react';
@@ -49,8 +49,9 @@ const nav=[
 ];
 export function SignalChrome({onSearch,open,setOpen}){
  const {pathname}=useLocation();const st=useStore();const [group,setGroup]=useState(null);
+ const opener=useRef(null);
  const close=()=>setOpen(false);
- const openMenu=()=>{setGroup(null);setOpen(true);};
+ const openMenu=event=>{opener.current=event.currentTarget;setGroup(null);setOpen(true);};
  return <>
  <Link className="sg-sunset-banner" to="/news"><BannerArt/><span>GRAND THEFT AUTO VI <i>·</i> THE COMPANION</span><BannerArt right/></Link>
  <header className="sg-header" data-testid="signal-header">
@@ -72,7 +73,8 @@ export function SignalChrome({onSearch,open,setOpen}){
    const active=document.activeElement;
    requestAnimationFrame(()=>{if(!document.querySelector('[role=dialog][data-state=open]')&&!document.activeElement?.closest('main')){
      const dock=document.querySelector('[data-testid=signal-menu-mobile]');
-     (active?.closest?.('main')?null:dock?.getClientRects().length?dock:document.querySelector('.sg-menu-button'))?.focus({preventScroll:true});
+     const source=opener.current;
+     (active?.closest?.('main')?null:source?.getClientRects().length?source:dock?.getClientRects().length?dock:document.querySelector('.sg-menu-button'))?.focus({preventScroll:true});
    }});
   }}>
    <div className="sg-menu-head"><Dialog.Title className="sr-only">Navigation menu</Dialog.Title><div className="sg-menu-controls"><span><Globe size={17} aria-hidden="true"/> English</span><button type="button" aria-pressed={st.motion==='off'} onClick={()=>st.update('motion',st.motion==='off'?'on':'off')}>Motion <ChevronRight size={17} aria-hidden="true"/></button></div><Dialog.Close asChild><button type="button" className="sg-control" aria-label="Close menu"><X size={25}/></button></Dialog.Close></div>
@@ -113,6 +115,7 @@ function SignalBulletin({all,st}){
 export function SignalHome(){
  const all=useApi('/entries');
  const st=useStore();
+ const [coverUnavailable,setCoverUnavailable]=useState(false);
  useEffect(()=>{document.title='HUB · Leonida Companion | GTA VI';},[]);
  return <div className="sg-home" data-testid="signal-home">
   <section className="sg-hero sg-launch-cover" aria-labelledby="sg-title">
@@ -121,17 +124,17 @@ export function SignalHome(){
     <p className="sg-label">Your unofficial GTA VI companion</p>
    </div>
    <figure className="sg-cover-photo">
-    <picture className="sg-official-cover">
+    {coverUnavailable?photo('hero','(max-width: 700px) 90vw, 82vw', {fetchPriority:'high'}):<picture className="sg-official-cover">
      <source media="(max-width: 700px) and (max-aspect-ratio: 3/5)" srcSet={artset(cover.portrait)} sizes="78vw"/>
      <source media="(max-width: 700px) and (max-aspect-ratio: 1/1)" srcSet={artset(cover.square)} sizes="78vw"/>
-     <img src={officialImage(cover.desktop,1024)} srcSet={artset(cover.desktop)} sizes="(max-width: 700px) 90vw, 82vw" alt="Official Grand Theft Auto VI cover art, featuring the cast, vehicles and scenes from Leonida" fetchPriority="high"/>
-    </picture>
-    <figcaption className="sr-only"><a href={credit}>Official cover art © Rockstar Games</a></figcaption>
+     <img src={officialImage(cover.desktop,1024)} srcSet={artset(cover.desktop)} sizes="(max-width: 700px) 90vw, 82vw" alt="Official Grand Theft Auto VI cover art, featuring the cast, vehicles and scenes from Leonida" fetchPriority="high" onError={()=>setCoverUnavailable(true)}/>
+    </picture>}
+    <figcaption className="sr-only"><a href={credit}>{coverUnavailable?'Vice City gallery screenshot © Rockstar Games':'Official cover art © Rockstar Games'}</a></figcaption>
    </figure>
    <div className="sg-cover-actions">
     <p>Maps <b>·</b> Stories <b>·</b> Progress</p>
     <Link to="/map" className="sg-emphasis">Explore the map <ArrowUpRight size={18}/></Link>
-    <a className="sg-cover-credit-link" href={credit}>Cover art © Rockstar Games</a>
+    <a className="sg-cover-credit-link" href={credit}>{coverUnavailable?'Gallery screenshot © Rockstar Games':'Cover art © Rockstar Games'}</a>
     <a className="sg-cover-scroll" href="#sg-index-title" aria-label="Scroll to the quick links"><ArrowDown size={25}/></a>
    </div>
   </section>

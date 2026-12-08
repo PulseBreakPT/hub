@@ -153,3 +153,7 @@
  [data-signal-review] [data-testid=checklist] .catalogue-toolbar {grid-template-columns:repeat(2,minmax(0,1fr));}
  [data-signal-review] [data-testid=checklist] .catalogue-toolbar .search-field {grid-column:1/-1;}
 }
+
+[data-signal-review] .sg-cover-scroll {
+ min-block-size:44px;min-inline-size:44px;
+}

@@ -19,6 +19,7 @@ assert vehicles and weapons
 TEST_VEHICLES = os.environ.get("TEST_VEHICLES", "true") == "true"
 TEST_WEAPONS = os.environ.get("TEST_WEAPONS", "true") == "true"
 TEST_PALETTE = os.environ.get("TEST_PALETTE", "true") == "true"
+EXPECTED_SIGNAL = os.environ.get("HUB_EXPECTED_DESIGN", "signal") == "signal"
 prefix = "/" + os.environ.get("GITHUB_REPOSITORY", "PulseBreakPT/hub").split("/")[-1]
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -76,6 +77,45 @@ def check_glass_preferences(page):
         session.send("Emulation.setEmulatedMedia", {"features": []})
         session.detach()
 
+def signal_navigation(page, path, width):
+    assert page.locator("[data-signal-review]").count() == 1, path
+    header = page.get_by_test_id("signal-header")
+    assert header.get_by_role("link", name="Hub home").is_visible()
+    assert header.get_by_role("button", name="Search", exact=True).is_visible()
+    dock = page.get_by_role("navigation", name="Mobile shortcuts")
+    if width <= 690 and path != "/":
+        assert dock.is_visible(), path
+        assert [x.strip() for x in dock.locator("a,button").all_inner_texts()] == ["Home","Map","Index","Progress","More"]
+        for target in dock.locator("a,button").all():
+            bounds = target.bounding_box()
+            assert bounds and min(bounds["width"], bounds["height"]) >= 44, (path, target.inner_text(), bounds)
+    if width >= 980:
+        names=header.get_by_role("navigation", name="Primary navigation").get_by_role("link").all_inner_texts()
+        assert names == ["Map", "Garage", "Characters", "Missions"], names
+
+def assert_active_directory(page):
+    header = page.get_by_test_id("signal-header")
+    opener = header.get_by_role("button", name="Open directory")
+    opener.click()
+    menu = page.get_by_test_id("signal-menu")
+    menu.wait_for(state="visible")
+    assert menu.get_by_role("navigation", name="Explore the Hub").get_by_role("link").count() == 6
+    menu.get_by_text("Preferences", exact=True).click()
+    spoiler=menu.get_by_test_id("spoiler-toggle")
+    assert spoiler.is_visible() and spoiler.get_attribute("aria-pressed") == "false"
+    spoiler.click()
+    assert spoiler.get_attribute("aria-pressed") == "true"
+    spoiler.click()
+    assert menu.get_by_role("link", name="Profile", exact=True).is_visible()
+    menu.get_by_role("button", name="Close menu").click()
+    menu.wait_for(state="hidden")
+    page.wait_for_function("document.activeElement?.getAttribute('aria-label')==='Open directory'")
+    header.get_by_role("button", name="Search", exact=True).click()
+    page.get_by_test_id("search-input").wait_for(state="visible")
+    page.get_by_test_id("search-overlay-close").click()
+    page.get_by_test_id("search-overlay-close").wait_for(state="hidden")
+
+
 with tempfile.TemporaryDirectory() as directory:
     pathlib.Path(directory, prefix.lstrip("/")).symlink_to(build, target_is_directory=True)
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Handler, directory=directory))
@@ -106,11 +146,14 @@ with tempfile.TemporaryDirectory() as directory:
                     print("FAILED ROUTE", page.url, page.locator("body").inner_text()[:1000], errors, flush=True)
                     raise
                 assert page.get_by_test_id("page-title").is_visible()
-                assert page.get_by_test_id("header-context").inner_text() == "Garage"
-                assert page.get_by_test_id("tab-" + entry["kind"]).get_attribute("class") == "active"
-                assert page.get_by_test_id("header-spoilers").is_visible()
-                assert page.get_by_test_id("header-profile").is_visible()
-                assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--indigo').trim()") == "#0f1020"
+                if EXPECTED_SIGNAL:
+                    signal_navigation(page, entry["path"], width)
+                else:
+                    assert page.get_by_test_id("header-context").inner_text() == "Garage"
+                    assert page.get_by_test_id("tab-" + entry["kind"]).get_attribute("class") == "active"
+                    assert page.get_by_test_id("header-spoilers").is_visible()
+                    assert page.get_by_test_id("header-profile").is_visible()
+                    assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--indigo').trim()") == "#0f1020"
                 assert page.get_by_test_id("entry-summary").is_visible()
                 assert not page.get_by_test_id("dossier-fallback").count(), entry["slug"]
                 section = "vehicle-specifications" if entry["kind"] == "vehicles" else "weapon-stats"
@@ -128,63 +171,81 @@ with tempfile.TemporaryDirectory() as directory:
                 print(f"PASS {width}px {entry['path']}")
             for path, label in ([("/", "Home"), ("/explore", "Explore"), ("/gangs", "Story"), ("/progress", "Progress"), ("/radio", "Story"), ("/search", "You"), ("/style", "Style"), ("/guides", "Guides")] if TEST_PALETTE else []):
                 page.goto(base + path, wait_until="domcontentloaded")
-                page.get_by_test_id("header-context").wait_for(state="visible", timeout=20000)
-                assert page.get_by_test_id("header-context").inner_text() == label, path
-                assert page.get_by_test_id("site-header").get_attribute("class") == "site-header unified-header"
-                assert [x.strip().casefold() for x in page.get_by_test_id("mobile-tab-bar").locator(".dock-label").all_text_contents()] == ["map", "vehicles", "weapons", "missions", "progress"]
-                assert page.get_by_test_id("header-spoilers").is_visible()
-                assert page.get_by_test_id("header-profile").is_visible()
-                if path == "/":
-                    page.get_by_test_id("home-hero").wait_for(state="visible", timeout=20000)
-                    for target in page.locator(".unified-dock a, .hub-film-region").all():
-                        bounds = target.bounding_box()
-                        assert bounds and min(bounds["width"], bounds["height"]) >= 44, (width, target.inner_text(), bounds)
-                    regions = page.locator(".hub-film-region")
-                    assert regions.count() == 4
-                    for region in regions.all():
-                        region.click()
-                        page.wait_for_function(
-                            "name => document.querySelector('[data-testid=hero-title]').textContent.trim() === name",
-                            arg=region.text_content().strip(),
-                        )
-                        assert region.get_attribute("aria-pressed") == "true"
-                    check_contrast(page, ".unified-dock .dock-label", glass_surface=".unified-dock > div")
-                    if width == 393:
-                        check_glass_preferences(page)
-                    page.get_by_test_id("menu-open-btn").click()
-                    page.get_by_test_id("menu-close-btn").wait_for(state="visible")
-                    page.wait_for_timeout(500)
-                    check_contrast(page, ".hub-fullscreen-menu .menu-label", glass_surface=".hub-fullscreen-menu")
-                    page.get_by_test_id("menu-close-btn").click()
-                    page.get_by_test_id("menu-close-btn").wait_for(state="hidden")
-                    page.get_by_test_id("search-open-btn").click()
-                    page.get_by_test_id("search-input").wait_for(state="visible")
-                    page.wait_for_timeout(500)
-                    check_contrast(page, ".hub-fullscreen-search .fs-search-count", 7, ".hub-fullscreen-search")
-                    check_contrast(page, ".hub-fullscreen-search .fs-search-copy strong", 7, ".hub-fullscreen-search")
-                    page.get_by_test_id("search-overlay-close").click()
-                    page.get_by_test_id("search-overlay-close").wait_for(state="hidden")
-                    page.evaluate("window.scrollTo({top:300,behavior:'instant'})")
-                    page.get_by_test_id("menu-bubble").wait_for(state="visible")
-                    page.get_by_test_id("logo-link").wait_for(state="hidden")
-                    page.get_by_test_id("mobile-tab-bar").wait_for(state="hidden")
-                    page.get_by_test_id("menu-bubble").click()
-                    page.get_by_test_id("menu-close-btn").wait_for(state="visible")
-                    page.get_by_test_id("menu-close-btn").click()
-                    page.get_by_test_id("menu-close-btn").wait_for(state="hidden")
-                    page.evaluate("window.scrollBy({top:-40,behavior:'instant'})")
-                    page.get_by_test_id("mobile-tab-bar").wait_for(state="visible")
-                    assert not page.get_by_test_id("logo-link").is_visible()
-                    page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
-                    page.get_by_test_id("logo-link").wait_for(state="visible")
-                    page.get_by_test_id("menu-bubble").wait_for(state="hidden")
-                    menu = page.get_by_test_id("home-main-menu")
-                    assert menu.locator("a[data-testid^='home-menu-']").count() == 7
-                    assert page.locator("a[data-testid^='home-jump-']").count() == 4
-                    for obsolete in ["home-regions","home-vehicles","home-characters","home-trophies","home-synopsis"]:
-                        assert page.get_by_test_id(obsolete).count() == 0
+                if EXPECTED_SIGNAL:
+                    page.locator("[data-signal-review] .sg-header").wait_for(state="visible", timeout=20000)
+                    if path == "/":
+                        page.get_by_test_id("signal-home").wait_for(state="visible", timeout=20000)
+                        page.locator(".sg-index-link").last.wait_for(state="visible")
+                        assert page.get_by_role("heading", level=1).text_content().strip() == "Welcome to Leonida"
+                        assert page.locator(".sg-index-link").count() == 8
+                        assert page.get_by_role("link", name="Explore the map").is_visible()
+                        page.locator(".sg-cover-photo img").evaluate("img => img.decode()")
+                        assert_active_directory(page)
+                    else:
+                        page.get_by_test_id("directory-heading").wait_for(state="visible", timeout=20000)
+                    signal_navigation(page,path,width)
+                    if path == "/":
+                        check_contrast(page, ".sg-header .sg-search")
+                    elif width <= 690:
+                        check_contrast(page, ".sg-dock a span, .sg-dock button span")
                 else:
-                    page.get_by_test_id("directory-heading").wait_for(state="visible", timeout=20000)
+                    page.get_by_test_id("header-context").wait_for(state="visible", timeout=20000)
+                    assert page.get_by_test_id("header-context").inner_text() == label, path
+                    assert page.get_by_test_id("site-header").get_attribute("class") == "site-header unified-header"
+                    assert [x.strip().casefold() for x in page.get_by_test_id("mobile-tab-bar").locator(".dock-label").all_text_contents()] == ["map", "vehicles", "weapons", "missions", "progress"]
+                    assert page.get_by_test_id("header-spoilers").is_visible()
+                    assert page.get_by_test_id("header-profile").is_visible()
+                    if path == "/":
+                        page.get_by_test_id("home-hero").wait_for(state="visible", timeout=20000)
+                        for target in page.locator(".unified-dock a, .hub-film-region").all():
+                            bounds = target.bounding_box()
+                            assert bounds and min(bounds["width"], bounds["height"]) >= 44, (width, target.inner_text(), bounds)
+                        regions = page.locator(".hub-film-region")
+                        assert regions.count() == 4
+                        for region in regions.all():
+                            region.click()
+                            page.wait_for_function(
+                                "name => document.querySelector('[data-testid=hero-title]').textContent.trim() === name",
+                                arg=region.text_content().strip(),
+                            )
+                            assert region.get_attribute("aria-pressed") == "true"
+                        check_contrast(page, ".unified-dock .dock-label", glass_surface=".unified-dock > div")
+                        if width == 393:
+                            check_glass_preferences(page)
+                        page.get_by_test_id("menu-open-btn").click()
+                        page.get_by_test_id("menu-close-btn").wait_for(state="visible")
+                        page.wait_for_timeout(500)
+                        check_contrast(page, ".hub-fullscreen-menu .menu-label", glass_surface=".hub-fullscreen-menu")
+                        page.get_by_test_id("menu-close-btn").click()
+                        page.get_by_test_id("menu-close-btn").wait_for(state="hidden")
+                        page.get_by_test_id("search-open-btn").click()
+                        page.get_by_test_id("search-input").wait_for(state="visible")
+                        page.wait_for_timeout(500)
+                        check_contrast(page, ".hub-fullscreen-search .fs-search-count", 7, ".hub-fullscreen-search")
+                        check_contrast(page, ".hub-fullscreen-search .fs-search-copy strong", 7, ".hub-fullscreen-search")
+                        page.get_by_test_id("search-overlay-close").click()
+                        page.get_by_test_id("search-overlay-close").wait_for(state="hidden")
+                        page.evaluate("window.scrollTo({top:300,behavior:'instant'})")
+                        page.get_by_test_id("menu-bubble").wait_for(state="visible")
+                        page.get_by_test_id("logo-link").wait_for(state="hidden")
+                        page.get_by_test_id("mobile-tab-bar").wait_for(state="hidden")
+                        page.get_by_test_id("menu-bubble").click()
+                        page.get_by_test_id("menu-close-btn").wait_for(state="visible")
+                        page.get_by_test_id("menu-close-btn").click()
+                        page.get_by_test_id("menu-close-btn").wait_for(state="hidden")
+                        page.evaluate("window.scrollBy({top:-40,behavior:'instant'})")
+                        page.get_by_test_id("mobile-tab-bar").wait_for(state="visible")
+                        assert not page.get_by_test_id("logo-link").is_visible()
+                        page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+                        page.get_by_test_id("logo-link").wait_for(state="visible")
+                        page.get_by_test_id("menu-bubble").wait_for(state="hidden")
+                        menu = page.get_by_test_id("home-main-menu")
+                        assert menu.locator("a[data-testid^='home-menu-']").count() == 7
+                        assert page.locator("a[data-testid^='home-jump-']").count() == 4
+                        for obsolete in ["home-regions","home-vehicles","home-characters","home-trophies","home-synopsis"]:
+                            assert page.get_by_test_id(obsolete).count() == 0
+                    else:
+                        page.get_by_test_id("directory-heading").wait_for(state="visible", timeout=20000)
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2"), path
                 assert not errors, (path, errors)
                 page.screenshot(path=str(root / f"dossier-palette-{width}-{(path.strip('/') or 'home')}.png"))

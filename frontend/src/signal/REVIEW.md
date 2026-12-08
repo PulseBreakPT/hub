@@ -88,3 +88,11 @@ hero with an unrelated still. Where an exact point exists, its existing
 map link and attribution remain. Catalogue sections retain the editorially
 assigned list/grid and record-opening behavior. Search, filters, comparisons
 and checklists use a shared control treatment, not new workflows.
+
+### Approved release build
+
+The Pages build now uses this design by default. A deliberate legacy rollback
+build can set `REACT_APP_SIGNAL_REVIEW=false`; run the existing shell/dossier
+checks with `HUB_EXPECTED_DESIGN=classic` for that rollback only. The default
+smokes and evidence run exercise the new shell and keep WebGL assertions for
+the legacy material. CI workflow triggers and gates are unchanged.
