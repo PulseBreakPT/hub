@@ -1,3 +1,5 @@
+import { SIGNAL } from '../signal/mode';
+import { SignalMediaLead } from '../signal/Signal';
 import { useRouteViewState } from '../hooks/useFrontendPolicy';
 import { catalogueUrl } from "../lib/api";
 import { useState } from 'react';
@@ -135,6 +137,7 @@ export function MediaPage({ page }) {
  const [active,setActive]=useState(null);
  const activeKey=active===null?null:keys[active];
  return <section data-testid="media-page">
+  {SIGNAL&&<SignalMediaLead/>}
   {tab==='videos'?<OfficialVideos/>:<>
    <div className="still-gallery-sources"><p>Official Grand Theft Auto VI promotional screenshots. Images © Rockstar Games.</p>
     <Ext href={ROCKSTAR_SCREENSHOTS} id="media-official-rockstar">Rockstar screenshot gallery</Ext>
