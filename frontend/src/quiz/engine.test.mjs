@@ -294,3 +294,58 @@ test('tampering with stored answer totals invalidates a resumed round',()=>{
  assert(!canResume(fixtures,{...a,answers:[{...a.answers[0],score:a.score+20}]}));
  assert(!canResume(fixtures,{...a,errors:1}));
 });
+
+test('stale UI events cannot answer the next question or run a clock backwards',()=>{
+  let s=createSession(fixtures,{mode:'quick'},{now:at});
+  const first=currentQuestion(fixtures,s);
+  assert.equal(submitAnswer(fixtures,s,first.answer,at-1,first.id),s);
+  s=advanceSession(fixtures,submitAnswer(fixtures,s,first.answer,at+1,first.id),at+2);
+  assert.equal(submitAnswer(fixtures,s,0,at+4,first.id),s);
+  assert.equal(skipQuestion(fixtures,s,at+4,first.id),s);
+  assert.equal(remainingMs(s,at-2000),currentQuestion(fixtures,s).timerMs);
+  const paused=pauseSession(s,at+10);
+  assert.equal(resumeSession(paused,at+3),paused);
+});
+
+test('saved timer and round settings cannot extend the reading budget or change category',()=>{
+  const s=createSession(fixtures,{mode:'category',category:'Story'},{now:at});
+  assert(canResume(fixtures,s));
+  for (const edited of [{deadline:s.deadline+1},{startedAt:at-1},{category:'World'},{date:'2020-01-01'}])
+    assert(!canResume(fixtures,{...s,...edited}));
+  const padded=createSession(fixtures,{mode:'standard'},{now:at});
+  assert(!canResume(fixtures,{...padded,mode:'quick'}));
+});
+
+test('adaptive sessions introduce unstaged questions without changing the slots or repeating a served question',()=>{
+  const bank=Array.from({length:50},(_,i)=>({...fixtures[1],id:'adaptive-'+i,
+    prompt:'Unique adaptive prompt '+i,options:['P'+i,'P'+(i+50),'P'+(i+100),'P'+(i+150)],
+    difficulty:DIFFICULTIES[i%5]}));
+  let foundReserve=false;
+  for(let trial=0;trial<8;trial++){
+    let clock=at+trial*100000;
+    let s=createSession(bank,{mode:'custom',targetCount:8},{now:clock,random:()=>.1+trial/12});
+    const staged=new Set(s.order),served=new Set();
+    const planned=s.order.map((_,index)=>currentQuestion(bank,{...s,index}).answer);
+    while(s.phase!=='complete'){
+      const q=currentQuestion(bank,s);
+      assert(!served.has(q.id));
+      assert.equal(q.answer,planned[s.index]);
+      if(!staged.has(q.id))foundReserve=true;
+      served.add(q.id);
+      s=submitAnswer(bank,s,q.answer,++clock,q.id);
+      assert(canResume(bank,s));
+      s=advanceSession(bank,s,++clock,defaultProfile());
+    }
+    assert.equal(served.size,8);
+  }
+  assert(foundReserve);
+});
+
+test('damaged local profile maps and malformed replay records are discarded',()=>{
+  const raw={version:1,profile:{history:[{id:'bad-history',mode:'quick',score:40,answers:[null],wrongIds:[]}],
+    records:{'quick:timed':30,negative:-1},byCategory:{Story:{total:1,correct:2,score:1}}}};
+  const restored=loadQuizState({getItem:()=>JSON.stringify(raw)}).profile;
+  assert.deepEqual(restored.history,[]);
+  assert.deepEqual(restored.records,{'quick:timed':30});
+  assert.deepEqual(restored.byCategory,{});
+});

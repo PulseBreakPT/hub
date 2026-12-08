@@ -1,4 +1,4 @@
-import {announcesAnswer,chooseAdaptive,knowledgeFromStorage,observeQuestion,learnAnswers,recommendation} from './adaptive.mjs';
+import {announcesAnswer,categoryProfile,chooseAdaptive,knowledgeFromStorage,legacyDailyClue,observeQuestion,learnAnswers,recommendation} from './adaptive.mjs';
 
 /**
  * Pure quiz state machine. Browser storage and clocks are supplied by callers.
@@ -145,7 +145,7 @@ function shuffle(input,random) {
   return a;
 }
 const adaptiveMode=mode=>mode==='practice'||mode==='custom';
-function variedSelection(input,count,random) {
+function variedSelection(input,count,random,clueCheck=announcesAnswer) {
   const groups=new Map();
   for (const q of shuffle(input,random)) {
     if (!groups.has(q.category)) groups.set(q.category,[]);
@@ -156,18 +156,18 @@ function variedSelection(input,count,random) {
   while(picked.length<count&&active.length) {
     for(const pool of active) {
       if(picked.length===count)break;
-      const index=pool.findIndex(q=>!announcesAnswer(picked.at(-1),q));
+      const index=pool.findIndex(q=>!clueCheck(picked.at(-1),q));
       picked.push(index<0?pool.pop():pool.splice(index,1)[0]);
     }
     active=shuffle(active.filter(pool=>pool.length),random);
   }
   return picked;
 }
-function nextOrder(q,random,balances) {
+function nextOrder(q,random,balances,preferred) {
   const n=q.options.length;
   const pool=balances[n] ||= [];
-  if (!pool.length) pool.push(...shuffle(Array.from({length:n},(_,i)=>i),random));
-  const position=pool.pop();
+  if (preferred==null&&!pool.length) pool.push(...shuffle(Array.from({length:n},(_,i)=>i),random));
+  const position=preferred??pool.pop();
   const order=shuffle(Array.from({length:n},(_,i)=>i).filter(i=>i!==q.answer),random);
   order.splice(position,0,q.answer);
   return order;
@@ -193,7 +193,7 @@ export function createSession(bank,config={}, {now=Date.now(),random=Math.random
   const adaptive=adaptiveMode(mode)&&!config.difficulty;
   const picked=adaptive?
     chooseAdaptive(avail,{count,knowledge:config.profile?.knowledge,now,random:rng}):
-    variedSelection(avail,count,rng);
+    variedSelection(avail,count,rng,daily?legacyDailyClue:announcesAnswer);
   const balances={};
   const optionOrders=picked.map(q=>nextOrder(q,rng,balances));
   const runId=daily?'daily:'+date+(config.untimed===true?':untimed':':timed'):
@@ -228,7 +228,7 @@ export function currentQuestion(bank,session) {
 }
 // Optional expectedQuestionId lets a post-paint callback reject a stale snapshot.
 export function armQuestion(bank,session,now=Date.now(),expectedQuestionId) {
-  if (session?.phase!=='question'||session.clockArmed!==false||!safeTime(now)||
+  if (session?.phase!=='question'||session.clockArmed!==false||!safeTime(now)||now<session.createdAt||
       (expectedQuestionId!=null&&expectedQuestionId!==session.order[session.index])) return session;
   const q=currentQuestion(bank,session);
   if (!q) return session;
@@ -237,7 +237,7 @@ export function armQuestion(bank,session,now=Date.now(),expectedQuestionId) {
 
 export function remainingMs(session,now=Date.now()) {
   if (!session||session.clockArmed===false||session.untimed||session.deadline===null) return null;
-  return Math.max(0,session.deadline-(session.pausedAt??now));
+  return Math.max(0,session.deadline-Math.max(session.startedAt,session.pausedAt??now));
 }
 // Keep the same question and all prior answers. Its actual running time excludes
 // every pause, including time spent outside the page after saving.
@@ -247,16 +247,16 @@ export function pauseSession(session,now=Date.now()) {
   return {...session,pausedAt:now};
 }
 export function resumeSession(session,now=Date.now()) {
-  if (session?.phase!=='question'||session.pausedAt==null||!safeTime(now)) return session;
+  if (session?.phase!=='question'||session.pausedAt==null||!safeTime(now)||now<session.pausedAt) return session;
   const pausedFor=Math.max(0,now-session.pausedAt);
   return {...session,pausedAt:null,startedAt:session.startedAt+pausedFor,
     deadline:session.deadline===null?null:session.deadline+pausedFor};
 }
-export function skipQuestion(bank,session,now=Date.now()) {
-  return commitAnswer(bank,session,null,now,true);
+export function skipQuestion(bank,session,now=Date.now(),expectedQuestionId) {
+  return commitAnswer(bank,session,null,now,true,expectedQuestionId);
 }
-export function submitAnswer(bank,session,choiceIndex,now=Date.now()) {
-  return commitAnswer(bank,session,choiceIndex,now,false);
+export function submitAnswer(bank,session,choiceIndex,now=Date.now(),expectedQuestionId) {
+  return commitAnswer(bank,session,choiceIndex,now,false,expectedQuestionId);
 }
 function pointsFor(difficulty,correct,streak,elapsedMs,timerMs,untimed) {
   if(!correct)return 0;
@@ -264,8 +264,9 @@ function pointsFor(difficulty,correct,streak,elapsedMs,timerMs,untimed) {
   const pace=untimed?0:.25*(1-elapsedMs/timerMs);
   return Math.round(rules[difficulty][1]*(multiplier+pace));
 }
-function commitAnswer(bank,session,choiceIndex,now,skip) {
-  if (session?.phase!=='question'||session.clockArmed===false||session.pausedAt!=null||!safeTime(now)) return session;
+function commitAnswer(bank,session,choiceIndex,now,skip,expectedQuestionId) {
+  if (session?.phase!=='question'||session.clockArmed===false||session.pausedAt!=null||!safeTime(now)||now<session.startedAt||
+      (expectedQuestionId!=null&&expectedQuestionId!==session.order[session.index])) return session;
   const q=currentQuestion(bank,session);
   if (!q) return session;
   const timedOut=!session.untimed&&now>=session.deadline;
@@ -288,21 +289,41 @@ export function advanceSession(bank,session,now=Date.now(),profile) {
     return {...session,phase:'complete',completedAt:now,deadline:null};
   }
   const next={...session,index:session.index+1};
-  if(session.adaptive&&adaptiveMode(session.mode)&&next.index+1<session.order.length){
+  if(session.adaptive&&adaptiveMode(session.mode)){
     const freq=Object.create(null),byId=qByIdCache(bank)??new Map(bank.map(q=>[q.id,q]));
     for(const a of session.answers)freq[a.category]=(freq[a.category]??0)+1;
-    const pool=session.order.slice(next.index).map(id=>byId.get(id)).filter(Boolean);
-    const min=pool.reduce((a,q)=>Math.min(a,freq[q.category]??0),Infinity);
-    const eligible=pool.filter(q=>(freq[q.category]??0)===min);
-    const [target]=chooseAdaptive(eligible,{count:1,knowledge:profile?.knowledge,now,
-      random:seeded(session.id+':'+next.index),prior:session.answers,last:byId.get(session.order[session.index])});
-    const selected=target?session.order.indexOf(target.id):-1;
-    if(selected>=next.index&&selected!==next.index){
-      for(const field of ['order','optionOrders','questionVersions']){
-        const values=[...session[field]];
-        [values[next.index],values[selected]]=[values[selected],values[next.index]];
-        next[field]=values;
-      }
+    const served=new Set(session.order.slice(0,next.index));
+    const staged=byId.get(session.order[next.index]);
+    const unused=availableQuestions(bank,{mode:session.mode,spoilers:session.spoilers,...session.filters})
+      .filter(q=>!served.has(q.id)&&q.type===staged?.type);
+    const min=unused.reduce((a,q)=>Math.min(a,freq[q.category]??0),Infinity);
+    const balanced=unused.filter(q=>(freq[q.category]??0)===min);
+    const rank=q=>DIFFICULTIES.indexOf(q.difficulty);
+    const last=byId.get(session.order[session.index]);
+    const revealed=session.answers.slice(-8).map(a=>byId.get(a.id));
+    const unclued=balanced.filter(q=>!announcesAnswer(last,q));
+    const pool=unclued.length?unclued:balanced;
+    const close=pool.filter(q=>Math.abs(rank(q)-rank(last))<=1);
+    const comparable=close.length?close:pool;
+    const onTarget=comparable.filter(q=>q.difficulty===recommendation(profile?.knowledge,q.category,session.answers));
+    const rng=seeded(session.id+':'+next.index);
+    const [target]=chooseAdaptive(onTarget.length?onTarget:comparable,{count:1,knowledge:profile?.knowledge,now,
+      random:rng,prior:session.answers,last,revealed});
+    if(target&&target!==staged){
+      // Do not change the displayed format or the preassigned answer position.
+      // If the chosen question was in the remaining plan, move that slot's old
+      // question there; otherwise draw fresh material from the eligible bank.
+      const displaced=session.order.indexOf(target.id,next.index+1);
+      const replace=(i,q)=>{
+        const previous=byId.get(session.order[i]);
+        const position=session.optionOrders[i].indexOf(previous.answer);
+        next.order[i]=q.id;
+        next.optionOrders[i]=nextOrder(q,rng,{},position);
+        next.questionVersions[i]=questionVersion(q);
+      };
+      for(const field of ['order','optionOrders','questionVersions'])next[field]=[...session[field]];
+      replace(next.index,target);
+      if(displaced!==-1)replace(displaced,staged);
     }
   }
   const q=currentQuestion(bank,next);
@@ -340,6 +361,14 @@ export function noteQuizExposure(profile,session) {
   return observed===known?profile:{...profile,knowledge:observed};
 }
 export function playerRecommendation(profile,category) {return recommendation(profile?.knowledge,category);}
+export function playerInsights(profile) {
+  const knowledge=profile?.knowledge;
+  return Object.keys(knowledge?.byCategory??{}).map(category=>{
+    const item=categoryProfile(knowledge,category);
+    if(!item||item.attempts<4)return null;
+    return {category,...item,focus:item.recentAccuracy<.55?'Needs practice':item.recentAccuracy>=.8?'Strong':'Building'};
+  }).filter(Boolean).sort((a,b)=>(a.recentAccuracy??.5)-(b.recentAccuracy??.5)||b.attempts-a.attempts);
+}
 export const defaultProfile=()=>({
   knowledge:knowledgeFromStorage(null),
   xp:0,level:1,record:0,records:{},history:[],achievements:[],byCategory:{},daily:{},resultIds:[],
@@ -386,11 +415,21 @@ function profileFromStored(item) {
   for (const key of ['xp','record','finished','totalCorrect','totalAnswered','bestStreak','dailyCompleted']) base[key]=nonnegative(item[key]);
   base.level=1+Math.floor(Math.sqrt(base.xp/150));
   base.knowledge=knowledgeFromStorage(item.knowledge);
-  for (const key of ['records','byCategory','daily']) if (isObject(item[key])) base[key]=item[key];
-  if (Array.isArray(item.history)) base.history=item.history.filter(r=>isObject(r)&&safeKey(r.id)&&
-    Array.isArray(r.answers)&&Array.isArray(r.wrongIds)).slice(0,HISTORY_LIMIT);
+  for (const key of ['records','daily']) {
+    if(isObject(item[key]))base[key]=Object.fromEntries(Object.entries(item[key]).filter(([k,v])=>safeKey(k)&&safeTime(v)).slice(0,4096));
+  }
+  if(isObject(item.byCategory))base.byCategory=Object.fromEntries(Object.entries(item.byCategory)
+    .filter(([k,v])=>safeKey(k)&&isObject(v)&&safeTime(v.total)&&safeTime(v.correct)&&v.correct<=v.total&&safeTime(v.score)).slice(0,128));
+  const historyIds=new Set();
+  if (Array.isArray(item.history)) base.history=item.history.filter(r=>{
+    if(!isObject(r)||!safeKey(r.id)||historyIds.has(r.id)||!own(MODES,r.mode)||!safeTime(r.score)||
+       !Array.isArray(r.answers)||r.answers.length>2400||!r.answers.every(a=>isObject(a)&&safeKey(a.id)&&typeof a.correct==='boolean')||
+       !Array.isArray(r.wrongIds)||!r.wrongIds.every(safeKey))return false;
+    historyIds.add(r.id);
+    return true;
+  }).slice(0,HISTORY_LIMIT);
   if (Array.isArray(item.achievements)) base.achievements=[...new Set(item.achievements.filter(k=>own(ACHIEVEMENTS,k)))];
-  if (Array.isArray(item.resultIds)) base.resultIds=item.resultIds.filter(safeKey).slice(0,RESULT_ID_LIMIT);
+  if (Array.isArray(item.resultIds)) base.resultIds=[...new Set(item.resultIds.filter(safeKey))].slice(0,RESULT_ID_LIMIT);
   return base;
 }
 function integrityOfAnswers(bank,session) {
@@ -415,9 +454,11 @@ function integrityOfAnswers(bank,session) {
 }
 export function canResume(bank,session,{spoilers=false}={}) {
   if (!isObject(session)||!['question','feedback'].includes(session.phase)||
-      !own(MODES,session.mode)||typeof session.untimed!=='boolean'||
+      !own(MODES,session.mode)||!safeKey(session.id)||!safeTime(session.createdAt)||session.date!==dateKey(session.createdAt)||
+      typeof session.untimed!=='boolean'||(session.mode==='practice'||session.mode==='review')&&!session.untimed||
+      (session.adaptive===true&&(!adaptiveMode(session.mode)||session.filters?.difficulty))||
       (session.clockArmed===false ? (session.phase!=='question'||session.deferClock!==true||session.startedAt!==null||session.deadline!==null||session.pausedAt!=null)
-        : (!safeTime(session.startedAt)||(session.untimed?session.deadline!==null:(!safeTime(session.deadline)||session.deadline<=session.startedAt))))||
+        : (!safeTime(session.startedAt)||session.startedAt<session.createdAt||(session.untimed?session.deadline!==null:(!safeTime(session.deadline)||session.deadline<=session.startedAt))))||
       (session.pausedAt!=null&&(!safeTime(session.pausedAt)||session.pausedAt<session.startedAt||session.phase!=='question'||
       (!session.untimed&&session.pausedAt>=session.deadline)))||
       !Array.isArray(session.order)||!session.order.length||new Set(session.order).size!==session.order.length||
@@ -425,10 +466,18 @@ export function canResume(bank,session,{spoilers=false}={}) {
       !Array.isArray(session.questionVersions)||session.questionVersions.length!==session.order.length||
       !Number.isInteger(session.index)||session.index<0||session.index>=session.order.length||
       !Array.isArray(session.answers)||session.answers.length!==session.index+Number(session.phase==='feedback')) return false;
-  const qById=new Map(bank.map(q=>[q.id,q]));
+  const qById=qByIdCache(bank)??new Map(bank.map(q=>[q.id,q]));
+  const active=qById.get(session.order[session.index]);
+  if(!active||(!session.untimed&&session.clockArmed!==false&&session.deadline-session.startedAt!==questionTimeMs(active)))return false;
+  const fixedCount=['quick','standard','marathon50','marathon100','daily'].includes(session.mode)?MODES[session.mode].count:session.filters?.targetCount;
+  if(fixedCount!=null&&fixedCount!==session.order.length)return false;
+  if(session.mode==='survival'&&(session.errors>3||(session.errors===3&&session.phase!=='feedback')))return false;
   return session.order.every((id,index)=>{
     const q=qById.get(id),order=session.optionOrders[index];
-    return q&&questionVersion(q)===session.questionVersions[index]&&(q.spoiler===false||(spoilers===true&&session.spoilers&&session.mode!=='daily'))&&
+    return q&&questionVersion(q)===session.questionVersions[index]&&
+      (session.mode!=='legendary'||q.difficulty==='Legendary')&&(session.mode!=='category'||q.category===session.category)&&
+      (!configurableMode(session.mode)||((!session.filters?.difficulty||q.difficulty===session.filters.difficulty)&&
+        (!session.filters?.questionType||q.type===session.filters.questionType)))&&(q.spoiler===false||(spoilers===true&&session.spoilers&&session.mode!=='daily'))&&
       Array.isArray(order)&&order.length===q.options.length&&new Set(order).size===order.length&&order.every(i=>Number.isInteger(i)&&i>=0&&i<order.length);
   })&&integrityOfAnswers(bank,session);
 }
