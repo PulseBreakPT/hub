@@ -22,7 +22,17 @@ export function downloadText(name, content, type='application/json') {
  const url=URL.createObjectURL(new Blob([content],{type})); const a=document.createElement('a'); a.href=url; a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 export function ConfirmDialog({ open, onClose, onConfirm, title, description }) {
- return <AlertDialog open={open} onOpenChange={v=>!v&&onClose()}><AlertDialogContent className="companion-dialog" data-testid="confirm-dialog"><AlertDialogHeader><AlertDialogTitle>{title}</AlertDialogTitle><AlertDialogDescription>{description}</AlertDialogDescription></AlertDialogHeader><div className="dialog-actions"><AlertDialogCancel data-testid="confirm-cancel" className="btn btn-ghost">Cancel</AlertDialogCancel><AlertDialogAction data-testid="confirm-accept" className="btn btn-pink" onClick={onConfirm}>Confirm</AlertDialogAction></div></AlertDialogContent></AlertDialog>;
+ const origin=useRef(null);
+ return <AlertDialog open={open} onOpenChange={v=>!v&&onClose()}><AlertDialogContent className="companion-dialog" data-testid="confirm-dialog"
+  onOpenAutoFocus={()=>{origin.current=document.activeElement;}}
+  onCloseAutoFocus={event=>{
+   event.preventDefault();
+   const opener=origin.current;
+   origin.current=null;
+   const target=opener instanceof HTMLElement&&opener!==document.body&&opener.isConnected&&!opener.matches(':disabled')
+    ? opener : document.querySelector('[data-testid="hub-page-frame"]');
+   target?.focus({preventScroll:true});
+  }}><AlertDialogHeader><AlertDialogTitle>{title}</AlertDialogTitle><AlertDialogDescription>{description}</AlertDialogDescription></AlertDialogHeader><div className="dialog-actions"><AlertDialogCancel data-testid="confirm-cancel" className="btn btn-ghost">Cancel</AlertDialogCancel><AlertDialogAction data-testid="confirm-accept" className="btn btn-pink" onClick={onConfirm}>Confirm</AlertDialogAction></div></AlertDialogContent></AlertDialog>;
 }
 
 const RECORD_COPY={

@@ -12,7 +12,7 @@ Cinematic but restrained: dark editorial surfaces, concise information, real gam
 - Central roles in `frontend/src/index.css`; shared components in `guideSystem.css`. Preserve `--muted` inside the original menu.
 
 ## Layout and interaction
-Use the existing compact spacing scale and 44px touch targets; retain route-specific grids, maps and dossiers. Use subtle full borders/dividers, no decorative side bars or redundant glow. Prefer one purposeful motion moment and respect reduced motion. Use real icon components. Ensure keyboard focus, readable contrast and neutral browser affordances. Do not change data or route behavior for a style-only pass.
+Use the existing compact spacing scale and 44px touch targets; retain route-specific grids, maps and dossiers. Group editorial cards and panels by their existing fills and spacing, with shared card and feature radii. Avoid decorative strokes, shadows and separators; preserve keyboard focus and functional boundaries in forms and maps. Prefer one purposeful motion moment and respect reduced motion. Use real icon components. Ensure keyboard focus, readable contrast and neutral browser affordances. Do not change data or route behavior for a style-only pass.
 
 ## Verification
 Run affected source contracts and Chromium smoke tests; use Impeccable for source audit, then inspect representative rendered mobile and desktop states. Source findings are not a substitute for rendered validation.
@@ -33,3 +33,14 @@ The existing palette, type, route geometry and content are preserved. Material t
 Validation: existing source contracts, production build and design_browser.py full matrix, now including 2560px. The design browser samples dynamic dossiers by category/kind rather than visiting every slug. Before/after screenshots, full visual inspection, Lighthouse, real p75 field metrics, screen-reader validation and a final route score have not been obtained in the implementation environment. Do not approve the candidate until mandatory CI passes and visual differences are reviewed.
 
 Technical references: [NN/g](https://www.nngroup.com/articles/glassmorphism/), [Apple materials](https://developer.apple.com/design/human-interface-guidelines/materials), [Liquid Glass](https://developer.apple.com/videos/play/wwdc2025/219/), [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter), [Web Vitals](https://web.dev/articles/vitals), [animation performance](https://web.dev/articles/animations-guide), [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [shadcn theming](https://ui.shadcn.com/docs/theming).
+
+### Editorial group grid
+Hub destination groups and tracker shortcuts use a shared 4/8/12-track grid,
+16px/24px gaps and a 1200px content cap. A span represents a component role,
+not how many cards fit in every catalogue. Keep catalogue density, atlas, hero
+artwork and reading measures specific to their content.
+
+Buttons use shared action sizing and pill geometry within each visual role.
+Use Outfit for functional copy and reading and Barlow Condensed for editorial
+section titles. Do not frame headings or add decorative rules before, above or
+beside their labels; reserve borders for usable controls and data structures.

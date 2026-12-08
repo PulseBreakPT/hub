@@ -45,13 +45,13 @@ body:has([data-signal-review]) {
 [data-signal-review] :is(.vehicle-desktop-filters,.catalogue-desktop-filters) {
  background:var(--sg-filter-gradient);border:1px solid var(--ui-border);border-radius:var(--sg-menu-radius);
 }
-body:has([data-signal-review]) :is(.vehicle-filter-sheet,.catalogue-filter-sheet) {
+body:has([data-signal-review]) :is(.vehicle-filter-sheet,.catalogue-filter-sheet)[role=dialog] {
  background:var(--sg-filter-gradient)!important;
- border-top:1px solid var(--sg-control-line);border-radius:20px 20px 0 0;
- box-shadow:0 -16px 70px #08080da8;max-width:760px;margin-inline:auto;
+ border:0;border-radius:20px 20px 0 0;
+ box-shadow:none;max-width:760px;margin-inline:auto;
 }
 body:has([data-signal-review]) :is(.vehicle-sheet-footer,.catalogue-sheet-footer) {
- background:var(--sg-filter-fill);border-color:var(--sg-control-line);padding-bottom:max(12px,env(safe-area-inset-bottom));
+ background:var(--sg-filter-fill);border:0;padding-bottom:max(12px,env(safe-area-inset-bottom));
 }
 body:has([data-signal-review]) :is(.vehicle-sheet-footer,.catalogue-sheet-footer) .btn-peach {
  background:var(--sg-peach);color:var(--sg-action-ink);border:0;border-radius:var(--sg-pill);min-height:48px;
