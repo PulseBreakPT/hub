@@ -349,7 +349,10 @@ body:has([role=dialog][data-state=open]) .radio-selection-dock {visibility:hidde
 ) :is(
  .sg-heading-index,.sg-heading-main,.result-heading,.vehicle-result-bar,.section-heading,
  .vehicle-filter-heading,.dossier-section,.vd-section,.wd-section,.wd-block,
- .character-story-tools,.character-story-section,.radio-story-links,.radio-story-section,.radio-story-footer
+ .character-story-tools,.character-story-section,.radio-story-links,.radio-story-section,.radio-story-footer,
+ .text-link-row,.linked-records>a,.aside-action,[data-testid=sources],.setup-guide-chapter,
+ .vehicle-toolbar,.radio-tools,.chapter-row,.hub-rank-context,.card-attribute,
+ .list-view .directory-card,.sss-grid.list-view:has(.sss-text-row),.vd-related-row,.wd-related>a
 ),
 [data-signal-review] :is(.sss-hub,.sss-catalogue,.radio-page,[data-testid=game-completion-page],.sss-dossier,.vehicle-dossier,.weapon-dossier)
  .sg-heading[data-composition] .sg-heading-main,
