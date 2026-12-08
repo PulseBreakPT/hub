@@ -68,13 +68,13 @@ export function SignalChrome({onSearch,open,setOpen}){
  const close=()=>setOpen(false);
  const openMenu=event=>{opener.current=event.currentTarget;setGroup(null);setSection(null);setOpen(true);};
  return <>
- <Link className="sg-sunset-banner" to="/news"><BannerArt/><span>GRAND THEFT AUTO VI <i>·</i> THE COMPANION</span><BannerArt right/></Link>
+ <aside className="sg-banner-slot" aria-label="Companion news"><Link className="sg-sunset-banner" to="/news"><BannerArt/><span>GRAND THEFT AUTO VI <i>·</i> THE COMPANION</span><BannerArt right/></Link></aside>
  <header className="sg-header" data-testid="signal-header">
-  <Link to="/" className="sg-brand" aria-label="Hub home"><Mark/><span><strong>HUB<span>.</span></strong><small>LEONIDA COMPANION</small></span></Link>
+  <Link to="/" className="sg-brand"><Mark/><span><strong>HUB<span>.</span></strong><small>LEONIDA COMPANION</small><span className="sr-only">Hub home</span></span></Link>
   <nav className="sg-top-nav" aria-label="Primary navigation">{editorial.slice(0,4).map(([to,label])=><NavLink key={to} to={to}>{label}</NavLink>)}</nav>
   <div className="sg-top-actions">
    <Link to="/favorites" className="sg-control sg-top-fav" aria-label="Favorites"><Heart size={20}/></Link>
-   <button type="button" className="sg-control sg-search" data-testid="search-open-btn" aria-label="Search" onClick={onSearch}><Search size={16} aria-hidden="true"/><span>Search</span><kbd>Ctrl K</kbd></button>
+   <button type="button" className="sg-control sg-search" data-testid="search-open-btn" onClick={onSearch}><Search size={16} aria-hidden="true"/><span>Search</span><kbd aria-hidden="true">Ctrl K</kbd></button>
    <button type="button" className="sg-control sg-menu-button" onClick={openMenu} aria-label="Open directory" aria-haspopup="dialog" aria-expanded={open}><span className="sg-menu-glyph" aria-hidden="true"><i/><i/></span></button>
   </div>
  </header>
@@ -193,7 +193,7 @@ const footerSections=[
 export function SignalFooter(){
  return <footer className="sg-footer sg-footer-index" data-testid="signal-footer">
   <div className="sg-footer-brand">
-   <Link to="/" className="sg-brand" aria-label="Hub home"><Mark/><span><strong>HUB<span>.</span></strong><small>LEONIDA COMPANION</small></span></Link>
+   <Link to="/" className="sg-brand"><Mark/><span><strong>HUB<span>.</span></strong><small>LEONIDA COMPANION</small><span className="sr-only">Hub home</span></span></Link>
    <p>Independent fan guide, not affiliated with Rockstar Games.</p>
   </div>
   <div className="sg-footer-groups">{footerSections.map(({label,links})=><nav key={label} aria-label={label}>

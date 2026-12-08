@@ -9,6 +9,7 @@ import { toast } from 'sonner';
 import { useStore } from '../lib/store';
 import { entryPath, CAT_LABEL, CAT_ROUTES, formatDate } from '../lib/api';
 import { DossierArtwork, dossierArtworkKind } from '../components/DossierArtwork';
+import DossierEditorial from '../components/DossierEditorial';
 import { RegionMapBridge } from '../components/RegionEditorial';
 import RegionScenes, { hasRegionScenes } from '../components/RegionScenes';
 import { OfficialMapViewer } from "../components/OfficialMapViewer";
@@ -202,7 +203,8 @@ function Dossier({ e, entries }) {
    </nav><div className="dossier-columns" id="dossier-overview" tabIndex={-1}><div className="dossier-main">
     {e.retired&&<ContentNotice text="This earlier record has been withdrawn from public listings because its claims were not verified. Your bookmark is preserved; it is not a published game fact."/>}
     {character&&<h2>Biography</h2>}
-    <p className="dossier-summary" data-testid="entry-summary">{e.summary}</p>
+    {e.editorial_article?<DossierEditorial article={e.editorial_article}
+     recording={e.racing_kind==='Gold challenges'?otherSources.find(url=>/^https:\/\/www\.youtube\.com\/watch\?v=_xsnOm-zf2M&t=\d+s$/.test(url)):null}/>:<p className="dossier-summary" data-testid="entry-summary">{e.summary}</p>}
     {regionScenes&&<RegionScenes key={e.slug} entry={e} entries={entries}/>}
     {connections&&<CharacterConnections entry={e} characterLink={characterLink} internalLink={internalLink}/>}
     {e.radio_release_path&&<Link className="text-link-row" to={e.radio_release_path}>Read the Vice City Dreamin’ announcement <ArrowUpRight size={16} aria-hidden="true"/></Link>}
@@ -383,5 +385,5 @@ export default function EntryDetail({ entry, entries }) {
  const detail=entry.kind==='vehicles'&&!entry.retired?<VehicleDossier key={entry.slug} e={entry} entries={entries}/>:entry.kind==='weapons'&&!entry.retired?<WeaponDossier key={entry.slug} e={entry} entries={entries}/>:entry.category==='radio'&&entry.radio_source&&!entry.retired?<RadioStory key={entry.slug} entry={entry} entries={entries}/>:<Dossier e={entry} entries={entries}/>;
  const article=entry.category==='personagens'&&!entry.retired?<CharacterStory key={entry.slug} entry={entry} entries={entries}/>:detail;
  const protectedDetail=<DossierBoundary key={entry.slug} entry={entry}>{article}</DossierBoundary>;
- return entry.spoiler?<div className="directory-body"><SpoilerGate>{protectedDetail}</SpoilerGate></div>:protectedDetail;
+ return entry.spoiler?<div className="directory-body"><SpoilerGate pageHeading>{protectedDetail}</SpoilerGate></div>:protectedDetail;
 }

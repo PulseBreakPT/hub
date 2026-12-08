@@ -61,7 +61,7 @@ const watchPath=(video,clip=false)=>'/media/videos?'+(clip?'clip':'video')+'='+e
 const videoCover=(video,sizes)=>video.poster?{src:video.poster}:stillProps(video.art,sizes);
 function VideoCards({videos,onSelect,clips=false}){
  return <div className="media-gallery sg-watch-grid" data-testid={clips?'official-clip-grid':'official-video-grid'}>
-  {videos.map(video=><button type="button" key={video.id} data-watch-id={video.id} aria-label={(clips?'Open clip: ':'Open video: ')+video.title} onClick={event=>onSelect(event,video,clips)}>
+  {videos.map(video=><button type="button" key={video.id} data-watch-id={video.id} onClick={event=>onSelect(event,video,clips)}>
    <img {...videoCover(video,'(max-width: 700px) 90vw, 32vw')} alt="" loading="lazy"/>
    <span className="sg-media-play" aria-hidden="true"><Play size={20} fill="currentColor"/></span>
    {video.duration&&<small className="sg-watch-duration">{video.duration}</small>}
