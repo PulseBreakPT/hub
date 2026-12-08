@@ -1,0 +1,111 @@
+/* Credits are a reading surface; keep the directory and tool treatments distinct. */
+[data-signal-review] .sg-credits-desk {
+  display:grid;
+  gap:0;
+  inline-size:min(100%,68rem);
+  margin-inline:auto;
+  color:var(--ui-text);
+}
+.sg-credits-intro {
+  display:grid;
+  grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+  gap:var(--space-7);
+  padding:clamp(var(--space-5),3vw,var(--space-8));
+  border-radius:var(--radius-panel);
+  background:var(--ui-panel);
+}
+.sg-credits-intro p {max-inline-size:52ch;margin-block:0 var(--space-4);line-height:var(--ui-leading-body);}
+.sg-credits-intro .sg-credits-kicker {
+  color:var(--ui-accent);
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  font-size:.75rem;
+  font-weight:700;
+}
+.sg-credits-policies {display:flex;flex-wrap:wrap;gap:0 var(--space-5);}
+.sg-credits-policies a,.sg-credit-row a,.sg-credit-next a {
+  display:inline-flex;align-items:center;gap:var(--space-3);
+  min-block-size:44px;
+  color:var(--ui-accent);
+  font-weight:600;
+}
+.sg-credit-index {align-self:center;display:grid;min-inline-size:0;}
+.sg-credit-index a {
+  display:grid;
+  grid-template-columns:2ch minmax(0,1fr) auto;
+  align-items:center;
+  gap:var(--space-4);
+  padding-inline:var(--space-4);
+  min-block-size:44px;
+  border-block-end:1px solid var(--ui-border);
+  color:var(--ui-text);
+  font-weight:600;
+}
+.sg-credit-index a:last-child {border-block-end:0;}
+.sg-credit-index a:hover,.sg-credit-index a:focus-visible {background:var(--ui-raised);}
+.sg-credit-index a span,.sg-credit-heading>span {color:var(--ui-muted);font-variant-numeric:tabular-nums;}
+.sg-credit-index svg,.sg-credits-policies svg,.sg-credit-row svg,.sg-credit-next svg {flex:none;}
+.sg-credit-group {
+  min-inline-size:0;
+  padding:clamp(var(--space-5),3vw,var(--space-8));
+  border-block-start:1px solid var(--ui-border);
+}
+.sg-credit-group + .sg-credit-group {margin-block-start:var(--space-7);}
+.sg-credit-group--opening {padding-block-start:var(--space-5);}
+.sg-credit-heading {
+  display:grid;
+  grid-template-columns:2ch minmax(0,1fr);
+  gap:var(--space-4);
+  margin-block-end:var(--space-5);
+}
+.sg-credit-heading>span {align-self:start;padding-block-start:var(--space-3);}
+.sg-credit-heading h2 {
+  margin:0;
+  font-family:var(--font-display);
+  font-size:clamp(1.75rem,4vw,2.75rem);
+  line-height:1;
+  color:var(--ui-heading);
+  scroll-margin-block-start:5rem;
+}
+.sg-credit-heading p,.sg-credit-row p {margin-block:var(--space-2) 0;color:var(--ui-muted);line-height:var(--ui-leading-body);}
+.sg-credit-roles {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--space-7);
+}
+.sg-credit-roles h3 {margin:0;color:var(--ui-heading);font-weight:600;}
+.sg-credit-roles ul {margin:0;padding:0;list-style:none;}
+.sg-credit-row {
+  padding-block:var(--space-2) var(--space-3);
+  border-block-end:1px solid var(--ui-line);
+  overflow-wrap:anywhere;
+}
+.sg-credit-row a {min-block-size:44px;}
+.sg-credit-row h4 {margin:var(--space-3) 0;color:var(--ui-heading);font-weight:600;}
+.sg-credit-row p {margin-block:0;}
+.sg-credit-next {margin-block-start:var(--space-5);}
+.sg-credits-desk :is(a,h2):focus-visible {outline:var(--ui-focus);outline-offset:var(--space-1);}
+.sg-credits-desk :is(.sg-credits-policies,.sg-credit-row,.sg-credit-next) a:hover {text-decoration:underline;text-underline-offset:var(--space-1);}
+
+/* Match workbench controls without changing the map canvas, marker geometry or filters. */
+[data-signal-review] :is([data-testid="map-page"] .map-toolbar,[data-testid="search-page"] .search-workspace-form) {
+  background:var(--ui-raised);
+  border-color:var(--ui-border);
+  border-radius:var(--radius-panel);
+}
+[data-signal-review] :is([data-testid="map-page"] .map-body,[data-testid="search-page"].search-page-body) {
+  background:color-mix(in srgb,var(--ui-panel) 58%,var(--ui-bg));
+  border-radius:var(--radius-panel);
+}
+[data-signal-review] [data-testid="search-page"].search-page-body {
+  padding:clamp(var(--space-4),2vw,var(--space-7));
+}
+[data-signal-review] [data-testid="map-page"] .map-body {
+  padding-block:var(--space-5);
+}
+
+@media (max-width:45rem) {
+  .sg-credits-intro,.sg-credit-roles {grid-template-columns:minmax(0,1fr);}
+  .sg-credits-intro {gap:var(--space-4);}
+  .sg-credit-heading>span {padding-block-start:var(--space-1);}
+}

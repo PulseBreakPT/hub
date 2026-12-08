@@ -9,6 +9,8 @@ import { toast } from 'sonner';
 import { useStore } from '../lib/store';
 import { entryPath, CAT_LABEL, CAT_ROUTES, formatDate } from '../lib/api';
 import { DossierArtwork, dossierArtworkKind } from '../components/DossierArtwork';
+import { RegionMapBridge } from '../components/RegionEditorial';
+import RegionScenes, { hasRegionScenes } from '../components/RegionScenes';
 import { OfficialMapViewer } from "../components/OfficialMapViewer";
 import CharacterStory from './CharacterStory';
 import { CharacterPhoto } from '../components/CharacterMedia';
@@ -165,13 +167,16 @@ function Dossier({ e, entries }) {
  const fishingReferences=resolveReferences(e.fishing_references);
  const editorial=['noticias','guias','patches','fixes','reviews','sales','answers'].includes(e.category);
  const exactSourceMap=SIGNAL&&e.source_map ? markerUrl(e) : null;
- const composition=SIGNAL&&['locations','districts','mapa','propriedades','wildlife','gangues'].includes(e.category)?
+ const regionScenes=SIGNAL&&hasRegionScenes(e);
+ const dispatch=SIGNAL&&['noticias','community-news','industry-news','guide-updates','rumours'].includes(e.category);
+ const composition=dispatch?'news-feature':SIGNAL&&['locations','districts','mapa','propriedades','wildlife','gangues'].includes(e.category)?
   dossierArtworkKind(e)==='subject'?'place-feature':dossierArtworkKind(e)==='map'?'map-record':'compact-record':undefined;
  const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);toast.success('Link copied');}catch{toast.error('Copy the link from your address bar.');}};
- return <article className={`dossier sss-dossier ${editorial?'editorial-dossier':''}`} data-signal-editorial={SIGNAL&&['noticias','community-news','industry-news','guide-updates','rumours'].includes(e.category) ? 'dispatch' : undefined} data-testid={`entry-page-${e.slug}`}>
+ return <article className={`dossier sss-dossier ${editorial?'editorial-dossier':''}`} data-signal-editorial={dispatch?'dispatch':undefined} data-testid={`entry-page-${e.slug}`}>
   <GuideHeading catalogueReturn composition={composition} crumbs={[{label:'Home',to:'/'},{label:CAT_LABEL[e.category]||e.category,to:character?'/characters':CAT_ROUTES[e.category]||'/sitemap'}]}
-    title={e.title} description={e.subtitle} meta={<VerifiedTag v={e.verified}/>}
-    media={composition==='compact-record'?null:<DossierArtwork entry={e} allowContext={!composition} sizes={composition==='place-feature'?'(max-width: 700px) 100vw, 88vw':undefined}/>}>
+    title={e.title} description={e.subtitle} meta={<>{dispatch&&e.date&&/^\d{4}-\d{2}-\d{2}/.test(e.date)&&<time dateTime={e.date.slice(0,10)}>{formatDate(e.date.slice(0,10))}</time>}<VerifiedTag v={e.verified}/></>}
+    media={composition==='compact-record'?null:<DossierArtwork entry={e} allowContext={!composition||dispatch} sizes={dispatch?"(max-width: 700px) 100vw, 1050px":composition==='place-feature'?'(max-width: 700px) 100vw, 88vw':undefined}/>}>
+   {SIGNAL&&e.category==='mapa'&&<RegionMapBridge entry={e}/>}
    {exactSourceMap&&<CatalogueMapAction entry={e} href={exactSourceMap} placement="dossier"/>}
    {cardDeck&&<CardSetReturn card={e} deck={cardDeck}/>}
   </GuideHeading>
@@ -191,12 +196,14 @@ function Dossier({ e, entries }) {
     {!!e.source_map&&<a href="#dossier-location">Map location</a>}
     {e.setup_sections?.length>0&&<a href="#dossier-console-setup">{e.setup_label||"Console setup"}</a>}
     {televisionReferences.length>0&&<a href="#dossier-television">Television</a>}
+    {regionScenes&&<a href="#dossier-region-scenes">Regional photos</a>}
     <a href="#dossier-facts">Details</a>
     {related.length>0&&<a href="#dossier-related">Related</a>}<a href="#dossier-sources">Sources</a>
    </nav><div className="dossier-columns" id="dossier-overview" tabIndex={-1}><div className="dossier-main">
     {e.retired&&<ContentNotice text="This earlier record has been withdrawn from public listings because its claims were not verified. Your bookmark is preserved; it is not a published game fact."/>}
     {character&&<h2>Biography</h2>}
     <p className="dossier-summary" data-testid="entry-summary">{e.summary}</p>
+    {regionScenes&&<RegionScenes key={e.slug} entry={e} entries={entries}/>}
     {connections&&<CharacterConnections entry={e} characterLink={characterLink} internalLink={internalLink}/>}
     {e.radio_release_path&&<Link className="text-link-row" to={e.radio_release_path}>Read the Vice City Dreamin’ announcement <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     {e.radio_release_station&&resolveReferences([e.radio_release_station]).map(station=><div key={station.slug} className="dossier-section">
@@ -336,7 +343,7 @@ function Dossier({ e, entries }) {
     {e.code&&<section className="dossier-section"><h2>Source-reported input</h2><div className="cheat-sequence" data-testid="cheat-sequence">{e.code.map((key,i)=><kbd key={i}>{({U:'↑',D:'↓',L:'←',R:'→'})[key]}</kbd>)}</div><p className="muted">Read the source and platform instructions. These codes have not been independently tested by this companion.</p></section>}
     {e.items?.length>0&&<section className="dossier-section" id="dossier-objectives" tabIndex={-1}><h2>{e.category==='guias'?'Step by step':'Notes & objectives'}</h2><ol className="objective-list">{e.items.map((item,i)=><li key={i}><span>{String(i+1).padStart(2,'0')}</span><p>{item}</p><button data-testid={`objective-check-${i}`} aria-pressed={!!st.checks[`${e.slug}:${i}`]} aria-label={`Mark objective ${i+1} complete`} onClick={()=>st.toggleCheck(`${e.slug}:${i}`)} className={`check-pill ${st.checks[`${e.slug}:${i}`]?'checked':''}`}><Check size={17}/></button></li>)}</ol></section>}
     {e.category==='missoes'&&<section className="dossier-section" data-testid="chapter-mission-list"><h2>Mission checklist</h2><div className="entry-collection list-view">{entries.filter(x=>x.category==='story-missions'&&x.chapter===e.chapter).map(x=><EntryCard key={x.slug} e={x} list compact checkable surface={recordSurface('/missions/all',x,'list')}/>)}</div></section>}
-    {e.category==='mapa'&&<section className="dossier-section"><h2>Explore this region</h2><Link className="btn btn-lime" to={`/map?region=${e.slug}`} data-testid="region-map-link">Open the illustrated map <MapPin size={16}/></Link><div className="linked-records">{entries.filter(x=>x.region===e.slug&&x.slug!==e.slug&&x.category!=='missoes'&&(!x.spoiler||st.spoilers)).slice(0,8).map(x=><Link to={entryPath(x)} key={x.slug} data-testid={`location-record-${x.slug}`}>{x.title}<ArrowUpRight size={15}/></Link>)}</div></section>}
+    {e.category==='mapa'&&<section className="dossier-section"><h2>Explore this region</h2>{!SIGNAL&&<Link className="btn btn-lime" to={`/map?region=${e.slug}`} data-testid="region-map-link">Open the illustrated map <MapPin size={16}/></Link>}<div className="linked-records">{entries.filter(x=>x.region===e.slug&&x.slug!==e.slug&&x.category!=='missoes'&&(!x.spoiler||st.spoilers)).slice(0,8).map(x=><Link to={entryPath(x)} key={x.slug} data-testid={`location-record-${x.slug}`}>{x.title}<ArrowUpRight size={15}/></Link>)}</div></section>}
     {e.kind==='vehicles'&&e.vehicle_source&&<VehicleDetails e={e}/>}
     {brandVehicles.length>0&&<section className="dossier-section" id="dossier-brand-models" tabIndex={-1}><h2>Vehicles by this manufacturer</h2>{brandVehicles.map(x=><Link className="text-link-row" key={x.slug} to={entryPath(x)}>{x.title}<ArrowUpRight size={16}/></Link>)}</section>}<div id="dossier-sources" tabIndex={-1} className="sss-dossier-sources">{dataSource&&<p className="catalogue-attribution" data-testid="record-attribution">Data: {character ? <span>GTA Town</span> : <a href={dataSource} target="_blank" rel="noreferrer">GTA Town</a>}{e.vehicle_photo||e.character_photo?' · Game images © respective owners':''}{e.character_photo_candidates?.length>0&&<span> · Image references: {[...new Map(e.character_photo_candidates.map(p=>[p.source,p])).values()].map((p,i)=><span key={p.source}>{i>0?' / ':''}{p.source.startsWith('https://gtatown.com/')?'Rockstar Games':<a href={p.source} target="_blank" rel="noreferrer">{p.credit}</a>}</span>)}</span>}{e.vehicle_photo?.reference_type==='licensed'&&e.vehicle_photo.license?` · ${e.vehicle_photo.credit} (${e.vehicle_photo.license})`:''}</p>}
     {otherSources.length>0?<Sources list={otherSources}/>:!dataSource&&<p className="source-date" data-testid="editorial-attribution">Original Leonida Companion guidance about the tools on this website. Not an official game guide.</p>}</div>
@@ -348,7 +355,7 @@ function Dossier({ e, entries }) {
     <Link className="aside-action" to={`/notes?entry=${encodeURIComponent(e.slug)}`} data-testid="detail-note"><FilePenLine size={16}/>Write a linked note</Link><button onClick={copy} className="aside-action" data-testid="detail-copy-link"><Copy size={16}/>Copy page link</button><Link to={`/corrections?page=${encodeURIComponent(entryPath(e))}`} className="small-link" data-testid="detail-correction">Suggest a correction</Link>
    </aside></div>
    </DossierReadingLayout>
-   {related.length>0&&<section className="related-dossiers" id="dossier-related" tabIndex={-1}><div className="section-heading"><h2>Keep exploring.</h2><span>{related.length} related records</span></div><div className="entry-collection">{related.map(x=><EntryCard key={x.slug} e={x} compact surface={recordSurface('',x,'grid')}/>)}</div></section>}{e.category!=='missoes'&&peerIndex>=0&&<nav className="chapter-pagination" aria-label="Adjacent records">{peerIndex>0&&<Link to={entryPath(peers[peerIndex-1])}>← Previous</Link>}{peerIndex<peers.length-1&&<Link to={entryPath(peers[peerIndex+1])}>Next →</Link>}</nav>}
+   {related.length>0&&<section className="related-dossiers" id="dossier-related" tabIndex={-1}><div className="section-heading"><h2>Keep exploring.</h2><span>{related.length} related records</span></div><div className="entry-collection">{related.map(x=><EntryCard key={x.slug} e={x} compact surface={recordSurface('',x,'grid')}/>)}</div></section>}{e.category!=='missoes'&&!regionScenes&&peerIndex>=0&&<nav className="chapter-pagination" aria-label="Adjacent records">{peerIndex>0&&<Link to={entryPath(peers[peerIndex-1])}>← Previous</Link>}{peerIndex<peers.length-1&&<Link to={entryPath(peers[peerIndex+1])}>Next →</Link>}</nav>}
   </div>
   <DossierSectionsReturn/>
  </article>;

@@ -3,4 +3,6 @@ import './signalControls.css';
 import './signalReference.css';
 import './signalEditorial.css';
 import './signalSurfaces.css';
+import './signalReviewRoles.css';
+import './signalPublisherAccents.css';
 export default function SignalStyle(){ return null; }
