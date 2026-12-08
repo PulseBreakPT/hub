@@ -7,7 +7,8 @@ import { entryPath, formatDate, useApi } from '../lib/api';
 import { homeFeeds } from '../lib/homeFeed.mjs';
 import { still, stillProps } from '../lib/images';
 import { officialSubject } from '../lib/officialSubject.mjs';
-import { CANONICAL_PAGES, GROUPS, SIDEBAR_NAV, pageLabel } from '../lib/site';
+import { directoryByKey, directoryCounts, directoryGroups, nestedKeys, rootKeys } from '../lib/directoryMenu.mjs';
+import cheats from '../data/cheats.json';
 
 const editorial=[
  ['/map','Map','Regions, points of interest and your waypoints.',Map,'map'],
@@ -24,34 +25,6 @@ const regions=[
  ['/locations/leonida-keys','Leonida Keys','map'],
  ['/locations/grassrivers','Grassrivers','grassrivers'],
 ];
-const directoryPriority=[
- ['Explore','Map','/map','hero','Places, routes and discoveries'],
- ['Progress','Progress','/progress','property','Completion and collectibles'],
- ['Garage','Garage','/garage','car','Vehicles, weapons and comparisons'],
- ['Story','Story','/story','duo','Missions, characters and crews'],
- ['Guides','Guides','/guides','guide','Cheats, walkthroughs and tools'],
- ['Style','Style','/style','style','Clothes, shops and appearance'],
- ['Media','Media',null,'duo','Videos, screenshots and artwork'],
- ['News','News',null,'west-coast','Dispatches and updates'],
- ['You','Your Hub',null,'property','Profile and saved pages'],
- ['About','About',null,'map','Sources, credits and policies'],
-];
-const firstInSection={
- Explore:['/map','/map/3d','/locations','/properties','/shops','/activities','/wildlife','/locations/transport','/secrets'],
- Progress:['/progress','/progress/100-percent','/checklist','/trophies','/collectibles','/challenges'],
- Garage:['/vehicles','/weapons','/garage/compare','/garage/free-cars','/garage/builds','/garage/collections','/vehicles/scans'],
- Story:['/missions','/characters','/side-missions','/strangers-and-freaks','/encounters','/gangs','/robberies','/radio'],
- Guides:['/guides','/cheats','/tools','/money','/answers','/editions'],
- Style:['/style/clothes','/style/outfits','/style/stores','/style/hair-and-beauty','/style/tattoos'],
-};
-const directoryGroups=directoryPriority.map(([key,label,to,art,note])=>{
- const priority=SIDEBAR_NAV.find(item=>item.label===key)?.children||[];
- const known=new Set(priority.map(link=>link.to));
- const rest=CANONICAL_PAGES.filter(page=>page.group===key&&!['/','/sitemap'].includes(page.path)&&!known.has(page.path));
- const items=[...priority,...rest.map(page=>({to:page.path,label:pageLabel(page)}))];
- const front=new globalThis.Map((firstInSection[key]||[]).map((path,i)=>[path,i]));
- return {key,label,to,art,note,children:items.sort((a,b)=>(front.get(a.to)??Infinity)-(front.get(b.to)??Infinity))};
-});
 const photo=(key,sizes,props={})=><img {...stillProps(key,sizes)} alt={still(key).alt} {...props}/>;
 const credit='https://www.rockstargames.com/VI/media/screenshots';
 const cover={
@@ -77,19 +50,30 @@ function Mark(){return <span className="sg-mark" aria-hidden="true"><span/>H<spa
 const nav=[
  ['/','Home',Compass],['/map','Map',Map],['/sitemap','Index',Grid2X2],['/progress','Progress',Flag],
 ];
+const formatMenuCount=new Intl.NumberFormat('en-US');
+const STATIC_MENU=process.env.REACT_APP_STATIC_CATALOGUE==='true';
+function DirectoryCount({value}){
+ return Number.isInteger(value)?<span className="sg-cinema-count" data-count={value}>{formatMenuCount.format(value)}<span className="sr-only"> items</span></span>:null;
+}
 export function SignalChrome({onSearch,open,setOpen}){
  const st=useStore();
- const [group,setGroup]=useState(null), [preview,setPreview]=useState('Explore');
- const opener=useRef(null), directoryOrigin=useRef(null), submenuBack=useRef(null), menuBody=useRef(null);
+ const [levels,setLevels]=useState([]), [preview,setPreview]=useState('Explore');
+ const group=levels.at(-1);
+ const opener=useRef(null), directoryOrigins=useRef([]), submenuBack=useRef(null), menuBody=useRef(null);
+ const index=useApi(STATIC_MENU&&open?'/menu-counts':null);
+ const records=useApi(!STATIC_MENU&&open?'/entries':null);
+ const counts=useMemo(()=>!open?null:STATIC_MENU?index.data?.[st.spoilers?'full':'public']:
+  records.data?directoryCounts(records.data,st.spoilers,cheats):null,[open,index.data,records.data,st.spoilers]);
  const active=directoryGroups.find(item=>item.key===group);
  const scene=active||directoryGroups.find(item=>item.key===preview)||directoryGroups[0];
- const openDirectorySection=(event,item)=>{
-  directoryOrigin.current=event.currentTarget;setGroup(item.key);setPreview(item.key);
+ const openDirectorySection=(event,item,replace=false)=>{
+  directoryOrigins.current=replace?[event.currentTarget]:[...directoryOrigins.current,event.currentTarget];
+  setLevels(replace?[item.key]:[...levels,item.key]);setPreview(item.key);
   menuBody.current?.scrollTo({top:0});requestAnimationFrame(()=>submenuBack.current?.focus({preventScroll:true}));
  };
- const back=()=>{setGroup(null);menuBody.current?.scrollTo({top:0});requestAnimationFrame(()=>directoryOrigin.current?.focus());};
+ const back=()=>{const origin=directoryOrigins.current.pop();setLevels(levels.slice(0,-1));menuBody.current?.scrollTo({top:0});requestAnimationFrame(()=>origin?.focus());};
  const close=()=>setOpen(false);
- const openMenu=event=>{opener.current=event.currentTarget;setGroup(null);setPreview('Explore');setOpen(true);};
+ const openMenu=event=>{opener.current=event.currentTarget;directoryOrigins.current=[];setLevels([]);setPreview('Explore');setOpen(true);};
  return <>
  <Link className="sg-sunset-banner" to="/news"><BannerArt/><span>GRAND THEFT AUTO VI <i>·</i> THE COMPANION</span><BannerArt right/></Link>
  <header className="sg-header" data-testid="signal-header">
@@ -129,9 +113,9 @@ export function SignalChrome({onSearch,open,setOpen}){
     </div>
     <div className="sg-cinema-scroll" ref={menuBody}>
      <nav className="sg-cinema-primary" hidden={!!active} aria-label="Explore the Hub">
-      {directoryGroups.map(item=><div key={item.key} className="sg-cinema-row" onPointerEnter={()=>setPreview(item.key)} onFocus={()=>setPreview(item.key)}>
-       {item.to?<NavLink to={item.to} onClick={close} end><strong>{item.label}</strong><small>{item.note}</small></NavLink>:
-        <button className="sg-cinema-row-full" type="button" aria-expanded={group===item.key} aria-controls={`sg-cinema-${item.key.toLowerCase()}`} onClick={event=>openDirectorySection(event,item)}><strong>{item.label}</strong><small>{item.note}</small><ChevronRight size={20} aria-hidden="true"/></button>}
+      {rootKeys.map(key=>directoryByKey.get(key)).map(item=><div key={item.key} className="sg-cinema-row" onPointerEnter={()=>setPreview(item.key)} onFocus={()=>setPreview(item.key)}>
+       {item.to?<NavLink to={item.to} onClick={close} end><span className="sg-cinema-item-title"><strong>{item.label}</strong><DirectoryCount value={counts?.groups[item.key]}/></span><small>{item.note}</small></NavLink>:
+        <button className="sg-cinema-row-full" type="button" aria-expanded={group===item.key} aria-controls={`sg-cinema-${item.key.toLowerCase()}`} onClick={event=>openDirectorySection(event,item)}><span className="sg-cinema-item-title"><strong>{item.label}</strong><DirectoryCount value={counts?.groups[item.key]}/></span><small>{item.note}</small><ChevronRight size={20} aria-hidden="true"/></button>}
        {item.to&&<button type="button" className="sg-cinema-next" aria-label={`Browse ${item.label} pages`} aria-expanded={group===item.key}
         aria-controls={`sg-cinema-${item.key.toLowerCase()}`} onClick={event=>openDirectorySection(event,item)}>
         <ChevronRight size={20} aria-hidden="true"/>
@@ -140,14 +124,15 @@ export function SignalChrome({onSearch,open,setOpen}){
      </nav>
      {directoryGroups.map(item=><nav key={item.key} hidden={group!==item.key} className="sg-cinema-sub"
       id={`sg-cinema-${item.key.toLowerCase()}`} aria-label={`${item.label} pages`}>
-       {item.children.map(link=><NavLink key={link.to} end to={link.to} onClick={close}><span>{link.label}</span><ArrowUpRight size={17} aria-hidden="true"/></NavLink>)}
+       {item.children.slice(0,3).map(link=><NavLink key={link.to} end to={link.to} onClick={close}><span className="sg-cinema-item-title"><span className="sg-cinema-sub-label">{link.label}</span><DirectoryCount value={counts?.pages[link.to]}/></span><ArrowUpRight size={17} aria-hidden="true"/></NavLink>)}
+       {(nestedKeys[item.key]||[]).map(key=>{const target=directoryByKey.get(key);return <button key={key} type="button" className="sg-cinema-nested" aria-controls={`sg-cinema-${key.toLowerCase()}`} onClick={event=>openDirectorySection(event,target)}><span className="sg-cinema-item-title"><span className="sg-cinema-sub-label">{target.label}</span><DirectoryCount value={counts?.groups[key]}/></span><ChevronRight size={20} aria-hidden="true"/></button>;})}
+       {item.children.slice(3).map(link=><NavLink key={link.to} end to={link.to} onClick={close}><span className="sg-cinema-item-title"><span className="sg-cinema-sub-label">{link.label}</span><DirectoryCount value={counts?.pages[link.to]}/></span><ArrowUpRight size={17} aria-hidden="true"/></NavLink>)}
      </nav>)}
     </div>
     <div className="sg-cinema-tools">
      <div className="sg-cinema-jumps">
       <button type="button" onClick={onSearch}><Search size={16} aria-hidden="true"/> Search</button>
-      <Link to="/workspace" onClick={close}>Profile</Link>
-      <Link to="/favorites" onClick={close}>Favorites</Link>
+      {['You','About'].map(key=><button type="button" key={key} aria-controls={`sg-cinema-${key.toLowerCase()}`} aria-expanded={group===key} onClick={event=>{if(group!==key)openDirectorySection(event,directoryByKey.get(key),true);}}>{directoryByKey.get(key).label}</button>)}
       <Link to="/sitemap" onClick={close}>Full index</Link>
      </div>
      <details className="sg-settings"><summary>Preferences</summary><div>

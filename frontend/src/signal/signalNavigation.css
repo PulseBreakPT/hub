@@ -57,8 +57,9 @@
 
 /* Original Hub implementation: a stage and a single prioritised navigation pane. */
 .sg-menu.sg-menu-cinematic {
- display:grid;grid-template-columns:1fr;inset:0;width:100%;height:100dvh;
- background:var(--sg-ref-night);border:0;box-shadow:none;padding:0;
+ position:fixed;display:grid;grid-template-columns:minmax(0,1fr);inset:0;
+ width:100%;max-width:none;height:100dvh;max-height:none;overflow:hidden;
+ background:var(--sg-ref-night);border:0;border-radius:0;box-shadow:none;padding:0;
 }
 .sg-menu-cinematic :is(.sg-cinema-primary,.sg-cinema-sub)[hidden] {display:none;}
 .sg-cinema-stage {display:none;position:relative;min-width:0;overflow:hidden;background:var(--sg-ref-stage);}
@@ -82,14 +83,20 @@
 .sg-cinema-primary,.sg-cinema-sub {display:grid;gap:1px;}
 .sg-cinema-row {display:grid;grid-template-columns:minmax(0,1fr) 44px;min-width:0;}
 .sg-cinema-row > :first-child {display:flex;align-items:baseline;align-content:center;flex-wrap:wrap;gap:2px 10px;min-height:54px;padding:4px 6px;border:0;text-align:left;}
-.sg-cinema-row :is(a,button),.sg-cinema-sub a {color:var(--sg-ref-lavender);border-radius:8px;}
-.sg-cinema-row strong,.sg-cinema-sub a span {font:800 clamp(31px,4vw,65px)/.98 "Barlow Condensed",sans-serif;letter-spacing:-.015em;text-transform:uppercase;overflow-wrap:anywhere;}
+.sg-cinema-row :is(a,button),.sg-cinema-sub :is(a,button) {color:var(--sg-ref-lavender);border-radius:8px;}
+.sg-cinema-row strong,.sg-cinema-sub-label {font:800 clamp(31px,4vw,65px)/.98 "Barlow Condensed",sans-serif;letter-spacing:-.015em;text-transform:uppercase;overflow-wrap:anywhere;}
 .sg-cinema-row small {font-size:clamp(10px,1vw,13px);line-height:1.35;color:var(--sg-ref-lavender);}
 .sg-cinema-row .sg-cinema-next {display:grid;place-items:center;min-width:44px;min-height:44px;border:0;}
-.sg-cinema-sub a {display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:6px;border:0;}
-.sg-cinema-sub a span {font-size:clamp(28px,3.8vw,57px);}
+.sg-cinema-sub :is(a,button) {display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:6px;border:0;text-align:left;}
+.sg-cinema-sub-label {font-size:clamp(28px,3.8vw,57px);}
+.sg-cinema-item-title {display:flex;align-items:baseline;gap:8px;min-width:0;}
+.sg-cinema-sub .sg-cinema-item-title {flex:1;}
+.sg-cinema-item-title > :is(strong,.sg-cinema-sub-label) {min-width:0;}
+.sg-cinema-count {font:600 clamp(.7rem,1vw,.84rem)/1.15 var(--sg-font);font-variant-numeric:tabular-nums;letter-spacing:0;white-space:nowrap;flex:none;color:var(--sg-ref-lavender);}
+.sg-cinema-row small {white-space:normal;}
+.sg-cinema-nested {width:100%;}
 @media (hover:hover) and (pointer:fine) {
- .sg-menu-cinematic :is(.sg-cinema-row a,.sg-cinema-row button,.sg-cinema-sub a,.sg-cinema-jumps a,.sg-cinema-jumps button,.sg-cinema-crumb button,.sg-cinema-tools summary):hover {
+ .sg-menu-cinematic :is(.sg-cinema-row a,.sg-cinema-row button,.sg-cinema-sub a,.sg-cinema-sub button,.sg-cinema-jumps a,.sg-cinema-jumps button,.sg-cinema-crumb button,.sg-cinema-tools summary):hover {
   color:var(--sg-ref-cream);background:transparent;box-shadow:none;
  }
  .sg-menu-cinematic .sg-cinema-row :is(a,button):hover small {color:inherit;}
@@ -113,7 +120,7 @@ body:has([data-signal-review]) .sg-menu.sg-menu-cinematic .sg-cinema-crumb butto
 @media(min-width:980px){
  .sg-menu.sg-menu-cinematic {grid-template-columns:minmax(0,1fr) minmax(435px,40vw);}
  .sg-cinema-stage {display:block;}
- .sg-cinema-row > :first-child,.sg-cinema-sub a {min-height:clamp(52px,7.15vh,76px);}
+ .sg-cinema-row > :first-child,.sg-cinema-sub :is(a,button) {min-height:clamp(52px,7.15vh,76px);}
 }
 @media(max-width:600px){
  .sg-cinema-primary {gap:3px;}
@@ -122,10 +129,32 @@ body:has([data-signal-review]) .sg-menu.sg-menu-cinematic .sg-cinema-crumb butto
 }
 @media(max-width:979px){.sg-cinema-stage picture {display:none;}}
 
-/* Hover is a colour/fill state, not a pink outline. Keep a distinct keyboard ring. */
+/* Search shares the menu's fullscreen surface, unboxed links and quiet counts. */
+body:has([data-signal-review]) .hub-fullscreen-search {
+ background:linear-gradient(157deg,var(--sg-ref-stage),var(--sg-ref-night));border:0;border-radius:0;color:var(--sg-ref-lavender);
+}
+body:has([data-signal-review]) .hub-fullscreen-search .fs-search-shell {background:transparent;}
+body:has([data-signal-review]) .hub-fullscreen-search .fs-search-divider {display:none;}
+body:has([data-signal-review]) .hub-fullscreen-search .fs-search-close {
+ width:48px;height:48px;color:var(--sg-ref-copy);background:var(--sg-ref-video);border:0;box-shadow:none;
+}
+body:has([data-signal-review]) .hub-fullscreen-search .fs-search-close:hover {color:var(--sg-ref-cream);}
 body:has([data-signal-review]) .hub-fullscreen-search .fs-search-form:focus-within {border-color:var(--sg-ref-cream);box-shadow:none;}
-body:has([data-signal-review]) .hub-fullscreen-search :is(.fs-search-row,.search-result-row):hover {border-color:transparent;outline:none;box-shadow:none;}
-body:has([data-signal-review]) .hub-fullscreen-search :is(a,button):focus-visible {outline:2px solid var(--sg-ref-cream);outline-offset:2px;box-shadow:none;}
+body:has([data-signal-review]) .hub-fullscreen-search :is(.fs-search-row,.search-result-row) {
+ background:transparent;border:0;color:var(--sg-ref-lavender);box-shadow:none;
+}
+body:has([data-signal-review]) .hub-fullscreen-search .fs-search-best :is(.fs-search-row,.search-result-row) {
+ background:var(--sg-ref-video);border:0;box-shadow:none;
+}
+body:has([data-signal-review]) .hub-fullscreen-search :is(.fs-search-row,.search-result-row):is(:hover,:focus-visible) {
+ color:var(--sg-ref-cream);background:transparent;box-shadow:none;
+}
+body:has([data-signal-review]) .hub-fullscreen-search .fs-search-best :is(.fs-search-row,.search-result-row):is(:hover,:focus-visible) {
+ background:var(--sg-ref-video);
+}
+body:has([data-signal-review]) .hub-fullscreen-search :is(.fs-search-row,.search-result-row) > svg {color:inherit;}
+body:has([data-signal-review]) .hub-fullscreen-search .fs-search-count {color:var(--sg-ref-lavender);font-variant-numeric:tabular-nums;}
+body:has([data-signal-review]) .hub-fullscreen-search :is(a,button):focus-visible {outline:2px solid var(--sg-ref-cream);outline-offset:-2px;box-shadow:none;}
 .sg-footer-refined :is(a,button):focus-visible {outline:2px solid var(--sg-ref-cream);outline-offset:3px;box-shadow:none;}
 
 .sg-cinema-row > .sg-cinema-row-full {grid-column:1/-1;position:relative;padding-inline-end:44px;}

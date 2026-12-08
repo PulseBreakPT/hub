@@ -11,6 +11,7 @@ import { useStore } from '../lib/store';
 import { VehiclePhoto } from './VehicleMedia';
 import { uniqueRecords } from '../lib/routeProfiles.mjs';
 import { CANONICAL_PAGES, PAGE_BY_PATH, pageLabel, pathId } from '../lib/site';
+import { directoryByKey, rootKeys } from '../lib/directoryMenu.mjs';
 import { SafeTitle } from './Directory';
 import { ranked, recordGroup, recordSearchText } from '../lib/searchRank.mjs';
 import { recentSearches, rememberSearch, clearSearches } from '../lib/recentSearches';
@@ -74,6 +75,10 @@ const JUMP=[
  {to:'/gangs',title:'Gangs & factions',category:'Story',icon:Users},
  {to:'/missions',title:'Missions',category:'Story',icon:Flag},
 ];
+const SIGNAL_JUMPS=rootKeys.map(key=>{
+ const {to,label}=directoryByKey.get(key);
+ return {to:to||'/media',title:label,icon:iconFor(to||'/media')};
+});
 const SUGGESTED=[
  {query:'Free cars',icon:Car},
  {query:'Safe codes',icon:LockKeyhole},
@@ -120,7 +125,7 @@ export function SearchOverlay({ open, onClose }) {
  const [history,setHistory]=useState([]);
  const [queries,setQueries]=useState([]);
  const {res,pages,records,pageMatches,loading,error}=useSearch(q);
- const {data:entries}=useApi(open?'/entries':null);
+ const {data:entries}=useApi(open&&history.some(path=>!PAGE_BY_PATH[path])?'/entries':null);
  const {spoilers}=useStore();
  const navigate=useNavigate();
  const loc=useLocation();
@@ -175,6 +180,7 @@ export function SearchOverlay({ open, onClose }) {
  };
  const clearQuery=()=>{setQ('');setScope('all');input.current?.focus();};
  const noResults=(!loading||scope==='pages'||scope==='cheats')&&(!error||scope==='pages'||scope==='cheats')&&!total;
+ const shortcuts=SIGNAL?SIGNAL_JUMPS:JUMP;
  const heading=(name,count)=><h2 className="fs-search-heading">{name}<span className="fs-search-count" aria-label={count+' results'}>{count}</span></h2>;
  const renderPage=p=><SearchLink key={p.path} item={{to:p.path,title:pageLabel(p),category:p.group,icon:iconFor(p.path)}} scope="page" query={q} onClick={select}/>;
  const renderRecord=e=><ResultRow key={e.slug} e={e} onClick={select} scope="overlay" query={q}/>;
@@ -219,7 +225,7 @@ export function SearchOverlay({ open, onClose }) {
      </div>
      <div className={`fs-search-scroll ${hasQuery ? '' : 'fs-search-discovery'}`} ref={scroll}>
       {!hasQuery?<>{q.trim()&&<p className="fs-search-message">Enter at least two characters to search.</p>}
-       <section aria-label="Jump to">{heading('Quick access',JUMP.length)}{JUMP.map(item=><SearchLink key={item.to} item={item} compact scope="jump" onClick={onClose}/>)}</section>
+       <section aria-label="Jump to">{heading('Quick access',shortcuts.length)}{shortcuts.map(item=><SearchLink key={item.to} item={item} compact scope="jump" onClick={onClose}/>)}</section>
        {queries.length>0&&<section aria-label="Recent searches"><div className="fs-search-section-head">{heading('Recent searches',queries.length)}<button type="button" onClick={()=>{clearSearches();setQueries([]);}}>Clear</button></div>{queries.slice(0,5).map(value=>renderQuery(value,Search,'history'))}</section>}
        {history.length>0&&<section aria-label="Recent visits"><div className="fs-search-section-head">{heading('Recently viewed',recent.length)}<button type="button" data-testid="search-clear-recent" onClick={()=>{clearVisits();setHistory([]);}}>Clear</button></div>{recent.map(item=><SearchLink key={item.to} item={item} scope="recent" onClick={onClose}/>)}{!recent.length&&<p className="fs-search-message">No available recent pages.</p>}</section>}
        <section aria-label="Suggested searches">{heading('Suggested searches',SUGGESTED.length)}{SUGGESTED.map(item=>renderQuery(item.query,item.icon,'suggestion'))}</section>
