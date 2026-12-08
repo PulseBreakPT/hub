@@ -51,7 +51,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - if: !(github.event_name == 'pull_request' && github.head_ref == 'test/cinematic-rebuild-20261207' && github.event.pull_request.draft == true)
+      - if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'test/cinematic-rebuild-20261207' && github.event.pull_request.draft == true) }}
         run: python3 scripts/ci_plan.py --test
       - id: plan
         env:
@@ -176,7 +176,7 @@ jobs:
           restore-keys: |
             webpack-v1-${{ runner.os }}-${{ hashFiles('frontend/yarn.lock', 'frontend/package.json', 'frontend/craco.config.js') }}-
       - name: Run affected source contracts
-        if: !(github.event_name == 'pull_request' && github.head_ref == 'test/cinematic-rebuild-20261207' && github.event.pull_request.draft == true)
+        if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'test/cinematic-rebuild-20261207' && github.event.pull_request.draft == true) }}
         working-directory: frontend
         run: |
           if [ "${{ needs.changes.outputs.stills }}" = true ]; then node scripts/verify-official-stills.mjs; fi
@@ -186,7 +186,7 @@ jobs:
           if [ "${{ needs.changes.outputs.vehicles }}" = true ]; then node scripts/verify-vehicle-filters.mjs; fi
           if [ "${{ needs.changes.outputs.hud }}" = true ]; then node scripts/verify-hud-palette.mjs; fi
       - name: Validate global design rules
-        if: !(github.event_name == 'pull_request' && github.head_ref == 'test/cinematic-rebuild-20261207' && github.event.pull_request.draft == true)
+        if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'test/cinematic-rebuild-20261207' && github.event.pull_request.draft == true) }}
         working-directory: frontend
         run: |
           node scripts/design-rule-validator.mjs
@@ -204,7 +204,7 @@ jobs:
           yarn run craco build
           node scripts/prepare-guide.cjs
       - name: Verify compiled cinematic CSS
-        if: !(github.event_name == 'pull_request' && github.head_ref == 'test/cinematic-rebuild-20261207' && github.event.pull_request.draft == true) && (needs.changes.outputs.cinema == 'true')
+        if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'test/cinematic-rebuild-20261207' && github.event.pull_request.draft == true) && (needs.changes.outputs.cinema == 'true') }}
         working-directory: frontend
         run: node scripts/verify-cinema-css.cjs
       - name: Prepare SPA fallback and verify output
@@ -230,13 +230,13 @@ jobs:
           path: design-evidence/rebuild-preview/
           if-no-files-found: error
       - name: Restore Chromium binaries
-        if: !(github.event_name == 'pull_request' && github.head_ref == 'test/cinematic-rebuild-20261207' && github.event.pull_request.draft == true) && (needs.changes.outputs.vehicle_browser == 'true' || needs.changes.outputs.weapon_browser == 'true' || needs.changes.outputs.palette_browser == 'true' || needs.changes.outputs.full_matrix == 'true')
+        if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'test/cinematic-rebuild-20261207' && github.event.pull_request.draft == true) && (needs.changes.outputs.vehicle_browser == 'true' || needs.changes.outputs.weapon_browser == 'true' || needs.changes.outputs.palette_browser == 'true' || needs.changes.outputs.full_matrix == 'true') }}
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
           key: playwright-v1-${{ runner.os }}-${{ runner.arch }}-1.51.0
       - name: Smoke-test affected routes in Chromium
-        if: !(github.event_name == 'pull_request' && github.head_ref == 'test/cinematic-rebuild-20261207' && github.event.pull_request.draft == true) && (needs.changes.outputs.vehicle_browser == 'true' || needs.changes.outputs.weapon_browser == 'true' || needs.changes.outputs.palette_browser == 'true' || needs.changes.outputs.full_matrix == 'true')
+        if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'test/cinematic-rebuild-20261207' && github.event.pull_request.draft == true) && (needs.changes.outputs.vehicle_browser == 'true' || needs.changes.outputs.weapon_browser == 'true' || needs.changes.outputs.palette_browser == 'true' || needs.changes.outputs.full_matrix == 'true') }}
         env:
           TEST_VEHICLES: ${{ needs.changes.outputs.vehicle_browser }}
           TEST_WEAPONS: ${{ needs.changes.outputs.weapon_browser }}
@@ -278,7 +278,7 @@ jobs:
 
   backend:
     needs: changes
-    if: !(github.event_name == 'pull_request' && github.head_ref == 'test/cinematic-rebuild-20261207' && github.event.pull_request.draft == true) && needs.changes.outputs.backend == 'true'
+    if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'test/cinematic-rebuild-20261207' && github.event.pull_request.draft == true) && needs.changes.outputs.backend == 'true' }}
     name: FastAPI integration tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
