@@ -170,17 +170,66 @@ body:has([data-signal-review]) .catalogue-map-open:hover {
  color:var(--sg-ref-copy);
  background:transparent;
 }
-/* Bright vehicle pages need bright secondary controls, including the breadcrumb return. */
-[data-signal-review] .vehicle-dossier .sg-heading .btn-ghost {
+/* Keep the bright dossier internally consistent: light reading surfaces,
+   a dark island for existing multi-tier data colors, and opaque captions on art. */
+[data-signal-review] .vehicle-dossier {
+ --sg-dossier-caption-bg:var(--sg-ref-night);
+ --sg-dossier-caption-text:var(--sg-ref-copy);
+ --line:var(--ui-border);
+}
+[data-signal-review] .vehicle-dossier .hub-rank-panel,
+[data-signal-review] .hub-page-frame .vehicle-dossier .vd-map-card {
+ background:var(--ui-panel);
+ color:var(--ui-text);
+ border-color:var(--ui-border);
+ box-shadow:none;
+}
+[data-signal-review] .vehicle-dossier .hub-rank-context {
+ border-color:var(--ui-border);
+}
+[data-signal-review] .vehicle-dossier .hub-rank-badge {
+ background:var(--sg-dossier-caption-bg);
+ --rank-unranked:var(--sg-dossier-caption-text);
+}
+[data-signal-review] .vehicle-dossier .hub-rank-panel p a {
+ color:var(--ui-accent);
+ text-decoration:underline;
+ text-underline-offset:.15em;
+}
+[data-signal-review] .vehicle-dossier :is(.sg-heading,.vd-body) .btn-ghost {
  background:var(--ui-raised);
  border-color:var(--ui-control-border);
  color:var(--ui-text);
 }
-[data-signal-review] .vehicle-dossier .sg-heading .btn-ghost:hover {
+[data-signal-review] .vehicle-dossier :is(.sg-heading,.vd-body) .btn-ghost:hover {
  background:var(--ui-hover);
  color:var(--ui-text);
 }
-[data-signal-review] .vehicle-dossier .sg-heading .btn-ghost:focus-visible {
+[data-signal-review] .vehicle-dossier :is(.sg-heading,.vd-body) :is(a,button,summary,textarea):focus-visible {
  outline:2px solid var(--ui-focus-ring);
  outline-offset:2px;
+}
+[data-signal-review] .vehicle-dossier .vd-note-form textarea {
+ border-color:var(--ui-control-border);
+ color:var(--ui-text);
+}
+[data-signal-review] .vehicle-dossier .vd-note-form textarea::placeholder {
+ color:var(--ui-muted);
+ opacity:1;
+}
+[data-signal-review] .vehicle-dossier [data-testid=sources]>.eyebrow {
+ color:var(--ui-muted);
+}
+[data-signal-review] .vehicle-dossier .vd-guide>div {
+ color:var(--sg-dossier-caption-text);
+ background:var(--sg-dossier-caption-bg);
+}
+[data-signal-review] .vehicle-dossier .vd-guide h3 {color:var(--sg-ref-white);}
+[data-signal-review] .vehicle-dossier .vd-guide span {color:inherit;}
+[data-signal-review] .vehicle-dossier .vd-guide b {
+ background:var(--sg-action);
+ color:var(--sg-action-ink);
+}
+[data-signal-review] .vehicle-dossier .vd-guide:focus-visible {
+ outline-offset:4px;
 }
