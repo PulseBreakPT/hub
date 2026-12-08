@@ -18,6 +18,7 @@ import { InfoPage, ContactPage, StatusPage, EditionsPage, MediaPage, ChaptersPag
 import NotFound from './NotFound';
 import CheatsPage from './CheatsPage';
 import PersonalDashboard from './PersonalDashboard';
+import CreditsOrientation from './CreditsOrientation';
 
 const loadMap = () => import('./MapPage');
 const MapPage = lazy(loadMap);
@@ -53,7 +54,7 @@ function PageBody({ page, entries }) {
   case 'editions': return <EditionsPage entries={entries}/>;
   case 'status': return <StatusPage page={page}/>;
   case 'media': return <MediaPage page={page}/>;
-  case 'info': return <InfoPage page={page}/>;
+  case 'info': return SIGNAL&&page.path==='/credits'?<CreditsOrientation entries={entries}/>:<InfoPage page={page}/>;
   case 'contact': return <ContactPage page={page}/>;
   case 'style-challenge': return <section className="style-prompt" data-testid="style-challenge"><span className="eyebrow">A PERSONAL CREATIVE PROMPT</span><h2>After the sunset.</h2><p>Build a look for an evening drive through Vice City. Pick pieces from the source-linked clothing directory, then save your own interpretation. This is an original companion prompt, not an official game challenge or a public voting contest.</p><Link to="/style/create" className="btn btn-peach" data-testid="challenge-create-look">Create your look</Link><Link to="/style/clothes" className="btn btn-ghost" data-testid="challenge-browse-clothes">Browse clothing</Link></section>;
   default: return <NotFound/>;
@@ -80,5 +81,5 @@ export default function RoutePage() {
  if(SIGNAL&&page.path==='/media')return <div className="directory-body sg-media-overview"><PageBody page={page} entries={entries}/></div>;
  if(SIGNAL&&page.path==='/media/videos')return <div className="directory-body sg-watch-page"><PageBody page={page} entries={entries}/></div>;
  const compact=page.presentation?.compact;
- return <div className={`sss-route sss-format-${page.presentation?.format||page.type}`} data-testid={`route-page-${page.type}`}><PageHeading page={page} compact={compact}/><div className="directory-body"><PageBody page={page} entries={entries}/></div></div>;
+ return <div className={`sss-route sss-format-${page.presentation?.format||page.type}${SIGNAL&&page.path==='/credits'?' sg-credits-route':''}`} data-testid={`route-page-${page.type}`}><PageHeading page={page} compact={compact||SIGNAL&&page.path==='/credits'}/><div className="directory-body"><PageBody page={page} entries={entries}/></div></div>;
 }

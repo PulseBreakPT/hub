@@ -1,0 +1,44 @@
+/* The prior review colours, inherited from the app root. No layout is defined here. */
+:root {
+ --hub-review-night:#151525;
+ --hub-review-stage:#1d1d35;
+ --hub-review-video:#252644;
+ --hub-review-raised:#38365d;
+ --hub-review-pink:#ffb2c6;
+ --hub-review-peach:#ffd4a9;
+ --hub-review-lime:#e6ffa3;
+ --hub-review-cream:#fffacf;
+}
+body:has([data-signal-review]) {
+ --sg-ref-night:var(--hub-review-night);
+ --sg-ref-stage:var(--hub-review-stage);
+ --sg-ref-video:var(--hub-review-video);
+ --sg-ref-raised:var(--hub-review-raised);
+ --sg-ref-pink:var(--hub-review-pink);
+ --sg-ref-peach:var(--hub-review-peach);
+ --sg-ref-lime:var(--hub-review-lime);
+ --sg-ref-cream:var(--hub-review-cream);
+}
+/* Preserve the structural border/shadow decisions, including portal surfaces. */
+body:has([data-signal-review]) :is(.sg-header,.sg-dock,.sg-media-tabs,.sg-menu,.vehicle-desktop-filters,.catalogue-desktop-filters,.atlas-sidebar,.catalogue-side) {
+ border:0;
+}
+body:has([data-signal-review]) :is([data-signal-review],.sg-menu,.companion-dialog,.sg-extra-viewer,.hub-select-menu,.hub-fullscreen-search),
+body:has([data-signal-review]) :is([data-signal-review],.sg-menu,.companion-dialog,.sg-extra-viewer,.hub-select-menu,.hub-fullscreen-search) * {
+ box-shadow:none!important;
+}
+[data-signal-review] :is(.sg-cover-brand,.sg-cover-copy,.sg-media-play,.sg-feature-panel) {filter:none;}
+body:has([data-signal-review]) :is(.hub-select-menu,.glass-popover,.glass-dropdown,[data-slot=dropdown-menu-content])[data-state=open] {
+ background:var(--sg-control-bg)!important;border:0;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+body:has([data-signal-review]) .hub-select-menu [role=listbox] {background:transparent;}
+body:has([data-signal-review]) :is(.companion-dialog,.sg-extra-viewer) {border:0;}
+body:has([data-signal-review]) :is([data-signal-review],.sg-menu,.companion-dialog,.sg-extra-viewer,.hub-select-menu,.hub-fullscreen-search)
+ :is(button,a,summary,input,textarea,[role=option],[role=combobox]):focus-visible {
+ outline:2px solid var(--ui-focus-ring);outline-offset:3px;
+}
+@media (forced-colors:active) {
+ body:has([data-signal-review]) :is([data-signal-review],.sg-menu,.companion-dialog,.sg-extra-viewer)
+ :is(button,a,summary,input,textarea):focus-visible {outline-color:Highlight;}
+}
