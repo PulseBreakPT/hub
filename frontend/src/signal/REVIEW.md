@@ -27,3 +27,13 @@ The Hub uses its own English headings, map index, article copy and routes;
 published clip titles are retained only as factual source metadata. No
 Rockstar scripts or stylesheets are bundled. All changes remain behind the
 review flag. The cover and press imagery retain explicit source credit.
+
+### Shared controls
+
+The public GTA VI HTML and bundles confirm a dialog-aware two-bar menu trigger,
+pill-shaped accent buttons and a reverse-contrast active media tab. The
+preview applies those visual traits to original Hub components. Search,
+catalogue filters and editorial fields have no equivalent in the inspected
+GTA VI pages, so their appearance is an adaptation of the same design
+tokens rather than a claim of an exact match. Navigation, queries and
+form behaviour remain local to the Hub.

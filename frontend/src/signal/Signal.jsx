@@ -58,8 +58,8 @@ export function SignalChrome({onSearch,open,setOpen}){
   <nav className="sg-top-nav" aria-label="Primary navigation">{editorial.slice(0,4).map(([to,label])=><NavLink key={to} to={to}>{label}</NavLink>)}</nav>
   <div className="sg-top-actions">
    <Link to="/favorites" className="sg-control sg-top-fav" aria-label="Favorites"><Heart size={20}/></Link>
-   <button type="button" className="sg-control sg-search" data-testid="search-open-btn" aria-label="Search" onClick={onSearch}><Search size={20}/><span>Search</span><kbd>Ctrl K</kbd></button>
-   <button type="button" className="sg-control sg-menu-button" onClick={openMenu} aria-label="Open directory" aria-haspopup="dialog" aria-expanded={open}><Menu size={23}/></button>
+   <button type="button" className="sg-control sg-search" data-testid="search-open-btn" aria-label="Search" onClick={onSearch}><Search size={16} aria-hidden="true"/><span>Search</span><kbd>Ctrl K</kbd></button>
+   <button type="button" className="sg-control sg-menu-button" onClick={openMenu} aria-label="Open directory" aria-haspopup="dialog" aria-expanded={open}><span className="sg-menu-glyph" aria-hidden="true"><i/><i/></span></button>
   </div>
  </header>
  <nav className="sg-dock" aria-label="Mobile shortcuts">{nav.map(([to,label,Icon])=><NavLink to={to} key={to} end={to==='/'}><Icon size={20}/><span>{label}</span></NavLink>)}

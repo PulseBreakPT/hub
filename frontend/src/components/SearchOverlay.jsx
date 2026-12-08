@@ -1,3 +1,4 @@
+import { SIGNAL } from '../signal/mode';
 import { TierBadge } from './TierRanking';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -148,7 +149,7 @@ export function SearchOverlay({ open, onClose }) {
     requestAnimationFrame(()=>{
       if(document.querySelector('[role="dialog"][data-state="open"]')||document.activeElement?.closest?.('main'))return;
       const compact=document.querySelector('.page-bg')?.dataset.scrollChrome==='compact';
-      const fallback=document.querySelector(compact?'[data-testid="menu-bubble"]':'[data-testid="search-open-btn"]');
+      const fallback=document.querySelector(compact&&!SIGNAL?'[data-testid="menu-bubble"]':'[data-testid="search-open-btn"]');
       const usable=original instanceof HTMLElement&&original!==document.body&&original.isConnected
         &&!original.closest('[data-state=closed],#site-menu,.hub-fullscreen-search')
         &&getComputedStyle(original).visibility==='visible';
@@ -158,7 +159,7 @@ export function SearchOverlay({ open, onClose }) {
     <DialogTitle className="sr-only">Search Leonida Companion</DialogTitle><DialogDescription className="sr-only">Find pages, locations, vehicles, cheats and your recent visits.</DialogDescription>
     <div className="fs-search-shell">
      <header className="fs-search-top">
-      <div className="fs-search-identity"><span className="fs-search-brand brand-monogram" aria-hidden="true">VI</span><span className="fs-search-divider" aria-hidden="true"/><span>Search</span></div>
+      <div className="fs-search-identity"><span className="fs-search-brand brand-monogram" aria-hidden="true">{SIGNAL?'HUB':'VI'}</span><span className="fs-search-divider" aria-hidden="true"/><span>Search</span></div>
       <button ref={close} type="button" onClick={onClose} className="fs-search-close" aria-label="Close search" data-testid="search-overlay-close"><X size={25} strokeWidth={2}/></button>
      </header>
      <div className="fs-search-controls">
