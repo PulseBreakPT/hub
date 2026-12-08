@@ -258,7 +258,10 @@ export function MediaPage({ page }) {
   {gallery&&tab==='artwork'&&!overview&&<ArtworkFormatExplorer key={printFormat?'print':'browse'} startPrint={printFormat}/>}
   {tab==='videos'?(SIGNAL?<OfficialVideos/>:<LegacyVideos/>):<>
    {launchGallery?<div className="collection-gallery">
-    <h2 tabIndex="-1" ref={fallback}>Browse the archive <span className="collection-count">{shown.length}</span></h2>
+    <div className="collection-toolbar-title">
+     <h2 tabIndex="-1" ref={fallback}>Browse the archive <span className="collection-count">{shown.length}</span></h2>
+     {archive&&<p className="collection-download"><Ext href={archive} id="media-official-screenshot-zip">{scope==='ultimate'?'Ultimate Edition screenshots ZIP':scope==='vintage'?'Vintage Vice City screenshots ZIP':'Full screenshots ZIP at Rockstar'}</Ext></p>}
+    </div>
     <div className="collection-filters" role="group" aria-label="Screenshot collections">
      {MEDIA_COLLECTIONS.map(([id,label])=><button type="button" key={id} aria-pressed={scope===id} onClick={()=>setScope(id)}>{label} <small>{galleryKeys(id).length}</small></button>)}
     </div>
@@ -273,7 +276,6 @@ export function MediaPage({ page }) {
        </section>)}
      </section>;
     })}
-    {archive&&<p className="collection-download"><Ext href={archive} id="media-official-screenshot-zip">{scope==='ultimate'?'Ultimate Edition screenshots ZIP':scope==='vintage'?'Vintage Vice City screenshots ZIP':'Full screenshots ZIP at Rockstar'}</Ext></p>}
    </div>:<div className="media-gallery">{shown.map(key=>paintTile(key))}</div>}
    {!overview&&<div className="still-gallery-sources"><p>Official Grand Theft Auto VI promotional screenshots. Images © Rockstar Games.</p>
     <Ext href={ROCKSTAR_SCREENSHOTS} id="media-official-rockstar">Rockstar screenshot gallery</Ext>
