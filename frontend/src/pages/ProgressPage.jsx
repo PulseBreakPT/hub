@@ -6,7 +6,7 @@ import { SiteSelectField } from '../components/SiteSelect';
 import { useDeferredValue, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { RotateCcw } from "lucide-react";
+import { ArrowUpRight, RotateCcw } from "lucide-react";
 import { CAT_LABEL } from "../lib/api";
 import { EntryCard, PageHeading, ContentNotice } from '../components/Directory';
 import { ConfirmDialog, BackupTools } from './Workspace';
@@ -109,7 +109,22 @@ export function Checklist({ entries }) {
   </Empty>}
  </section>;
 }
+const MILESTONE_SHORTCUTS=[
+ ['/vehicles/scans','Vehicle scans','200 base-model scans'],
+ ['/wildlife/study','Animal studies','100 distinct animals'],
+ ['/collectibles/flamingos','Flamingo figurines','100 documented finds'],
+ ['/activities/shooting-range#range-medals','Shooting range','Story Mode gold medal checklist'],
+];
+
+function MilestoneShortcuts(){
+ return <section className="progress-milestones" aria-labelledby="progress-milestones-heading">
+  <h2 id="progress-milestones-heading">Track an in-game goal</h2>
+  <ul>{MILESTONE_SHORTCUTS.map(([path,label,detail])=><li key={path}>
+   <Link to={path}><div><strong>{label}</strong><span>{detail}</span></div><ArrowUpRight size={17} aria-hidden="true"/></Link>
+  </li>)}</ul>
+ </section>;
+}
 export default function ProgressPage({ page, entries }) {
  const st=useStore();const [confirm,setConfirm]=useState(false);const progress=computeProgress(entries,st);
- return <div data-testid="progress-page"><PageHeading page={page} compact/><div className="directory-body"><div className="progress-overview"><Ring pct={progress.overall}/><div><span className="eyebrow">YOUR OWN PACE</span><h2>Small discoveries. A bigger story.</h2><p>The average of your five tracker groups, saved in this browser. It is not the official game percentage and does not sync with your console.</p><Link to="/checklist" className="btn btn-peach" data-testid="progress-open-checklist">Open your checklist</Link><Link to="/progress/100-percent" className="text-link-row" data-testid="progress-open-game-checklist">GTA VI’s 35 milestones for 100%</Link></div></div><div className="progress-tracks">{progress.tracks.map((t,i)=><Link key={t.key} to={'/checklist?track='+encodeURIComponent(t.key)+(t.done<t.total?'&progress=incomplete':'')} className="progress-track" data-testid={`track-${t.key}`}><span>{t.label}<span className="progress-track-hint">{t.done<t.total?'Open unfinished checklist':'Review checklist'}</span></span><strong data-testid={`track-count-${t.key}`}>{t.done}<small> / {t.total}</small></strong><Bar testid={`track-bar-${t.key}`} pct={t.done/t.total*100} tone={i%2?'var(--cream)':'var(--pink)'}/></Link>)}</div><BackupTools/><div className="reset-section"><button className="btn btn-ghost" data-testid="reset-progress-btn" onClick={()=>setConfirm(true)}><RotateCcw size={15}/>Reset checklist progress</button><p>Notes, favorites, waypoints and personal plans will be kept.</p></div><ConfirmDialog open={confirm} onClose={()=>setConfirm(false)} title="Reset checklist progress?" description="This removes your completion ticks and counters on this device, but keeps your notes, favorites, pins and plans." onConfirm={()=>{st.reset();setConfirm(false);}}/><ContentNotice text="Completion is calculated from the source-backed records currently in this companion. Adding or correcting records can change the denominator; existing saved keys are preserved."/></div></div>;
+ return <div data-testid="progress-page"><PageHeading page={page} compact/><div className="directory-body"><div className="progress-overview"><Ring pct={progress.overall}/><div><span className="eyebrow">YOUR OWN PACE</span><h2>Small discoveries. A bigger story.</h2><p>The average of your five tracker groups, saved in this browser. It is not the official game percentage and does not sync with your console.</p><Link to="/checklist" className="btn btn-peach" data-testid="progress-open-checklist">Open your checklist</Link><Link to="/progress/100-percent" className="text-link-row" data-testid="progress-open-game-checklist">GTA VI’s 35 milestones for 100%</Link></div></div><div className="progress-tracks">{progress.tracks.map((t,i)=><Link key={t.key} to={'/checklist?track='+encodeURIComponent(t.key)+(t.done<t.total?'&progress=incomplete':'')} className="progress-track" data-testid={`track-${t.key}`}><span>{t.label}<span className="progress-track-hint">{t.done<t.total?'Open unfinished checklist':'Review checklist'}</span></span><strong data-testid={`track-count-${t.key}`}>{t.done}<small> / {t.total}</small></strong><Bar testid={`track-bar-${t.key}`} pct={t.done/t.total*100} tone={i%2?'var(--cream)':'var(--pink)'}/></Link>)}</div><MilestoneShortcuts/><BackupTools/><div className="reset-section"><button className="btn btn-ghost" data-testid="reset-progress-btn" onClick={()=>setConfirm(true)}><RotateCcw size={15}/>Reset checklist progress</button><p>Notes, favorites, waypoints and personal plans will be kept.</p></div><ConfirmDialog open={confirm} onClose={()=>setConfirm(false)} title="Reset checklist progress?" description="This removes your completion ticks and counters on this device, but keeps your notes, favorites, pins and plans." onConfirm={()=>{st.reset();setConfirm(false);}}/><ContentNotice text="Completion is calculated from the source-backed records currently in this companion. Adding or correcting records can change the denominator; existing saved keys are preserved."/></div></div>;
 }
