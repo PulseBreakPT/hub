@@ -1,6 +1,6 @@
 import { SIGNAL } from '../signal/mode';
 import { TierBadge } from './TierRanking';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Search, ArrowUpRight, ChevronRight, X, Trophy, Car, Gamepad2, CircleDollarSign, LockKeyhole, Diamond, Map as MapIcon, Flag, Users, Crosshair, Music2, Shirt, BookOpen, MapPin, FileText } from 'lucide-react';
 import { entryPath, CAT_LABEL, useApi } from '../lib/api';
@@ -17,6 +17,7 @@ import { recentSearches, rememberSearch, clearSearches } from '../lib/recentSear
 import { Dialog, DialogPortal, DialogTitle, DialogDescription } from './ui/dialog';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { recentVisits, clearVisits } from '../lib/recentVisits';
+import { claimResultFocus, dossierNavigationState, overlayResultNavigationState } from '../lib/dossierReturn.mjs';
 import cheats from '../data/cheats.json';
 import './fullscreenSearch.css';
 
@@ -35,7 +36,34 @@ function Highlight({text,query}){
  if(index<0)return value;
  return <>{value.slice(0,index)}<mark className="fs-search-highlight">{value.slice(index,index+term.length)}</mark>{value.slice(index+term.length)}</>;
 }
-export const ResultRow = ({ e, onClick, scope='search', query='' }) => {const st=useStore();const hidden=e.spoiler&&!st.spoilers;return <Link to={entryPath(e)} onClick={onClick} className="search-result-row" data-testid={`${scope}-result-${e.slug}`}>{e.kind==='vehicles'?<VehiclePhoto e={e} hidden={hidden} compact/>:!hidden&&e.kind==='weapons'?<WeaponPhoto e={e} compact/>:e.category==='personagens'?<CharacterPhoto e={e} hidden={hidden}/>:hidden?<span aria-hidden="true"/>:<img src={img(e.image)} alt="" loading="lazy"/>}<div><small>{CAT_LABEL[e.category]||e.category}</small><strong>{query&&!hidden?<Highlight text={e.title} query={query}/>:<SafeTitle e={e}/>}</strong><span>{hidden?'Spoiler-protected record':e.subtitle}</span>{!hidden&&<TierBadge e={e}/>}</div><ArrowUpRight size={18}/></Link>;};
+export const ResultRow = ({ e, onClick, scope='search', query='' }) => {
+ const st=useStore(),location=useLocation(),result=useRef(null);
+ const hidden=e.spoiler&&!st.spoilers, target=entryPath(e);
+ const state=!SIGNAL?undefined:scope==='overlay'
+  ? overlayResultNavigationState(query,target,e.slug)
+  : dossierNavigationState(location,PAGE_BY_PATH['/search'],target,e.slug,window.history.state?.idx,window.scrollY);
+ useLayoutEffect(()=>{
+  if(!SIGNAL||scope!=='search'||!result.current||location.state?.showSearchResult)return;
+  let previousTop;
+  if(!claimResultFocus(location,e.slug,top=>{previousTop=top;}))return;
+  const row=result.current;
+  row.focus({preventScroll:true});
+  // The result slot, rather than a document pixel, survives late thumbnail layout.
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(!row.isConnected||document.activeElement!==row)return;
+   if(Number.isFinite(previousTop)&&previousTop>=0&&previousTop<window.innerHeight){
+    window.scrollBy({top:row.getBoundingClientRect().top-previousTop,behavior:'instant'});
+   }
+  }));
+ },[location,e.slug,scope]);
+ const select=event=>{
+  if(state&&!state.dossierReturn.overlay){
+   state.dossierReturn.scrollY=window.scrollY;
+   state.dossierReturn.resultTop=result.current?.getBoundingClientRect().top;
+  }
+  onClick?.(event);
+ };
+ return <Link ref={result} to={target} state={state} onClick={select} className="search-result-row" data-testid={`${scope}-result-${e.slug}`}>{e.kind==='vehicles'?<VehiclePhoto e={e} hidden={hidden} compact/>:!hidden&&e.kind==='weapons'?<WeaponPhoto e={e} compact/>:e.category==='personagens'?<CharacterPhoto e={e} hidden={hidden}/>:hidden?<span aria-hidden="true"/>:<img src={img(e.image)} alt="" loading="lazy"/>}<div><small>{CAT_LABEL[e.category]||e.category}</small><strong>{query&&!hidden?<Highlight text={e.title} query={query}/>:<SafeTitle e={e}/>}</strong><span>{hidden?'Spoiler-protected record':e.subtitle}</span>{!hidden&&<TierBadge e={e}/>}</div><ArrowUpRight size={18}/></Link>;};
 export const PageResult = ({ p, onClick, scope='search' }) => <Link to={p.path} onClick={onClick} className="page-search-result" data-testid={`${scope}-page-${pathId(p.path)}`}><div><small>{p.group} / PAGE</small><strong>{p.title||pageLabel(p)}</strong></div><ArrowUpRight size={17}/></Link>;
 // Curated quick destinations, not claimed traffic rankings.
 const JUMP=[

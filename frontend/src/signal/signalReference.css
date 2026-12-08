@@ -170,3 +170,17 @@ body:has([data-signal-review]) .catalogue-map-open:hover {
  color:var(--sg-ref-copy);
  background:transparent;
 }
+/* Bright vehicle pages need bright secondary controls, including the breadcrumb return. */
+[data-signal-review] .vehicle-dossier .sg-heading .btn-ghost {
+ background:var(--ui-raised);
+ border-color:var(--ui-control-border);
+ color:var(--ui-text);
+}
+[data-signal-review] .vehicle-dossier .sg-heading .btn-ghost:hover {
+ background:var(--ui-hover);
+ color:var(--ui-text);
+}
+[data-signal-review] .vehicle-dossier .sg-heading .btn-ghost:focus-visible {
+ outline:2px solid var(--ui-focus-ring);
+ outline-offset:2px;
+}

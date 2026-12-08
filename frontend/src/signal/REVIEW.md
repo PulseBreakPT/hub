@@ -69,3 +69,7 @@ and cheats and story-mission lists do not gain individual item links.
 ### Catalogue → dossier → map
 Generic dossiers now import the preview flag explicitly; missing it sent properties, locations and news to the error boundary. Mapped dossiers expose the existing attributed pin preview in the introduction. The shortcut is only available in the test design and only when the existing source resolver identifies a valid map target. The map sheet uses the exact native pin (never the illustrative Hub atlas), retains the external fallback and does not change catalogue history or data.
 The heading treats a tiled projection separately from cover art: square tiles stay aligned, with attribution below the uncropped preview.
+
+### Search → dossier → results
+The observed friction was that catalogue links already preserved a return context, but neither search surface did. Preview search links now reuse the existing dossier return control. The full results page restores the original query, scope, category, focused record and its position in the viewport. A direct hit from the fullscreen overlay returns to the matching full results page without adding an artificial history entry; it focuses the selected row when visible, or the result summary otherwise. Direct URL visits and normal catalogue navigation keep their existing behavior.
+Bright vehicle dossiers use the existing light-surface tokens for secondary controls so the return, compare and share actions stay readable in their introduction.

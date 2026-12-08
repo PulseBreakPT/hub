@@ -16,10 +16,13 @@ export default function DossierReturn() {
    requestResultFocus(origin);
    navigate(-delta);
   }else{
-   navigate(origin.from+origin.search,{replace:true,state:{restoreDossierScroll:origin.scrollY,restoreDossierFocus:origin.slug}});
+   const state=origin.overlay===true
+    ? {restoreDossierFocus:origin.slug,showSearchResult:true}
+    : {restoreDossierScroll:origin.scrollY,restoreDossierFocus:origin.slug,restoreDossierTop:origin.resultTop};
+   navigate(origin.from+origin.search,{replace:true,state});
   }
  };
  return <button type="button" className="btn btn-ghost" data-testid="dossier-back-to-results" onClick={back}>
-  <ArrowLeft size={16} aria-hidden="true"/>Back to results
+  <ArrowLeft size={16} aria-hidden="true"/>{origin.from==='/search'?'Back to search':'Back to results'}
  </button>;
 }
