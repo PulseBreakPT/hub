@@ -7,24 +7,12 @@ import { SignalMediaLead, SignalMediaTabs } from '../signal/Signal';
 import { still, stillProps } from '../lib/images';
 import { FEATURED_STILLS, OFFICIAL_STILLS, ROCKSTAR_SCREENSHOTS } from '../data/officialStills.mjs';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '../components/ui/dialog';
-import { OFFICIAL_VIDEO_PAGE, OFFICIAL_CLIPS, MEDIA_ARCHIVES, MEDIA_COLLECTIONS, MEDIA_DECKS, archiveUrl, galleryKeys, mediaStill } from './mediaCollection.mjs';
+import { OFFICIAL_VIDEO_PAGE, OFFICIAL_CLIPS, OFFICIAL_VIDEOS, RELEASE_VIDEO, MEDIA_ARCHIVES, MEDIA_COLLECTIONS, MEDIA_DECKS, archiveUrl, galleryKeys, mediaStill } from './mediaCollection.mjs';
 import ArtworkFormatExplorer from './ArtworkFormatExplorer';
 import './mediaCollection.css';
 
 const ARTWORK='https://www.rockstargames.com/VI/media/artwork-wallpapers';
 const PS='https://www.playstation.com/en-us/games/grand-theft-auto-vi/';
-const OFFICIAL_VIDEOS=[
- {id:'rz1B4B2yBZY',title:'Launch Trailer',art:'duo',duration:'1:29',date:'October 15, 2026',url:'https://www.rockstargames.com/VI/launch-trailer'},
- {id:'tJbzMqJGH4k',title:'An Extended Look',art:'vice-city',duration:'26:48',date:'August 27, 2026'},
- {id:'VQRLujxTm3c',title:'Trailer 2',art:'guide',duration:'2:47',date:'May 6, 2025'},
- {id:'QdBZY2fkU-0',title:'Trailer 1',art:'hero',duration:'1:31',date:'December 4, 2023'},
-];
-const RELEASE_VIDEO={
- id:'55kss26g',title:'Grand Theft Auto VI: Out Now',duration:'0:30',date:'November 19, 2026',
- url:'https://www.rockstargames.com/VI/out-now',
- player:'https://www.rockstargames.com/videoplayer?autoplay=false&embed=&id=55kss26g&locale=en_us',
- poster:'https://www.rockstargames.com/VI/_next/static/media/pre-load.0zuzm7cd1f3h1.jpg?akim=1&imdensity=1&imwidth=1440',
-};
 const Ext=({href,children,id})=><a href={href} target="_blank" rel="noopener noreferrer" className="external-link" data-testid={id}>{children}<ExternalLink size={14} aria-hidden="true"/></a>;
 function focusMediaClose(event) {
  const close=event.target.querySelector('button[data-testid$="-close"]');
