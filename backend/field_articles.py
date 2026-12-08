@@ -109,7 +109,28 @@ helipad-peacock-bay-ohelipad052|Look for the towers on SW 5th Avenue|The **Peaco
 helipad-port-vice-city-ohelipad053|A ship landmark instead of an airport pad|This is the **cruise ship** helipad reference in Port Vice City. It belongs with the port landmarks, separate from the two rooftop pads assigned to Vice City International Airport.|Choose the named ship marker when comparing port map entries. The fixed position in this directory does not establish whether the ship is always accessible.
 helipad-south-vice-dale-ohelipad054|The power station is the landmark|The community map places the **T.H. Powerstation** pad in South Vice-Dale. A separate SuperVolito report sits nearby, which explains why this map area can have two aviation-related results.|Use the pad pin for the landing landmark and the distinct report if you are looking for an aircraft. Neither gives a guaranteed spawn.
 helipad-southside-ohelipad055|Match the Brooks healthcare building in Southside|The **Southside Hospital** reference is filed by Brooks Health Care. It is not the hospital pad on Penmarch Isle, which has a different building name and waypoint.|Search Southside when several hospital pins are on the screen. The marked location does not tell you an aircraft or access to the building will be available.
-helipad-ocean-beach-east-ohelipad056|The beach club is the reference on the east side|The **Crystal Beach Club** identifies this community landing marker in Ocean Beach East. The Vice Beach Police Station pad belongs to the west district instead.|Use the club landmark to distinguish the two before setting a waypoint. The marker alone does not establish whether the pad counts for Helipad Flyovers."""
+helipad-ocean-beach-east-ohelipad056|The beach club is the reference on the east side|The **Crystal Beach Club** identifies this community landing marker in Ocean Beach East. The Vice Beach Police Station pad belongs to the west district instead.|Use the club landmark to distinguish the two before setting a waypoint. The marker alone does not establish whether the pad counts for Helipad Flyovers.
+southpoint-airfield|One waypoint for the airfield, another for the stunt|Southpoint is a named **airfield in Mariana County**. The map also lists a stunt jump just to the south; that is a different marker, so use the jump fiche if the stunt is what brought you here.|There is also a separate **Sea Sparrow** report in the nearby water. Treat it as a lead rather than reading the airfield pin as proof of a helicopter parked on land.
+sundown-private-airfield|Read the aircraft listings as rewards, not ordinary spawns|This is the **private airfield at Sundown**. Two nearby map records are for Black Dragon variants: the Mallard for knife flights and the Maverick for under-the-bridge stunts, as reported by the community source.|Check the required stunt category against the aircraft fiche before setting a waypoint. The airfield marker on its own does not show that either variant is available without the corresponding progress.
+vice-dale-vice-city-international-airport|A district overview, not a waypoint for every facility|Vice City International Airport covers more than one map pin. The **airfield, Allied Air Hangar and metro station** have separate entries; start with the one that matches where you actually want to go.|Rockstar’s gallery shows the large airport-side Vice City sign. Its separately listed landmark helps identify the scene, but it does not mark a hangar or a station entrance.
+airfield-vice-city-international-airport-ra2|Use the general airfield marker for the complex|This is the **general airfield reference** for Vice City International Airport. The same airport also has a marker by the control tower; the two labels do not establish two different airports.|For a specific airport facility, use the runway, hangar or pad link rather than treating this marker as an aircraft spawn or an entrance.
+airfield-vice-city-international-airport-opublictransport005|The control tower is the distinguishing landmark|The community map files this under **VCIA Control Tower**. Choose it when matching the tower-side reference, instead of the general airfield pin for the whole airport.|There is a separate parking marker near the tower. If you are mapping a road arrival rather than the airfield itself, use that reference instead.
+allied-air-hangar|A hangar marker and a parking marker are not interchangeable|**Allied Air Hangar** is filed as a facility within Vice City International Airport. The map also has parking labelled for the hangar, so there are two useful but distinct waypoints.|Use the hangar entry for the building and the parking entry for the approach from the road. The marker does not establish access to the hangar interior or a specific aircraft pickup."""
+
+
+AVIATION_ARTICLE_LINKS = {
+    "southpoint-airfield": ("stunt-jump-064-southpoint-airfield-grassrivers", "nagasaki-sea-sparrow-vehicle-spawn-056", "aviation-map-guide"),
+    "sundown-private-airfield": ("lapwing-black-dragon-mallard", "buckingham-black-dragon-maverick", "aviation-map-guide"),
+    "vice-dale-vice-city-international-airport": ("airfield-vice-city-international-airport-ra2", "allied-air-hangar", "vice-city-international-airport-transport-hub-l1274", "vice-city-sign"),
+    "airfield-vice-city-international-airport-ra2": ("airfield-vice-city-international-airport-opublictransport005", "runway-vice-city-international-airport", "allied-air-hangar", "vice-dale-vice-city-international-airport"),
+    "airfield-vice-city-international-airport-opublictransport005": ("airfield-vice-city-international-airport-ra2", "vice-city-international-airport-transport-hub-l1273"),
+    "allied-air-hangar": ("vice-city-international-airport-transport-hub-l1272", "vice-dale-vice-city-international-airport", "aviation-map-guide"),
+}
+AVIATION_ARTICLE_SOURCES = {
+    "southpoint-airfield": ("https://gtatown.com/locations/stunt-jump-064-southpoint-airfield-grassrivers", "https://gtatown.com/locations/nagasaki-sea-sparrow-vehicle-spawn-056"),
+    "sundown-private-airfield": ("https://gtatown.com/locations/lapwing-black-dragon-mallard", "https://gtatown.com/locations/buckingham-black-dragon-maverick"),
+    "vice-dale-vice-city-international-airport": ("https://www.rockstargames.com/VI/media/screenshots",),
+}
 
 
 def add_field_articles(entries):
@@ -155,6 +176,13 @@ def add_field_articles(entries):
             or transport
             or aviation
             or roadside_landmark
+            or (slug in AVIATION_ARTICLE_LINKS and path.startswith("/locations/"))
         ), slug
         record["editorial_article"] = {"lede": lede, "sections": [[headline, paragraph]]}
+    for slug, refs in AVIATION_ARTICLE_LINKS.items():
+        row = catalogue[slug]
+        assert row.get("editorial_article") and all(ref in catalogue and ref != slug for ref in refs), slug
+        row["aviation_refs"] = list(dict.fromkeys([*row.get("aviation_refs", ()), *refs]))
+        row["sources"] = list(dict.fromkeys([*row["sources"], *AVIATION_ARTICLE_SOURCES.get(slug, ())]))
+        row["checked_at"] = "2026-12-08"
     return entries
