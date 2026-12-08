@@ -2,10 +2,12 @@ import {validateBank} from '../engine.mjs';
 import {coreQuestions} from './rockstar-core.mjs';
 import {patchQuestions} from './patches.mjs';
 import {newswireQuestions} from './newswire.mjs';
+import {revisedChoices} from './choiceReview.mjs';
 
 const normalized=value=>String(value??'').normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const byId=new Set(),byPrompt=new Set(),factIds=new Set(),verified=[],held=[];
-for(const q of [...coreQuestions,...patchQuestions,...newswireQuestions]){
+for(const original of [...coreQuestions,...patchQuestions,...newswireQuestions]){
+ const q=revisedChoices[original.id]?{...original,...revisedChoices[original.id]}:original;
  const prompt=normalized(q?.prompt);
  const fact=normalized(q?.source?.factId||[q?.source?.url,q?.source?.evidence,q?.explanation].join(' '));
  const invalid=validateBank([q]);

@@ -17,6 +17,11 @@ for(const item of questions){
  assert(options.every(x=>typeof x==='string'&&x.trim()===x&&x.length>0),id);
  assert(new Set(options.map(norm)).size===options.length,'Duplicate answer choice: '+id);
  assert(Number.isInteger(answer)&&answer>=0&&answer<options.length,id);
+ if(type==='mcq'){
+  const correctLength=options[answer].length;
+  const maxDistractor=Math.max(...options.filter((_,index)=>index!==answer).map(value=>value.length));
+  assert(!(correctLength>maxDistractor*1.65&&correctLength-maxDistractor>10),'Obvious length cue: '+id);
+ }
  if(type==='tf')assert.deepEqual(options,['True','False'],id);
  assert(explanation.trim().length>=20,id);
  assert(knownDifficulties.has(difficulty)&&category.trim()&&typeof spoiler==='boolean',id);
