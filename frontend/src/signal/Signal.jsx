@@ -175,13 +175,20 @@ export function SignalMediaLead(){
    <img {...poster.props} alt={poster.alt} loading="eager"/>
    <span><small>ARTWORK / ROCKSTAR GAMES</small><strong>Leonida map poster</strong><span>Find a place on the printable map, or open the official artwork.</span><b>Explore the map index <ArrowUpRight size={17}/></b></span>
   </Link>
+  <Link to="/media/screenshots" className="sg-feature-panel">
+   {photo('duo','(max-width: 700px) 90vw, 45vw',{loading:'lazy'})}
+   <span><small>OFFICIAL SCREENSHOTS</small><strong>From the launch gallery</strong><span>Explore the people and places of Leonida through official stills.</span><b>Browse screenshots <ArrowUpRight size={17} aria-hidden="true"/></b></span>
+  </Link>
  </section>;
 }
 export function SignalMusicLead(){
  return <section className="sg-pulse" aria-label="Music highlights">
   {photo('music','(max-width: 700px) 90vw, 70vw',{loading:'eager'})}
   <div><p className="sg-label">RADIO, SOUNDTRACK &amp; SCORE</p><h2>The sound of Leonida.</h2><p>Browse stations, credited tracks and the official releases.</p>
-   <div><Link to="/radio/gta-vi-the-album">The album <ArrowUpRight size={16}/></Link><Link to="/radio/original-score-justice">Original score <ArrowUpRight size={16}/></Link></div>
+   <nav className="sg-music-releases" aria-label="Official music releases">
+    <Link to="/radio/gta-vi-the-album"><span><small>SOUNDTRACK</small><strong>GTA VI: The Album</strong></span><ArrowUpRight size={17} aria-hidden="true"/></Link>
+    <Link to="/radio/original-score-justice"><span><small>ORIGINAL SCORE</small><strong>Score by Justice</strong></span><ArrowUpRight size={17} aria-hidden="true"/></Link>
+   </nav>
   </div>
  </section>;
 }

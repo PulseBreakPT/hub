@@ -99,7 +99,7 @@ export function EditionsPage({ entries=[] }) {
  const [edition,setEdition]=useState('Standard');
  return <section className="editions-panel" data-testid="editions-page"><div className="edition-choices">{[['Standard','$79.99'],['Ultimate','$99.99']].map(([name,price])=><button key={name} className={`edition-choice ${edition===name?'selected':''}`} data-testid={`edition-${name.toLowerCase()}`} aria-pressed={edition===name} onClick={()=>setEdition(name)}><span>PLAYSTATION US STORE</span><strong>{name} Edition</strong><b>{price}<small> USD</small></b><p>Observed December 3, 2026</p></button>)}</div><ContentNotice text="Prices are a dated observation of the US PlayStation page, not live quotes or prices for other countries. Taxes, availability and bundles may differ."/>{[['Game & platform','The official page describes GTA VI on PS5, single-player offline play, Remote Play support and DualSense features.'],['Edition contents','Rockstar distinguishes the Ultimate Edition Upgrade from the launch pre-order pack. See the sourced bonus guides below; the dated PlayStation prices above are not an entitlement check.'],['Your purchase checklist','Check your region, platform, edition contents, storage requirements, refund terms and parental controls on the official store. This companion does not process purchases.']].map(([title,text],i)=><details className="editorial-accordion" key={title}><summary data-testid={`edition-accordion-${i}`}>{title}<ChevronDown size={20}/></summary><div><p>{text}</p></div></details>)}<div className="edition-bonus-groups" data-testid="edition-bonus-guides">{[['vintage','Vintage Vice City Pack'],['ultimate','Ultimate Edition Upgrade']].map(([key,title])=>{
   const guides=entries.filter(e=>e.edition_bonus===key&&e.published&&!e.retired);
-  return guides.length>0&&<section className="dossier-factcard" key={key} aria-label={title}><h2>{title}</h2>
+  return guides.length>0&&<section className="dossier-factcard" key={key} aria-label={title}><p className="edition-bonus-label">{key==='vintage'?'DIGITAL ADD-ON':'EDITION UPGRADE'}</p><h2>{title}</h2>
    {guides.map(e=><Link className="text-link-row" key={e.slug} to={entryPath(e)}>{e.title}<ArrowUpRight size={16} aria-hidden="true"/></Link>)}
   </section>;
  })}</div><div className="edition-bottom"><p data-testid="edition-selection">Selected: {edition} Edition · Review the official listing before buying</p><Ext href={PS} id="edition-official-store">View official edition information</Ext></div></section>;
@@ -154,7 +154,7 @@ function OfficialVideos({compact=false}) {
   </div>}
   {SIGNAL&&!compact&&<h2 className="sg-watch-more">From the video archive</h2>}
   <div className={SIGNAL?'media-gallery sg-watch-grid':'media-gallery'} data-testid="official-video-grid">{videos.map((video,i)=><button type="button" key={video.id} aria-label={'Play '+video.title} onClick={event=>play(event,video)}>
-   <img {...(video.poster?{src:video.poster}:stillProps(video.art,'(max-width: 700px) 90vw, 32vw'))} alt="" loading="lazy"/>{compact&&<span className="sg-media-play"><Play size={17} fill="currentColor" aria-hidden="true"/></span>}{SIGNAL?<><small className="sg-watch-duration">{compact?(video===lead?lead.duration:duration[i-1]):duration[i]}</small><span><span><strong>{video.title}</strong><small>{compact?(video===lead?lead.date:dates[i-1]):dates[i]}</small></span><ArrowUpRight size={17} aria-hidden="true"/></span></>:<span>{video.title} · {video.duration}<ArrowUpRight size={17} aria-hidden="true"/></span>}
+   <img {...(video.poster?{src:video.poster}:stillProps(video.art,'(max-width: 700px) 90vw, 32vw'))} alt="" loading="lazy"/>{SIGNAL&&<span className="sg-media-play" aria-hidden="true"><Play size={20} fill="currentColor"/></span>}{SIGNAL?<><small className="sg-watch-duration">{compact?(video===lead?lead.duration:duration[i-1]):duration[i]}</small><span><span><strong>{video.title}</strong><small>{compact?(video===lead?lead.date:dates[i-1]):dates[i]}</small></span><ArrowUpRight size={17} aria-hidden="true"/></span></>:<span>{video.title} · {video.duration}<ArrowUpRight size={17} aria-hidden="true"/></span>}
   </button>)}</div>
   <Dialog open={selected!==null} onOpenChange={open=>!open&&setSelected(null)}>
    <DialogContent className={`companion-dialog media-lightbox glass-lightbox ${SIGNAL?'sg-media-inspector sg-video-inspector':''}`} data-testid="official-video-player"
@@ -173,6 +173,7 @@ function OfficialVideos({compact=false}) {
 export function MediaPage({ page }) {
  const tab=page.mediaTab||'artwork';
  const overview=SIGNAL&&page.path==='/media';
+ const launchGallery=SIGNAL&&tab==='screenshots';
  const tabKeys=tab==='artwork'?FEATURED_STILLS:Object.keys(OFFICIAL_STILLS);
  const keys=overview?tabKeys.slice(0,3):tabKeys;
  const [active,setActive]=useState(null);
@@ -197,8 +198,8 @@ export function MediaPage({ page }) {
     <Ext href={ROCKSTAR_ARTWORK} id="media-official-artwork">Official artwork downloads</Ext>
     <Ext href={PS} id="media-official-playstation">PlayStation media</Ext>
    </div>}
-   <div className="media-gallery">{keys.map((key,i)=><button key={key} type="button" data-testid={`gallery-open-${key}`} onClick={event=>{opener.current=event.currentTarget;setActive(i);}}>
-    <img {...stillProps(key,"(max-width: 700px) 48vw, 29vw")} alt={still(key).alt} loading="lazy"/>
+   <div className={`media-gallery ${launchGallery?'sg-launch-grid':''}`}>{keys.map((key,i)=><button key={key} type="button" data-testid={`gallery-open-${key}`} onClick={event=>{opener.current=event.currentTarget;setActive(i);}}>
+    <img {...stillProps(key,launchGallery&&i===0?"(max-width: 700px) 90vw, 76vw":"(max-width: 700px) 48vw, 29vw")} alt={still(key).alt} loading={launchGallery&&i===0?"eager":"lazy"}/>
     <span>{still(key).title}<ArrowUpRight size={17} aria-hidden="true"/></span>
    </button>)}</div>
   </>}
