@@ -1,3 +1,4 @@
+import { DossierSectionsReturn } from '../signal/DossierSections';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Check, Copy, FilePenLine } from 'lucide-react';
 import { toast } from 'sonner';
@@ -85,5 +86,6 @@ export default function RadioStory({entry,entries}) {
     <Link to={`/corrections?page=${encodeURIComponent(entryPath(entry))}`} data-testid="detail-correction">Suggest a correction</Link>
    </footer>
   </div>
+  <DossierSectionsReturn/>
  </article>;
 }

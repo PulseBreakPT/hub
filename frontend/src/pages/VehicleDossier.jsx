@@ -1,3 +1,4 @@
+import { DossierSectionsReturn } from '../signal/DossierSections';
 import { TierPanel } from '../components/TierRanking';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -10,7 +11,8 @@ import { PAGE_BY_PATH, vehicleScanKey } from '../lib/site';
 import { fact, safeExternal, vehicleDossierData } from '../lib/vehicleDossier.mjs';
 import { VehiclePhoto, VehicleStats } from '../components/VehicleMedia';
 import GuideHeading from '../components/GuideHeading';
-import { DossierArtwork } from '../components/DossierArtwork';
+import { DossierArtwork, dossierArtworkKind } from '../components/DossierArtwork';
+import { SIGNAL } from '../signal/mode';
 import { FavButton, Sources, VerifiedTag } from '../components/kit';
 import { SpoilerGate } from '../components/Directory';
 import './vehicleDossier.css';
@@ -49,10 +51,12 @@ export default function VehicleDossier({e,entries}) {
  const image=safeExternal(fact(e,'Real-life image','Real-life photo'));
  const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);toast.success('Link copied');}catch{toast.error('Copy the link from your address bar.');}};
  const saveNote=event=>{event.preventDefault();if(!note.trim())return;st.saveItem('notes',{title:e.title+' · Field note',entry:e.slug,body:note.trim(),updatedAt:new Date().toISOString()});setNote('');toast.success('Saved on this device');};
+ const art=SIGNAL?dossierArtworkKind(e):null;
+ const composition=SIGNAL?(art==='subject'?'motor-feature':art==='map'?'map-record':'compact-record'):undefined;
  return <article className="vehicle-dossier" data-testid={'entry-page-'+e.slug}>
-  <GuideHeading catalogueReturn crumbs={[{label:'Home',to:'/'},{label:'Garage',to:'/garage'},{label:'Vehicles',to:'/vehicles'}]}
+  <GuideHeading catalogueReturn composition={composition} crumbs={[{label:'Home',to:'/'},{label:'Garage',to:'/garage'},{label:'Vehicles',to:'/vehicles'}]}
     title={e.title} description={e.summary} summaryId="entry-summary" meta={<VerifiedTag v={e.verified}/>}
-    media={<DossierArtwork entry={e}/>}>
+    media={!(SIGNAL&&!art)&&<DossierArtwork entry={e} allowContext={!SIGNAL} sizes="(max-width: 700px) 100vw, 50vw"/>}>
     <div className="vd-quickfacts">{[['Manufacturer',e.manufacturer],['Class',e.sub_group],['Drivetrain',fact(e,'Drivetrain')],['Seats',fact(e,'Seats')]].filter(([,v])=>v).map(([k,v])=><div key={k}><small>{k}</small><strong>{v}</strong></div>)}</div>
     <div className="vd-actions"><button type="button" className={'btn '+(collected?'btn-lime':'btn-pink')} data-testid="detail-complete" aria-pressed={collected} onClick={()=>st.toggleCheck(e.slug)}><Check size={17}/>{collected?'Collected':'Mark collected'}</button><FavButton slug={e.slug}/><button type="button" className="btn btn-ghost" onClick={copy} data-testid="detail-copy-link"><Copy size={16}/>Share</button><Link className="btn btn-ghost" to={'/garage/compare?kind=vehicles&ids='+encodeURIComponent(e.slug)} data-testid="detail-compare">Compare <ArrowUpRight size={15}/></Link></div>
     <div className="vd-mini-meta"><span>{e.vehicle_detail_level==='index'?'Catalogue reference':'Source-attributed record'}</span>{e.checked_at&&<span data-testid="source-checked-date">Reviewed {e.checked_at}</span>}</div>
@@ -115,5 +119,6 @@ export default function VehicleDossier({e,entries}) {
    <Block id="dossier-sources" title="Sources & corrections"><p className="catalogue-attribution" data-testid="record-attribution">{e.vehicle_source?<a href={safeExternal(e.vehicle_source)} target="_blank" rel="noreferrer">Data: GTA Town</a>:'Source-attributed vehicle record'}</p><Sources list={e.sources||[]}/><Link to={'/corrections?page='+encodeURIComponent(entryPath(e))} className="vd-text-link" data-testid="detail-correction">Suggest a correction <ArrowUpRight size={16}/></Link></Block>
    <nav className="vd-pagination" aria-label="Adjacent vehicles">{index>0&&<Link to={entryPath(peers[index-1])}><ChevronLeft size={18}/>Previous</Link>}{index>=0&&index<peers.length-1&&<Link to={entryPath(peers[index+1])}>Next<ChevronRight size={18}/></Link>}</nav>
   </div>
+  <DossierSectionsReturn target="vehicle-sections"/>
  </article>;
 }

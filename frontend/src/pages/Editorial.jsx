@@ -1,9 +1,11 @@
+import { SIGNAL } from '../signal/mode';
+import { SignalMediaLead, SignalMediaTabs } from '../signal/Signal';
 import { useRouteViewState } from '../hooks/useFrontendPolicy';
 import { catalogueUrl } from "../lib/api";
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useStore } from '../lib/store';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowUpRight, ChevronDown, Download, ExternalLink, Check } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Download, ExternalLink, Check, Play, ChevronLeft, ChevronRight } from 'lucide-react';
 import { still, stillProps } from '../lib/images';
 import { FEATURED_STILLS, OFFICIAL_STILLS, ROCKSTAR_ARTWORK, ROCKSTAR_SCREENSHOTS, ROCKSTAR_VIDEOS } from '../data/officialStills.mjs';
 import { entryPath } from '../lib/api';
@@ -110,20 +112,59 @@ const OFFICIAL_VIDEOS=[
  {id:'VQRLujxTm3c',title:'Trailer 2',art:'guide',duration:'2:47'},
  {id:'QdBZY2fkU-0',title:'Trailer 1',art:'hero',duration:'1:31'},
 ];
-function OfficialVideos() {
+const RELEASE_VIDEO={
+  id:'55kss26g',title:'Grand Theft Auto VI: Out Now',duration:'0:30',date:'November 19, 2026',
+  url:'https://www.rockstargames.com/VI/out-now',
+  player:'https://www.rockstargames.com/videoplayer?autoplay=false&embed=&id=55kss26g&locale=en_us',
+  poster:'https://www.rockstargames.com/VI/_next/static/media/pre-load.0zuzm7cd1f3h1.jpg?akim=1&imdensity=1&imwidth=1440',
+ };
+function focusMediaClose(event) {
+ const close=event.target.querySelector('button[data-testid$="-close"]');
+ if(!close)return;
+ event.preventDefault();
+ close.focus({preventScroll:true});
+}
+function returnToMediaCard(event, opener) {
+ if(!opener.current?.isConnected)return;
+ event.preventDefault();
+ opener.current.focus({preventScroll:true});
+ opener.current=null;
+}
+
+function OfficialVideos({compact=false}) {
  const [selected,setSelected]=useState(null);
+ const opener=useRef(null);
+ const play=(event,video)=>{opener.current=event.currentTarget;setSelected(video);};
+ const lead=RELEASE_VIDEO;
+ const dates=['October 15, 2026','August 27, 2026','May 6, 2025','December 4, 2023'];
+ const duration=['1:29','26:48','2:47','1:31'];
+
+ const videos=compact?[lead,...OFFICIAL_VIDEOS.slice(0,2)]:OFFICIAL_VIDEOS;
  return <>
-  <div className="still-gallery-sources"><p>Videos from Rockstar Games. Covers are official GTA VI artwork. The player loads only when you choose a video.</p>
+  {SIGNAL&&!compact&&<section className="sg-watch-lead" aria-labelledby="sg-watch-title">
+   <button type="button" className="sg-watch-screen" onClick={event=>play(event,lead)} aria-label={'Play '+lead.title}>
+    <img src={lead.poster} alt="" fetchPriority="high"/>
+    <span><Play size={29} fill="currentColor" aria-hidden="true"/></span>
+   </button>
+   <div><p className="sg-label">ROCKSTAR GAMES / OFFICIAL VIDEO</p><h1 id="sg-watch-title">GTA VI release video</h1><p className="sg-watch-date">{lead.date}</p>
+   <p>Watch the release video from Rockstar Games, then explore more official GTA VI footage.</p></div>
+  </section>}
+  {!compact&&<div className="still-gallery-sources"><p>Videos from Rockstar Games. Covers are official GTA VI artwork. The player loads only when you choose a video.</p>
    <Ext href={ROCKSTAR_VIDEOS} id="media-official-rockstar">Rockstar’s official media</Ext><Ext href={PS} id="media-official-playstation">PlayStation media</Ext>
-  </div>
-  <div className="media-gallery" data-testid="official-video-grid">{OFFICIAL_VIDEOS.map(video=><button type="button" key={video.id} aria-label={'Play '+video.title} onClick={()=>setSelected(video)}>
-   <img {...stillProps(video.art,"(max-width: 700px) 48vw, 29vw")} alt="" loading="lazy"/><span>{video.title} · {video.duration}<ArrowUpRight size={17} aria-hidden="true"/></span>
+  </div>}
+  {SIGNAL&&!compact&&<h2 className="sg-watch-more">From the video archive</h2>}
+  <div className={SIGNAL?'media-gallery sg-watch-grid':'media-gallery'} data-testid="official-video-grid">{videos.map((video,i)=><button type="button" key={video.id} aria-label={'Play '+video.title} onClick={event=>play(event,video)}>
+   <img {...(video.poster?{src:video.poster}:stillProps(video.art,'(max-width: 700px) 90vw, 32vw'))} alt="" loading="lazy"/>{compact&&<span className="sg-media-play"><Play size={17} fill="currentColor" aria-hidden="true"/></span>}{SIGNAL?<><small className="sg-watch-duration">{compact?(video===lead?lead.duration:duration[i-1]):duration[i]}</small><span><span><strong>{video.title}</strong><small>{compact?(video===lead?lead.date:dates[i-1]):dates[i]}</small></span><ArrowUpRight size={17} aria-hidden="true"/></span></>:<span>{video.title} · {video.duration}<ArrowUpRight size={17} aria-hidden="true"/></span>}
   </button>)}</div>
   <Dialog open={selected!==null} onOpenChange={open=>!open&&setSelected(null)}>
-   <DialogContent className="companion-dialog media-lightbox glass-lightbox" data-testid="official-video-player">
-    {selected&&<><DialogTitle>{selected.title}</DialogTitle><DialogDescription>Official Rockstar Games video, delivered by YouTube.</DialogDescription>
-     <iframe className="media-video-frame" title={selected.title} src={'https://www.youtube-nocookie.com/embed/'+selected.id} allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>
-     <Ext href={selected.url||'https://www.youtube.com/watch?v='+selected.id} id="official-video-fallback">Watch at the official source</Ext></>}
+   <DialogContent className={`companion-dialog media-lightbox glass-lightbox ${SIGNAL?'sg-media-inspector sg-video-inspector':''}`} data-testid="official-video-player"
+    onOpenAutoFocus={SIGNAL?focusMediaClose:undefined} onCloseAutoFocus={SIGNAL?event=>returnToMediaCard(event,opener):undefined}>
+    {selected&&(()=>{
+     const title=<><DialogTitle>{selected.title}</DialogTitle><DialogDescription>Official video from Rockstar Games.</DialogDescription></>;
+     const frame=<iframe className="media-video-frame" title={selected.title} src={selected.player||'https://www.youtube-nocookie.com/embed/'+selected.id} allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>;
+     const link=<Ext href={selected.url||'https://www.youtube.com/watch?v='+selected.id} id="official-video-fallback">Watch at the official source</Ext>;
+     return SIGNAL?<><header className="sg-inspector-heading">{title}</header><div className="sg-inspector-stage">{frame}</div><footer className="sg-inspector-tools">{link}</footer></>:<>{title}{frame}{link}</>;
+    })()}
    </DialogContent>
   </Dialog>
  </>;
@@ -131,30 +172,62 @@ function OfficialVideos() {
 
 export function MediaPage({ page }) {
  const tab=page.mediaTab||'artwork';
- const keys=tab==='artwork'?FEATURED_STILLS:Object.keys(OFFICIAL_STILLS);
+ const overview=SIGNAL&&page.path==='/media';
+ const tabKeys=tab==='artwork'?FEATURED_STILLS:Object.keys(OFFICIAL_STILLS);
+ const keys=overview?tabKeys.slice(0,3):tabKeys;
  const [active,setActive]=useState(null);
+ const opener=useRef(null);
  const activeKey=active===null?null:keys[active];
- return <section data-testid="media-page">
+ const browse=(offset)=>setActive(i=>i===null||keys.length<2?i:(i+offset+keys.length)%keys.length);
+ const arrows=event=>{
+  if(event.defaultPrevented||event.altKey||event.metaKey||event.ctrlKey||event.shiftKey)return;
+  if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;
+  event.preventDefault();
+  browse(event.key==='ArrowLeft'?-1:1);
+ };
+ return <section className={SIGNAL?'sg-media-library':undefined} data-testid="media-page">
+  {SIGNAL&&<SignalMediaTabs/>}
+  {overview&&<><h1 className="sr-only">{page.title}</h1><SignalMediaLead/>
+    <section className="sg-media-shelf" aria-labelledby="sg-recent-video"><div className="sg-media-shelf-head"><h2 id="sg-recent-video">Video highlights</h2><Link to="/media/videos" aria-label="Browse all videos"><ArrowUpRight size={19}/></Link></div><OfficialVideos compact/></section>
+    <div className="sg-media-shelf-head"><h2>From the gallery</h2><Link to="/media/screenshots" aria-label="Browse all screenshots"><ArrowUpRight size={19}/></Link></div>
+  </>}
   {tab==='videos'?<OfficialVideos/>:<>
-   <div className="still-gallery-sources"><p>Official Grand Theft Auto VI promotional screenshots. Images © Rockstar Games.</p>
+   {!overview&&<div className="still-gallery-sources"><p>Official Grand Theft Auto VI promotional screenshots. Images © Rockstar Games.</p>
     <Ext href={ROCKSTAR_SCREENSHOTS} id="media-official-rockstar">Rockstar screenshot gallery</Ext>
     <Ext href={ROCKSTAR_ARTWORK} id="media-official-artwork">Official artwork downloads</Ext>
     <Ext href={PS} id="media-official-playstation">PlayStation media</Ext>
-   </div>
-   <div className="media-gallery">{keys.map((key,i)=><button key={key} type="button" data-testid={`gallery-open-${key}`} onClick={()=>setActive(i)}>
+   </div>}
+   <div className="media-gallery">{keys.map((key,i)=><button key={key} type="button" data-testid={`gallery-open-${key}`} onClick={event=>{opener.current=event.currentTarget;setActive(i);}}>
     <img {...stillProps(key,"(max-width: 700px) 48vw, 29vw")} alt={still(key).alt} loading="lazy"/>
     <span>{still(key).title}<ArrowUpRight size={17} aria-hidden="true"/></span>
    </button>)}</div>
   </>}
   <Dialog open={active!==null} onOpenChange={v=>!v&&setActive(null)}>
-   <DialogContent className="companion-dialog media-lightbox glass-lightbox" data-testid="media-lightbox">
-    {activeKey&&<><DialogTitle>{still(activeKey).title}</DialogTitle><DialogDescription>Official GTA VI screenshot © Rockstar Games.</DialogDescription>
-     <img {...stillProps(activeKey,"(max-width: 700px) 94vw, 820px")} alt={still(activeKey).alt}/>
-    </>}
-    <div className="dialog-actions">
-     <button data-testid="gallery-previous" type="button" className="btn btn-ghost" onClick={()=>setActive(i=>(i-1+keys.length)%keys.length)}>Previous</button>
-     <button data-testid="gallery-next" type="button" className="btn btn-peach" onClick={()=>setActive(i=>(i+1)%keys.length)}>Next</button>
-    </div>
+   <DialogContent className={`companion-dialog media-lightbox glass-lightbox ${SIGNAL?'sg-media-inspector sg-still-inspector':''}`} data-testid="media-lightbox"
+    onKeyDown={SIGNAL?arrows:undefined} onOpenAutoFocus={SIGNAL?focusMediaClose:undefined}
+    onCloseAutoFocus={SIGNAL?event=>returnToMediaCard(event,opener):undefined}>
+    {activeKey&&(()=>{
+     const item=still(activeKey);
+     const title=<><DialogTitle>{item.title}</DialogTitle><DialogDescription>Official GTA VI screenshot © Rockstar Games.</DialogDescription></>;
+     const art=<img {...stillProps(activeKey,SIGNAL?"(max-height: 520px) and (min-width: 590px) 65vw, (max-width: 700px) 94vw, 820px":"(max-width: 700px) 94vw, 820px")} alt={item.alt}/>;
+     if(!SIGNAL)return <>{title}{art}</>;
+     return <>
+      <header className="sg-inspector-heading">{title}</header>
+      <figure className="sg-inspector-stage">{art}</figure>
+      <footer className="sg-inspector-tools">
+       <span className="sg-inspector-count" aria-hidden="true">{String(active+1).padStart(2,'0')} / {String(keys.length).padStart(2,'0')}</span>
+       <span className="sr-only" aria-live="polite" aria-atomic="true">{item.title}. Image {active+1} of {keys.length}.</span>
+       {keys.length>1&&<div className="sg-inspector-pager">
+        <button data-testid="gallery-previous" type="button" className="btn btn-ghost" onClick={()=>browse(-1)}><ChevronLeft size={17} aria-hidden="true"/> Previous</button>
+        <button data-testid="gallery-next" type="button" className="btn btn-peach" onClick={()=>browse(1)}>Next <ChevronRight size={17} aria-hidden="true"/></button>
+       </div>}
+      </footer>
+     </>;
+    })()}
+    {!SIGNAL&&<div className="dialog-actions">
+     <button data-testid="gallery-previous" type="button" className="btn btn-ghost" onClick={()=>browse(-1)}>Previous</button>
+     <button data-testid="gallery-next" type="button" className="btn btn-peach" onClick={()=>browse(1)}>Next</button>
+    </div>}
    </DialogContent>
   </Dialog>
  </section>;

@@ -1,3 +1,4 @@
+import { DossierReadingLayout, DossierSectionsReturn } from '../signal/DossierSections';
 import { Link } from 'react-router-dom';
 import { Component, useState } from 'react';
 import RadioStory from './RadioStory';
@@ -7,12 +8,14 @@ import { ArrowUpRight, MapPin, FilePenLine, Check, Copy } from 'lucide-react';
 import { toast } from 'sonner';
 import { useStore } from '../lib/store';
 import { entryPath, CAT_LABEL, CAT_ROUTES, formatDate } from '../lib/api';
-import { DossierArtwork } from '../components/DossierArtwork';
+import { DossierArtwork, dossierArtworkKind } from '../components/DossierArtwork';
 import { OfficialMapViewer } from "../components/OfficialMapViewer";
 import CharacterStory from './CharacterStory';
 import { CharacterPhoto } from '../components/CharacterMedia';
 import { VehicleStats } from '../components/VehicleMedia';
 import GuideHeading from '../components/GuideHeading';
+import { CatalogueMapAction } from '../components/CatalogueMapAction';
+import { SIGNAL } from '../signal/mode';
 import CardSetChecklist, { CardSetReturn } from '../components/CardSetChecklist';
 import { RangeMedals } from '../components/RangeMedals';
 import { Counter, FavButton, Sources, VerifiedTag } from '../components/kit';
@@ -161,14 +164,19 @@ function Dossier({ e, entries }) {
  const references=resolveReferences(e.challenge_references);
  const fishingReferences=resolveReferences(e.fishing_references);
  const editorial=['noticias','guias','patches','fixes','reviews','sales','answers'].includes(e.category);
+ const exactSourceMap=SIGNAL&&e.source_map ? markerUrl(e) : null;
+ const composition=SIGNAL&&['locations','districts','mapa','propriedades','wildlife','gangues'].includes(e.category)?
+  dossierArtworkKind(e)==='subject'?'place-feature':dossierArtworkKind(e)==='map'?'map-record':'compact-record':undefined;
  const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);toast.success('Link copied');}catch{toast.error('Copy the link from your address bar.');}};
- return <article className={`dossier sss-dossier ${editorial?'editorial-dossier':''}`} data-testid={`entry-page-${e.slug}`}>
-  <GuideHeading catalogueReturn crumbs={[{label:'Home',to:'/'},{label:CAT_LABEL[e.category]||e.category,to:character?'/characters':CAT_ROUTES[e.category]||'/sitemap'}]}
+ return <article className={`dossier sss-dossier ${editorial?'editorial-dossier':''}`} data-signal-editorial={SIGNAL&&['noticias','community-news','industry-news','guide-updates','rumours'].includes(e.category) ? 'dispatch' : undefined} data-testid={`entry-page-${e.slug}`}>
+  <GuideHeading catalogueReturn composition={composition} crumbs={[{label:'Home',to:'/'},{label:CAT_LABEL[e.category]||e.category,to:character?'/characters':CAT_ROUTES[e.category]||'/sitemap'}]}
     title={e.title} description={e.subtitle} meta={<VerifiedTag v={e.verified}/>}
-    media={<DossierArtwork entry={e}/>}>
+    media={composition==='compact-record'?null:<DossierArtwork entry={e} allowContext={!composition} sizes={composition==='place-feature'?'(max-width: 700px) 100vw, 88vw':undefined}/>}>
+   {exactSourceMap&&<CatalogueMapAction entry={e} href={exactSourceMap} placement="dossier"/>}
    {cardDeck&&<CardSetReturn card={e} deck={cardDeck}/>}
   </GuideHeading>
   <div className="dossier-content">
+   <DossierReadingLayout>
    <nav className="sss-dossier-nav dossier-section-index" id="dossier-sections" tabIndex={-1} aria-label="Dossier sections">
     <span className="dossier-index-label">On this page</span>
     <a href="#dossier-overview">{character?'Biography':'Overview'}</a>
@@ -339,8 +347,10 @@ function Dossier({ e, entries }) {
     {e.kind&&<Link className="aside-action" to={`/garage/compare?kind=${e.kind}&ids=${encodeURIComponent(e.slug)}`} data-testid="detail-compare">Compare this {e.kind==='vehicles'?'vehicle':'weapon'}<ArrowUpRight size={16}/></Link>}
     <Link className="aside-action" to={`/notes?entry=${encodeURIComponent(e.slug)}`} data-testid="detail-note"><FilePenLine size={16}/>Write a linked note</Link><button onClick={copy} className="aside-action" data-testid="detail-copy-link"><Copy size={16}/>Copy page link</button><Link to={`/corrections?page=${encodeURIComponent(entryPath(e))}`} className="small-link" data-testid="detail-correction">Suggest a correction</Link>
    </aside></div>
+   </DossierReadingLayout>
    {related.length>0&&<section className="related-dossiers" id="dossier-related" tabIndex={-1}><div className="section-heading"><h2>Keep exploring.</h2><span>{related.length} related records</span></div><div className="entry-collection">{related.map(x=><EntryCard key={x.slug} e={x} compact surface={recordSurface('',x,'grid')}/>)}</div></section>}{e.category!=='missoes'&&peerIndex>=0&&<nav className="chapter-pagination" aria-label="Adjacent records">{peerIndex>0&&<Link to={entryPath(peers[peerIndex-1])}>← Previous</Link>}{peerIndex<peers.length-1&&<Link to={entryPath(peers[peerIndex+1])}>Next →</Link>}</nav>}
   </div>
+  <DossierSectionsReturn/>
  </article>;
 }
 // Keep the catalogue navigable even if a specialised dossier encounters unexpected data.

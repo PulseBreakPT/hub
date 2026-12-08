@@ -1,3 +1,5 @@
+import { SIGNAL } from '../signal/mode';
+import { DossierSectionsReturn } from '../signal/DossierSections';
 import { TierPanel } from '../components/TierRanking';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -18,7 +20,7 @@ import './weaponDossier.css';
 const metrics=['Damage','Accuracy','Range','Handling'];
 const metric=(e,key)=>{const n=e.stats?.[key+' rating / 10'];return typeof n==='number'&&Number.isFinite(n)&&n>=0&&n<=10?n:null;};
 const norm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-function Section({id,title,children}){return <section className="wd-section" id={id} data-testid={id}><h2>{title}</h2>{children}</section>;}
+function Section({id,title,children}){return <section className="wd-section" id={id} data-testid={id} tabIndex={SIGNAL?-1:undefined}><h2>{title}</h2>{children}</section>;}
 export default function WeaponDossier({e,entries}){
  const st=useStore();
  const [more,setMore]=useState(false);
@@ -52,6 +54,12 @@ export default function WeaponDossier({e,entries}){
   </section></div>}
 
   <div className="wd-container">
+   {SIGNAL&&<nav id="weapon-sections" className="sss-dossier-nav sg-weapon-sections" tabIndex={-1} aria-label="Weapon sections">
+    <span>On this weapon</span>
+    <a href="#weapon-stats">Stats</a><a href="#dossier-facts">Details</a>
+    <a href="#weapon-acquisition">How to get it</a><a href="#weapon-tier">Your tier</a>
+    <a href="#dossier-sources">Sources</a>
+   </nav>}
    <TierPanel e={e} entries={entries}/>
    <details className="wd-garage-switch"><summary><span className="wd-garage-title"><Crosshair size={21}/><strong>Weapons</strong><span data-testid="weapon-count">{weapons.length}</span></span><span className="wd-garage-more">{garage.length} more in Garage <ChevronDown size={20}/></span></summary><nav aria-label="Garage sections"><Link to="/garage">Garage home <ChevronRight size={16}/></Link>{garage.map(path=>{const p=PAGE_BY_PATH[path];return <Link key={path} to={path}><span>{pageLabel(p)}{p.categories&&<small> {selectEntries(visible,p).length}</small>}</span><ChevronRight size={16}/></Link>;})}</nav></details>
    <Section id="weapon-stats" title="Stats">
@@ -69,5 +77,6 @@ export default function WeaponDossier({e,entries}){
    {related.length>0&&<Section id="dossier-related" title="More weapons like this"><div className="wd-related">{related.map(x=><Link key={x.slug} to={entryPath(x)}><div className="wd-thumb"><WeaponPhoto e={x} compact/></div><span><strong>{x.title}</strong><small>{x.sub_group}</small></span><ChevronRight size={17}/></Link>)}</div></Section>}
    <Section id="dossier-sources" title="Sources"><VerifiedTag v={e.verified}/>{e.checked_at&&<p className="wd-muted" data-testid="source-checked-date">Reviewed {e.checked_at}</p>}{e.weapon_source&&<a href={safeExternal(e.weapon_source)} target="_blank" rel="noreferrer">Data: GTA Town</a>}<Sources list={e.sources||[]}/><Link className="wd-back" data-testid="detail-correction" to={'/corrections?page='+encodeURIComponent(entryPath(e))}>Suggest a correction <ArrowUpRight size={15}/></Link></Section>
   </div>
+  <DossierSectionsReturn target="weapon-sections"/>
  </article>;
 }

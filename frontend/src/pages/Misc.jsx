@@ -1,5 +1,5 @@
 import { useCatalogueWindow, useRouteViewState } from '../hooks/useFrontendPolicy';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { Search, X, ChevronDown } from 'lucide-react';
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import { CAT_LABEL } from '../lib/api';
@@ -104,13 +104,13 @@ function ResultSection({title, rows, renderRow, batch=12, kind=''}) {
  </section>;
 }
 export function SearchPage() {
- const [params,setParams]=useSearchParams();
+ const [params,setParams]=useSearchParams(),location=useLocation();
  const q=params.get('q')||'', hasQuery=q.trim().length>=2;
  const scope=SCOPES.find(scope=>scope.toLowerCase()===params.get('scope'))||'All';
  const category=params.get('category')||EVERY_CATEGORY;
  const {res,pages,records,pageMatches,loading,error}=useSearch(q);
  const cheats=useMemo(()=>findCheats(q),[q]);
- const input=useRef(null), summary=useRef(null);
+ const input=useRef(null), summary=useRef(null), searchRoot=useRef(null);
  const counts=useMemo(()=>{
   const map=new Map();
   for(const record of res){const group=recordGroup(record);map.set(group,(map.get(group)||0)+1);}
@@ -145,7 +145,19 @@ export function SearchPage() {
  const recordRow=e=><ResultRow key={e.slug} e={e} query={q} onClick={remember}/>;
  const pageRow=p=><PageResult key={p.path} p={p} onClick={remember}/>;
  const sectionKey=[q,scope,category].join('|');
- return <section className="search-page-body search-workspace" data-testid="search-page">
+ const handledFallback=useRef(null);
+ useLayoutEffect(()=>{
+  const slug=location.state?.restoreDossierFocus;
+  if(!location.state?.showSearchResult||loading||!slug||handledFallback.current===location.key)return;
+  const frame=requestAnimationFrame(()=>{
+   const row=searchRoot.current?.querySelector('[data-testid="'+CSS.escape('search-result-'+slug)+'"]');
+   handledFallback.current=location.key;
+   (row||summary.current)?.focus({preventScroll:true});
+   row?.scrollIntoView({block:'nearest',behavior:'instant'});
+  });
+  return ()=>cancelAnimationFrame(frame);
+ },[location,loading]);
+ return <section ref={searchRoot} className="search-page-body search-workspace" data-testid="search-page">
   <form className="global-search-form search-workspace-form" role="search" onSubmit={event=>{event.preventDefault();if(hasQuery){remember();summary.current?.focus({preventScroll:true});}}}>
    <Search size={22} aria-hidden="true"/>
    <input ref={input} type="search" aria-label="Search pages and records" data-testid="search-page-input" value={q} maxLength={80}

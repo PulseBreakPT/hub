@@ -46,7 +46,7 @@ with tempfile.TemporaryDirectory() as tmp:
                 page.set_viewport_size({"width":390,"height":844})
                 page.goto(url+path,wait_until="domcontentloaded",timeout=20000)
                 page.locator("[data-testid=hub-page-frame]").wait_for(timeout=15000)
-                page.locator("[data-testid=home-hero], [data-testid=directory-heading], [data-testid^=entry-page-], [data-testid=spoiler-gate]").first.wait_for(timeout=15000)
+                page.locator("[data-testid=signal-home], [data-testid=media-page], [data-testid=home-hero], [data-testid=directory-heading], [data-testid^=entry-page-], [data-testid=spoiler-gate]").first.wait_for(timeout=15000)
                 if page.get_by_test_id("spoiler-gate").is_visible() and route["type"]=="chapter":
                     page.get_by_test_id("reveal-spoiler").click()
                     page.locator("[data-testid^=entry-page-]").first.wait_for(timeout=15000)
@@ -58,11 +58,12 @@ with tempfile.TemporaryDirectory() as tmp:
                       const root=document.documentElement;
                       const shell=document.querySelector('[data-testid=hub-page-frame]');
                       const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility==='visible';
-                      const controls=[...document.querySelectorAll('.unified-header button,.unified-dock a')].filter(visible);
+                      const modern=!!document.querySelector('[data-signal-review]');
+                      const controls=[...document.querySelectorAll(modern?'.sg-header button,.sg-dock a,.sg-dock button':'.unified-header button,.unified-dock a')].filter(visible);
                       const unnamed=controls.filter(e=>!(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.textContent.trim()||e.getAttribute('title'))).length;
                       const small=controls.filter(e=>{const r=e.getBoundingClientRect();return r.width<44||r.height<44}).length;
-                      const overflow=Math.max(0,root.scrollWidth-innerWidth,...[...document.querySelectorAll('.unified-header,.unified-dock')].map(e=>{const r=e.getBoundingClientRect();return Math.max(0,r.right-innerWidth,-r.left)}));
-                      return {overflow,unnamed,small,chrome:document.querySelectorAll('.unified-header').length===1&&document.querySelectorAll('.unified-dock a').length===5,headings:shell?.querySelectorAll('h1').length||0,lab:window.__hubLab};
+                      const overflow=Math.max(0,root.scrollWidth-innerWidth,...[...document.querySelectorAll(modern?'.sg-header,.sg-dock':'.unified-header,.unified-dock')].map(e=>{const r=e.getBoundingClientRect();return Math.max(0,r.right-innerWidth,-r.left)}));
+                      return {overflow,unnamed,small,chrome:modern?document.querySelectorAll('.sg-header').length===1&&document.querySelectorAll('.sg-dock a,.sg-dock button').length===5:document.querySelectorAll('.unified-header').length===1&&document.querySelectorAll('.unified-dock a').length===5,headings:shell?.querySelectorAll('h1').length||0,lab:window.__hubLab};
                     }""")
                     measurement["width"]=width
                     evidence["viewports"].append(measurement)

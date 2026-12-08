@@ -1,3 +1,5 @@
+import { SIGNAL } from '../signal/mode';
+import { DossierSectionsReturn } from '../signal/DossierSections';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Check, Copy, FilePenLine } from 'lucide-react';
 import { toast } from 'sonner';
@@ -64,9 +66,9 @@ export default function CharacterStory({entry,entries}) {
  const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);toast.success('Link copied');}catch{toast.error('Copy the link from your address bar.');}};
  const deckRole=entry.sub_group==='Protagonists'?'The leads':entry.sub_group==='Main cast'?'The main cast':creditOnly&&!original?'Cast notes':'People of Leonida';
  return <article className="character-story" data-testid={`entry-page-${entry.slug}`} data-layout="character-editorial">
-  <GuideHeading catalogueReturn crumbs={[{label:'Home',to:'/'},{label:'Characters',to:'/characters'}]}
+  <GuideHeading catalogueReturn composition={artwork?'portrait-feature':'compact-record'} crumbs={[{label:'Home',to:'/'},{label:'Characters',to:'/characters'}]}
     title={entry.title} description={heading} meta={<span>{deckRole}</span>}
-    media={artwork?<DossierArtwork entry={entry}/>:null}>
+    media={artwork?<DossierArtwork entry={entry} allowContext={!SIGNAL} sizes="(max-width: 700px) 100vw, 38vw"/>:null}>
    <p className="character-story-byline">Leonida Companion <span>· Character desk</span></p>
   </GuideHeading>
   <div className="character-story-body">
@@ -120,5 +122,6 @@ export default function CharacterStory({entry,entries}) {
     <Link to={`/corrections?page=${encodeURIComponent(entryPath(entry))}`} data-testid="detail-correction">Suggest a correction <ArrowUpRight size={14} aria-hidden="true"/></Link>
    </footer>
   </div>
+  <DossierSectionsReturn/>
  </article>;
 }

@@ -1,10 +1,19 @@
 import { useSurfaceMotion } from './premium/surfaceMotion';
 import { Breadcrumb } from './kit';
 import DossierReturn from './DossierReturn';
+import { SIGNAL } from '../signal/mode';
+import { ArrowDownRight } from 'lucide-react';
 
 // The same reading order works with a regional still, an exact portrait, or no artwork.
-export default function GuideHeading({ crumbs, title, description, media, credit, meta, children, testId, catalogueReturn=false, summaryId = 'page-description' }) {
+export default function GuideHeading({ crumbs, title, description, media, credit, meta, children, testId, catalogueReturn=false, composition, summaryId = 'page-description' }) {
   const surfaceRef = useSurfaceMotion();
+  if (SIGNAL) return <header className={`sg-heading${media ? ' sg-heading--illustrated' : ''}`} data-testid={testId} data-composition={composition}>
+    <div className="sg-heading-index"><Breadcrumb items={crumbs}/>{catalogueReturn&&<DossierReturn/>}<ArrowDownRight size={20} aria-hidden="true"/></div>
+    <div className="sg-heading-main"><div className="sg-heading-title">{meta&&<div className="sg-heading-meta">{meta}</div>}<h1 data-testid="page-title">{title}</h1>
+      {description&&<p data-testid={summaryId} className="guide-description">{description}</p>}
+      {children}
+    </div>{media&&<figure className="sg-heading-image">{media}{credit&&<figcaption>{credit} · Rockstar Games</figcaption>}</figure>}</div>
+  </header>;
   return (
     <header ref={surfaceRef} className={`guide-heading${media ? ' with-media' : ''}`} data-testid={testId}>
       <div className="guide-heading-inner">

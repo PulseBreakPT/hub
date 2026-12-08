@@ -1,3 +1,4 @@
+import { SIGNAL } from '../signal/mode';
 import { TierBadge } from './TierRanking';
 import { Alert } from './ui/alert';
 import { Input } from './ui/input';
@@ -7,7 +8,7 @@ import GuideHeading from './GuideHeading';
 import { CatalogueMapAction } from './CatalogueMapAction';
 import { navigationContext } from '../lib/navigationContext.mjs';
 import { useLayoutEffect, useRef, useState } from 'react';
-import { claimResultFocus, dossierNavigationState } from '../lib/dossierReturn.mjs';
+import { claimResultFocus, dossierNavigationState, restoreResultAnchor } from '../lib/dossierReturn.mjs';
 import { Link, useLocation } from 'react-router-dom';
 import { useCatalogueWindow, useRouteViewState } from '../hooks/useFrontendPolicy';
 import { FRONTEND_POLICY } from '../lib/frontendPolicy.mjs';
@@ -29,9 +30,12 @@ export function PageHeading({ page, children, compact = false }) {
  const group = navigationContext(page.path, PAGES);
  const crumbs = [{label:'Home', to:'/'}];
  if (group.to !== '/') crumbs.push({label:group.label, to:group.to === page.path ? undefined : group.to});
- const artwork = !compact && page.image;
+ const heroGroup=['/vehicles','/characters','/locations','/properties'].includes(page.path);
+ const tool=['checklist','search','progress','game-completion','compare'].includes(page.type);
+ const composition=SIGNAL?(tool?'workbench':page.type==='catalogue'?heroGroup?'catalogue-feature':'catalogue-index':undefined):undefined;
+ const artwork = page.image&&(SIGNAL?heroGroup||!compact&&!tool:!compact);
  return <GuideHeading crumbs={crumbs} title={page.title} description={page.description}
-   testId="directory-heading"
+   composition={composition} testId="directory-heading"
    media={artwork && <img {...stillProps(page.image,"(max-width: 700px) 100vw, 45vw")} alt={still(page.image).alt}/>}
    credit={artwork && still(page.image).title}>{children}</GuideHeading>;
 }
@@ -76,9 +80,20 @@ export function EntryCard({ e, list = false, checkable = false, compact = false,
  const st=useStore();
  const location=useLocation(),resultTitle=useRef(null);
  const origin=PAGE_BY_PATH[location.pathname.replace(/\/$/,'')];
- const returnState=dossierNavigationState(location,origin,entryPath(e),e.slug,window.history.state?.idx,window.scrollY);
- const captureResultScroll=()=>{if(returnState)returnState.dossierReturn.scrollY=window.scrollY;};
- useLayoutEffect(()=>{if(resultTitle.current&&claimResultFocus(location,e.slug))resultTitle.current.focus({preventScroll:true});},[location,e.slug]);
+ const checklist=SIGNAL&&origin?.path==='/checklist';
+ const returnState=origin?.path==='/checklist'&&!checklist?undefined:dossierNavigationState(location,origin,entryPath(e),e.slug,window.history.state?.idx,window.scrollY);
+ const captureResultScroll=()=>{
+  if(!returnState)return;
+  returnState.dossierReturn.scrollY=window.scrollY;
+  if(checklist)returnState.dossierReturn.resultTop=resultTitle.current?.getBoundingClientRect().top;
+ };
+ useLayoutEffect(()=>{
+  const title=resultTitle.current;
+  let previousTop;
+  if(!title||!claimResultFocus(location,e.slug,top=>{previousTop=top;}))return;
+  title.focus({preventScroll:true});
+  if(checklist)restoreResultAnchor(title,previousTop);
+ },[checklist,location,e.slug]);
  const hidden=e.spoiler&&!st.spoilers;
  const vehicle=e.kind==='vehicles';
  const character=e.category==='personagens';
@@ -103,9 +118,8 @@ export function EntryCard({ e, list = false, checkable = false, compact = false,
  const image=exactOfficial?<img key={exactOfficial.props.src} {...exactOfficial.props} className={exactOfficial.stationLogo?'catalogue-station-logo':officialClass} data-logo-backplate={exactOfficial.logoBackplate} alt={exactOfficial.alt}
   data-official-subject={e.dossier_subject_still} loading="lazy" decoding="async"
   referrerPolicy="strict-origin-when-cross-origin" onError={()=>setFailedOfficial(exactOfficial.props.src)}/>:media==='initials'&&!hidden?<div className="faction-monogram" aria-hidden="true">{e.title.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('')}</div>:vehicle?<VehiclePhoto e={e} hidden={hidden}/>:!hidden&&e.kind==='weapons'?<WeaponPhoto e={e} compact/>:character?<CharacterPhoto e={e} hidden={hidden}/>:hidden?<div className="sss-hidden-art" aria-label="Spoiler-protected image"><Eye size={26}/></div>:<img {...stillProps(recordStill(e),catalogueSizes)} alt="" loading="lazy"/>;
- return <article className={`directory-card ${compact?'sss-card':''} ${!art&&list?'sss-text-row':''} ${!art?'directory-card-no-art':''} ${list?'is-list':''} ${vehicle?'vehicle-directory-card':character?'character-directory-card':''}`} data-testid={`entry-card-${e.slug}`} data-record-action={action}>
-  {art&&(canOpen?<Link state={returnState} onClick={captureResultScroll} to={entryPath(e)} aria-label={hidden?"Open hidden story entry":e.title} className="directory-card-image rb-card-art" data-testid={`entry-image-${e.slug}`}>{image}<span className="round-arrow"><ArrowUpRight size={19}/></span></Link>:<div className="directory-card-image rb-card-art" data-testid={`entry-image-${e.slug}`}>{image}</div>)}
-  <div className="directory-card-copy">
+ const recordArt=art&&(canOpen?<Link state={returnState} onClick={captureResultScroll} to={entryPath(e)} aria-label={hidden?"Open hidden story entry":e.title} className="directory-card-image rb-card-art" data-testid={`entry-image-${e.slug}`}>{image}<span className="round-arrow"><ArrowUpRight size={19}/></span></Link>:<div className="directory-card-image rb-card-art" data-testid={`entry-image-${e.slug}`}>{image}</div>);
+ const details=<div className="directory-card-copy">
    <div className="entry-topline"><span>{hidden?'Spoiler-protected':e.subtitle || LABELS[e.category]}{!hidden&&vehicle&&e.manufacturer?` · ${e.manufacturer}`:""}</span><FavButton slug={e.slug} size={15}/></div>
    {canOpen?<Link ref={resultTitle} state={returnState} onClick={captureResultScroll} to={entryPath(e)} className="entry-title" data-testid={`entry-link-${e.slug}`}><SafeTitle e={e}/></Link>:<h3 className="entry-title entry-title-static" data-testid={`entry-title-${e.slug}`}><SafeTitle e={e}/></h3>}
    {!hidden&&surface?.posterGrid&&e.poster_grid&&<p data-testid={`poster-grid-${e.slug}`}>Poster grid · <strong>{e.poster_grid.cells}</strong></p>}
@@ -126,7 +140,15 @@ export function EntryCard({ e, list = false, checkable = false, compact = false,
    {(action==='map'||action==='inline'||surface?.mapShortcut)&&!hidden&&(map?(action==='map'?<CatalogueMapAction entry={e} href={map}/>:<a href={map} target="_blank" rel="noreferrer" className="text-link-row" data-testid={`entry-map-${e.slug}`}>Open on source map <MapPin size={15} aria-hidden="true"/></a>):place&&<p className="catalogue-row-location">{place}</p>)}
    <div className="entry-bottom"><VerifiedTag v={e.verified} testid={`entry-status-${e.slug}`}/>{checkable&&<button className={`check-pill ${st.checks[checkKey||e.slug]?'checked':''}`} aria-pressed={!!st.checks[checkKey||e.slug]} onClick={()=>st.toggleCheck(checkKey||e.slug)} data-testid={`entry-check-${e.slug}`}><Check size={14}/>{checkLabels[st.checks[checkKey||e.slug]?1:0]}</button>}{!hidden&&extraActions}</div>
    {e.total>0&&<div className="entry-counter"><Counter slug={e.slug} total={e.total} required={e.required}/></div>}
-  </div>
+  </div>;
+ if(SIGNAL){
+  const skin=list?'ledger':vehicle?'motor':character?'portrait':e.category==='wildlife'?'specimen':e.category==='propriedades'?'property':'frame';
+  return <article className={`sg-record directory-card${list?' is-list':''}${!art?' directory-card-no-art':''}${character?' character-directory-card':''}`} data-signal-record={skin} data-testid={`entry-card-${e.slug}`} data-record-action={action}>
+   {recordArt}{details}
+  </article>;
+ }
+ return <article className={`directory-card ${compact?'sss-card':''} ${!art&&list?'sss-text-row':''} ${!art?'directory-card-no-art':''} ${list?'is-list':''} ${vehicle?'vehicle-directory-card':character?'character-directory-card':''}`} data-testid={`entry-card-${e.slug}`} data-record-action={action}>
+  {recordArt}{details}
  </article>;
 }
 export function HubLinks({ pages, id='hub' }) {

@@ -1,5 +1,6 @@
-"""Capture the actual built app with WebGL enabled; do not use reduced-motion
-screenshots as evidence of the optical renderer. This job never deploys."""
+"""Capture the built shell at two sizes. For a legacy rollback build, retain the
+WebGL optical renderer checks; for the new default, check the solid material,
+art surfaces, and finite motion. This evidence job never deploys."""
 import functools
 import http.server
 import json
@@ -13,6 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "design-evidence" / "liquid-glass-live"
 OUT.mkdir(parents=True, exist_ok=True)
 BUILD = ROOT / "frontend" / "build"
+EXPECTED_SIGNAL = os.environ.get("HUB_EXPECTED_DESIGN", "signal") == "signal"
 PREFIX = "/" + os.environ.get("GITHUB_REPOSITORY", "PulseBreakPT/hub").split("/")[-1]
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -43,12 +45,24 @@ with tempfile.TemporaryDirectory() as tmp:
                     try:
                         page.goto(url + path, wait_until="domcontentloaded", timeout=25000)
                         page.locator("[data-testid=hub-page-frame]").wait_for(timeout=15000)
-                        page.locator("[data-testid=home-hero], [data-testid=directory-heading]").first.wait_for(timeout=15000)
-                        page.evaluate("document.fonts.ready")
-                        page.wait_for_function("""() => ['.site-header.unified-header', '.mobile-dock.unified-dock > div'].every(s => {
-                            const e = document.querySelector(s);
-                            return e?.hasAttribute('data-glass-ready') && [...e.querySelectorAll(':scope > canvas')].some(c => c.width > 0 && c.height > 0);
-                        })""", timeout=20000)
+                        if EXPECTED_SIGNAL:
+                            page.locator("[data-testid=signal-home], [data-testid=directory-heading]").first.wait_for(timeout=15000)
+                            page.evaluate("document.fonts.ready")
+                            page.wait_for_function("""() => {
+                                const el=document.querySelector('[data-signal-review] .sg-header');
+                                const style=el&&getComputedStyle(el);
+                                return style?.backgroundColor==='rgb(12, 13, 27)' && style.backdropFilter==='none'
+                                  && !el.querySelector('canvas') && document.documentElement.scrollWidth<=innerWidth+2;
+                            }""", timeout=10000)
+                            assert page.get_by_test_id("search-open-btn").is_visible()
+                            row["material"] = "solid Rockstar-inspired shell"
+                        else:
+                            page.locator("[data-testid=home-hero], [data-testid=directory-heading]").first.wait_for(timeout=15000)
+                            page.evaluate("document.fonts.ready")
+                            page.wait_for_function("""() => ['.site-header.unified-header', '.mobile-dock.unified-dock > div'].every(s => {
+                                const e = document.querySelector(s);
+                                return e?.hasAttribute('data-glass-ready') && [...e.querySelectorAll(':scope > canvas')].some(c => c.width > 0 && c.height > 0);
+                            })""", timeout=20000)
                         row["ready"] = True
                     except Exception as exc:
                         row["ready"] = False
@@ -61,10 +75,13 @@ with tempfile.TemporaryDirectory() as tmp:
                 # Ensure accessibility preferences restore the CSS fallback.
                 page.emulate_media(reduced_motion="reduce")
                 page.wait_for_function("""() => !document.querySelector('.site-header[data-glass-ready], .mobile-dock > div[data-glass-ready]')""", timeout=10000)
+                if EXPECTED_SIGNAL:
+                    page.wait_for_function("""() => [...document.querySelectorAll('.sg-control')]
+                      .filter(e=>e.getClientRects().length).every(e=>getComputedStyle(e).transitionDuration.split(',').every(t=>parseFloat(t)===0))""")
                 context.close()
             browser.close()
     finally:
         server.shutdown()
 print(json.dumps(results, indent=2))
 if not all(row["ready"] and not row["pageErrors"] for row in results):
-    raise SystemExit("Live Liquid Glass renderer failed; inspect screenshots and evidence before approval.")
+    raise SystemExit("Built shell verification failed; inspect screenshots and evidence before publication.")
