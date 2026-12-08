@@ -30,9 +30,12 @@ export function PageHeading({ page, children, compact = false }) {
  const group = navigationContext(page.path, PAGES);
  const crumbs = [{label:'Home', to:'/'}];
  if (group.to !== '/') crumbs.push({label:group.label, to:group.to === page.path ? undefined : group.to});
- const artwork = !compact && page.image;
+ const heroGroup=['/vehicles','/characters','/locations','/properties'].includes(page.path);
+ const tool=['checklist','search','progress','game-completion','compare'].includes(page.type);
+ const composition=SIGNAL?(tool?'workbench':page.type==='catalogue'?heroGroup?'catalogue-feature':'catalogue-index':undefined):undefined;
+ const artwork = page.image&&(SIGNAL?heroGroup||!compact&&!tool:!compact);
  return <GuideHeading crumbs={crumbs} title={page.title} description={page.description}
-   testId="directory-heading"
+   composition={composition} testId="directory-heading"
    media={artwork && <img {...stillProps(page.image,"(max-width: 700px) 100vw, 45vw")} alt={still(page.image).alt}/>}
    credit={artwork && still(page.image).title}>{children}</GuideHeading>;
 }

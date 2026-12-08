@@ -5,9 +5,9 @@ import { SIGNAL } from '../signal/mode';
 import { ArrowDownRight } from 'lucide-react';
 
 // The same reading order works with a regional still, an exact portrait, or no artwork.
-export default function GuideHeading({ crumbs, title, description, media, credit, meta, children, testId, catalogueReturn=false, summaryId = 'page-description' }) {
+export default function GuideHeading({ crumbs, title, description, media, credit, meta, children, testId, catalogueReturn=false, composition, summaryId = 'page-description' }) {
   const surfaceRef = useSurfaceMotion();
-  if (SIGNAL) return <header className={`sg-heading${media ? ' sg-heading--illustrated' : ''}`} data-testid={testId}>
+  if (SIGNAL) return <header className={`sg-heading${media ? ' sg-heading--illustrated' : ''}`} data-testid={testId} data-composition={composition}>
     <div className="sg-heading-index"><Breadcrumb items={crumbs}/>{catalogueReturn&&<DossierReturn/>}<ArrowDownRight size={20} aria-hidden="true"/></div>
     <div className="sg-heading-main"><div className="sg-heading-title">{meta&&<div className="sg-heading-meta">{meta}</div>}<h1 data-testid="page-title">{title}</h1>
       {description&&<p data-testid={summaryId} className="guide-description">{description}</p>}

@@ -73,3 +73,18 @@ The heading treats a tiled projection separately from cover art: square tiles st
 ### Search → dossier → results
 The observed friction was that catalogue links already preserved a return context, but neither search surface did. Preview search links now reuse the existing dossier return control. The full results page restores the original query, scope, category, focused record and its position in the viewport. A direct hit from the fullscreen overlay returns to the matching full results page without adding an artificial history entry; it focuses the selected row when visible, or the result summary otherwise. Direct URL visits and normal catalogue navigation keep their existing behavior.
 Bright vehicle dossiers use the existing light-surface tokens for secondary controls so the return, compare and share actions stay readable in their introduction.
+
+### Interior composition pass
+
+[Only in Leonida](https://www.rockstargames.com/VI/only-in-leonida) informs the
+portrait and panoramic spreads; the [official GTA VI landing page](https://www.rockstargames.com/VI)
+informs the change of scale between a feature and its supporting catalogue.
+These are layout adaptations, not measurements of the campaign templates.
+
+The preview distinguishes a portrait-led character story, bright automotive
+spread, panoramic location story, map-backed record, and compact record
+without a subject photograph. An unavailable subject image does not fill the
+hero with an unrelated still. Where an exact point exists, its existing
+map link and attribution remain. Catalogue sections retain the editorially
+assigned list/grid and record-opening behavior. Search, filters, comparisons
+and checklists use a shared control treatment, not new workflows.

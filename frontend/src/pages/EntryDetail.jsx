@@ -8,7 +8,7 @@ import { ArrowUpRight, MapPin, FilePenLine, Check, Copy } from 'lucide-react';
 import { toast } from 'sonner';
 import { useStore } from '../lib/store';
 import { entryPath, CAT_LABEL, CAT_ROUTES, formatDate } from '../lib/api';
-import { DossierArtwork } from '../components/DossierArtwork';
+import { DossierArtwork, dossierArtworkKind } from '../components/DossierArtwork';
 import { OfficialMapViewer } from "../components/OfficialMapViewer";
 import CharacterStory from './CharacterStory';
 import { CharacterPhoto } from '../components/CharacterMedia';
@@ -165,11 +165,13 @@ function Dossier({ e, entries }) {
  const fishingReferences=resolveReferences(e.fishing_references);
  const editorial=['noticias','guias','patches','fixes','reviews','sales','answers'].includes(e.category);
  const exactSourceMap=SIGNAL&&e.source_map ? markerUrl(e) : null;
+ const composition=SIGNAL&&['locations','districts','mapa','propriedades','wildlife','gangues'].includes(e.category)?
+  dossierArtworkKind(e)==='subject'?'place-feature':dossierArtworkKind(e)==='map'?'map-record':'compact-record':undefined;
  const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);toast.success('Link copied');}catch{toast.error('Copy the link from your address bar.');}};
  return <article className={`dossier sss-dossier ${editorial?'editorial-dossier':''}`} data-signal-editorial={SIGNAL&&['noticias','community-news','industry-news','guide-updates','rumours'].includes(e.category) ? 'dispatch' : undefined} data-testid={`entry-page-${e.slug}`}>
-  <GuideHeading catalogueReturn crumbs={[{label:'Home',to:'/'},{label:CAT_LABEL[e.category]||e.category,to:character?'/characters':CAT_ROUTES[e.category]||'/sitemap'}]}
+  <GuideHeading catalogueReturn composition={composition} crumbs={[{label:'Home',to:'/'},{label:CAT_LABEL[e.category]||e.category,to:character?'/characters':CAT_ROUTES[e.category]||'/sitemap'}]}
     title={e.title} description={e.subtitle} meta={<VerifiedTag v={e.verified}/>}
-    media={<DossierArtwork entry={e}/>}>
+    media={composition==='compact-record'?null:<DossierArtwork entry={e} allowContext={!composition} sizes={composition==='place-feature'?'(max-width: 700px) 100vw, 88vw':undefined}/>}>
    {exactSourceMap&&<CatalogueMapAction entry={e} href={exactSourceMap} placement="dossier"/>}
    {cardDeck&&<CardSetReturn card={e} deck={cardDeck}/>}
   </GuideHeading>

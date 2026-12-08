@@ -1,0 +1,155 @@
+/* A campaign spread, an index and a workbench are different reading modes.
+   All three use the measured preview palette without changing routes or data. */
+[data-signal-review] .sg-heading[data-composition] {
+ --sg-spread-pad:clamp(16px,3.8vw,56px);
+ --sg-spread-title:clamp(34px,6.6vw,92px);
+ --sg-spread-deck:clamp(15px,1.35vw,19px);
+}
+[data-signal-review] .sg-heading[data-composition] .sg-heading-index {margin-block-end:var(--space-3);}
+[data-signal-review] .sg-heading[data-composition] .sg-heading-title {
+ display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+ padding:var(--sg-spread-pad);
+}
+[data-signal-review] .sg-heading[data-composition] .sg-heading-title h1 {
+ max-inline-size:100%;font-size:var(--sg-spread-title);line-height:.98;
+ letter-spacing:-.062em;text-wrap:balance;overflow-wrap:anywhere;
+}
+[data-signal-review] .sg-heading[data-composition] .guide-description {
+ font-size:var(--sg-spread-deck);line-height:1.45;max-inline-size:54ch;
+}
+[data-signal-review] .sg-heading[data-composition] .sg-heading-meta {
+ color:var(--sg-ref-lavender);letter-spacing:.13em;max-inline-size:100%;
+}
+[data-signal-review] .sg-heading[data-composition] .sg-heading-main:has(.sg-heading-image):not(:has(.sg-heading-image>:is(img,picture,.dossier-map-preview))) {
+ grid-template-columns:minmax(0,1fr);
+}
+[data-signal-review] .sg-heading[data-composition] .sg-heading-image:not(:has(>:is(img,picture,.dossier-map-preview))) {display:none;}
+[data-signal-review] .sg-heading[data-composition] .sg-heading-image figcaption {
+ max-inline-size:100%;overflow-wrap:anywhere;
+}
+[data-signal-review] .sg-heading[data-composition=portrait-feature] .sg-heading-main {
+ grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+ border:0;background:linear-gradient(125deg in oklch,var(--sg-ref-plum),var(--sg-ref-night));
+}
+[data-signal-review] .sg-heading[data-composition=portrait-feature] .sg-heading-image {
+ min-block-size:clamp(290px,38vw,540px);
+ background:var(--sg-ref-plum);
+}
+[data-signal-review] .sg-heading[data-composition=portrait-feature] .sg-heading-image img {object-position:50% 30%;}
+[data-signal-review] .sg-heading[data-composition=portrait-feature] .sg-heading-title {
+ border-block:1px solid var(--ui-border);
+}
+[data-signal-review] .sg-heading[data-composition=portrait-feature] .character-story-byline {margin-block-start:var(--space-5);}
+[data-signal-review] .vehicle-dossier .sg-heading[data-composition=motor-feature] .sg-heading-main {
+ grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:#fff9fc;
+}
+[data-signal-review] .vehicle-dossier .sg-heading[data-composition=motor-feature] .sg-heading-image {
+ min-block-size:clamp(270px,32vw,460px);background:#eee3ec;
+}
+[data-signal-review] .vehicle-dossier .sg-heading[data-composition=motor-feature] .sg-heading-image .dossier-cover-item {
+ object-fit:contain;object-position:center;
+}
+[data-signal-review] .vehicle-dossier .sg-heading[data-composition] .sg-heading-meta {color:#852654;}
+[data-signal-review] .vehicle-dossier .sg-heading[data-composition] .sg-heading-title {
+ text-align:start;
+}
+[data-signal-review] .sg-heading[data-composition=place-feature] .sg-heading-main {
+ grid-template-columns:minmax(0,1fr);
+ background:var(--sg-ref-night);border:0;
+}
+[data-signal-review] .sg-heading[data-composition=place-feature] .sg-heading-title {
+ padding-block:var(--space-5) var(--space-6);max-inline-size:880px;
+}
+[data-signal-review] .sg-heading[data-composition=place-feature] .sg-heading-image {
+ min-block-size:0;aspect-ratio:2.55;background:var(--sg-ref-poster);
+ border-radius:var(--sg-ref-radius);
+}
+[data-signal-review] .sg-heading[data-composition=map-record] .sg-heading-main {
+ grid-template-columns:minmax(0,1fr) minmax(0,.8fr);
+}
+[data-signal-review] .sg-heading:is([data-composition=compact-record],[data-composition=map-record]) {
+ --sg-spread-title:clamp(29px,4.1vw,60px);
+}
+[data-signal-review] .sg-heading:is([data-composition=compact-record],[data-composition=map-record]) .sg-heading-title {
+ padding-block:clamp(18px,2.4vw,36px);
+}
+[data-signal-review] .sg-heading[data-composition=compact-record] .sg-heading-main {
+ background:transparent;border:0;border-block:1px solid var(--ui-border);border-radius:0;
+}
+[data-signal-review] .sg-heading[data-composition=compact-record] .sg-heading-title {padding-inline:0;}
+[data-signal-review] .vehicle-dossier .sg-heading[data-composition=compact-record] .sg-heading-main {
+ background:#fff9fc;border-radius:var(--sg-ref-radius);
+}
+[data-signal-review] .vehicle-dossier .sg-heading[data-composition=compact-record] .sg-heading-title {padding-inline:var(--sg-spread-pad);}
+[data-signal-review] .sg-heading:is([data-composition=catalogue-feature],[data-composition=catalogue-index],[data-composition=workbench]) {
+ --sg-spread-title:clamp(30px,4.8vw,68px);
+}
+[data-signal-review] .sg-heading[data-composition=catalogue-feature] .sg-heading-main {
+ grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);border:0;
+ background:linear-gradient(142deg in oklch,var(--sg-ref-video),var(--sg-ref-night));
+}
+[data-signal-review] .sg-heading[data-composition=catalogue-feature] .sg-heading-title {padding-block:clamp(20px,3vw,44px);}
+[data-signal-review] .sg-heading[data-composition=catalogue-feature] .sg-heading-image {
+ min-block-size:clamp(150px,18vw,256px);background:var(--sg-ref-poster);
+}
+[data-signal-review] .sg-heading[data-composition=catalogue-index] .sg-heading-title,
+[data-signal-review] .sg-heading[data-composition=workbench] .sg-heading-title {
+ padding-block:clamp(16px,2.2vw,32px);
+}
+[data-signal-review] .sg-heading[data-composition=workbench] .sg-heading-main {
+ background:transparent;border:0;border-block:1px solid var(--ui-border);border-radius:0;
+}
+[data-signal-review] .sg-heading[data-composition=workbench] .sg-heading-title {padding-inline:0;}
+[data-signal-review] .catalogue-group h2 {
+ display:flex;align-items:center;gap:var(--space-3);font-size:var(--sg-ref-section);
+ margin-block:var(--space-6) var(--space-3);line-height:1.16;
+}
+[data-signal-review] .catalogue-group h2::after {content:"";block-size:1px;flex:1;background:var(--ui-border);}
+[data-signal-review] .catalogue-group {margin-block-end:clamp(20px,3vw,44px);}
+[data-signal-review] [data-testid=checklist] .catalogue-toolbar,
+[data-signal-review] [data-testid=compare-tool] :is(.tool-toolbar,.compare-picker),
+[data-signal-review] [data-testid=search-page] :is(.search-workspace-form,.search-workspace-controls) {
+ min-inline-size:0;border:1px solid var(--ui-border);box-shadow:none;
+ border-radius:var(--sg-ref-radius);background:var(--sg-ref-video);
+}
+[data-signal-review] [data-testid=checklist] .catalogue-toolbar {
+ display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));align-items:end;
+}
+[data-signal-review] [data-testid=checklist] .catalogue-toolbar .search-field {min-inline-size:0;}
+[data-signal-review] [data-testid=search-page] .search-workspace-form:focus-within {
+ outline:2px solid var(--sg-ref-pink);outline-offset:3px;
+}
+[data-signal-review] [data-testid=search-page] .search-workspace-form input {min-block-size:44px;color:var(--sg-ref-white);}
+[data-signal-review] [data-testid=search-page] .search-workspace-form input::placeholder {color:var(--sg-ref-copy);}
+[data-signal-review] :is([data-testid=compare-tool],[data-testid=search-page]) .seg {
+ display:inline-flex;flex-wrap:wrap;gap:var(--space-1);padding:0;border:0;background:transparent;
+}
+[data-signal-review] :is([data-testid=compare-tool],[data-testid=search-page]) .seg button {
+ min-block-size:44px;padding-inline:var(--space-3);
+ border:1px solid var(--sg-control-line);border-radius:var(--sg-pill);color:var(--sg-ref-copy);
+ background:transparent;
+}
+[data-signal-review] :is([data-testid=compare-tool],[data-testid=search-page]) .seg button[aria-pressed=true] {
+ color:var(--sg-ref-ink);background:var(--sg-ref-pink);border-color:transparent;
+}
+[data-signal-review] :is([data-testid=compare-tool],[data-testid=search-page]) .seg button:not([aria-pressed=true]):hover {
+ color:var(--sg-ref-white);background:var(--sg-ref-raised);
+}
+[data-signal-review] :is([data-testid=compare-tool],[data-testid=search-page],[data-testid=checklist]) :is(button,input,a):focus-visible {
+ outline:2px solid var(--sg-ref-pink);outline-offset:2px;
+}
+@media (max-width:700px) {
+ [data-signal-review] .sg-heading[data-composition] {--sg-spread-pad:var(--space-4);--sg-spread-title:clamp(31px,9vw,54px);}
+ [data-signal-review] .sg-heading[data-composition] .sg-heading-index {margin-block-end:var(--space-2);}
+ [data-signal-review] .sg-heading[data-composition=portrait-feature] .sg-heading-image {min-block-size:0;aspect-ratio:1.35;}
+ [data-signal-review] .vehicle-dossier .sg-heading[data-composition=motor-feature] .sg-heading-image {min-block-size:0;aspect-ratio:1.65;}
+ [data-signal-review] .vehicle-dossier .sg-heading[data-composition] .sg-heading-title :is(.sg-heading-meta,.vd-quickfacts,.vd-actions,.vd-mini-meta){justify-content:flex-start;}
+ [data-signal-review] .sg-heading[data-composition=place-feature] .sg-heading-image {aspect-ratio:1.7;}
+ [data-signal-review] .sg-heading[data-composition=catalogue-feature] .sg-heading-image {
+  min-block-size:0;aspect-ratio:auto;block-size:clamp(94px,26vw,138px);
+ }
+ [data-signal-review] .sg-heading[data-composition=catalogue-feature] .sg-heading-title {padding-block:var(--space-4);}
+ [data-signal-review] :is([data-testid=compare-tool],[data-testid=search-page]) .seg button {padding-inline:var(--space-2);}
+ [data-signal-review] [data-testid=checklist] .catalogue-toolbar {grid-template-columns:repeat(2,minmax(0,1fr));}
+ [data-signal-review] [data-testid=checklist] .catalogue-toolbar .search-field {grid-column:1/-1;}
+}

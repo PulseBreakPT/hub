@@ -47,16 +47,20 @@ export function MapArtwork({plan,title,onFail,linkToPin=true}) {
   </figcaption>
  </>;
 }
-export function DossierArtwork({entry:e}) {
+const artworkCandidates=(e,sizes)=>[officialSubject(e,sizes),...characterImages(e),itemPhoto(e),factionPhoto(e)].filter(Boolean);
+export function dossierArtworkKind(e) {
+ return artworkCandidates(e,sizes).length?'subject':dossierMapPlan(e.source_map)?'map':null;
+}
+export function DossierArtwork({entry:e,allowContext=true,sizes:preferredSizes=sizes}) {
  const [failed,setFailed]=useState([]);
  const [mapFailed,setMapFailed]=useState(false);
  const key=Object.hasOwn(OFFICIAL_STILLS,e.dossier_cover)?e.dossier_cover:'guide';
  const fallback={props:stillProps(key,sizes),alt:still(key).alt,credit:'Rockstar Games',source:ROCKSTAR_SCREENSHOTS,mode:'context'};
- const candidates=[officialSubject(e,sizes),...characterImages(e),itemPhoto(e),factionPhoto(e)].filter(Boolean);
+ const candidates=artworkCandidates(e,preferredSizes);
  const subject=candidates.find(x=>!failed.includes(x.props.src));
  const plan=!subject&&!mapFailed?dossierMapPlan(e.source_map):null;
  if(plan)return <MapArtwork plan={plan} title={e.title} onFail={()=>setMapFailed(true)}/>;
- const chosen=subject||(!failed.includes(fallback.props.src)?fallback:null);
+ const chosen=subject||(allowContext&&!failed.includes(fallback.props.src)?fallback:null);
  const mode=chosen?.mode||'missing';
  const label=chosen?.factionInsignia?'Official screenshot of the faction insignia':chosen?.stationLogo?'Official station logo':subject&&e.radio_commercial_release?'Official release artwork':subject&&e.parks_directory?'Official printable map preview':{context:'Context image, not the exact subject','official-subject':'Image of this subject',portrait:'Image of this character',item:'Image of this item',faction:'In-game faction reference',missing:'Image unavailable'}[mode];
  return <>
