@@ -1,9 +1,9 @@
 import { InputGroup,InputGroupInput,InputGroupAddon } from '../components/ui/input-group';
 import { Kbd,KbdGroup } from '../components/ui/kbd';
-import { Search } from 'lucide-react';
+import { Search, Link2, X } from 'lucide-react';
 import { RadioGroup, RadioGroupItem } from '../components/ui/radio-group';
 import { SiteSelectField } from '../components/SiteSelect';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useStore } from '../lib/store';
 import { Info } from 'lucide-react';
@@ -19,12 +19,23 @@ const platforms = {
 
 export default function CheatsPage() {
  const {platform:preferredPlatform,update}=useStore();
- const platform=preferredPlatform==='xbox'?'xbox':'ps5';
- const setPlatform=value=>update('platform',value);
- const [category, setCategory] = useState('');
  const [params,setParams]=useSearchParams();
+ const searchInput=useRef(null);
+ const [share,setShare]=useState('');
+ const platformParam=params.get('platform');
+ const platform=Object.hasOwn(platforms,platformParam)?platformParam:preferredPlatform==='xbox'?'xbox':'ps5';
+ const categoryParam=params.get('category');
+ const category=groups.some(group=>group.id===categoryParam)?categoryParam:'';
  const query=params.get('q')||'';
- const setQuery=value=>setParams(previous=>{const next=new URLSearchParams(previous);if(value)next.set('q',value);else next.delete('q');return next;},{replace:true});
+ const setFilter=(key,value)=>{setShare('');setParams(previous=>{const next=new URLSearchParams(previous);if(value)next.set(key,value);else next.delete(key);return next;},{replace:true});};
+ const setPlatform=value=>{if(!Object.hasOwn(platforms,value))return;update('platform',value);setFilter('platform',value);};
+ const clear=()=>{setShare('');setParams(previous=>{const next=new URLSearchParams(previous);next.delete('q');next.delete('category');return next;},{replace:true});searchInput.current?.focus();};
+ const shareView=async()=>{
+  const url=new URL(window.location.href);
+  url.searchParams.set('platform',platform);
+  try{await navigator.clipboard.writeText(url.href);setShare('Link copied. It keeps this console and your filters.');}
+  catch{setFilter('platform',platform);setShare('Copy the link from the address bar to share this view.');}
+ };
  const selected = platforms[platform];
  const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
  const visible = groups.filter(group => !category || group.id === category).map(group => ({
@@ -52,9 +63,14 @@ export default function CheatsPage() {
   </div>
   <aside className="content-notice"><Info size={18} aria-hidden="true"/><p><strong>Save first.</strong> Activating a cheat prevents saving and earning {selected.award} in that session. Quit and reload your clean save to resume normal progress.</p></aside>
   <div className="catalogue-toolbar cheat-toolbar">
-   <label className="field search-field">Find a cheat<InputGroup><InputGroupAddon><Search size={16} aria-hidden="true"/></InputGroupAddon><InputGroupInput type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Money, weather, tank…"/></InputGroup></label>
-   <SiteSelectField label="Category" testId="cheat-category" value={category} onValueChange={setCategory} options={[{value:'',label:'All categories'},...groups.map(group=>({value:group.id,label:group.title}))]}/>
+   <label className="field search-field">Find a cheat<InputGroup><InputGroupAddon><Search size={16} aria-hidden="true"/></InputGroupAddon><InputGroupInput ref={searchInput} type="search" value={query} onChange={event => setFilter('q',event.target.value)} placeholder="Money, weather, tank…"/></InputGroup></label>
+   <SiteSelectField label="Category" testId="cheat-category" value={category} onValueChange={value=>setFilter('category',value)} options={[{value:'',label:'All categories'},...groups.map(group=>({value:group.id,label:group.title}))]}/>
    <p role="status" className="result-total">{count} of {total} cheats</p>
+   <div className="cheat-view-actions">
+    {(query||category)&&<button type="button" className="btn btn-ghost" onClick={clear}><X size={15} aria-hidden="true"/>Clear filters</button>}
+    <button type="button" className="btn btn-ghost" onClick={shareView}><Link2 size={15} aria-hidden="true"/>Share this view</button>
+   </div>
+   <span role="status" className="cheat-share-status">{share}</span>
   </div>
   {!count && <p className="card-glass cheat-empty">No cheats match. Try another search or category.</p>}
   {visible.map(group => <section key={group.id} className="cheat-group" aria-labelledby={`cheat-group-${group.id}`}>
