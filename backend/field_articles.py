@@ -187,6 +187,7 @@ def add_field_articles(entries):
         row["checked_at"] = "2026-12-08"
     add_onboarding_editorials(catalogue)
     enrich_weapon_variant_references(catalogue)
+    enrich_safehouse_editorials(catalogue)
     return entries
 
 
@@ -341,3 +342,75 @@ def enrich_weapon_variant_references(catalogue):
         pin["setup_refs"] = list(dict.fromkeys([*pin.get("setup_refs", ()), base_slug]))
         pin["sources"] = list(dict.fromkeys([*pin["sources"], *sources]))
         pin["checked_at"] = "2026-12-08"
+
+
+EDITION_EVIDENCE = (
+    "https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions",
+    "https://www.rockstargames.com/VI/media/screenshots",
+)
+SAFEHOUSE_WALKTHROUGHS = (
+    "https://www.gamesradar.com/games/grand-theft-auto/gta-6-ultimate-edition-pre-order-bonuses/",
+    "https://www.gtabase.com/gta-6/articles/how-to-claim-ultimate-edition-benefits-in-gta-6",
+)
+SAFEHOUSE_EDITORIALS = {
+    "ultimate-safehouse-vehicles-guide": (
+        "Check the house as soon as Jason can step outside in **Chapter 1**. The Dinka Enduro and Crest Kayak come with the Ultimate Edition upgrade, but neither is a claim you make in a shop.",
+        (("Two pickups at one address", "Leave Jason’s Key Lento home and check two different sides of the building: the green Enduro is in the driveway underneath it, while the kayak is behind the house on the water side."),
+         ("Why visit before moving on?", "Rockstar confirms the Safehouse Vehicles bundle. Published walkthroughs put these particular pickups in Chapter 1; GamesRadar reports that the bonus window ends with the chapter. If you want to try both, do that while you’re there rather than counting on a return visit."),
+         ("The truck is a separate stop", "The Ganado Retro Build is a workshop kit for Jason’s existing pickup. It doesn’t count as a third vehicle to collect at the house.")),
+        ("jasons-safehouse", "collectibles-crest-kayak", "dinka-enduro-1972", "ganado-retro-build-guide"),
+        (*EDITION_EVIDENCE, *SAFEHOUSE_WALKTHROUGHS),
+    ),
+    "crest-kayak": (
+        "There are two reasons to look for the Crest Kayak: taking Jason’s bonus boat out in the Keys, or registering the model in the vehicle database. Those are different checks.",
+        (("Finding the bonus", "The orange boat illustrated by Rockstar is one of Jason’s two Ultimate Edition safehouse vehicles. Walkthroughs place it behind the Key Lento house once Jason can leave in Chapter 1."),
+         ("Checking your vehicle progress", "PowerPyx records Crest Kayak in the Watercraft list. Use the entry there to check registration. That listing identifies the model, not an unrestricted spawn or a promise that the bonus stays at the house after Chapter 1.")),
+        ("activity-kayaking", "collectibles-crest-kayak", "ultimate-safehouse-vehicles-guide"),
+        (*EDITION_EVIDENCE, *SAFEHOUSE_WALKTHROUGHS, "https://www.powerpyx.com/gta-6-all-watercraft-boats/"),
+    ),
+    "collectibles-crest-kayak": (
+        "This Key Lento marker points to the reported safehouse pickup, not every place you can paddle in Leonida.",
+        (("Head to the water side of the house", "The launch guides put the Crest Kayak behind Jason’s home in Chapter 1, after you can leave the property. The orange boat is the target at this pin; check underneath the house if you’re looking for the motorcycle instead."),
+         ("Read the marker as a lead", "The map point is a community reference. Rockstar’s named image identifies the craft and the edition bundle, but the screenshot alone doesn’t locate the launch point.")),
+        ("crest-kayak", "dinka-enduro-1972", "ultimate-safehouse-vehicles-guide"),
+        (*EDITION_EVIDENCE, *SAFEHOUSE_WALKTHROUGHS),
+    ),
+    "dinka-enduro-72": (
+        "The army-green Enduro under Jason’s house is the edition pickup. Its location is useful if you want to ride that particular bike, but it does not identify every Enduro on the map.",
+        (("Start below the porch", "With the Ultimate upgrade active, look in the driveway under the Key Lento house once Jason can go outside in Chapter 1. The orange kayak belongs to the same bundle, but is on the other side of the property."),
+         ("Keep the base model and bonus separate", "This dossier is for the Dinka model. Use the linked Key Lento marker for this specific reward, and check the in-game Bikes list separately if you are tracking scans.")),
+        ("dinka-enduro-1972", "ultimate-safehouse-vehicles-guide", "crest-kayak"),
+        (*EDITION_EVIDENCE, *SAFEHOUSE_WALKTHROUGHS, "https://www.powerpyx.com/gta-6-all-bikes-motorcycles/"),
+    ),
+    "ganado-retro-build-guide": (
+        "Take Jason’s existing Vapid Ganado to **Coastal Auto Care in Key Lento** during Chapter 1 if you want to fit the yellow-and-red Retro Build.",
+        (("Find the kit in the workshop", "Walkthroughs identify the kit under **Pro Builds / Full Kits**. The storefront add-on grants access to the build; the workshop is where you apply it to the pickup."),
+         ("Don’t look for a separate parked pickup", "Rockstar’s Ultimate Edition breakdown lists the Ganado kit separately from Jason’s Safehouse Vehicles. It is not a second base model, a general traffic spawn or a third reward behind the house.")),
+        ("ultimate-safehouse-vehicles-guide", "jasons-safehouse"),
+        (*EDITION_EVIDENCE, *SAFEHOUSE_WALKTHROUGHS),
+    ),
+    "activity-kayaking": (
+        "A kayak is for exploring at your own pace. If you’re looking for a timed event, check the sea-race listings instead of treating a paddle outing as a race.",
+        (("An early starting point in the Keys", "If you have the Ultimate Edition upgrade, the documented starting point is the orange Crest Kayak behind Jason’s house in Key Lento. That is one specific pickup in Chapter 1, not a list of rental locations."),
+         ("Check the right kind of progress", "Vehicle registration is a separate goal: look for Crest Kayak under Watercraft. A published list of the game’s 100% objectives does not show a standalone kayaking counter, so don’t infer that buying the upgrade is needed for completion.")),
+        ("crest-kayak", "ultimate-safehouse-vehicles-guide"),
+        (*EDITION_EVIDENCE, *SAFEHOUSE_WALKTHROUGHS, "https://www.powerpyx.com/gta-6-all-watercraft-boats/",
+         "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"),
+    ),
+}
+
+
+def enrich_safehouse_editorials(catalogue):
+    for slug, (lede, sections, refs, sources) in SAFEHOUSE_EDITORIALS.items():
+        row = catalogue[slug]
+        assert row.get("published") and not row.get("retired") and not row.get("spoiler"), slug
+        assert all(ref != slug and catalogue[ref].get("published") and not catalogue[ref].get("spoiler")
+                   and not catalogue[ref].get("retired") for ref in refs), slug
+        assert not row.get("editorial_article"), slug
+        row["editorial_article"] = {"lede": lede, "sections": [list(section) for section in sections]}
+        row["sources"] = list(dict.fromkeys([*row["sources"], *sources]))
+        row["setup_refs"] = list(dict.fromkeys([*row.get("setup_refs", ()), *refs]))
+        if not row.get("setup_sections"):
+            row["setup_label"] = "Read next"
+            row["setup_sections"] = [("Related reference pages", "Open the named vehicle, pickup or activity for the details specific to that record.")]
+        row["checked_at"] = "2026-12-08"
