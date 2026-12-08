@@ -100,7 +100,7 @@
 .sg-cinema-item-title {display:flex;align-items:baseline;gap:8px;min-width:0;}
 .sg-cinema-sub .sg-cinema-item-title {flex:1;}
 .sg-cinema-item-title > :is(strong,.sg-cinema-sub-label) {min-width:0;}
-.sg-cinema-count {font:600 clamp(.7rem,1vw,.84rem)/1.15 var(--sg-font);font-variant-numeric:tabular-nums;letter-spacing:0;white-space:nowrap;flex:none;color:var(--sg-ref-lavender);}
+.sg-cinema-count {font:600 clamp(.7rem,1vw,.84rem)/1.15 var(--sg-font);font-variant-numeric:tabular-nums;letter-spacing:0;white-space:nowrap;flex:none;color:var(--white-reading);}
 .sg-cinema-row small {white-space:normal;}
 .sg-cinema-nested {width:100%;}
 @media (hover:hover) and (pointer:fine) {
@@ -162,7 +162,7 @@ body:has([data-signal-review]) .hub-fullscreen-search.sg-search-overlay .fs-sear
 }
 body:has([data-signal-review]) .hub-fullscreen-search.sg-search-overlay :is(.fs-search-row,.search-result-row) > svg {color:inherit;}
 body:has([data-signal-review]) .hub-fullscreen-search.sg-search-overlay :is(.fs-search-copy small,.search-result-row small,.fs-search-highlight) {color:inherit;}
-body:has([data-signal-review]) .hub-fullscreen-search.sg-search-overlay .fs-search-count {color:var(--sg-ref-lavender);font-variant-numeric:tabular-nums;}
+body:has([data-signal-review]) .hub-fullscreen-search.sg-search-overlay :is(.fs-search-count,.fs-search-scopes button>small) {color:var(--white-reading);font-variant-numeric:tabular-nums;}
 body:has([data-signal-review]) .hub-fullscreen-search.sg-search-overlay :is(.fs-search-scopes button,.fs-search-reset,.fs-search-all,.fs-search-empty button,.fs-search-section-head button) {
  background:transparent;color:var(--sg-ref-lavender);border:0;box-shadow:none;
 }
