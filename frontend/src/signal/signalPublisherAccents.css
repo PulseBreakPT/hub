@@ -159,3 +159,22 @@ body:has([data-signal-review]) [data-signal-review] .sg-media-tabs {background:v
 [data-signal-review].page-bg .hub-page-frame .dossier-factcard {
  background-color:var(--sg-ref-video);
 }
+
+/* Header cards and toolbar surfaces are grouped by their fill, without a frame.
+   The fields, map viewport and focus indicators inside those surfaces keep their boundaries. */
+[data-signal-review].page-bg .hub-page-frame :is(
+ .sg-heading-main,.sg-heading-title,.sg-heading-image,.release-story-opening,
+ .sg-news-heading,.sg-news-opening,.sg-news-image,.release-story-cover,
+ .catalogue-toolbar,.vehicle-toolbar,.catalogue-desktop-filters,.vehicle-desktop-filters,
+ .radio-toolbar,.map-toolbar,.progress-overview,.tool-toolbar,.compare-picker,.search-workspace-controls,
+ .hub-destinations .hub-destination
+) {
+ border:0;
+}
+[data-signal-review].page-bg .hub-page-frame :is(
+ .sg-heading-main,.release-story-opening,.sg-news-heading,.catalogue-toolbar,.vehicle-toolbar,
+ .catalogue-desktop-filters,.vehicle-desktop-filters,.radio-toolbar,.map-toolbar,.progress-overview,
+ .tool-toolbar,.compare-picker,.search-workspace-controls,.hub-destinations .hub-destination
+):not(:focus-visible):not(:focus-within) {
+ box-shadow:none;
+}
