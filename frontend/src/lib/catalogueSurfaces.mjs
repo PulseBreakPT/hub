@@ -40,14 +40,23 @@ const editorialCollections=new Set(['/guides','/news','/reviews','/news/communit
 const referenceLists=new Set(['/patches','/fixes','/sales','/news/rumours','/news/industry']);
 const thumbnailLists=new Set(['/shops','/style/stores','/style/brands','/brands','/properties','/secrets','/easter-eggs','/garage/free-cars']);
 const locationLists=new Set(['/locations','/locations/vice-dale','/locations/mariana']);
+const twoColumnRoots=['/vehicles','/weapons','/characters','/wildlife'];
+export const twoColumnCatalogue=path=>twoColumnRoots.some(root=>path===root||path.startsWith(root+'/'))
+ || ['/garage/free-cars','/garage/collections'].includes(path);
+export const textOnlyIndex=path=>['/guides','/tools','/cheats','/news/guides'].includes(path)
+ || path==='/collectibles'||path.startsWith('/collectibles/');
 export function catalogueView(path) {
+ if(path==='/guides'||path==='/news/guides')return {view:'list',lock:true,format:'editorial'};
+ if(textOnlyIndex(path))return {view:'list',lock:true,format:'checklist'};
+ if(twoColumnCatalogue(path))return {view:'grid',lock:true,format:'grid',columns:2};
+
  if(isMissionIndex(path)||path==='/encounters'||collectionLists.has(path)||fieldLists.has(path)||studyLists.has(path)||['/vehicles/scans','/weapons/standard-issue','/trophies','/challenges','/garage/collections'].includes(path))return {view:'list',lock:true,format:'checklist'};
  if(['/locations/official-map','/locations/parks','/locations/hotels','/activities/fitness','/style/tattoos','/style/clothing-branches','/shops/atms','/style/accessory-shops','/shops/street-food-and-drinks','/style/appearance-shops','/shops/convenience','/shops/dining','/shops/vehicle-services','/shops/ev-chargers','/locations/transport','/locations/transport/bus-stops','/locations/transport/parking-rentals','/locations/transport/aviation','/locations/transport/waterfront','/locations/transport/bridges-tunnels'].includes(path)||referenceLists.has(path)||thumbnailLists.has(path)||locationLists.has(path))return {view:'list',lock:true,format:path==='/patches'?'timeline':'list'};
  return null;
 }
 export const activityHasGuide=e=>!!(e.fitness_crosslink||e.sub_group==='Overview'||e.racing_kind==='Venue and access'||e.minigame_kind==='Video games'||e.items?.length);
 const hasPracticalDetail=e=>!!(e.items?.length||e.facts?.some(([key])=>/trigger|how to|steps|unlock|eligib|walkthrough/i.test(key)));
-export function recordSurface(path,e,view) {
+function resolveRecordSurface(path,e,view) {
  if(path==='/encounters'||e.category==='encounters')return {media:'none',action:'inline'};
  if(isMissionIndex(path)||missionCategories.has(e.category))return {media:'none',action:'static'};
  if(e.category==='trofeus'||path==='/trophies')return {media:'none',action:'inline'};
@@ -103,6 +112,11 @@ export function recordSurface(path,e,view) {
  }
  if(path==='/checklist')return {media:'none',action:e.category==='collectibles'&&!e.card_set_total&&e.diving_kind!=='Kenton sets'?'inline':'detail'};
  return {media:editorialCollections.has(path)?'context':'verified',action:'detail'};
+}
+
+export function recordSurface(path,e,view) {
+ const result=resolveRecordSurface(path,e,view);
+ return textOnlyIndex(path)?{...result,media:'none'}:result;
 }
 
 const trustedMapHosts=new Set(['gtatown.com','www.gtatown.com','gtabase.com','www.gtabase.com']);

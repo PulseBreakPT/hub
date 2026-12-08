@@ -14,8 +14,11 @@ console.log('Shared horizontal menus removed; routes remain accessible; original
 
 const gangs=PAGE_BY_PATH['/gangs'];
 assert.equal(gangs.presentation.view,'grid','Faction overview is a visual directory; its operations remain compact.');
-for(const path of ['/vehicles','/weapons','/characters','/activities','/collectibles/cards/sets','/style/clothes','/guides'])assert.equal(PAGE_BY_PATH[path].presentation.view,'grid',path);
-for(const path of ['/missions/all','/side-missions','/encounters','/trophies','/challenges','/collectibles/flamingos','/collectibles/playlists','/activities/racing','/vehicles/scans','/wildlife/study','/shops','/properties','/style/stores','/patches','/fixes'])assert.equal(PAGE_BY_PATH[path].presentation.view,'list',path);
+for(const path of ['/vehicles','/weapons','/characters','/activities','/garage/free-cars','/garage/collections','/vehicles/scans','/wildlife/study','/style/clothes'])assert.equal(PAGE_BY_PATH[path].presentation.view,'grid',path);
+for(const path of ['/missions/all','/side-missions','/encounters','/trophies','/challenges','/collectibles/flamingos','/collectibles/playlists','/activities/racing','/guides','/collectibles/cards/sets','/shops','/properties','/style/stores','/patches','/fixes'])assert.equal(PAGE_BY_PATH[path].presentation.view,'list',path);
+for(const path of ['/vehicles','/weapons','/characters','/wildlife','/garage/free-cars'])assert.equal(PAGE_BY_PATH[path].presentation.columns,2,path);
+assert.equal(recordSurface('/guides',{category:'guias'},'list').media,'none');
+assert.equal(recordSurface('/collectibles/diving',{category:'collectibles',diving_kind:'Kenton sets'},'list').media,'none');
 assert.ok(CANONICAL_PAGES.filter(p=>p.type==='catalogue').every(p=>p.presentation.locked===true));
 const categorySource=readFileSync(new URL('../src/pages/Category.jsx',import.meta.url),'utf8');
 const vehicleSource=readFileSync(new URL('../src/pages/VehicleCatalogue.jsx',import.meta.url),'utf8');

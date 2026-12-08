@@ -1,3 +1,9 @@
+import { ReferenceFilters, referenceCataloguePaths } from '../components/ReferenceFilters';
+import { TrackerActions, trackerRoute, trackerCanMark, trackerComplete } from '../components/TrackerActions';
+import { FacetRail, catalogueRailLabels, CatalogueRoutes } from '../components/FacetRail';
+import { GuideFirstSteps, CollectionSetIndex, NewsLead } from '../components/RouteFamilies';
+import ShopIndex from '../components/ShopIndex';
+import { MissionRows } from '../components/ArticleBrowse';
 import { TIERS, purposes, rankGear, compareRanks } from '../lib/tierRanking.mjs';
 import { useDeferredValue, useMemo, useState } from 'react';
 import { useCatalogueWindow } from '../hooks/useFrontendPolicy';
@@ -9,7 +15,7 @@ import { useSearchParams, Link } from 'react-router-dom';
 import { SlidersHorizontal, ArrowUpRight, X } from 'lucide-react';
 import { PageHeading, ContentNotice, EntryCard } from '../components/Directory';
 import { selectEntries, pathId, vehicleScanKey, wildlifeStudyKey } from '../lib/site';
-import { activityHasGuide, featuredSections, isMissionIndex, missionChapter, recordSurface } from '../lib/catalogueSurfaces.mjs';
+import { activityHasGuide, featuredSections, isMissionIndex, missionChapter, recordSurface, markerUrl } from '../lib/catalogueSurfaces.mjs';
 import { useStore } from '../lib/store';
 import { SIGNAL } from '../signal/mode';
 import { RegionalJourney } from '../components/RegionEditorial';
@@ -18,6 +24,7 @@ import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTi
 
 export default function Category({ page, entries }) {
  const [params,setParams]=useSearchParams(); const st=useStore();
+ const toolbarFilters=referenceCataloguePaths.has(page.path);
  const profile=page.presentation; const [visibleLimit,showMore,resetWindow]=useCatalogueWindow('collection'); const [filtersOpen,setFiltersOpen]=useState(false);
  const q=params.get('q')||'', group=params.get('group')||'All', status=params.get('status')||'All', region=params.get('region')||'All', sort=params.get('sort')||(['timeline','editorial'].includes(profile.format)?'Newest':'Featured'), view=profile.view;
  const deferredQuery=useDeferredValue(q);
@@ -132,11 +139,16 @@ export default function Category({ page, entries }) {
  const groups=['All',...[...new Set(base.map(kindOf).filter(Boolean))].sort()];
  const regionValue=e=>e.diving_county||e.source_county||e.region;
  const regions=['All',...new Set(base.map(regionValue).filter(Boolean))];
+ const tracking=trackerRoute(page.path);
+ const completion=tracking&&['todo','done'].includes(params.get('completion'))?params.get('completion'):'All';
+ const trackerRows=tracking?base.filter(e=>trackerCanMark(page,e)&&(st.spoilers||!e.spoiler)&&(group==='All'||kindOf(e)===group)&&(region==='All'||regionValue(e)===region)):[];
+ const trackerDone=trackerRows.filter(e=>trackerComplete(page,e,st.checks)).length;
  let shown=base.filter(e=>(group==='All'||kindOf(e)===group)&&(region==='All'||regionValue(e)===region)&&(status==='All'||(status==='Saved'?st.favorites.includes(e.slug):e.verified===status))&&matchesQuery(`${e.spoiler&&!st.spoilers?'':e.title+' '+e.summary+' '+(e.subtitle||'')+' '+[e.source_area,e.source_county,e.source_set,e.source_type,e.source_category,e.poster_grid?.label,e.poster_grid?.cells].filter(Boolean).join(' ')+' '+((e.parks_kind||e.lodging_kind||e.fitness_venue||e.accessory_shop||e.food_drink_kind||e.appearance_venue||e.robbery_set||e.flamingo_slot||e.discovered_style||e.playlist_scan||e.source_dataset||e.waink_set||e.reading_set||e.meditation_slots||e.diving_kind)?(e.facts||[]).flat().join(' '):'')+(page.path==='/fixes'?' '+(e.official_fix_notes||[]).filter((_,i)=>st.spoilers||!e.official_fix_spoilers?.includes(i)).join(' '):'')+(factionCatalogue?' '+(e.facts||[]).flat().join(' ')+' '+(e.items||[]).join(' ')+(st.spoilers?' '+(e.gang_story||[]).flat().join(' '):''):'')}`));
+ if(completion!=='All')shown=shown.filter(e=>trackerCanMark(page,e)&&(st.spoilers||!e.spoiler)&&trackerComplete(page,e,st.checks)===(completion==='done'));
  if(gear&&tier!=='All')shown=shown.filter(e=>rankGear(e,purpose).tier===tier);
  shown=[...shown].sort((a,b)=>countyDirectory&&sort==='Featured'&&(a.category==='districts')!==(b.category==='districts')?(a.category==='districts'?-1:1):regionalOverview&&sort==='Featured'&&(a.category==='mapa')!==(b.category==='mapa')?(a.category==='mapa'?-1:1):gear&&sort==='Score'?compareRanks(a,b,purpose):sort==='A–Z'?a.title.localeCompare(b.title):sort==='Z–A'?b.title.localeCompare(a.title):sort==='Newest'?(b.date||'').localeCompare(a.date||''):sort==='Speed'?(b.stats?.['Speed rating / 10']??-1)-(a.stats?.['Speed rating / 10']??-1):sort==='Acceleration'?(b.stats?.['Acceleration rating / 10']??-1)-(a.stats?.['Acceleration rating / 10']??-1):page.robberyCatalogue?(a.robbery_order??999)-(b.robbery_order??999):page.weaponProgress==='standard'?a.weapon_progress_order-b.weapon_progress_order:page.flamingoCatalogue?a.flamingo_slot-b.flamingo_slot:a.order-b.order);
- const chips=[['group','Category',group],['status','Source',status],['region','Region',region],...(gear?[['tier','Tier',tier],['purpose','Purpose',purpose==='Overall'?'All':purpose]]:[])].filter(([, ,value])=>value!=='All');
- const resetFilters=()=>{resetWindow();setParams(previous=>{const next=new URLSearchParams(previous);for(const key of ['group','status','region','tier','purpose'])next.delete(key);return next;},{replace:true});};
+ const chips=[['group','Category',group],['status','Source',status],['region','Region',region],...(tracking?[['completion','Progress',completion]]:[]),...(gear?[['tier','Tier',tier],['purpose','Purpose',purpose==='Overall'?'All':purpose]]:[])].filter(([, ,value])=>value!=='All');
+ const resetFilters=()=>{resetWindow();setParams(previous=>{const next=new URLSearchParams(previous);for(const key of ['group','status','region','tier','purpose','completion'])next.delete(key);return next;},{replace:true});};
  const filterFields=prefix=><div className="catalogue-filter-fields">
    {(groups.length>2||group!=='All')&&<SiteSelectField label="Category" testId={prefix+'-group'} value={group} onValueChange={v=>update('group',v)} options={groups}/>}
    <SiteSelectField label="Source" testId={prefix+'-status'} value={status} onValueChange={v=>update('status',v)} options={['All',{value:'official',label:'Official sources'},{value:'community',label:'Community sources'},{value:'editorial',label:'Companion guides'},'Saved']}/>
@@ -146,7 +158,8 @@ export default function Category({ page, entries }) {
  </div>;
  const compare=buildCatalogueCompare(gear?page.kind:null,gear?base.filter(e=>!e.spoiler||st.spoilers):[],params,setParams);
  const checkable=!page.atmCatalogue&&(page.robberyCatalogue||page.vehicleScans||page.minigameCatalogue||page.racingCatalogue||profile.format==='checklist'||['trofeus','gangues','side-missions','challenges','collectibles','wildlife','secrets'].some(c=>page.categories?.includes(c))||page.layout==='checklist');
- const shownWindow=shown.slice(0,visibleLimit);
+ const newsLead=page.path==='/news'&&!q.trim()&&sort==='Newest'&&!chips.length&&!shown[0]?.spoiler&&shown[0]?.image&&/^\d{4}-\d{2}-\d{2}/.test(shown[0]?.date)?shown[0]:null;
+ const shownWindow=shown.slice(newsLead?1:0,visibleLimit);
  const sectionRows=clothingGuide&&group==='All'&&sort==='Featured'?clothingGuide.clothing_coverage.map(({kind})=>({label:kind,rows:shownWindow.filter(e=>e.clothing_branch===kind),mode:'list'})):
  fitnessGuide&&group==='All'&&sort==='Featured'?fitnessGuide.fitness_coverage.map(({kind})=>({label:kind,rows:shownWindow.filter(e=>e.fitness_venue===kind),mode:'list'})):
  accessoryGuide&&group==='All'&&sort==='Featured'?accessoryGuide.accessory_coverage.map(({kind})=>({label:kind,rows:shownWindow.filter(e=>e.accessory_shop===kind),mode:'list'})):
@@ -166,6 +179,16 @@ missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({l
  activityOverview?[{label:'Activity guides',rows:shownWindow.filter(activityHasGuide),mode:'grid'},{label:'Places and activities',rows:shownWindow.filter(e=>!activityHasGuide(e)),mode:'list'}]:
  (group==='All'&&sort==='Featured'?featuredSections(page.path,shownWindow,view):null)||[{label:null,rows:shownWindow,mode:view}];
  const renderEntries=({label,rows,mode})=>{
+  if(page.path==='/missions/all'&&rows.length){
+   const permanent=all.filter(e=>missionChapter(e)===label);
+   return <div key={label} className="article-mission-group">
+    {[['Story mission',label],['Story task',label+' · Story tasks'],['Side mission',label+' · Side missions']].map(([kind,title])=>{
+     const shown=rows.filter(e=>e.mission_kind===kind);
+     const name=kind==='Story mission'&&(st.spoilers||label==='Chapter 1')?(permanent.find(e=>e.mission_kind===kind)?.subtitle||title):title;
+     return shown.length?<MissionRows key={kind} label={name} rows={shown} totalRows={permanent.filter(e=>e.mission_kind===kind)}/>:null;
+    })}
+   </div>;
+  }
   const list=mode==='list';
   const inner=<div className={`entry-collection sss-grid sss-cols-${regionalOverview&&!list?3:profile.columns||3} ${list?'list-view':''} ${characterCatalogue&&!list?'character-grid':''}`} data-view={mode}>
    {rows.map(e=><EntryCard e={e} key={e.slug} list={list} groupLabel={label} surface={recordSurface(page.path,e,mode)}
@@ -175,9 +198,13 @@ missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({l
   </div>;
   return !rows.length?null:label?<section key={label} className="catalogue-group"><h2>{label}</h2>{inner}</section>:inner;
  };
- return <div className={`catalogue-v2 generic-catalogue sss-catalogue sss-format-${profile.format} ${page.layout==='editorial'?'editorial-catalogue':''} ${page.kind==='vehicles'?'vehicle-catalogue':''} ${characterCatalogue?'character-catalogue':''}`} data-testid={`category-page-${pathId(page.path)}`}>
+ return <div data-filter-placement={toolbarFilters?'toolbar':undefined} data-collection-columns={profile.columns===2?2:undefined} className={`catalogue-v2 generic-catalogue sss-catalogue sss-format-${profile.format} ${page.layout==='editorial'?'editorial-catalogue':''} ${page.kind==='vehicles'?'vehicle-catalogue':''} ${characterCatalogue?'character-catalogue':''}`} data-testid={`category-page-${pathId(page.path)}`}>
   <PageHeading page={page} compact={profile.compact}/>
   <div className="directory-body">
+   <CatalogueRoutes path={page.path}/>
+   {page.path==='/guides'&&<GuideFirstSteps entries={entries}/>}
+   {page.path==='/collectibles'&&<CollectionSetIndex entries={entries}/>}
+   {page.path==='/shops'&&<ShopIndex entries={entries} spoilers={st.spoilers}/>} 
    {SIGNAL&&regionalOverview&&!q&&group==='All'&&region==='All'&&status==='All'&&<RegionalJourney rows={base.filter(e=>e.category==='mapa'&&e.published&&!e.retired&&(!e.spoiler||st.spoilers))}/>}
    {['/style/hairstyles','/style/tattoos'].includes(page.path)&&<Link className="text-link-row" to="/collectibles/discovered-styles">See the in-game magazine and watch checklist <ArrowUpRight size={16} aria-hidden="true"/></Link>}
    {page.flamingoCatalogue&&<section className="dossier-factcard" aria-label="Local Flamingo progress" data-testid="flamingo-progress">
@@ -361,7 +388,7 @@ missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({l
     <div className="entry-topline"><span>MEDITATION CHECKLIST</span><strong aria-live="polite">{medDone} / 18 sessions · {Math.min(15,medDone)} / 15 for 100%</strong></div>
     <p className="muted">Mark each protagonist separately. The early tutorial is optional; the recovery lesson is not an extra session. Progress stays on this device.</p>
     <Link className="text-link-row" to="/guides/meditation-roadmap">Find the next spot or recover the introduction <ArrowUpRight size={16} aria-hidden="true"/></Link>
-    {meditations.map(e=><fieldset key={e.slug} className="catalogue-active-filters">
+    {meditations.filter(e=>shown.some(record=>record.slug===e.slug)).map(e=><fieldset key={e.slug} className="catalogue-active-filters">
       <legend>{e.title}</legend>
       {e.meditation_slots.map(slot=><button type="button" className="check-pill" aria-pressed={!!st.checks[meditationKey(e,slot)]}
         aria-label={`Mark ${e.title}: ${slot}`} key={slot} onClick={()=>st.toggleCheck(meditationKey(e,slot))}>{slot}{st.checks[meditationKey(e,slot)]?' ✓':''}</button>)}
@@ -423,18 +450,25 @@ missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({l
     <p className="muted">Mark a scored hoop, a defeated opponent, a played mini-golf course or a launched title. Practice tables, full-size golf and extra cabinets do not increase these counters.</p>
     <Link className="text-link-row" to="/guides/minigames-roadmap">View the minigames roadmap <ArrowUpRight size={16} aria-hidden="true"/></Link>
    </section>}
+   {tracking&&<TrackerActions rows={trackerRows} completed={trackerDone} value={completion}
+    onChange={v=>update('completion',v)} hasMap={trackerRows.some(e=>!!markerUrl(e))}
+    countsLabel={page.meditationCatalogue?'Locations with every listed session marked':'Checklist records saved on this device'}/>}
+   {tracking&&page.path!=='/challenges'&&<FacetRail label="Browse by area" rows={base.filter(e=>st.spoilers||!e.spoiler)}
+    keyOf={regionValue} active={region} onChange={v=>update('region',v)} options={regions}/>}
+   {catalogueRailLabels[page.path]&&<FacetRail label={catalogueRailLabels[page.path]} rows={base.filter(e=>st.spoilers||!e.spoiler||missionIndex)} keyOf={kindOf} active={group} onChange={v=>update('group',v)} options={groups}/>}
    <div className="catalogue-toolbar">
     <label className="field search-field">Search this collection<input data-testid="catalogue-search" value={q} onChange={e=>update('q',e.target.value)} placeholder="Find a name, category or detail…"/></label>
     <SiteSelectField className="catalogue-sort-field" label="Sort by" testId="catalogue-sort" value={sort} onValueChange={v=>update('sort',v)} options={['Featured','A–Z','Z–A','Newest',...(gear?['Score']:[])]}/>
     <div className="catalogue-actions">
-     <Sheet open={filtersOpen} onOpenChange={setFiltersOpen}>
+     {toolbarFilters?<ReferenceFilters open={filtersOpen} onOpenChange={setFiltersOpen} title="Filters"
+      trigger={<button type="button" className="catalogue-filter-trigger" data-testid="catalogue-open-filters"><SlidersHorizontal size={16}/> <span>Filters</span>{chips.length>0&&<b>{chips.length}</b>}</button>} fields={filterFields('catalogue-mobile')} countLabel={`Show ${shown.length+shownUnmatched.length} results`} showId="catalogue-show-results"/>:     <Sheet open={filtersOpen} onOpenChange={setFiltersOpen}>
       <SheetTrigger asChild><button type="button" className="catalogue-filter-trigger" data-testid="catalogue-open-filters"><SlidersHorizontal size={16}/> <span>Filters</span>{chips.length>0&&<b>{chips.length}</b>}</button></SheetTrigger>
       <SheetContent side="bottom" className="catalogue-filter-sheet" overlayClassName="catalogue-filter-overlay">
        <SheetHeader className="catalogue-sheet-header"><SheetTitle>Filters</SheetTitle><SheetDescription>Refine this collection.</SheetDescription></SheetHeader>
        <div className="catalogue-sheet-scroll">{filterFields('catalogue-mobile')}</div>
        <div className="catalogue-sheet-footer"><SheetClose asChild><button type="button" className="btn btn-peach" data-testid="catalogue-show-results">Show {shown.length+shownUnmatched.length} results</button></SheetClose></div>
       </SheetContent>
-     </Sheet>
+     </Sheet>}
     </div>
    </div>
    {page.path==='/locations'&&<Link className="text-link-row" to="/locations/official-map">Find place names on the official map <ArrowUpRight size={16} aria-hidden="true"/></Link>}
@@ -459,6 +493,7 @@ missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({l
      {appearanceGuide?.sources?.slice(0,2).filter((source,index)=>shownUnmatched.some(r=>(r.kind==='Tattoo studio')===Boolean(index))).map(source=><a href={source} key={source} target="_blank" rel="noreferrer" className="text-link-row">PowerPyx: {source.includes('tattoo')?'tattoo studios':'hair and beauty locations'} <ArrowUpRight size={14} aria-hidden="true"/></a>)}
      {supplyGuide?.sources?.[0]&&<a href={supplyGuide.sources[0]} target="_blank" rel="noreferrer" className="text-link-row">PowerPyx in-game map reference <ArrowUpRight size={14} aria-hidden="true"/></a>}
     </details>}
+    {newsLead&&<NewsLead entry={newsLead}/>}
     {shown.length?sectionRows.map(renderEntries):shownUnmatched.length?null:<div className="empty-directory" data-testid="catalogue-empty"><h2>{base.length?'No records match these filters.':'What the checked sources establish'}</h2><p>{base.length?'Try another term or reset your filters.':'Detailed records are not available in the material checked for this section. We do not replace missing evidence with invented entries. Read the methodology and explore related source-backed pages above.'}</p><button onClick={()=>setParams({})} data-testid="catalogue-empty-reset" className="btn btn-ghost">Reset filters</button>{page.path==='/style/outfits'?<Link to="/style/create" className="btn btn-peach">Create your own outfit</Link>:<Link to="/methodology" data-testid="catalogue-methodology" className="btn btn-peach">Read our source policy</Link>}</div>}
    {shown.length>visibleLimit&&<button type="button" className="btn btn-ghost sss-more" onClick={showMore}>Show more · {Math.min(visibleLimit,shown.length)} / {shown.length}</button>}
    </section></div>{base.some(e=>e.vehicle_source||e.character_source)&&<p className="catalogue-attribution">Data: <a href="https://gtatown.com/" target="_blank" rel="noreferrer">GTA Town</a></p>}<ContentNotice/>

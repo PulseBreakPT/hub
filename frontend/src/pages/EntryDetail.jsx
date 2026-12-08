@@ -1,3 +1,5 @@
+import { ControlsFinder } from '../components/TrackerActions';
+import { RouteFamilyNav } from '../components/RouteFamilies';
 import { DossierSectionIndex, DossierReadingLayout, DossierSectionsReturn } from '../signal/DossierSections';
 import { Link } from 'react-router-dom';
 import { Component, useState } from 'react';
@@ -10,6 +12,7 @@ import { useStore } from '../lib/store';
 import { entryPath, CAT_LABEL, CAT_ROUTES, formatDate } from '../lib/api';
 import { DossierArtwork, dossierArtworkKind } from '../components/DossierArtwork';
 import DossierEditorial from '../components/DossierEditorial';
+import { ArticleBookmark, ArticleSectionSwitch, ArticleShare, BeginnerMetrics, BeginnerSteps, MissionRows } from '../components/ArticleBrowse';
 import { RegionMapBridge } from '../components/RegionEditorial';
 import RegionScenes, { hasRegionScenes } from '../components/RegionScenes';
 import { OfficialMapViewer } from "../components/OfficialMapViewer";
@@ -170,20 +173,34 @@ function Dossier({ e, entries }) {
  const exactSourceMap=SIGNAL&&e.source_map ? markerUrl(e) : null;
  const regionScenes=SIGNAL&&hasRegionScenes(e);
  const dispatch=SIGNAL&&['noticias','community-news','industry-news','guide-updates','rumours'].includes(e.category);
- const composition=dispatch?'news-feature':SIGNAL&&['locations','districts','mapa','propriedades','wildlife','gangues'].includes(e.category)?
+ const beginner=SIGNAL&&e.slug==='beginners-guide'&&e.items?.length>0;
+ const articleBrowse=dispatch||beginner;
+ const sectionCount=articleBrowse?entries.filter(x=>visible(x)&&(beginner?x.category==='guias':x.category===e.category)).length:0;
+ const openingSummary=articleBrowse&&!e.editorial_article;
+ const chapterRows=SIGNAL&&e.category==='missoes'?entries.filter(x=>x.published&&!x.retired&&x.category==='story-missions'&&x.chapter===e.chapter).sort((a,b)=>a.order-b.order):null;
+ const composition=dispatch?'news-feature':beginner?'beginner-feature':SIGNAL&&['locations','districts','mapa','propriedades','wildlife','gangues'].includes(e.category)?
   dossierArtworkKind(e)==='subject'?'place-feature':dossierArtworkKind(e)==='map'?'map-record':'compact-record':undefined;
  const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);toast.success('Link copied');}catch{toast.error('Copy the link from your address bar.');}};
  return <article className={`dossier sss-dossier ${editorial?'editorial-dossier':''}`} data-signal-editorial={dispatch?'dispatch':undefined} data-testid={`entry-page-${e.slug}`}>
   <GuideHeading catalogueReturn composition={composition} crumbs={[{label:'Home',to:'/'},{label:CAT_LABEL[e.category]||e.category,to:character?'/characters':CAT_ROUTES[e.category]||'/sitemap'}]}
     title={e.title} description={e.subtitle} meta={<>{dispatch&&e.date&&/^\d{4}-\d{2}-\d{2}/.test(e.date)&&<time dateTime={e.date.slice(0,10)}>{formatDate(e.date.slice(0,10))}</time>}<VerifiedTag v={e.verified}/></>}
-    media={composition==='compact-record'?null:<DossierArtwork entry={e} allowContext={!composition||dispatch} sizes={dispatch?"(max-width: 700px) 100vw, 1050px":composition==='place-feature'?'(max-width: 700px) 100vw, 88vw':undefined}/>}>
+    media={composition==='compact-record'?null:<DossierArtwork entry={e} allowContext={!composition||dispatch||beginner} sizes={dispatch?"(max-width: 700px) 100vw, 1050px":composition==='place-feature'?'(max-width: 700px) 100vw, 88vw':undefined}/>}>
+   {beginner&&<BeginnerMetrics entry={e} topics={(e.editorial_article?.sections?.length||0)+1}/>}
+   {dispatch&&<div className="article-actions"><ArticleBookmark slug={e.slug}/><ArticleShare copy={copy}/></div>}
    {SIGNAL&&e.category==='mapa'&&<RegionMapBridge entry={e}/>}
    {exactSourceMap&&<CatalogueMapAction entry={e} href={exactSourceMap} placement="dossier"/>}
    {cardDeck&&<CardSetReturn card={e} deck={cardDeck}/>}
   </GuideHeading>
+  {SIGNAL&&e.category==='wildlife'&&<RouteFamilyNav path="/wildlife"/>}
   <div className="dossier-content">
+   {articleBrowse&&<div className="article-intro-tools">
+    {beginner&&<p className="dossier-summary">{e.editorial_article?.lede||e.summary}</p>}
+    <ArticleSectionSwitch news={dispatch} total={sectionCount} links={beginner?[['/guides','All guides'],['/missions','Missions'],['/progress','Progress']]:[['/news','All news'],['/patches','Updates'],['/fixes','Known fixes'],['/news/community','Community news']]}/>
+    {dispatch&&openingSummary&&<p className="dossier-summary" data-testid="entry-summary">{e.summary}</p>}
+    {beginner&&<BeginnerSteps entry={e}/>}
+   </div>}
    <DossierReadingLayout>
-   <DossierSectionIndex className="sss-dossier-nav dossier-section-index" id="dossier-sections" tabIndex={-1} aria-label="Dossier sections">
+   <DossierSectionIndex className={`sss-dossier-nav dossier-section-index${dispatch?' article-numbered-index':''}`} label={dispatch?'In this article':undefined} id="dossier-sections" tabIndex={-1} aria-label="Dossier sections">
     <a href="#dossier-overview">{character?'Biography':'Overview'}</a>
     {connections&&<a href="#dossier-connections">Connections</a>}
     {e.range_medals&&<a href="#range-medals">Gold medals</a>}
@@ -203,8 +220,8 @@ function Dossier({ e, entries }) {
    </DossierSectionIndex><div className="dossier-columns" id="dossier-overview" tabIndex={-1}><div className="dossier-main">
     {e.retired&&<ContentNotice text="This earlier record has been withdrawn from public listings because its claims were not verified. Your bookmark is preserved; it is not a published game fact."/>}
     {character&&<h2>Biography</h2>}
-    {e.editorial_article?<DossierEditorial article={e.editorial_article}
-     recording={e.racing_kind==='Gold challenges'?otherSources.find(url=>/^https:\/\/www\.youtube\.com\/watch\?v=_xsnOm-zf2M&t=\d+s$/.test(url)):null}/>:<p className="dossier-summary" data-testid="entry-summary">{e.summary}</p>}
+    {e.editorial_article?<DossierEditorial article={e.editorial_article} hideLede={beginner}
+     recording={e.racing_kind==='Gold challenges'?otherSources.find(url=>/^https:\/\/www\.youtube\.com\/watch\?v=_xsnOm-zf2M&t=\d+s$/.test(url)):null}/>:(!openingSummary||beginner)&&<p className="dossier-summary" data-testid="entry-summary">{e.summary}</p>}
     {e.official_fix_notes?.length>0&&<section className="dossier-section" id="dossier-release-notes" data-testid="official-fix-notes" tabIndex={-1}>
      <h2>Release notes</h2>
      <p>Summarised from Rockstar's official notes. An entry may cover more than one symptom.</p>
@@ -234,7 +251,7 @@ function Dossier({ e, entries }) {
     </section>}
     {e.setup_sections?.length>0&&<section className="dossier-section" id="dossier-console-setup" tabIndex={-1} data-testid="console-setup">
      <h2>{e.setup_label||"Console setup"}</h2>
-     {e.setup_sections.map(([heading,paragraph])=><div key={heading} className="setup-guide-chapter"><h3>{heading}</h3><p>{paragraph}</p></div>)}
+     {e.slug==='controls'?<ControlsFinder sections={e.setup_sections}/>:e.setup_sections.map(([heading,paragraph])=><div key={heading} className="setup-guide-chapter"><h3>{heading}</h3><p>{paragraph}</p></div>)}
      {setupReferences.length>0&&<div aria-label="Related setup guides" data-testid="setup-cross-references">
       {setupReferences.map(record=><Link className="text-link-row" key={record.slug} to={entryPath(record)}>{record.title}<ArrowUpRight size={16} aria-hidden="true"/></Link>)}
      </div>}
@@ -351,15 +368,15 @@ function Dossier({ e, entries }) {
     {e.category==='gangues'&&<GangDetails entry={e} entries={entries}/>}
     {e.checked_at&&<p className="source-date" data-testid="source-checked-date">Sources reviewed {formatDate(e.checked_at)} · {e.verified==='official'?'Primary-source reference':e.verified==='editorial'?'Original companion guidance':'Attributed community report'}</p>}
     {e.code&&<section className="dossier-section"><h2>Source-reported input</h2><div className="cheat-sequence" data-testid="cheat-sequence">{e.code.map((key,i)=><kbd key={i}>{({U:'↑',D:'↓',L:'←',R:'→'})[key]}</kbd>)}</div><p className="muted">Read the source and platform instructions. These codes have not been independently tested by this companion.</p></section>}
-    {e.items?.length>0&&<section className="dossier-section" id="dossier-objectives" tabIndex={-1}><h2>{e.category==='guias'?'Step by step':'Notes & objectives'}</h2><ol className="objective-list">{e.items.map((item,i)=><li key={i}><span>{String(i+1).padStart(2,'0')}</span><p>{item}</p><button data-testid={`objective-check-${i}`} aria-pressed={!!st.checks[`${e.slug}:${i}`]} aria-label={`Mark objective ${i+1} complete`} onClick={()=>st.toggleCheck(`${e.slug}:${i}`)} className={`check-pill ${st.checks[`${e.slug}:${i}`]?'checked':''}`}><Check size={17}/></button></li>)}</ol></section>}
-    {e.category==='missoes'&&<section className="dossier-section" data-testid="chapter-mission-list"><h2>Mission checklist</h2><div className="entry-collection list-view">{entries.filter(x=>x.category==='story-missions'&&x.chapter===e.chapter).map(x=><EntryCard key={x.slug} e={x} list compact checkable surface={recordSurface('/missions/all',x,'list')}/>)}</div></section>}
+    {!beginner&&e.items?.length>0&&<section className="dossier-section" id="dossier-objectives" tabIndex={-1}><h2>{e.category==='guias'?'Step by step':'Notes & objectives'}</h2><ol className="objective-list">{e.items.map((item,i)=><li key={i}><span>{String(i+1).padStart(2,'0')}</span><p>{item}</p><button data-testid={`objective-check-${i}`} aria-pressed={!!st.checks[`${e.slug}:${i}`]} aria-label={`Mark objective ${i+1} complete`} onClick={()=>st.toggleCheck(`${e.slug}:${i}`)} className={`check-pill ${st.checks[`${e.slug}:${i}`]?'checked':''}`}><Check size={17}/></button></li>)}</ol></section>}
+    {chapterRows?.length>0&&<section className="dossier-section" data-testid="chapter-mission-list"><MissionRows key={e.slug} label="Mission checklist" rows={chapterRows}/></section>}
     {e.category==='mapa'&&<section className="dossier-section"><h2>Explore this region</h2>{!SIGNAL&&<Link className="btn btn-lime" to={`/map?region=${e.slug}`} data-testid="region-map-link">Open the illustrated map <MapPin size={16}/></Link>}<div className="linked-records">{entries.filter(x=>x.region===e.slug&&x.slug!==e.slug&&x.category!=='missoes'&&(!x.spoiler||st.spoilers)).slice(0,8).map(x=><Link to={entryPath(x)} key={x.slug} data-testid={`location-record-${x.slug}`}>{x.title}<ArrowUpRight size={15}/></Link>)}</div></section>}
     {e.kind==='vehicles'&&e.vehicle_source&&<VehicleDetails e={e}/>}
     {brandVehicles.length>0&&<section className="dossier-section" id="dossier-brand-models" tabIndex={-1}><h2>Vehicles by this manufacturer</h2>{brandVehicles.map(x=><Link className="text-link-row" key={x.slug} to={entryPath(x)}>{x.title}<ArrowUpRight size={16}/></Link>)}</section>}<div id="dossier-sources" tabIndex={-1} className="sss-dossier-sources">{dataSource&&<p className="catalogue-attribution" data-testid="record-attribution">Data: {character ? <span>GTA Town</span> : <a href={dataSource} target="_blank" rel="noreferrer">GTA Town</a>}{e.vehicle_photo||e.character_photo?' · Game images © respective owners':''}{e.character_photo_candidates?.length>0&&<span> · Image references: {[...new Map(e.character_photo_candidates.map(p=>[p.source,p])).values()].map((p,i)=><span key={p.source}>{i>0?' / ':''}{p.source.startsWith('https://gtatown.com/')?'Rockstar Games':<a href={p.source} target="_blank" rel="noreferrer">{p.credit}</a>}</span>)}</span>}{e.vehicle_photo?.reference_type==='licensed'&&e.vehicle_photo.license?` · ${e.vehicle_photo.credit} (${e.vehicle_photo.license})`:''}</p>}
     {otherSources.length>0?<Sources list={otherSources}/>:!dataSource&&<p className="source-date" data-testid="editorial-attribution">Original Leonida Companion guidance about the tools on this website. Not an official game guide.</p>}</div>
     {(e.range_medals||cardMembers.length>0)&&<a href="#dossier-sections" className="text-link-row dossier-index-return">Back to page sections</a>}
     <div className="chapter-pagination">{previous&&<Link data-testid="previous-chapter" to={entryPath(previous)}>← Chapter {previous.chapter}</Link>}{next&&<Link data-testid="next-chapter" to={entryPath(next)}>Chapter {next.chapter} →</Link>}</div>
-   </div><aside className="dossier-aside" id="dossier-facts" tabIndex={-1}><div className="dossier-factcard"><div className="entry-topline"><span>THE DOSSIER</span><FavButton slug={e.slug}/></div><dl>{[['Category',CAT_LABEL[e.category]||e.category],...(characterFacts||[])].map(([k,v],i)=><div key={i}><dt>{k}</dt><dd data-testid={`detail-fact-${i}`}>{v}</dd></div>)}</dl>{e.total>0&&<Counter slug={e.slug} total={e.total} required={e.required}/>}{!e.total&&<button className={`btn ${st.checks[e.slug]?'btn-lime':'btn-ghost'} w-full mt-5`} data-testid="detail-complete" aria-pressed={!!st.checks[e.slug]} onClick={()=>st.toggleCheck(e.slug)}><Check size={16}/>{e.card_set_total?(st.checks[e.slug]?'Full set confirmed':'Confirm full set in game'):(st.checks[e.slug]?'Marked complete':'Mark complete')}</button>}</div>
+   </div><aside className="dossier-aside" id="dossier-facts" tabIndex={-1}><div className="dossier-factcard"><div className="entry-topline"><span>THE DOSSIER</span>{!articleBrowse&&<FavButton slug={e.slug}/>}</div><dl>{[['Category',CAT_LABEL[e.category]||e.category],...(characterFacts||[])].map(([k,v],i)=><div key={i}><dt>{k}</dt><dd data-testid={`detail-fact-${i}`}>{v}</dd></div>)}</dl>{e.total>0&&<Counter slug={e.slug} total={e.total} required={e.required}/>}{!e.total&&<button className={`btn ${st.checks[e.slug]?'btn-lime':'btn-ghost'} w-full mt-5`} data-testid="detail-complete" aria-pressed={!!st.checks[e.slug]} onClick={()=>st.toggleCheck(e.slug)}><Check size={16}/>{e.card_set_total?(st.checks[e.slug]?'Full set confirmed':'Confirm full set in game'):(st.checks[e.slug]?'Marked complete':'Mark complete')}</button>}</div>
     {brand&&<Link className="aside-action" to={entryPath(brand)}>{brand.title}<ArrowUpRight size={16}/></Link>}{region&&<Link className="aside-action" to={`/locations/${region.slug}`} data-testid="detail-region"><MapPin size={16}/>{region.title}</Link>}
     {e.kind&&<Link className="aside-action" to={`/garage/compare?kind=${e.kind}&ids=${encodeURIComponent(e.slug)}`} data-testid="detail-compare">Compare this {e.kind==='vehicles'?'vehicle':'weapon'}<ArrowUpRight size={16}/></Link>}
     <Link className="aside-action" to={`/notes?entry=${encodeURIComponent(e.slug)}`} data-testid="detail-note"><FilePenLine size={16}/>Write a linked note</Link><button onClick={copy} className="aside-action" data-testid="detail-copy-link"><Copy size={16}/>Copy page link</button><Link to={`/corrections?page=${encodeURIComponent(entryPath(e))}`} className="small-link" data-testid="detail-correction">Suggest a correction</Link>

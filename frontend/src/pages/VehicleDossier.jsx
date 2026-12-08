@@ -1,3 +1,4 @@
+import { RouteFamilyNav } from '../components/RouteFamilies';
 import { DossierSectionIndex, DossierSectionsReturn } from '../signal/DossierSections';
 import { TierPanel } from '../components/TierRanking';
 import { useMemo, useState } from 'react';
@@ -58,9 +59,10 @@ export default function VehicleDossier({e,entries}) {
     title={e.title} description={e.summary} summaryId="entry-summary" meta={<VerifiedTag v={e.verified}/>}
     media={!(SIGNAL&&!art)&&<DossierArtwork entry={e} allowContext={!SIGNAL} sizes="(max-width: 700px) 100vw, 50vw"/>}>
     <div className="vd-quickfacts">{[['Manufacturer',e.manufacturer],['Class',e.sub_group],['Drivetrain',fact(e,'Drivetrain')],['Seats',fact(e,'Seats')]].filter(([,v])=>v).map(([k,v])=><div key={k}><small>{k}</small><strong>{v}</strong></div>)}</div>
-    <div className="vd-actions"><button type="button" className={'btn '+(collected?'btn-lime':'btn-pink')} data-testid="detail-complete" aria-pressed={collected} onClick={()=>st.toggleCheck(e.slug)}><Check size={17}/>{collected?'Collected':'Mark collected'}</button><FavButton slug={e.slug}/><button type="button" className="btn btn-ghost" onClick={copy} data-testid="detail-copy-link"><Copy size={16}/>Share</button><Link className="btn btn-ghost" to={'/garage/compare?kind=vehicles&ids='+encodeURIComponent(e.slug)} data-testid="detail-compare">Compare <ArrowUpRight size={15}/></Link></div>
+    <div className="vd-actions">{d.shown.length>0&&<a href="#vehicle-acquisition" className="btn btn-ghost"><MapPin size={16}/>Where to find</a>}<button type="button" className={'btn '+(collected?'btn-lime':'btn-pink')} data-testid="detail-complete" aria-pressed={collected} onClick={()=>st.toggleCheck(e.slug)}><Check size={17}/>{collected?'Collected':'Mark collected'}</button><FavButton slug={e.slug}/><button type="button" className="btn btn-ghost" onClick={copy} data-testid="detail-copy-link"><Copy size={16}/>Share</button><Link className="btn btn-ghost" to={'/garage/compare?kind=vehicles&ids='+encodeURIComponent(e.slug)} data-testid="detail-compare">Compare <ArrowUpRight size={15}/></Link></div>
     <div className="vd-mini-meta"><span>{e.vehicle_detail_level==='index'?'Catalogue reference':'Source-attributed record'}</span>{e.checked_at&&<span data-testid="source-checked-date">Reviewed {e.checked_at}</span>}</div>
   </GuideHeading>
+  {SIGNAL&&<RouteFamilyNav path="/vehicles"/>}
   <div className="vd-container vd-body">
    <DossierSectionIndex className="vd-jumps" id="vehicle-sections" tabIndex={-1} aria-label="Vehicle sections">
      {e.scan_status&&<a href="#vehicle-scan">Scan</a>}

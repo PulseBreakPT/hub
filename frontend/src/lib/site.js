@@ -136,7 +136,7 @@ for(const topic of ['vehicles','weapons','characters']) add(`/tier-lists/${topic
 for(const topic of ['sports','off-road','motorcycle','boat']) add(`/vehicles/best/${topic}`,`Best ${topic.replace('-',' ')}: your picks`,'Rank the available research records for this class. No unsupported performance claims.','Garage','tiers','car',{topic:'vehicles',classFilter:topic});
 for(const topic of ['pistol','revolver','melee','firearm']) add(`/weapons/best/${topic}`,`Best ${topic}: your picks`,'Rank your preferred research entries, not invented damage or accuracy numbers.','Garage','tiers','crew',{topic:'weapons',classFilter:topic});
 add('/garage/best-car-for','The right car for you.','Choose a use case, review the matching research classes and build a shortlist.','Garage','car-finder','car');
-add('/money','Make a plan.','A savings calculator based on your numbers, not promised game payouts.','Guides','money','property');
+add('/money','Make a plan.','Plan savings and the cost of a vehicle swap with your own in-game amounts.','Guides','money','property');
 add('/answers','Good questions. Clear answers.','What this companion does, what it knows and what it does not.','Guides','answers','guide',{categories:['answers']});
 add('/editions','Know what you are buying.','A purchase-research checklist. Edition names, regional prices and bonuses require an official store check.','Guides','editions','duo');
 add('/online','Online, without the guesswork.','Official-service links and a clear separation between confirmed information and speculation.','News','status','hero',{statusKind:'online'});

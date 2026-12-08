@@ -9,7 +9,8 @@ const metric=(e,key)=>{const n=e.stats?.[key+' rating / 10'];return validRating(
 const price=(e,key)=>{const value=getFact(e,key);return /^\$[\d,]+$/.test(value||'')?Number(value.replace(/[^\d]/g,'')):null;};
 const drive=e=>{const v=getFact(e,'Drivetrain');const a=publicText(v).toUpperCase().trim();return /^(AWD|RWD|FWD|4WD)$/.test(a)?a:'';};
 const seats=e=>{const v=String(getFact(e,'Seats')||'');return /^\d+$/.test(v)&&Number(v)>0?String(Number(v)):'';};
-const type=e=>getFact(e,'Vehicle type')||e.vehicle_type||'';
+export const vehicleType=e=>getFact(e,'Vehicle type')||e.vehicle_type||'';
+const type=vehicleType;
 const variants=e=>/^standout\b/i.test(e.sub_group||'')||e.sub_group==='Lowriders';
 const locations=e=>e.vehicle_locations?.some(spot=>!spot.spoiler&&spot.description&&!spot.guide)===true;
 const maps=e=>e.vehicle_locations?.some(spot=>!spot.spoiler&&spot.map)===true;

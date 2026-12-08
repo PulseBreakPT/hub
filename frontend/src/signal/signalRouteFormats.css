@@ -1,0 +1,75 @@
+/* Editorial presentation policy is deliberately scoped to the requested indexes. */
+[data-signal-review].page-bg .hub-page-frame :is(
+ [data-collection-columns="2"] .entry-collection:not(.list-view), .radio-page .radio-grid,
+ .radio-page .sg-release-grid,.sss-hub .hub-destinations[data-hub-format="two-column"]
+) {
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:clamp(.65rem,2vw,1.3rem);
+}
+[data-signal-review].page-bg .hub-page-frame .sss-hub .hub-destinations[data-hub-format="two-column"]>.hub-destination {
+ grid-column:auto;min-block-size:clamp(16rem,24vw,22rem);
+}
+[data-signal-review].page-bg .hub-page-frame .sss-hub .hub-destinations[data-hub-format="list"] {
+ display:grid;grid-template-columns:1fr;gap:.6rem;list-style:none;padding-inline:0;
+}
+[data-signal-review].page-bg .hub-page-frame .sss-hub .hub-destinations[data-hub-format="list"] .hub-destination {
+ display:block;min-block-size:0;background:var(--ui-panel);border:0;box-shadow:none;
+}
+[data-signal-review].page-bg .hub-page-frame .hub-destinations[data-hub-format="list"] .hub-destination::after {display:none;}
+[data-signal-review].page-bg .hub-page-frame .hub-destinations[data-hub-format="list"] .hub-destination>div {
+ position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+ gap:.25rem .75rem;padding:clamp(.85rem,2.4vw,1.45rem);min-width:0;
+}
+[data-signal-review].page-bg .hub-page-frame .hub-destinations[data-hub-format="list"] .hub-destination h2 {
+ grid-column:1;margin:0;padding:0;text-transform:none;font-size:clamp(1.05rem,2.2vw,1.45rem);
+}
+[data-signal-review].page-bg .hub-page-frame .hub-destinations[data-hub-format="list"] .hub-destination p {
+ grid-column:1;display:block;margin:0;max-width:65ch;padding:0;font-size:.88rem;line-height:1.45;
+}
+[data-signal-review].page-bg .hub-page-frame .hub-destinations[data-hub-format="list"] .round-arrow {
+ grid-column:2;grid-row:1/span 2;display:grid;place-items:center;position:static;background:none;color:var(--sg-ref-peach);
+}
+[data-signal-review].page-bg .hub-page-frame :is(.chapter-directory aside,.chapter-record) {
+ border:0;border-radius:var(--reference-card-radius,14px);
+ background:var(--sg-ref-video,var(--ui-panel));box-shadow:none;
+}
+[data-signal-review].page-bg .hub-page-frame .chapter-record .chapter-number {
+ border-radius:var(--sg-pill,999px);
+}
+[data-signal-review].page-bg .hub-page-frame :is(
+ [data-testid="category-page-missions-all"],[data-testid="category-page-side-missions"],
+ [data-testid="category-page-strangers-and-freaks"],[data-testid="chapter-mission-list"]
+) .directory-card {border:0;border-radius:var(--reference-card-radius,14px);}
+[data-signal-review].page-bg .hub-page-frame :is(.radio-page .radio-card-title,.hub-destinations .hub-destination h2) {
+ min-inline-size:0;overflow-wrap:anywhere;
+}
+@media(max-width:600px){
+ [data-signal-review].page-bg .hub-page-frame [data-collection-columns="2"] .sg-record .directory-card-copy {padding-inline:.5rem;}
+ [data-signal-review].page-bg .hub-page-frame .radio-page .radio-card {padding:.6rem;gap:.4rem;}
+ [data-signal-review].page-bg .hub-page-frame .radio-page .radio-card-top {flex-wrap:wrap;justify-content:space-between;gap:.2rem;}
+ [data-signal-review].page-bg .hub-page-frame .radio-page .radio-card-title {font-size:clamp(1rem,3.8vw,1.2rem);}
+ [data-signal-review].page-bg .hub-page-frame .radio-page .sg-release {min-width:0;}
+ [data-signal-review].page-bg .hub-page-frame .radio-page .sg-release-copy {padding:.65rem;}
+ [data-signal-review].page-bg .hub-page-frame .radio-page .sg-release-copy h3 {font-size:clamp(1.15rem,4vw,1.45rem);}
+ [data-signal-review].page-bg .hub-page-frame .sss-hub .hub-destinations[data-hub-format="two-column"]>.hub-destination {min-block-size:12rem;}
+ [data-signal-review].page-bg .hub-page-frame .hub-destinations[data-hub-format="two-column"] .hub-destination>div {padding:.65rem;}
+ [data-signal-review].page-bg .hub-page-frame .hub-destinations[data-hub-format="two-column"] .hub-destination h2 {padding:0;font-size:clamp(.98rem,4vw,1.3rem);}
+}
+[data-signal-review].page-bg .hub-page-frame .sss-hub .hub-destinations[data-hub-format="two-column"]>.hub-destination {
+ inline-size:100%;max-inline-size:100%;justify-self:stretch;
+}
+@media(max-width:690px) {
+ [data-signal-review].page-bg .hub-page-frame [data-collection-columns="2"] .vehicle-grid>.sg-record[data-signal-record=motor] {
+  display:flex;flex-direction:column;min-block-size:0;
+ }
+ [data-signal-review].page-bg .hub-page-frame [data-collection-columns="2"] .vehicle-grid>.sg-record[data-signal-record=motor]>.directory-card-image {
+  min-block-size:0;block-size:auto;aspect-ratio:16/10;
+ }
+ [data-signal-review].page-bg .hub-page-frame [data-collection-columns="2"] .vehicle-grid .vehicle-photo-placeholder {min-inline-size:0;}
+}
+[data-signal-review].page-bg .hub-page-frame .sss-hub .hub-destinations[data-hub-format="list"] .hub-destination {
+ aspect-ratio:auto;block-size:auto;min-block-size:0;background-image:none;
+}
+[data-signal-review].page-bg .hub-page-frame .sss-hub .hub-destinations[data-hub-format="list"] .hub-destination h2:first-letter {
+ text-transform:uppercase;
+}

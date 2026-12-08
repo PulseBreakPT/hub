@@ -61,7 +61,7 @@ function PageBody({ page, entries }) {
  }
 }
 // These route bodies and headings render without any catalogue records.
-const independentPages = new Set(['hub','media','status','contact','cheats','style-challenge']);
+const independentPages = new Set(['hub','media','status','contact','cheats','style-challenge','money']);
 export default function RoutePage() {
  const loc=useLocation();const path=canonicalPath(loc.pathname.replace(/\/$/,'')||'/');
  const page=PAGE_BY_PATH[path];
