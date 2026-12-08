@@ -185,4 +185,115 @@ def add_field_articles(entries):
         row["aviation_refs"] = list(dict.fromkeys([*row.get("aviation_refs", ()), *refs]))
         row["sources"] = list(dict.fromkeys([*row["sources"], *AVIATION_ARTICLE_SOURCES.get(slug, ())]))
         row["checked_at"] = "2026-12-08"
+    add_onboarding_editorials(catalogue)
     return entries
+
+
+EDITORIAL_GUIDES = {
+    "controls": (
+        "A familiar layout is a better starting point than a list of buttons. Pick a scheme first, then use the diagram for the kind of movement you are about to practise.",
+        (
+            ("Change the control that is causing the problem",
+             "Separate a layout problem from an input problem. A different button arrangement will not fix stick drift, while a deadzone adjustment will not make a long press more comfortable. Start with one change, then repeat the same action before moving to the next."),
+            ("Test the activity, not just free roam",
+             "Rockstar groups controls by context. If a change feels good on foot, check it again on a bicycle or in the water before calling it a universal setting. On PS5, adjust adaptive trigger resistance separately from aim and look settings."),
+        ),
+        ("best-settings", "beginners-guide"),
+        (),
+    ),
+    "best-settings": (
+        "Build an accessibility setup around what you are missing: a subtitle against a bright window, the next turn on a crowded radar, or the next interaction in a busy scene.",
+        (
+            ("Make one troublesome cue easier to read",
+             "For a missed line of dialogue, start with a subtitle background and speaker names before increasing every on-screen element. If you mainly miss the next junction, try a spoken GPS cue or a tone alongside the visual indicator. Change one cue, then replay a comparable stretch."),
+            ("Know where the documented features stop",
+             "Rockstar describes narration for most menus and audio description for cinematic content. Both settings are English-only; do not assume they narrate the entire game or are available in other languages. If camera movement is the issue, consider camera shake, sway and bobbing separately from subtitle settings."),
+        ),
+        ("controls", "beginners-guide"),
+        (),
+    ),
+    "radio-and-music": (
+        "A silent radio can mean two different things: it is not unlocked yet, or licensed music has been muted. Check which case you are in before changing speakers, reinstalling or starting over.",
+        (
+            ("Before the radio unlocks",
+             "Rockstar lists **Gone Fishing** as the milestone. Finish it and look for the radio tooltip after the drop-off. Silence before that point does not tell you anything about the sound settings."),
+            ("When stations are available but the music is silent",
+             "Open the pause menu and go to **Settings → Audio → Mute Licensed Music**. Turn that option off if you want to hear the licensed tracks while playing. If you muted them deliberately for recording or streaming, leave that preference in place; a game setting is not a licence to reuse the songs."),
+            ("In the car, on foot or on demand",
+             "Rockstar documents radio and on-demand podcasts in vehicles and on foot, through headphones or earbuds connected to the protagonists’ phones. The playlist checklist tracks distinct unlocks, not ordinary stations or every podcast."),
+            ("Start with the station, then check the recording",
+             "Look up the station in the Hub’s radio directory and compare the title and credited artist. An official soundtrack release, a trailer cue and an in-game station credit are different records, even when they feature the same artist."),
+        ),
+        ("beginners-guide", "best-settings", "unique-playlists-roadmap"),
+        (
+            "https://support.rockstargames.com/articles/3y2wC6RnyZReZ1B30vU8gg/in-game-radio-not-working-in-grand-theft-auto-vi",
+            "https://support.rockstargames.com/articles/3imCdEnB8z1bwQ6MNVL8Tr/muting-licensed-music-in-grand-theft-auto-vi",
+            "https://www.rockstargames.com/newswire/article/o3982oa93a23k4/the-music-of-grand-theft-auto-vi-in-game-radio-stations",
+            "https://www.rockstargames.com/VI/music",
+        ),
+    ),
+    "beginners-guide": (
+        "Set up the game and your companion before you start chasing a completion percentage. That keeps a missing control, an unread clue and an actual story objective from turning into the same problem.",
+        (
+            ("Start with a short, repeatable test",
+             "Check the selected control scheme in Settings, then make sure you can read the subtitles and route cues comfortably. If the car radio is missing, use the radio guide to distinguish the early unlock from licensed-music settings."),
+            ("Keep game saves separate from the Hub checklist",
+             "The Hub’s checkmarks and notes are stored in the browser. They do not read or alter your console save. Export a Hub backup before changing devices and use the game’s own menus to manage story progress."),
+        ),
+        ("controls", "best-settings", "radio-and-music", "how-to-save"),
+        (
+            "https://support.rockstargames.com/articles/4jUHNdP22SmaKSF8DWqhXC/how-to-change-grand-theft-auto-vi-settings",
+            "https://www.rockstargames.com/VI",
+        ),
+    ),
+    "install-gta-vi-on-console": (
+        "Install problems are easier to diagnose if you separate three moments: the download never starts, the console cannot finish installing, or an installed game opens and then fails.",
+        (
+            ("Start with the storage estimate, not the download size",
+             "Rockstar’s published allowance is **up to 212 GB** of free space, depending on the console. Check your own console’s storage screen first. The number is not a promise about the size of the download or the space needed on every device."),
+            ("Send the problem down the right support path",
+             "Record the console, the error code and whether the problem happens during download, installation or launch. Take an installation failure to the console-specific instructions. A crash or error inside an installed game is better checked against the separate error and update references."),
+        ),
+        ("troubleshooting-checklist", "gta-vi-remote-play-and-cloud"),
+        (),
+    ),
+    "gta-vi-remote-play-and-cloud": (
+        "There is a useful diagnostic question before changing anything: is the picture coming from your own console, or from the provider’s cloud? The two modes have different failure points.",
+        (
+            ("If your console is the host",
+             "For Remote Play, confirm that GTA VI runs directly on the host console first. Then confirm the console is available to the companion device. A problem that only happens remotely is not evidence that the game needs to be reinstalled."),
+            ("If the provider is the host",
+             "For cloud play, start with the game’s eligibility on the account and device you are using. The cloud does not use a copy installed on your home console. Xbox Wire’s Xbox One guidance is for cloud streaming, not an Xbox One version of GTA VI."),
+        ),
+        ("install-gta-vi-on-console", "troubleshooting-checklist"),
+        (),
+    ),
+    "troubleshooting-checklist": (
+        "A useful bug report starts with a repeatable symptom. Write down what you were doing, what you expected to happen and what you saw instead before changing several settings at once.",
+        (
+            ("Match the exact symptom and the installed build",
+             "Rockstar’s notes name the affected systems or consoles when that detail is known. A similar-looking symptom is not enough to assume the same fix applies. If you see a workaround in an older section and a patch for it later, use the newest applicable guidance."),
+            ("Isolate quiet settings issues from game errors",
+             "For silent music, check the unlock and licensed-music setting before opening a console error search. For download or installation failures, use the installation guide. If the game shows an actual error code, use the console support route Rockstar links for that platform."),
+        ),
+        ("install-gta-vi-on-console", "gta-vi-remote-play-and-cloud", "radio-and-music"),
+        (
+            "https://support.rockstargames.com/articles/3y2wC6RnyZReZ1B30vU8gg/in-game-radio-not-working-in-grand-theft-auto-vi",
+        ),
+    ),
+}
+
+
+def add_onboarding_editorials(catalogue):
+    for slug, (lede, sections, refs, sources) in EDITORIAL_GUIDES.items():
+        row = catalogue[slug]
+        assert row["category"] in {"guias", "fixes"} and row.get("published") and not row.get("retired"), slug
+        assert all(ref != slug and catalogue[ref].get("published") and not catalogue[ref].get("spoiler") for ref in refs), slug
+        row["editorial_article"] = {"lede": lede, "sections": [list(section) for section in sections]}
+        row["sources"] = list(dict.fromkeys([*row["sources"], *sources]))
+        row["setup_refs"] = list(dict.fromkeys([*row.get("setup_refs", ()), *refs]))
+        # This shared section already exists in the frontend and retains all older step lists.
+        if not row.get("setup_sections"):
+            row["setup_label"] = "Read next"
+            row["setup_sections"] = [("Related guides", "Open the reference for the setting or companion feature you want to use.")]
+        row["checked_at"] = "2026-12-08"
