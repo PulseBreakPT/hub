@@ -95,7 +95,7 @@ const moreCatalogue = [
  ['/guides','Field guides.','Clear instructions for using your companion and organizing your next session.','Guides','guide',['guias'],{excludeGroups:['Cheats'],layout:'editorial'}],
  ['/news','The Leonida dispatch.','Source-linked references and editorial notes. This is not a live news feed.','News','hero',['noticias'],{layout:'editorial'}],
  ['/patches','Patches & updates','A source watch for official updates. No unverified version numbers or patch notes.','News','guide',['patches'],{layout:'editorial'}],
- ['/fixes','Bugs & fixes','Start with careful troubleshooting, not risky downloads or account-sharing requests.','News','guide',['fixes'],{layout:'editorial'}],
+ ['/fixes','Official GTA VI fixes','Browse Rockstar’s PS5 and Xbox Series X|S release notes by date and game system.','News','guide',['fixes'],{layout:'editorial'}],
  ['/reviews','Reviews','Your own review notebook, without invented scores or aggregates.','News','duo',['reviews'],{layout:'editorial'}],
  ['/sales','Sales & records','Follow reliable source material. Unverified sales figures are not published here.','News','property',['sales'],{layout:'editorial'}],
  ['/news/community','Community dispatch','Editorial companion activities and player research ideas.','News','guide',['activities','reviews'],{layout:'editorial'}],

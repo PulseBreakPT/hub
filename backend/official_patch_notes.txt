@@ -1,0 +1,150 @@
+[2026-11-23 launch]
+Addressed several causes of game crashes.
+Weather could remain unchanged for much longer than intended.
+The game could fail to make an automatic save.
+Required calls could fail to start, including calls advancing the story or opening missions.
+Police pursuit could persist when it should clear.
+The gym's deadlift equipment could be unusable.
+The partner could fail to hand over bags needed for selling the contents to a fence.
+[2026-12-08 missions !]
+Fully Catered could be listed twice and crash when completed.
+Power Play could block the photos required for the objective or prevent flipping its whiteboard.
+After an in-mission death, The Cartel Heist could respawn without the required bags in the van.
+[2026-12-08 general]
+Autosave reliability was improved when saves did not run as expected.
+Repaired distorted heat-haze rendering.
+Player character meshes could visually fuse.
+A player character model could disappear.
+The player could become trapped inside Joey’s Mod Shop.
+Using the phone could let the character pass through the world.
+Corrected cases where the pursuit rating was assigned improperly.
+Corrected destinations opened by selected Store Page cards.
+Reduced visible jumps as scenery or models changed detail levels.
+Corrected text problems in supported languages.
+[2026-11-30 headlines !]
+Corrected main progression blockers across all chapters.
+Optional missions could stall or stop advancing.
+Some story missions could be unavailable.
+Workaround (November 30): Restarting the updated game was the then-published mitigation for Fully Catered duplicating and preventing completion. The December 8 mission notes document the later fix.
+Chapter 3 character switching could fail after Missing Tourists.
+The marker for It’s a Date could disappear.
+Jason could lose the bag with Lucia’s clothing.
+Weather could freeze or switch much too quickly.
+Day/night time could stop in Chapter 2.
+Addressed several causes of a persistent black screen.
+Addressed many causes of game crashes.
+Game audio could be missing or out of sync.
+The warning about being unable to autosave could be displayed when it should not be.
+Xbox Series X|S only: The game could resume at an incorrect frame rate.
+Phone use could leave the player locked in first person.
+GPS turn announcements could play early, destinations could be wrong, or the minimap line could disappear.
+Some Ultimate Edition stock was missing in in-game shops or businesses.
+Certain in-game Store Menu tiles rendered incorrectly.
+The reduced-damage setting could still produce implausible vehicle damage.
+BuckMe interest could be prevented from posting.
+Corrected multiple collision and world-boundary defects.
+[2026-11-30 player]
+The player could be relocated unexpectedly around the map.
+Sweat could stay visible indefinitely.
+Player input could stop responding temporarily.
+The character could appear partly underground or suspended above it.
+Players could get trapped in stores, garages or lifts.
+A Pay ’n’ Spray visit could eject the player from the vehicle.
+Hits from far away could register no damage.
+Handling a burst dye pack could block picking up stash bags.
+Limbs could move unnaturally and two-handed actions could conflict with carried objects, including in fights or while using weapons.
+Certain actions could make the player animation bend incorrectly or visibly shake.
+Weapons could disappear or float.
+Items could stick to a hand, intersect characters or props, or vanish.
+Some weapons could not be equipped or used in the intended situations.
+Custom weapons could fail to carry over into missions.
+Throw trajectories could be wrong from cover.
+Throwing knives could behave incorrectly.
+The player or partner could disappear from view.
+The phone could fail to come out.
+Phone camera poses could intersect the body, abruptly change after crouching, or leave the phone stuck out.
+The camera could rotate incorrectly, intersect walls or the player, or detach from its target.
+Unarmed paired takedowns could fail to trigger.
+[2026-11-30 partner]
+Weapon handoffs between the protagonists could fail.
+Weapon swap animations could be missing or finish too quickly.
+The partner could jump to a new location during play or a character switch.
+The game could force a switch in the wrong circumstances.
+Switching characters could kill the player.
+Players could be blocked from switching.
+Partners could get stuck on foot, crash while driving, use the wrong dialogue, repeat animations, act erratically in shops, fail to join combat, or fail to take cover when attacked.
+[2026-11-30 world]
+Some ambient characters could remain stationary indefinitely.
+Pedestrians could spawn in the player’s immediate path.
+Ambient characters could react incorrectly to the player’s actions.
+People at robbery scenes could fail to respond.
+Some kayakers could flee at overly high speed.
+Unarmed pedestrians could play a weapon-drawing animation.
+Living or dead characters could be shown in the wrong state.
+Route finding could fail for ambient people, enemies, mission allies and buddies.
+An enemy helicopter could fail to attack.
+Whistling could fail to attract enemies.
+Friendly mission characters could attack the player, teleport when stuck, sink through terrain, or flee when startled or when a Wanted Level triggered.
+Pedestrians could pass through the player or scenery.
+Some bars or clubs could appear empty or be impossible to enter.
+Cranes could move incorrectly.
+Enemies could move erratically or abruptly switch pose.
+Threatened or injured civilians could incorrectly stand upright.
+Unconscious characters could clip through boats and fall.
+Animals could freeze in place.
+Fish could appear above the surface or vanish in front of the player.
+[2026-11-30 police]
+Police could behave or speak inappropriately for the situation.
+Wanted Levels could be assigned, raised or lowered incorrectly, including being given without witnesses or failing to change.
+Opening an impound lot could fail to trigger its alarm.
+Disabling alarms or security cameras could fail.
+[2026-11-30 shops]
+Some stores could be missing their clerks.
+After a robbery, a store could remain closed too long or fail to close at all.
+Pay ’n’ Spray locations could be inaccessible.
+Some weapons were unavailable to buy when they should have been offered.
+Some shop prices could display incorrectly.
+Owned items could vanish from the wardrobe.
+Temporary clothing could stay on the player longer than intended.
+[2026-11-30 activities]
+Stunt jumps could be counted incorrectly and block the all-jumps reward.
+The Progress Menu could show wrong values or fail to refresh entries.
+Shooting range targets could reappear, aiming could misbehave in pool or mini golf, and the player could fall out of the fishing boat.
+Rockstar addressed multiple issues in games on the in-game JoySystem console without specifying each title.
+The player could run out of oxygen despite wearing scuba equipment.
+A mission could give the player an unlimited supply of Zombix.
+[2026-11-30 graphics]
+Rockstar addressed several texture problems without naming individual surfaces in this bullet.
+Previewing a weapon could produce visual corruption.
+Reflections could be incorrect or show up unexpectedly.
+Visual occlusion could behave incorrectly.
+Anti-aliasing could render incorrectly.
+Shadows could become corrupted, pixelated, flicker, or change abruptly.
+Ghosting or blocky and jagged artefacts could appear around the player or nearby characters.
+Inflated props could lose air incorrectly.
+Focus Mode had multiple rendering defects.
+Looking through binoculars or weapon sights could produce visual defects.
+Lighting could appear abruptly when new scenery loaded.
+Grass or water could visibly pop into view.
+HDR could leave indicators for the direction of sound frozen.
+The threat indicator could show visual corruption.
+Some road surfaces could display blurry textures.
+Opening or using the WAiNK app could cause a momentary flash.
+Vehicles could show low-detail models and switch detail abruptly.
+[2026-11-30 vehicles]
+Vehicles could appear abruptly or intersect each other.
+Vehicle weight could be incorrect.
+Vehicles could disappear in front of the player.
+Vehicles could fall through the ground.
+Bumpers on ambient traffic vehicles could come off too easily.
+Trailers in traffic could move erratically.
+Ambient traffic could drive at unintended speeds.
+Mounted weapons could move erratically.
+Planes could behave incorrectly after a crash.
+[2026-11-30 interface]
+Interaction prompts could disappear after changing characters.
+All mission markers could vanish from the game map.
+The region interface could display incorrectly.
+The seating interaction at a hot tub could be unavailable.
+The phone could show all its apps as unavailable.
+The Camera app could incorrectly report that the photo gallery was full.

@@ -5,7 +5,48 @@ NOV23 = "https://support.rockstargames.com/articles/sN5pEdFYZdlvijKXd6xpJ/grand-
 NOV30 = "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s"
 
 
+PATCH_SECTIONS = {
+    "launch": "Launch fixes", "headline": "Highlights", "player": "Player and camera",
+    "partner": "Partner behaviour", "world": "World, pedestrians and wildlife",
+    "police": "Police and Wanted Levels", "shops": "Shops and wardrobe",
+    "activities": "Activities and progress", "graphics": "Graphics and rendering",
+    "vehicles": "Vehicles and traffic", "interface": "Map, phone and interface",
+    "missions": "Mission fixes", "general": "General fixes and autosaves",
+}
+PATCH_DATES = {"2026-11-23": "November 23", "2026-11-30": "November 30", "2026-12-08": "December 8"}
+PATCH_COUNTS = {"2026-11-23": 7, "2026-11-30": 117, "2026-12-08": 13}
+
+
+def official_fix_records(record):
+    """Editorial summaries of individual top-level bullets in the two official release notes."""
+    from pathlib import Path
+
+    sections = []
+    for line in Path(__file__).with_name("official_patch_notes.txt").read_text(encoding="utf-8").splitlines():
+        if line.startswith("["):
+            date, section, *_ = line[1:-1].split()
+            sections.append((date, "headline" if section == "headlines" else section, []))
+        elif line.strip():
+            sections[-1][2].append(line.strip())
+    assert len(sections) == len({(date, section) for date, section, _ in sections}) == 13
+    assert {date: sum(len(notes) for d, _, notes in sections if d == date) for date in PATCH_DATES} == PATCH_COUNTS
+    for order, (date, section, notes) in enumerate(sorted(sections, key=lambda x: x[0], reverse=True)):
+        source = NOV23 if date == "2026-11-23" else NOV30
+        label = PATCH_DATES[date]
+        version = ("Not specified in the launch notes" if date == "2026-11-23" else
+            "Listed under 930.087.001; no separate build number stated" if date == "2026-12-08" else "930.087.001")
+        facts = [["Notes date", f"{label}, 2026"], ["Platforms", "PS5 and Xbox Series X|S"],
+                 ["Build", version], ["Release-note entries", str(len(notes))]]
+        yield record("fixes", f"rockstar-{date}-{section}", f"{PATCH_SECTIONS[section]} — {label}",
+                     f"{len(notes)} entries summarised from Rockstar’s {label} GTA VI notes. The original source documents the platform and patch context.",
+                     group=f"{label}, 2026", status="official", sources=[source], facts=facts,
+                     published=True, retired=False, date=date, checked_at="2026-12-08", order=order-30,
+                     spoiler=section=="missions", official_fix_notes=notes,
+                     official_fix_spoilers=[3,4,5,6,8] if section=="headline" else [])
+
+
 def contextual_updates(entries):
+    from content import record
     by_id = {entry["slug"]: entry for entry in entries}
     def update(slug, *, summary=None, facts=(), items=(), sources=()):
         row = by_id[slug]
@@ -27,13 +68,13 @@ def contextual_updates(entries):
         sources=(NOV30, NOV23))
     row.update(verified="official", date="2026-11-30", title="November 30 title update")
     update("troubleshooting-checklist",
-        summary="Check for the current console update first. Rockstar documents fixes for launch crashes and saves, and later for stalled missions and incorrect autosave warnings.",
+        summary="Check your installed version against the official fixes index. Rockstar documented problems at launch, on November 30 and again on December 8.",
         items=("Record the platform, installed build and exact point where the issue appears.",
-               "If Fully Catered shows twice or cannot complete, close and restart the updated game as Rockstar recommends.",
+               "Rockstar’s December 8 notes document a fix for a duplicated mission that previously had a restart workaround.",
                "Use Rockstar Support if the issue persists. Do not send account credentials to third-party fix sites."),
         sources=(NOV30,NOV23))
     for slug, note in (
-        ("fully-catered", "If the mission appears twice and blocks completion, restart the updated game. Rockstar lists this workaround in its November 30 notes."),
+        ("fully-catered", "The November 30 notes listed restarting as a workaround; Rockstar’s December 8 notes document the fix for the duplicated mission and reported completion crash."),
         ("its-a-date", "Rockstar’s November 30 update addresses this mission marker going missing from the map."),
         ("get-lucias-clothes", "Rockstar’s November 30 update addresses Jason losing the bag with Lucia’s clothes."),
     ):
@@ -63,7 +104,7 @@ def contextual_updates(entries):
                 facts=(["Source-linked spots", str(count[group])],),
                 sources=("https://gtatown.com/collectibles",))
             row["title"]=title
-    return entries
+    return [*entries, *official_fix_records(record)]
 
 
 def apply_reference_fixes(entries):
