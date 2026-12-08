@@ -192,7 +192,7 @@ body:has([data-signal-review]) .hub-fullscreen-search.sg-search-overlay :is(.fs-
   inset-inline: max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right));
   inset-block-end:max(8px,env(safe-area-inset-bottom));margin-inline:auto;
   width:min(340px,calc(100% - 24px));padding:6px 8px;
-  background:var(--sg-ref-night);border:0;border-radius:var(--sg-pill);
+  background:var(--sg-ref-video);border:0;border-radius:var(--sg-pill);
  }
  .sg-dock.sg-dock-unified > :is(a,button) {
   display:grid;place-items:center;min-inline-size:44px;min-block-size:44px;
@@ -200,7 +200,7 @@ body:has([data-signal-review]) .hub-fullscreen-search.sg-search-overlay :is(.fs-
   background:var(--sg-ref-video);color:var(--sg-ref-copy);
  }
  .sg-dock.sg-dock-unified > :is([aria-current=page],[aria-expanded=true]) {
-  color:var(--sg-ref-cream);background:var(--sg-ref-raised);
+  color:var(--sg-ref-cream);
  }
  .sg-dock.sg-dock-unified > :is(a,button):focus-visible {
   outline:2px solid var(--sg-ref-cream);outline-offset:2px;
