@@ -78,3 +78,7 @@
 @media(min-width:750px){
  [data-signal-review] .release-story-opening {grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);}
 }
+
+.radio-official-preview .radio-preview-actions {display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-block:12px;}
+.radio-official-preview .radio-preview-actions :is(a,button) {min-height:44px;display:inline-flex;align-items:center;gap:7px;max-width:100%;}
+.radio-official-preview .radio-preview-iframe {display:block;width:100%;height:100px;border:0;border-radius:var(--sg-ref-radius, 16px);background:#141320;}

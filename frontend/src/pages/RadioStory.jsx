@@ -12,6 +12,7 @@ import { useStore } from '../lib/store';
 import { RadioTracklist } from './RadioPage';
 import { SIGNAL } from '../signal/mode';
 import { MusicReleaseFormats, StationMetadata, stationTone } from './MusicCreditsEnhancements';
+import RockstarStationPreview from './RockstarStationPreview';
 import './radioStory.css';
 
 const CREDITS='https://www.rockstargames.com/VI/credits';
@@ -58,6 +59,7 @@ export default function RadioStory({entry,entries}) {
     <p className="radio-story-lede" data-testid="entry-summary">{readWithEmphasis(opening,emphasis)}</p>
     {followup&&<p id="dossier-facts" tabIndex={-1}>{readWithEmphasis(followup,opening.includes(emphasis)?null:emphasis)}</p>}
    </div>
+   {SIGNAL&&!commercial&&<RockstarStationPreview key={entry.slug} entry={entry}/>}
    {entry.radio_group==='Unlockable playlists'&&<section className="radio-story-section"><h2>Finding it in the game</h2><p>{entry.slug==='radio-the-vault-radio'?<>Looking for The Vault rather than another house station? Check its entry in the <Link to="/collectibles/playlists">unlockable playlist guide</Link>.</>:<>The <Link to="/collectibles/playlists">playlist guide</Link> puts The Sniper of La Perle alongside the other unlock without treating either one as a standard frequency.</>}</p></section>}
    {thisRelease&&entry.radio_release_path&&<section className="radio-story-section">
     <h2>From the radio to a record</h2>
