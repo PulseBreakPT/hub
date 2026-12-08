@@ -184,8 +184,22 @@ export function SignalHome(){
   <SignalBulletin {...{all,st}}/>
  </div>;
 }
+const footerSections=[
+ {label:'The companion',links:[['/news','Dispatches'],['/sitemap','Complete index'],['/about','About the Hub'],['/contact','Contact']]},
+ {label:'Sources and trust',links:[['/methodology','How we verify'],['/credits','Credits'],['/corrections','Corrections']]},
+ {label:'Site policies',links:[['/privacy','Privacy'],['/terms','Terms'],['/editorial-policy','Editorial policy']]},
+];
 export function SignalFooter(){
- return <footer className="sg-footer"><div><Link to="/" className="sg-brand"><Mark/><span><strong>HUB<span>.</span></strong><small>LEONIDA COMPANION</small></span></Link><p>Independent fan guide, not affiliated with Rockstar Games.</p><Link className="sg-footer-news" to="/news">Follow the latest Hub news <ArrowUpRight size={16}/></Link></div><nav aria-label="Site information"><Link to="/about">About</Link><Link to="/methodology">Methodology</Link><Link to="/corrections">Corrections</Link><Link to="/contact">Contact</Link><Link to="/sitemap">Index</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/editorial-policy">Editorial policy</Link><Link to="/credits">Credits</Link><a href={credit}>Images © Rockstar Games</a></nav></footer>;
+ return <footer className="sg-footer sg-footer-index" data-testid="signal-footer">
+  <div className="sg-footer-brand">
+   <Link to="/" className="sg-brand" aria-label="Hub home"><Mark/><span><strong>HUB<span>.</span></strong><small>LEONIDA COMPANION</small></span></Link>
+   <p>Independent fan guide, not affiliated with Rockstar Games.</p>
+  </div>
+  <div className="sg-footer-groups">{footerSections.map(({label,links})=><nav key={label} aria-label={label}>
+   <h2>{label}</h2><ul>{links.map(([to,name])=><li key={to}><Link to={to}>{name}</Link></li>)}</ul>
+  </nav>)}</div>
+  <div className="sg-footer-credit"><a href={credit}>Official GTA VI imagery: Rockstar Games <ArrowUpRight size={14} aria-hidden="true"/></a></div>
+ </footer>;
 }
 
 export function SignalMediaTabs(){
