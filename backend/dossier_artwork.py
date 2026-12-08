@@ -8,6 +8,12 @@ FACTION_STILLS = {
     "m7": ("m7-rockstar", "Rockstar's Vice City 21 caption identifies M7 tattoos on two people in the foreground. This is evidence for the insignia, not for individual identities or a specific venue."),
 }
 REVIEWED_STILLS = {
+    "axanthic-transgressor": ("wyman-axanthic", "Teal finish and dark side stripe match the restored Axanthic, not the base or wreck."),
+    "survivor-riata": ("wyman-survivor", "Beige body, sunset stripe and Riata fender mark identify Wyman’s Survivor."),
+    "endurance-mamba-gt": ("wyman-endurance", "Red and white body and number 36 match the existing Endurance record."),
+    "revival-kit-car": ("wyman-revival", "Pale-green nose, Reynolds badge and wire wheels match the restored Revival."),
+    "born-free-deviant": ("wyman-deviant", "The flag livery and Deviant fender script match the Born Free variant."),
+
     "vice-city-dreamin-circoloco": ("vice-city-dreamin-official", "Rockstar Newswire's announcement artwork names the Vice City Dreamin’ compilation."),
     "circoloco-records-radio": ("circoloco-radio-logo", "The publisher identifies the station with the CircoLoco logo on its dedicated GTA VI music page."),
     "american-alligator": ("american-alligator-rockstar", "Rockstar's Grassrivers 01 capture clearly shows a regular dark broad-snouted gator in the foreground. This is not the tracked albino or a named unique animal."),

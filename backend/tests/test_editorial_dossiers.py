@@ -5,7 +5,7 @@ from editorial_dossiers import APPEARANCE_GUIDES, CHALLENGE_ARTICLES, CHALLENGE_
 def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     rows = [e for e in build_entries() if e.get("published") and not e.get("retired")]
     written = [e for e in rows if e.get("editorial_article")]
-    assert len(written) == 398
+    assert len(written) == 420
     assert sum(bool(e.get("fish_species")) for e in written) == 35
     assert sum(e.get("racing_kind") == "Gold challenges" for e in written) == 13
     assert sum(e.get("category") == "propriedades" for e in written) == 14
@@ -23,7 +23,7 @@ def test_editorial_pilot_is_original_and_preserves_structured_progress_inputs():
     assert sum(bool(e.get("card_members")) for e in card_sets) == 10
     assert all(len(e["card_members"]) == e["card_set_total"] for e in card_sets if e.get("card_set_detailed"))
     blocks = [e["editorial_article"] for e in written]
-    assert len({b["lede"] for b in blocks}) == len({b["sections"][0][1] for b in blocks}) == 398
+    assert len({b["lede"] for b in blocks}) == len({b["sections"][0][1] for b in blocks}) == 420
     assert all("**" in b["lede"] and b["lede"].count("**") == 2 for b in blocks)
     from editorial_dossiers import WILDLIFE_SPOILERS
     assert {e["slug"] for e in written if e.get("spoiler")} == WILDLIFE_SPOILERS
@@ -232,3 +232,23 @@ def test_no_flusher_articles_keep_counts_pins_and_variants_distinct():
     assert prize.get("scan_status") == "standout" and prize.get("vehicle_photo")
     assert prize["slug"] in guide["waink_links"]
     assert all(set(sources) <= set(entries[slug]["sources"]) for slug, sources in NO_FLUSHER_ARTICLES.items())
+
+
+def test_wyman_wreck_editorials_do_not_replace_pin_or_variant_identities():
+    from editorial_dossiers import WYMAN_ARTICLES
+    entries = {row["slug"]: row for row in build_entries() if row.get("published")}
+    wrecks = [entries[slug] for slug in WYMAN_ARTICLES if slug.startswith("wyman-car-part-")]
+    assert len(wrecks) == 15
+    assert len({row["source_map"]["url"] for row in wrecks}) == 15
+    assert all(not row.get("dossier_subject_still") for row in wrecks)
+    models = {
+        "axanthic-transgressor": "axanthic",
+        "survivor-riata": "survivor",
+        "endurance-mamba-gt": "endurance",
+        "revival-kit-car": "revival",
+        "born-free-deviant": "deviant",
+    }
+    assert all(entries[slug].get("dossier_subject_still") == "wyman-" + key for slug, key in models.items())
+    assert all(entries[slug].get("scan_status") == "standout" for slug in models)
+    assert not entries["reynolds-kit-car"].get("dossier_subject_still")
+    assert all(entries[slug].get("editorial_article") and set(sources) <= set(entries[slug]["sources"]) for slug, sources in WYMAN_ARTICLES.items())

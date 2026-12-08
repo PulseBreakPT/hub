@@ -74,6 +74,37 @@ NO_FLUSHER_ARTICLES = {
     "andrew-nodes-thrax": (TAG_ROUTE,),
 }
 
+WYMAN_GUIDES = {
+    'transgressor': "https://www.pcgamer.com/games/grand-theft-auto/gta-6-transgressor-locations/",
+    'riata': "https://www.pcgamer.com/games/grand-theft-auto/gta-6-riata-locations/",
+    'mamba-gt': "https://www.pcgamer.com/games/grand-theft-auto/gta-6-mamba-gt-locations/",
+    'kit-car': "https://www.pcgamer.com/games/grand-theft-auto/gta-6-kit-car-locations/",
+}
+WYMAN_ARTICLES = {
+    'wyman-car-part-port-gellhorn-owymancar001': (WYMAN_GUIDES['transgressor'],),
+    'wyman-car-part-port-gellhorn-owymancar002': (WYMAN_GUIDES['transgressor'],),
+    'wyman-car-part-gellhorn-owymancar003': (WYMAN_GUIDES['transgressor'],),
+    'wyman-car-part-key-lento-owymancar004': (WYMAN_GUIDES['riata'],),
+    'wyman-car-part-goose-key-owymancar005': (WYMAN_GUIDES['riata'],),
+    'wyman-car-part-southern-grassrivers-owymancar006': (WYMAN_GUIDES['riata'],),
+    'wyman-car-part-south-gellhorn-hills-owymancar007': (WYMAN_GUIDES['mamba-gt'],),
+    'wyman-car-part-ambrosia-owymancar008': (WYMAN_GUIDES['mamba-gt'],),
+    'wyman-car-part-bonanza-owymancar009': (WYMAN_GUIDES['mamba-gt'],),
+    'wyman-car-part-frogswater-owymancar010': (WYMAN_GUIDES['mamba-gt'],),
+    'wyman-car-part-salton-owymancar011': (WYMAN_GUIDES['kit-car'],),
+    'wyman-car-part-rialto-islands-owymancar012': (WYMAN_GUIDES['kit-car'],),
+    'wyman-car-part-port-gellhorn-owymancar013': (WYMAN_GUIDES['kit-car'],),
+    'wyman-car-part-watson-bay-owymancar014': (WYMAN_GUIDES['kit-car'],),
+    'wyman-car-part-capri-owymancar015': (WYMAN_GUIDES['kit-car'],),
+    'axanthic-transgressor': (WYMAN_GUIDES['transgressor'],),
+    'survivor-riata': (WYMAN_GUIDES['riata'],),
+    'endurance-mamba-gt': (WYMAN_GUIDES['mamba-gt'],),
+    'revival-kit-car': (WYMAN_GUIDES['kit-car'],),
+    'born-free-deviant': (WYMAN_GUIDES['kit-car'], "https://www.gamesradar.com/games/grand-theft-auto/gta-6-wymans-cars/",),
+    'wyman-s-world-auto-salvage-co-east-capri': (WYMAN_GUIDES['transgressor'],),
+    'wymans-dominator-buggy-67': (WYMAN_GUIDES['transgressor'],),
+}
+
 GOLF_LOCATION_ARTICLES = {*COURSES, SHORELINE_GOLF, LEAF_CLUB}
 
 POOL_GUIDES = {"activity-pool", ROAD}
@@ -628,7 +659,29 @@ manhole-tag-8-10|Use the shop and bank together to locate the corner|The two clu
 manhole-tag-9-10|Look at the beach end of the car park|Find the large seaside car park north of **Marshal's Jewelry** and northeast of Endzone at Washington Beach. The documented scan is near its east end.|The jewellery shop gets you to the right neighbourhood; it does not identify which side of the parking area to search. Start at the beach-facing end.
 manhole-tag-10-10|Take the north approach and use Ron as the sightline|At the **Oldby Island junction**, approach from the north and find the road edge across from Ron in Washington Beach. The capture shows the mark on the right as you approach that way.|The station is on the opposite side, so its forecourt is the wrong place to scan. Use the existing pin to pick the approach.
 waink-scan-roadmap|One counter, several ways to reach it|For the trophy and the 100% checklist, the target is **100 distinct WAiNK locations out of 108**. The three main sets contain 89 between them; the roadside billboards and utility tags supply the rest.|If you have all 89 of those first three sets and all four Peewees billboards, any seven No Flusher ground tags bridge the gap. Ahol street art and 1010 photos do not add to this counter.
-andrew-nodes-thrax|A free pickup is not free registration|**Andrew Node's Thrax** is the standout variant on Starfish Island, not the standard Thrax and not a separate base-model scan. Documented playthroughs start the lead with ten different No Flusher ground scans.|Wait for the message about the lockup. Check the back of the note by its keypad, then read the laptop inside for the next address. The car can be taken without a purchase; the tested registration price was $70,000, so leave a garage slot and budget for keeping it."""
+andrew-nodes-thrax|A free pickup is not free registration|**Andrew Node's Thrax** is the standout variant on Starfish Island, not the standard Thrax and not a separate base-model scan. Documented playthroughs start the lead with ten different No Flusher ground scans.|Wait for the message about the lockup. Check the back of the note by its keypad, then read the laptop inside for the next address. The car can be taken without a purchase; the tested registration price was $70,000, so leave a garage slot and budget for keeping it.
+wyman-car-part-port-gellhorn-owymancar001|Look beyond the trailer park wall|Start north of **Sarena's Bargain Store** in Port Gellhorn. The wreck is inside the trailer park on the far side of the road, not at the shop itself.|Look on the grounds once you are past the wall. Scan the Transgressor where it sits; nothing needs to be driven back to Capri.
+wyman-car-part-port-gellhorn-owymancar002|A metal sunflower identifies the right house|Look across from the **Kolt & Associates stash house** for a garden with a metal sunflower. The driveway at that house leads around to the open rear garage and its Transgressor.|The stash house pin is only a landmark. Scanning on the opposite property counts this wreck without starting the robbery.
+wyman-car-part-gellhorn-owymancar003|Go around the side of the mod shop|The **Dirt Merchants** wreck is behind the shop in southern Port Gellhorn. Take the track at its side and look beyond the fenced trailers rather than entering the workshop.|Wyman needs a picture in the scanner, not an item from the mod counter. The road behind the shop is the practical approach.
+wyman-car-part-key-lento-owymancar004|The wreck is beneath the house, not in it|On the north road above **Key Lento Mini-mart**, look for the brown stilt house. The Riata is under the floor of the raised building.|The shops and police impound help you find the street. Once you are there, check the shaded area beneath the house before looking at other parked trucks.
+wyman-car-part-goose-key-owymancar005|Use the road into Southwind|The **Goose Key Riata** is tucked beneath a stilt house near the shore in Southwind. Identify the road by the nearby Xero station and stop before the land ends.|This wreck is in the residential stretch, not on the air station grounds. Look between the support posts for the scanner target.
+wyman-car-part-southern-grassrivers-owymancar006|The old petrol station is the final landmark|Look behind the abandoned petrol station north of **Grassrivers Cafe & Deli**. The map uses Southern Grassrivers; the filmed walkthrough describes the Shoeless Keys approach to the same landmark.|The wreck is behind the structure, not on the forecourt. Use the existing pin to get close, then check the back of the building.
+wyman-car-part-south-gellhorn-hills-owymancar007|Find the farmhouse north of the prison|This Mamba is in a farmhouse garage north of **Leonida State Prison**. The private driveway is across from a building marked Gruppe6, on the road east of the prison.|Follow the driveway to the garage beside the house. The prison is a navigation aid, not the place you need to enter.
+wyman-car-part-ambrosia-owymancar008|The smaller white door opens onto the wreck|In **Ambrosia**, go from the Xero station into the adjoining alley. The walkthrough finds the Mamba behind a white garage door beside a larger blue one.|Look for the interact prompt at the white door before scanning. The nearby purchasable garage is a different destination.
+wyman-car-part-bonanza-owymancar009|The bridge is above the car|Head along the coast east of **Bonanza** to the collapsed wooden bridge. The wreck is in the ravine beneath it, not on the intact bit of road at the top.|This is the Lummox County stop. It is separate from the partially submerged car at the mud club in Frogswater.
+wyman-car-part-frogswater-owymancar010|Scan the car without going for a swim|At the **Thrillbilly Mud Club** in Frogswater the car lies in a pool east of the dirt-track waypoint. Part of the wreck is above water.|The footage shows it can be scanned from the bank. This is the pool stop, not the northern bridge wreck near Bonanza.
+wyman-car-part-salton-owymancar011|Willie's workshop is not a roadside spawn|Use **Willie's Service Center** near 7th Avenue Garage as the landmark. The kit car is inside the ground-level workshop, around the side near the stairs.|The walkthrough notes an alarm when entering. Have the scanner ready so you do not mistake a look at the building for a completed scan.
+wyman-car-part-rialto-islands-owymancar012|Look for the villa garage beside the vacant lot|Take the north road on **Casanova Island** in the Rialto Islands. The wreck is behind the small gated garage near a tall white villa and an empty lot.|The villa is the clue, but the car is in its separate garage. Check that the mark appears in Wyman's set before crossing to another island.
+wyman-car-part-port-gellhorn-owymancar013|The shipping container needs the story tool|The Wild Hog Point wreck is inside a container on the peninsula southwest of **Port Gellhorn**. This pickup needs the cut-off tool obtained in Chapter 3; the other kit wrecks do not depend on that door.|If the container is still sealed, leave this pin unchecked and return after the tool is unlocked. It is not a second part at the nearby airfield.
+wyman-car-part-watson-bay-owymancar014|Find the alley behind Donnie's|Start at **Donnie's Auto Repair** beside the Watson Bay Pay 'n' Spray, then go around the building. The wreck is in the rear lane near the shutters.|The spray shop and its forecourt are not the target. Find the car behind the repair shop and scan it from the lane.
+wyman-car-part-capri-owymancar015|Check the west-side garage, not Wyman's yard|On **Capri's curved northern peninsula**, look for the driveway close to the green villa and building works. The last kit wreck is inside the garage off that driveway.|This is a wreck to scan. The east Capri salvage yard is where you later collect the rebuilt car, so the two pins serve different jobs.
+axanthic-transgressor|Three Port Gellhorn wrecks become one restored car|The **Axanthic Transgressor** is Wyman's finished Ultimate Edition build, not one of the shells you scan around town. The first job sends you to the trailer park, the stash-house neighbourhood and Dirt Merchants.|After the three scans, wait for the in-game BuckMe request. The captured payment is $1,500 in labour, then the pickup marker leads to the scrapyard.
+survivor-riata|The second job takes you to the Keys|The **Survivor Riata** is the rebuilt truck with warm side stripes. Wyman's three donor scans are around Key Lento, Goose Key and the old petrol station by the Grassrivers café.|Wait for the collection message after the documented $1,500 labour payment. Keep the two stilt-house stops separate: they are on different islands.
+endurance-mamba-gt|Four donor cars earn the race-liveried Mamba|The **Endurance Mamba GT** follows the Riata. The four documented stops are a farmhouse, an Ambrosia garage, the mud-club pool and the Bonanza bridge wreckage.|After the four scans and Wyman's $1,500 labour request, look for the completed car at the yard. The race-liveried reward is not another base-model scan.
+revival-kit-car|The restored kit has five donors, not five finished cars|The **Revival Kit Car** is the distinct Ultimate Edition rebuild. Its sources run from Vice City and the Rialto Islands to Wild Hog Point, Watson Bay and Capri.|Budget for the captured $1,500 labour request. If you have four marks and the locked container remains, finish the Chapter 3 unlock for the tool rather than searching for a sixth location.
+born-free-deviant|The finale needs no new wrecks|The **Born Free Deviant** is the last offer after the four completed restorations. Wait for Wyman to follow up rather than looking for another collection of wreck pins.|Walkthroughs disagree about the final charge. Check the in-game request before budgeting; the four earlier labour payments are separate from this offer.
+wyman-s-world-auto-salvage-co-east-capri|The east Capri yard is the collection point|**Wyman's World** is where the completed cars turn up after the scan and payment stages. Its pin is the workshop, not one of the fifteen donor wrecks.|Use the collection marker that appears after the in-game request has been settled. The Capri kit-car scan is across the area at a separate house garage.
+wymans-dominator-buggy-67|Pick up the buggy before the restoration messages|**Wyman's Dominator Buggy** is the Ultimate Edition starter pickup after the Chapter 2 mud race. The first restoration message follows; the buggy is not one of the four builds made from wrecks.|If the search hasn't begun, confirm the edition entitlement and the starter pickup before going to the Transgressor pins. This customised buggy is different from the generic model record."""
 
 def add_editorial_dossiers(entries):
     catalogue = {row["slug"]: row for row in entries if row.get("published") and not row.get("retired")}
@@ -640,7 +693,7 @@ def add_editorial_dossiers(entries):
         seen.add(slug)
         sentences.update([lede, paragraph])
         row = catalogue[slug]
-        assert (slug in NO_FLUSHER_ARTICLES or slug in PHONE_ARTICLE_SOURCES or slug in GOLF_LOCATION_ARTICLES or slug in POOL_GUIDES or (slug in OPPONENTS and row.get("minigame_kind") == "Pool opponents")
+        assert (slug in WYMAN_ARTICLES or slug in NO_FLUSHER_ARTICLES or slug in PHONE_ARTICLE_SOURCES or slug in GOLF_LOCATION_ARTICLES or slug in POOL_GUIDES or (slug in OPPONENTS and row.get("minigame_kind") == "Pool opponents")
                 or slug in WILDLIFE_ARTICLES or row.get("fish_species") or row.get("racing_kind") == "Gold challenges"
                 or row.get("category") == "propriedades" or row.get("sub_group") == "Fishing tackle"
                 or slug.startswith("top-fun-") or row.get("minigame_kind") in ("Video games", "Mini golf")
@@ -652,6 +705,8 @@ def add_editorial_dossiers(entries):
                 or (row.get("card_unique") and row.get("card_set_slug") in FOOTBALL_AND_BASKETBALL_DECKS)
                 or slug == "activity-mini-golf" or row.get("card_set_total") or slug in PLACE_ARTICLES or slug in DIVING_ARTICLES or slug in CHALLENGE_ARTICLES), slug
         row["editorial_article"] = {"lede": lede, "sections": [[headline, paragraph]]}
+        if slug in WYMAN_ARTICLES:
+            row["sources"] = list(dict.fromkeys([*row["sources"], *WYMAN_ARTICLES[slug]]))
         if slug in NO_FLUSHER_ARTICLES:
             row["sources"] = list(dict.fromkeys([*row["sources"], *NO_FLUSHER_ARTICLES[slug]]))
             if slug == "waink-scan-roadmap":
