@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
+import BlurText from '../components/premium/BlurText';
+import DecryptedText from '../components/premium/DecryptedText';
 import { Link } from 'react-router-dom';
 import { MapPin, CarFront, Crosshair, Users, Flag, Trophy, Gem, Radio, ChevronRight, ArrowRight, BookOpen, Shirt, Newspaper } from 'lucide-react';
 import { useApi, entryPath, formatDate } from '../lib/api';
@@ -35,20 +37,20 @@ export default function Home(){
    <div className="cr-opening-shade"/>
    <div className="cr-opening-content">
     <div className="cr-wordmark" aria-label="GTA VI Companion"><strong>GTA <em>VI</em></strong><span>COMPANION</span></div>
-    <div><h1 data-testid="hero-title">Explore Leonida</h1><p data-testid="hero-description">Your complete independent GTA VI companion.</p></div>
+    <div><h1 data-testid="hero-title"><BlurText text="Explore Leonida"/></h1><p data-testid="hero-description">Your complete independent GTA VI companion.</p></div>
     <Link className="cr-hero-cta" to={'/map?region='+region} data-testid="hero-map-btn">Explore {regionName}<ArrowRight size={19}/></Link>
     <div className="cr-scene-tabs" role="group" aria-label="Choose a region">{scenes.map((s,i)=><button key={s[1]} type="button" aria-pressed={i===scene} onClick={()=>setScene(i)}>{s[2]}</button>)}</div>
     <a className="cr-credit" href="https://www.rockstargames.com/VI/media/screenshots" target="_blank" rel="noreferrer">Artwork © Rockstar Games</a>
    </div>
   </section>
   <div className="cr-home-body">
-   <nav className="cr-shortcuts" aria-label="Quick access">{shortcuts.map(([to,label,Icon,tone])=><Link to={to} key={to} style={{'--shortcut-tone':tone}} data-testid={'home-jump-'+to.slice(1)}><Icon size={25} strokeWidth={1.8}/><span>{label}</span></Link>)}</nav>
+   <nav className="cr-shortcuts" data-testid="home-jump" aria-label="Quick access">{shortcuts.map(([to,label,Icon,tone])=><Link to={to} key={to} style={{'--shortcut-tone':tone}} data-testid={'home-jump-'+to.slice(1)}><Icon size={25} strokeWidth={1.8}/><span>{label}</span></Link>)}</nav>
    <Link to="/map" className="cr-feature"><img {...stillProps('duo','(max-width: 700px) 100vw, 45vw')} alt="" loading="lazy"/><span><strong>Discover Leonida</strong><small>Locations, activities and discoveries.</small></span><i><ChevronRight size={22}/></i></Link>
    <section className="cr-progress" data-testid="featured-progress-card"><div className="cr-progress-ring" style={{'--progress':(progress||0)+'%'}}><strong data-testid="home-progress-value">{progress===null?'—':progress+'%'}</strong></div><div><h2>Personal progress</h2><p>Track your own discoveries.</p></div><Link to="/progress" aria-label="Track progress"><ChevronRight size={22}/></Link></section>
    {all.error&&<DataError/>}
-   <div className="cr-feed-columns"><section><div className="cr-section-title"><h2>Latest news</h2><Link to="/news">View all <ChevronRight size={15}/></Link></div><Feed rows={news} loading={all.loading} error={all.error} news/></section>
-   <section><div className="cr-section-title"><h2>{recentTitle}</h2></div><p>{recentDescription}</p><Feed rows={recent} loading={all.loading} error={all.error}/></section></div>
-   <section data-testid="home-main-menu"><div className="cr-section-title"><h2 id="field-index-title">All sections</h2><Link to="/sitemap">All pages <ChevronRight size={15}/></Link></div><nav className="cr-section-links">{sections.map(([to,label,group,Icon])=><Link to={to} key={to} data-testid={'home-menu-'+label.toLowerCase()}><Icon size={20}/><span>{label}</span>{Number.isInteger(groupCounts.get(group))&&<small>{groupCounts.get(group).toLocaleString('en-US')}</small>}<ChevronRight size={16}/></Link>)}</nav></section>
+   <div className="cr-feed-columns"><section data-testid="home-updates"><div className="cr-section-title"><h2>Latest news</h2><Link to="/news">View all <ChevronRight size={15}/></Link></div><Feed rows={news} loading={all.loading} error={all.error} news/></section>
+   <section data-testid="home-recent"><div className="cr-section-title"><h2>{recentTitle}</h2></div><p>{recentDescription}</p><Feed rows={recent} loading={all.loading} error={all.error}/></section></div>
+   <section data-testid="home-main-menu"><div className="cr-section-title"><h2 id="field-index-title"><DecryptedText text="All sections"/></h2><Link to="/sitemap">All pages <ChevronRight size={15}/></Link></div><nav className="cr-section-links">{sections.map(([to,label,group,Icon])=><Link to={to} key={to} data-testid={'home-menu-'+label.toLowerCase()}><Icon size={20}/><span>{label}</span>{Number.isInteger(groupCounts.get(group))&&<small>{groupCounts.get(group).toLocaleString('en-US')}</small>}<ChevronRight size={16}/></Link>)}</nav></section>
    <ContentNotice/>
   </div>
  </div>;

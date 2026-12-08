@@ -1,7 +1,7 @@
 // Retain the existing CI entry point, now verifying the restored palette and shared navigation.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {navigationContext,playerDockTab} from '../src/lib/navigationContext.mjs';
+import {navigationContext,playerDockTab,companionDockTab} from '../src/lib/navigationContext.mjs';
 import {PAGES,canonicalPath} from '../src/lib/site.js';
 const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
 const colors=read('../src/index.css');
@@ -54,20 +54,22 @@ import { homeFeeds } from '../src/lib/homeFeed.mjs';
 const home=read('../src/pages/Home.jsx');
 for(const section of ['home-main-menu','home-jump','home-updates','home-recent','featured-progress-card'])assert.ok(home.includes(section),section+' missing');
 for(const removed of ['home-regions','home-vehicles','home-characters','home-trophies','home-synopsis','Explore the catalogue'])assert.ok(!home.includes(removed),'Duplicate homepage section '+removed);
-const mainLinks=home.slice(home.indexOf('const MAIN_LINKS'),home.indexOf('const QUICK_LINKS'));
-const quickLinks=home.slice(home.indexOf('const QUICK_LINKS'),home.indexOf('function FieldIndex'));
-assert.equal([...mainLinks.matchAll(/to:'\//g)].length,7);
-assert.equal([...quickLinks.matchAll(/to:'\//g)].length,4);
+const mainLinks=home.slice(home.indexOf('const sections='),home.indexOf('function Feed'));
+const quickLinks=home.slice(home.indexOf('const shortcuts='),home.indexOf('const scenes='));
+assert.equal([...mainLinks.matchAll(/\['\//g)].length,7);
+assert.equal([...quickLinks.matchAll(/\['\//g)].length,8);
+for(const path of ['/map','/vehicles','/weapons','/characters','/missions','/trophies','/collectibles','/radio'])assert.ok(quickLinks.includes("'"+path+"'"),path);
 const feedFixture=homeFeeds([{slug:'real',title:'New record',category:'personagens',added_at:'2026-12-01'},{slug:'checked',title:'Old reviewed',category:'personagens',checked_at:'2026-12-03'},{slug:'spoiler',title:'Hidden',category:'personagens',spoiler:true,added_at:'2026-12-03'},{slug:'n',title:'News',category:'noticias',date:'2026-12-02'}]);
 assert.deepEqual(feedFixture.recent.map(x=>x.entry.slug),['real']);
 assert.equal(feedFixture.recentTitle,'Recently added');
 assert.deepEqual(feedFixture.news.map(x=>x.entry.slug),['n']);
 assert.equal(homeFeeds([{slug:'r',title:'Reviewed',checked_at:'2026-12-03'}]).recentTitle,'Recently reviewed');
-console.log('Compact homepage: seven menu entries, four cards and truthful dated feeds verified.');
+console.log('Compact homepage: seven menu entries, eight shortcuts and truthful dated feeds verified.');
 
-const dock=chrome.slice(chrome.indexOf('const TABS = ['),chrome.indexOf('export const MobileTabBar'));
-assert.deepEqual([...dock.matchAll(/to:'([^']+)'/g)].map(x=>x[1]),['/map','/vehicles','/weapons','/missions','/progress']);
-for(const [path,tab] of [['/map/3d','/map'],['/locations/vice-city','/map'],['/vehicles/car','/vehicles'],['/garage/free-cars','/vehicles'],['/weapons/example','/weapons'],['/missions/chapter-1','/missions'],['/side-missions','/missions'],['/progress','/progress'],['/style/clothes',null],['/characters/a',null],['/',null]])assert.equal(playerDockTab(path,PAGES),tab,path);
+const dock=chrome.slice(chrome.indexOf('const TABS=['),chrome.indexOf('export const MobileTabBar'));
+assert.deepEqual([...dock.matchAll(/to:'([^']+)'/g)].map(x=>x[1]),['/','/map','/explore','/progress','/workspace']);
+assert.ok(chrome.includes('companionDockTab(path,PAGES)'));
+for(const [path,tab] of [['/map/3d','/map'],['/locations/vice-city','/map'],['/vehicles/car','/explore'],['/weapons/example','/explore'],['/missions/chapter-1','/explore'],['/progress','/progress'],['/checklist','/progress'],['/workspace','/workspace'],['/characters/a','/explore'],['/','/']])assert.equal(companionDockTab(path,PAGES),tab,path);
 const dockCss=read('../src/components/unifiedNavigation.css');
 assert.match(dockCss,/grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
 assert.match(colors,/--chrome-dock-space:96px/);
@@ -115,9 +117,11 @@ const stable=sc;sc=scrollChrome(sc,54);assert.equal(sc.top,stable.top);assert.eq
 sc=scrollChrome(sc,30);assert.equal(sc.top,false);assert.equal(sc.dock,true);
 sc=scrollChrome(sc,80);assert.equal(sc.dock,false);
 sc=scrollChrome(sc,0);assert.equal(sc.top,true);assert.equal(sc.dock,true);
-assert.match(chrome,/data-testid="menu-bubble"/);
+assert.match(chrome,/data-testid="menu-open-btn"/);
+assert.match(read("../src/cinematicRebuild.css"),/\.cr-app \.cr-header\{position:sticky/);
+assert.match(read("../src/cinematicRebuild.css"),/\.cr-app \.cr-dock\{display:block/);
 assert.match(dockCss,/data-scroll-chrome=compact/);
-console.log('Scroll chrome thresholds and menu bubble contracts verified.');
+console.log('Legacy scroll thresholds and persistent navigation contracts verified.');
 
 // Cinematic Glass 2.0: check complete semantic levels and shared adapter wiring.
 const materialCss=read('../src/glassMaterials.css');

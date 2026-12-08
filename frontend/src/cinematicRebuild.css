@@ -63,3 +63,11 @@
 @media(max-width:500px){.cr-home{padding-top:8px}.cr-opening{min-height:340px;margin:0 -4px;border-radius:18px}.cr-opening-content{gap:11px}.cr-opening h1{font-size:27px}.cr-wordmark strong{font-size:58px}.cr-shortcuts{gap:7px}.cr-shortcuts a{min-height:72px;font-size:11px;border-radius:14px}.cr-shortcuts svg{width:22px;height:22px}.cr-home-body{gap:15px}.cr-feature{min-height:127px}.cr-scene-tabs{gap:5px}.cr-scene-tabs button{font-size:10px;padding:6px 8px;min-height:32px}.cr-app .cr-dock{width:calc(100% - 18px)!important}.cr-app .cr-dock>div{min-height:62px}.cr-app .cr-dock a{min-height:50px}.cr-page-heading{margin-top:12px}.cr-heading-content h1{font-size:28px}.cr-app .vehicle-catalogue .directory-card{grid-template-columns:minmax(100px,40%) minmax(0,1fr)!important}.cr-app .vehicle-catalogue .directory-card-no-art{grid-template-columns:1fr!important}.cr-app .directory-card-copy{padding:9px!important}}
 @media(prefers-reduced-motion:reduce){.cr-app .cr-home *,.cr-app .cr-dock *{animation:none!important;transition:none!important}}
 @supports not (backdrop-filter:blur(1px)){.cr-app .cr-header,.cr-app .cr-dock>div{background:#23212d!important}}
+
+.cr-app #conteudo{padding-top:0!important}
+.cr-app .cr-dock>div{width:100%!important;background-color:rgba(22,21,32,.88)!important}
+.cr-app .cr-dock a{border-inline-start:0!important;box-shadow:none!important;text-transform:none!important;font-family:inherit!important;font-weight:600!important}
+.cr-app .cr-dock a.active{background-color:#5c294e!important}
+.cr-scene-tabs button{min-height:44px!important}
+.cr-app .cr-header{inset:0 0 auto!important;pointer-events:auto!important}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){.cr-app .cr-header,.cr-app .cr-dock>div{background:#24212e!important;backdrop-filter:none!important}.cr-app .cr-dock a.active{background:#5c294e!important}}

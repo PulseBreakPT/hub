@@ -1,17 +1,16 @@
 import { HubGlass } from "@/components/HubGlass";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
 import { still, stillProps } from "../lib/images";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Dialog, DialogPortal, DialogTitle } from "./ui/dialog";
-import { Menu, Home as HomeIcon, MoreHorizontal, X, Search, ChevronRight, ArrowLeft, Globe, UserRound, Eye, EyeOff, Map as MapIcon, CheckCircle2, Crosshair, CarFront, Flag } from "lucide-react";
+import { Menu, Home as HomeIcon, MoreHorizontal, X, Search, ChevronRight, ArrowLeft, Globe, UserRound, Eye, EyeOff, Map as MapIcon, CheckCircle2 } from "lucide-react";
 import { useStore, computeProgress } from "../lib/store";
 import { useApi } from "../lib/api";
 import { buildMenuCounts } from "../lib/menuCounts.mjs";
 import cheats from "../data/cheats.json";
 import "./fullscreenMenu.css";
-import { navigationContext, playerDockTab } from "../lib/navigationContext.mjs";
+import { navigationContext, companionDockTab } from "../lib/navigationContext.mjs";
 import { PAGES, SIDEBAR_NAV, pathId, PAGE_BY_PATH, canonicalPath } from '../lib/site';
 
 export const Logo = () => (
@@ -155,10 +154,9 @@ const TABS=[
 export const MobileTabBar=()=>{
  const {pathname}=useLocation();
  const path=canonicalPath(pathname.replace(/\/$/,'')||'/');
- const ctx=navigationContext(path,PAGES);
- const selected=path==='/'?'/':path.startsWith('/map')?'/map':path.startsWith('/progress')||path.startsWith('/checklist')?'/progress':ctx.label==='You'||path.startsWith('/workspace')?'/workspace':'/explore';
+ const selected=companionDockTab(path,PAGES);
  return <nav className="mobile-dock unified-dock cr-dock" aria-label="Player shortcuts" data-testid="mobile-tab-bar">
-  <div data-glass-host="" data-hub-liquid="chrome"><HubGlass kind="chrome"/>{TABS.map(({to,label,icon:Icon})=><Link key={to} to={to} className={selected===to?'active':''} aria-current={path===to?'page':selected===to?'location':undefined} data-testid={'tab-'+label.toLowerCase()}><Icon size={23} strokeWidth={1.9}/><span>{label}</span></Link>)}</div>
+  <div data-glass-host="" data-hub-liquid="chrome"><HubGlass kind="chrome"/>{TABS.map(({to,label,icon:Icon})=><Link key={to} to={to} className={selected===to?'active':''} aria-current={path===to?'page':selected===to?'location':undefined} data-testid={'tab-'+label.toLowerCase()}><Icon size={23} strokeWidth={1.9}/><span className="dock-label">{label}</span></Link>)}</div>
  </nav>;
 };
 

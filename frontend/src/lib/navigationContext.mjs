@@ -23,3 +23,13 @@ export function playerDockTab(path,pages){
  if(context.label==='Explore')return '/map';
  return null;
 }
+
+export function companionDockTab(path,pages){
+ const under=root=>path===root||path.startsWith(root+'/');
+ const context=navigationContext(path,pages);
+ if(path==='/')return '/';
+ if(under('/map')||under('/locations'))return '/map';
+ if(context.label==='Progress'||under('/checklist'))return '/progress';
+ if(context.label==='You'||under('/workspace'))return '/workspace';
+ return '/explore';
+}
