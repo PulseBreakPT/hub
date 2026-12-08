@@ -7,7 +7,8 @@ import { ROCKSTAR_SCREENSHOTS } from '../data/officialStills.mjs';
 import { MAP_CREDITS, MAP_LICENSE, MAP_ORIGINAL } from '../lib/dossierMapArt.mjs';
 import './creditsOrientation.css';
 
-const CAST_SOURCE = 'https://www.rockstargames.com/VI/credits#cast';
+const OFFICIAL_CREDITS = 'https://www.rockstargames.com/VI/credits';
+const CAST_SOURCE = OFFICIAL_CREDITS+'#cast';
 const CAST_SAMPLE = ['jason-duval', 'lucia-caminos', 'cal-hampton'];
 
 const groups = [
@@ -70,6 +71,8 @@ export default function CreditsOrientation({ entries }) {
     </div>,
     <div key="artwork" className="sg-credit-roles">
       <div><h3>Game photography</h3><ul>
+        <CreditSource name="Rockstar Games art credits" href={OFFICIAL_CREDITS+'#art'} />
+        <CreditSource name="Rockstar Games media credits" href={OFFICIAL_CREDITS+'#gta-media'} />
         <CreditSource name="Rockstar Games screenshot gallery" href={ROCKSTAR_SCREENSHOTS} note="Images used in the companion retain their individual captions and source links."/>
       </ul></div>
       <div><h3>Community cartography & interface</h3><ul>
@@ -83,6 +86,8 @@ export default function CreditsOrientation({ entries }) {
     <div key="research" className="sg-credit-roles">
       <div><h3>Publisher & platform</h3><ul>
         <CreditSource name="Rockstar Games" href="https://www.rockstargames.com/VI" note="Official game, platform and media references." testId="info-rockstar"/>
+        <CreditSource name="Rockstar Games writing credits" href={OFFICIAL_CREDITS+'#writing'} />
+        <CreditSource name="Rockstar Games audio credits" href={OFFICIAL_CREDITS+'#audio'} />
         <CreditSource name="PlayStation" href="https://www.playstation.com/en-us/games/grand-theft-auto-vi/" note="Platform, product and edition reference." testId="info-playstation"/>
       </ul></div>
       <div><h3>Community references</h3><ul>

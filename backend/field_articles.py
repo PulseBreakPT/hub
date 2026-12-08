@@ -95,7 +95,15 @@ helipad-west-bluegrass-ohelipad002|Look for the sheriff’s station in West Blue
 helipad-key-lento-ohelipad003|The Key Lento fire station is its own stop|Look for the **fire station** rather than a generic landing icon when comparing Key Lento map references. The Hub keeps this pad under the station’s full name.|This entry is for an existing landmark marker. It does not show you where to get a helicopter, and it is not the wider Key Lento location entry.
 helipad-tequesta-ohelipad004|The first police station pad has its own map point|The source lists **two police station pad references** in Tequesta. This fiche is the first of them, so search results with the same building name are not necessarily duplicates.|Check the marker you opened before switching between the two. The number here distinguishes community map points, not an order the game requires you to follow.
 helipad-tequesta-ohelipad005|Use the second pin for the other side of the listing|The **second Tequesta police station reference** uses the same building name but a separate map position. It is not a copy of the first pin.|Keep the two records distinct when planning a route. The source does not establish that the suffix is related to the game’s flyover counter.
-helipad-ocean-beach-west-ohelipad006|Follow the police station, not an Ocean Beach hotel|This pad is recorded at the **Vice Beach Police Station** in Ocean Beach West. The district is where to look, but the station is the landmark to match.|A different rooftop in the beach area is not evidence that an aircraft appears on this pad. Use the existing marker instead of relying on the district name alone."""
+helipad-ocean-beach-west-ohelipad006|Follow the police station, not an Ocean Beach hotel|This pad is recorded at the **Vice Beach Police Station** in Ocean Beach West. The district is where to look, but the station is the landmark to match.|A different rooftop in the beach area is not evidence that an aircraft appears on this pad. Use the existing marker instead of relying on the district name alone.
+starlet-motel-sign|The sign beside the motel|Rockstar’s Port Gellhorn gallery shows the **Starlet Motel sign** lit at dusk, with the motel itself visible in the same frame. The Hub keeps a separate Kelly County pin for the sign.|If you are looking for the building rather than the roadside lettering, choose the Starlet Motel fiche. The official image helps identify the sign in the street; its map position comes from the community reference.
+vice-city-sign|The airport has two different sign references|In Rockstar’s **Vice City 01** still, a passenger jet crosses above the large lettering near Vice City International Airport. This fiche marks the landmark shown in that gallery image.|For a WAiNK checklist, choose the separate Vice City Sign entry in the collectibles layer. Use the airport landmark here to recognise the scene rather than treating it as the collectible’s marker.
+welcome-to-port-gellhorn-sign|Look for the town’s name, not the roadhouse|The community map records **Welcome to Port Gellhorn** as its own sign in Kelly County. It shares a district label with the roadside businesses but not their map points.|If you are trying to match the town sign, use the lettering rather than a search for Port Gellhorn alone. The separate Gellhorn Roadhouse sign points to a different landmark.
+gellhorn-roadhouse-sign|Two names to search for in Port Gellhorn|The **Gellhorn Roadhouse sign** has a pin of its own. It is not the welcome sign for Port Gellhorn, and the Hub also lists the roadhouse itself separately.|Search for the sign when matching the roadside landmark. Switch to the building entry if the roadhouse is your destination; the signs index only establishes the marker.
+welcome-to-the-keys-sign|The Keys reference sits on Route 1|The community map places **Welcome to the Keys** on Route 1 in Mariana County. The wording refers to the Keys as a whole; the Key Lento sign is a distinct marker.|When comparing the two, start with the wording you saw on the road. Use this fiche for the Route 1 reference rather than the pin named for Key Lento.
+key-lento-sign|Use the place name to tell the signs apart|Look for **Key Lento** on this Mariana County marker, rather than the broader welcome to the Keys. Both are map landmarks, but only this one is filed under Key Lento itself.|The place name is the useful clue when search results show several Keys signs. For other local pins, search Key Lento as a place rather than relying on this single waypoint.
+welcome-to-hamlet-sign|A dedicated pin for Hamlet’s welcome sign|This **Hamlet** entry marks the town’s welcome sign in Vice-Dale County, not a general waypoint for the settlement. The current source identifies the sign rather than an attraction or an interior.|Use the name on the sign to recognise the spot. If you are collecting all the roadside landmarks, keep this entry separate from the other town greetings in the index.
+evergreen-mall-sign|The mall’s name identifies a separate landmark|In **Waning Sands**, the community index lists the Evergreen Mall sign independently of the mall. The Hub carries both references under Leonard County.|Choose the sign for the landmark and the mall entry if you need the building. A sign on the map is not evidence that the shops are open or that the interior is accessible."""
 
 
 def add_field_articles(entries):
@@ -127,6 +135,12 @@ def add_field_articles(entries):
             and path == "/guides/aviation-map-guide"
             and record.get("aviation_coverage")
         )
+        roadside_landmark = (
+            record.get("category") == "locations"
+            and record.get("sub_group") == "Landmarks"
+            and path == f"/locations/{slug}"
+            and record.get("source_map")
+        )
         assert (
             record.get("fish_species")
             or record.get("racing_kind") == "Gold challenges"
@@ -134,6 +148,7 @@ def add_field_articles(entries):
             or fishing_tackle
             or transport
             or aviation
+            or roadside_landmark
         ), slug
         record["editorial_article"] = {"lede": lede, "sections": [[headline, paragraph]]}
     return entries

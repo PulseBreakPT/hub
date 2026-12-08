@@ -385,5 +385,5 @@ export default function EntryDetail({ entry, entries }) {
  const detail=entry.kind==='vehicles'&&!entry.retired?<VehicleDossier key={entry.slug} e={entry} entries={entries}/>:entry.kind==='weapons'&&!entry.retired?<WeaponDossier key={entry.slug} e={entry} entries={entries}/>:entry.category==='radio'&&entry.radio_source&&!entry.retired?<RadioStory key={entry.slug} entry={entry} entries={entries}/>:<Dossier e={entry} entries={entries}/>;
  const article=entry.category==='personagens'&&!entry.retired?<CharacterStory key={entry.slug} entry={entry} entries={entries}/>:detail;
  const protectedDetail=<DossierBoundary key={entry.slug} entry={entry}>{article}</DossierBoundary>;
- return entry.spoiler?<div className="directory-body"><SpoilerGate>{protectedDetail}</SpoilerGate></div>:protectedDetail;
+ return entry.spoiler?<div className="directory-body"><SpoilerGate pageHeading>{protectedDetail}</SpoilerGate></div>:protectedDetail;
 }

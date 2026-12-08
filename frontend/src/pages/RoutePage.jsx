@@ -60,15 +60,19 @@ function PageBody({ page, entries }) {
   default: return <NotFound/>;
  }
 }
+// These route bodies and headings render without any catalogue records.
+const independentPages = new Set(['hub','media','status','contact','cheats','style-challenge']);
 export default function RoutePage() {
  const loc=useLocation();const path=canonicalPath(loc.pathname.replace(/\/$/,'')||'/');
- const {data:entries,error,loading}=useApi(path==='/cheats' ? null : '/entries');const st=useStore();const page=PAGE_BY_PATH[path];
+ const page=PAGE_BY_PATH[path];
+ const needsCatalogue=!page||(!independentPages.has(page.type)&&(page.type!=='info'||(SIGNAL&&path==='/credits')));
+ const {data:entries,error,loading}=useApi(needsCatalogue?'/entries':null);const st=useStore();
  const entry=entries?.find(e=>e.path===path);
  useEffect(()=>{document.title=`${page?.title||((entry?.spoiler&&!st.spoilers)?'Story dossier':entry?.title)||'Explore'} · Leonida Companion`;},[page,entry,st.spoilers]);
  if(path!==loc.pathname)return <Navigate to={path+loc.search+loc.hash} replace/>;
  if(page?.type==='cheats')return <div data-testid="route-page-cheats"><PageHeading page={page} compact/><div className="directory-body"><CheatsPage/></div></div>;
- if(error)return <DataError/>;
- if(loading||!entries)return <PageLoading/>;
+ if(needsCatalogue&&error)return <DataError/>;
+ if(needsCatalogue&&(loading||!entries))return <PageLoading/>;
  if(!page){if(entry)return <EntryDetail entry={entry} entries={entries}/>;const prefix=PAGES.some(p=>path.startsWith(p.path+'/'))||path.startsWith('/archive/');return prefix?<EarlierRecord path={path} entries={entries}/>:<NotFound/>;}
  if(page.type==='chapter'){const chapter=entries.find(e=>e.category==='missoes'&&e.chapter===page.chapter);return chapter?<EntryDetail entry={chapter} entries={entries}/>:<NotFound/>;}
  if(page.type==='hub')return <HubPage page={page}/>;
