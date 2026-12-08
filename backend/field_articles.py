@@ -188,6 +188,7 @@ def add_field_articles(entries):
     add_onboarding_editorials(catalogue)
     enrich_weapon_variant_references(catalogue)
     enrich_safehouse_editorials(catalogue)
+    enrich_arcade_editorials(catalogue)
     return entries
 
 
@@ -427,4 +428,76 @@ def enrich_safehouse_editorials(catalogue):
             if not row.get("setup_sections"):
                 row["setup_label"] = "Read next"
                 row["setup_sections"] = [("Related reference pages", "Open the named vehicle, pickup or activity for the details specific to that record.")]
+        row["checked_at"] = "2026-12-08"
+
+
+ARCADE_PLAY = "https://www.powerpyx.com/gta-6-all-video-game-locations/"
+ARCADE_TROPHY = "https://www.pushsquare.com/guides/gta-6-trophy-guide-and-roadmap"
+ARCADE_MISSION = "https://www.gamesradar.com/games/grand-theft-auto/gta-6-chapter-1-walkthrough/12/"
+TENEBRAE_SOLUTIONS = "https://www.pushsquare.com/guides/gta-6-tenebrae-lux-walkthrough-and-puzzle-solutions"
+ARCADE_GOAL = "completion-goal-video-games"
+ARCADE_TITLES = (
+    "video-game-tenebrae-lux",
+    "video-game-street-trash-iii",
+    "video-game-time-jackers-rewind",
+    "video-game-bang-for-your-buck",
+)
+ARCADE_EDITORIALS = {
+    ARCADE_GOAL: (
+        "The **4 Video Games** objective tracks four distinct titles, not four cabinets or four wins. You can cover it with a visit to Jason’s home console and one arcade stop.",
+        (("Play the three home titles first", "Use the controller by the TV. Start Tenebrae Lux, Street Trash III and Time Jackers Rewind separately; seeing a title in the menu is not the same as starting it. If you have lost access to the console in Chapter 2, leave the home titles until it is available again from Chapter 3."),
+         ("Take the fourth game off-site", "Find Bang For Your Buck at a cabinet, for example near Bargain World in Port Gellhorn. You can exit after the game starts if you only want the completion tally. Check the in-game progress before marking the four titles in the Hub."),
+         ("Keep the trophy on a separate list", "For Stick Fiddler, finish every level of any one of the four titles. Four quick starts can satisfy the completion target, but they do not finish any game.")),
+        (*ARCADE_TITLES, "minigames-roadmap"),
+        (ARCADE_PLAY, ARCADE_TROPHY),
+    ),
+    "video-game-tenebrae-lux": (
+        "Tenebrae Lux is the black-and-white puzzle game on Jason’s JoySystem. The short story introduction is not the session to use if you want to finish it.",
+        (("Start a standalone run", "Return to the TV after the Chapter 1 introduction and choose Tenebrae Lux from the console menu. The scene with Cal cuts away, but the standalone version lets you carry on beyond the opening puzzles."),
+         ("Match the puzzle before following a solution", "The first beach boards can vary between runs. Identify the board on your screen before consulting a walkthrough and don’t copy moves from a different layout. If you only need the 100% entry, you can leave once the game has started.")),
+        (ARCADE_GOAL,),
+        (ARCADE_MISSION, TENEBRAE_SOLUTIONS),
+    ),
+    "video-game-street-trash-iii": (
+        "Street Trash III: Dezombifier is the other game Cal tries on the JoySystem in Chapter 1, after Tenebrae Lux. Use the full console session if you want to pursue the arcade trophy.",
+        (("Separate the story sample from free play", "Feng Shui switches to Street Trash after the puzzle game and then returns to the story. On a later visit to the JoySystem, choose Street Trash directly rather than looking for a way to repeat that scene."),
+         ("Don’t count a second copy", "Some mapped cabinets carry the name Street Trash 3: Dezombifier. Those are reported places for the same title, not a fifth game on the 100% list. The console is the documented way to launch it; at a cabinet, check the displayed game name.")),
+        (ARCADE_GOAL,),
+        (ARCADE_MISSION, "https://gtatown.com/map/arcades"),
+    ),
+    "video-game-time-jackers-rewind": (
+        "Time Jackers Rewind is the title to check if you remember playing with Cal but still need a JoySystem game for completion.",
+        (("Select it yourself", "The Chapter 1 scene samples Tenebrae Lux and Street Trash III, then moves the story on. Open the console library again, select Time Jackers Rewind and enter play before leaving."),
+         ("Return when the console is accessible", "You can make that visit in Chapter 1 or after the temporary Chapter 2 gap. Starting the title is enough for the four-game checklist; only keep playing to the end if this is the game you choose for Stick Fiddler.")),
+        (ARCADE_GOAL,),
+        (ARCADE_MISSION, ARCADE_TROPHY),
+    ),
+    "video-game-bang-for-your-buck": (
+        "Bang For Your Buck is the game you need to leave home for. The JoySystem covers the other three; this one runs at an arcade cabinet out in Leonida.",
+        (("Use the arcade pin, not the shop pin", "A walkthrough places a cabinet outside Bargain World in Port Gellhorn. The linked cabinet marker uses nearby Eager Beaver Gas for orientation; the clothing shop is a separate map entry. Look for the machine with the game’s name, rather than entering the shop."),
+         ("Check the game, not the number of stops", "One successful launch of Bang For Your Buck is enough for the four-game tally. Visiting another machine that runs the same game doesn’t add a new title. To earn Stick Fiddler here instead, stay and finish the game’s levels.")),
+        (ARCADE_GOAL,),
+        (ARCADE_TROPHY,),
+    ),
+    "minigames-roadmap": (
+        "Pick the activity by what progress asks you to do. A venue, an opponent and a playable title do not count in the same way.",
+        (("Sports: count results, not map visits", "For 100%, score at 90 different basketball hoops and defeat five different pool opponents. An unattended pool table is useful for practice, not an opponent win. For mini-golf, play at two different mini-golf venues, not the full-size courses."),
+         ("Video games: three at home, one at an arcade", "Start Tenebrae Lux, Street Trash III and Time Jackers Rewind at the JoySystem, then find a Bang For Your Buck cabinet. Check the four-title guide for the console access window and keep the separate Stick Fiddler clear off this tally.")),
+        (ARCADE_GOAL,),
+        (ARCADE_PLAY, ARCADE_TROPHY),
+    ),
+}
+
+
+def enrich_arcade_editorials(catalogue):
+    for slug, (lede, sections, refs, sources) in ARCADE_EDITORIALS.items():
+        row = catalogue[slug]
+        category = "activities" if slug in ARCADE_TITLES else "guias"
+        route_root = "activities" if category == "activities" else "guides"
+        assert row["category"] == category and row["path"] == f"/{route_root}/{slug}", slug
+        assert not row.get("editorial_article"), slug
+        assert all(ref != slug and ref in catalogue for ref in refs), slug
+        row["editorial_article"] = {"lede": lede, "sections": [list(section) for section in sections]}
+        row["minigame_references"] = list(dict.fromkeys([*refs, *row.get("minigame_references", ())]))
+        row["sources"] = list(dict.fromkeys([*row["sources"], *sources]))
         row["checked_at"] = "2026-12-08"
