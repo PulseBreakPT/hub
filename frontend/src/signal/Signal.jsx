@@ -96,7 +96,7 @@ export function SignalHome(){
  const [key,name,region]=scenes[active];
  const all=useApi('/entries');
  const st=useStore();
- useEffect(()=>{document.title='HUB · Leonida Field Manual | GTA VI';},[]);
+ useEffect(()=>{document.title='HUB · Leonida Companion | GTA VI';},[]);
  return <div className="sg-home" data-testid="signal-home">
   <section className="sg-hero" aria-labelledby="sg-title">
    <div className="sg-cover-copy">

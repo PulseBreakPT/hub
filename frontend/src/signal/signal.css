@@ -428,3 +428,8 @@ body:has([data-signal-review]) .hub-fullscreen-search .fs-search-row:hover {back
  .sg-scene-switch button {min-height:38px;}
  .sg-menu {inset:0 0 0 auto;width:85vw;}
 }
+.sg-veil {background:linear-gradient(170deg in oklch,#291c44d9,#141222ec);}
+.sg-dock>a,.sg-dock>button {color:#e0d1ff;}
+.sg-dock>a[aria-current] {color:#ffc7d6;}
+[data-signal-review] [data-testid=map-page] .sg-heading-title {padding-block:clamp(22px,3vw,40px);}
+[data-signal-review] [data-testid=map-page] .sg-heading-title h1 {font-size:clamp(42px,6vw,84px);}
