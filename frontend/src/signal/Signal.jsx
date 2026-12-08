@@ -35,7 +35,7 @@ const cover={
 const officialImage=(file,width)=>`https://www.rockstargames.com/VI/_next/static/media/${file}?akim=1&imdensity=1&imwidth=${width}`;
 const artset=(file)=>[360,640,1024,1440,1920].map(w=>officialImage(file,w)+' '+w+'w').join(', ');
 const navSections=[
- ['/','Home'],['/media/videos','Watch'],['/editions','Editions'],['/explore','Only in Leonida'],['/media','Media'],['/radio','Music'],
+ ['/','Home'],['/media/videos','Watch'],['/editions','Editions'],['/explore','Explore Leonida'],['/media','Media'],['/radio','Music'],
 ];
 function BannerArt({right=false}){
  return <svg className={`sg-banner-art ${right?'sg-banner-art--right':''}`} viewBox="0 0 310 66" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
@@ -160,6 +160,11 @@ export function SignalFooter(){
  return <footer className="sg-footer"><div><Link to="/" className="sg-brand"><Mark/><span><strong>HUB<span>.</span></strong><small>LEONIDA COMPANION</small></span></Link><p>Independent fan guide, not affiliated with Rockstar Games.</p><Link className="sg-footer-news" to="/news">Follow the latest Hub news <ArrowUpRight size={16}/></Link></div><nav aria-label="Site information"><Link to="/about">About</Link><Link to="/methodology">Methodology</Link><Link to="/corrections">Corrections</Link><Link to="/contact">Contact</Link><Link to="/sitemap">Index</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/editorial-policy">Editorial policy</Link><Link to="/credits">Credits</Link><a href={credit}>Images © Rockstar Games</a></nav></footer>;
 }
 
+export function SignalMediaTabs(){
+ return <nav className="sg-media-tabs" aria-label="Media collections">
+  {[['/media','Overview'],['/media/videos','Videos'],['/media/screenshots','Screenshots'],['/media/artwork','Artwork']].map(([to,label])=><NavLink to={to} end key={to}>{label}</NavLink>)}
+ </nav>;
+}
 export function SignalMediaLead(){
  const poster=officialSubject({dossier_subject_still:'official-leonida-map-poster'},'(max-width: 700px) 90vw, 45vw');
  return <section className="sg-media-lead" aria-label="Featured media">
@@ -167,9 +172,6 @@ export function SignalMediaLead(){
    <img {...poster.props} alt={poster.alt} loading="eager"/>
    <span><small>ARTWORK / ROCKSTAR GAMES</small><strong>Leonida map poster</strong><span>Find a place on the printable map, or open the official artwork.</span><b>Explore the map index <ArrowUpRight size={17}/></b></span>
   </Link>
-  <nav aria-label="Media collections">
-   {[[ '/media','Featured'],['/media/videos','Videos'],['/media/screenshots','Screenshots'],['/media/artwork','Artwork']].map(([to,label])=><NavLink to={to} end key={to}>{label}</NavLink>)}
-  </nav>
  </section>;
 }
 export function SignalMusicLead(){

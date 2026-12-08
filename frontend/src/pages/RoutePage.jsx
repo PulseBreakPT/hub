@@ -77,6 +77,7 @@ export default function RoutePage() {
  if(page.type==='map')return <MapPage page={page} entries={entries}/>;
  if(page.type==='game-completion')return <CompletionPage page={page} entries={entries}/>;
  if(page.type==='progress')return <ProgressPage page={page} entries={entries}/>;
+ if(SIGNAL&&page.path==='/media')return <div className="directory-body sg-media-overview"><PageBody page={page} entries={entries}/></div>;
  if(SIGNAL&&page.path==='/media/videos')return <div className="directory-body sg-watch-page"><PageBody page={page} entries={entries}/></div>;
  const compact=page.presentation?.compact;
  return <div className={`sss-route sss-format-${page.presentation?.format||page.type}`} data-testid={`route-page-${page.type}`}><PageHeading page={page} compact={compact}/><div className="directory-body"><PageBody page={page} entries={entries}/></div></div>;

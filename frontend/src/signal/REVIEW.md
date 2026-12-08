@@ -17,3 +17,13 @@ No new workflow, dependency or automated approval check is required.
 - Text-only mission, cheat, trophy and checklist entries retain their original action rules. Their ledger skin is distinct from portrait and vehicle records.
 - Preserve the canonical route manifest, existing data and links, view selection, forms and business rules. Some specialized tools retain their existing inner markup and interaction logic; the draft is a visual review candidate, not an assertion that every inner component was rewritten or that WCAG compliance has been certified.
 - Space Grotesk is distributed under SIL OFL; see the included license. Photography is the same attributed material already used by the Hub.
+
+### Media and editorial pass
+
+The owner-provided Media and Newswire captures anchor this pass. The public
+[Rockstar media page](https://www.rockstargames.com/VI/media) confirms a
+poster-first layout with a route-aware media navigation and video shelves.
+The Hub uses its own English headings, map index, article copy and routes;
+published clip titles are retained only as factual source metadata. No
+Rockstar scripts or stylesheets are bundled. All changes remain behind the
+review flag. The cover and press imagery retain explicit source credit.

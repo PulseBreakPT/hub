@@ -162,7 +162,7 @@ function Dossier({ e, entries }) {
  const fishingReferences=resolveReferences(e.fishing_references);
  const editorial=['noticias','guias','patches','fixes','reviews','sales','answers'].includes(e.category);
  const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);toast.success('Link copied');}catch{toast.error('Copy the link from your address bar.');}};
- return <article className={`dossier sss-dossier ${editorial?'editorial-dossier':''}`} data-testid={`entry-page-${e.slug}`}>
+ return <article className={`dossier sss-dossier ${editorial?'editorial-dossier':''}`} data-signal-editorial={SIGNAL&&['noticias','community-news','industry-news','guide-updates','rumours'].includes(e.category) ? 'dispatch' : undefined} data-testid={`entry-page-${e.slug}`}>
   <GuideHeading catalogueReturn crumbs={[{label:'Home',to:'/'},{label:CAT_LABEL[e.category]||e.category,to:character?'/characters':CAT_ROUTES[e.category]||'/sitemap'}]}
     title={e.title} description={e.subtitle} meta={<VerifiedTag v={e.verified}/>}
     media={<DossierArtwork entry={e}/>}>
