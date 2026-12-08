@@ -73,7 +73,7 @@ body:has([data-signal-review]) [data-signal-review] .sg-media-tabs {background:v
 [data-signal-review] .music-release-panel .music-external-link {color:var(--reference-peach);}
 
 [data-signal-review] .radio-page .radio-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));}
-[data-signal-review] .radio-page .radio-card-top {gap:8px;flex-wrap:wrap;}
+[data-signal-review] .radio-page .radio-card-top {display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:8px;}
 [data-signal-review] .radio-page .radio-card-top .radio-publisher-mark {inline-size:min(100%,7rem);min-inline-size:0;}
 [data-signal-review] .radio-page .radio-card-actions {flex:none;margin-inline-start:auto;}
 [data-signal-review] .radio-page .radio-card-top>svg {min-width:0;max-inline-size:100%;}
@@ -143,3 +143,19 @@ body:has([data-signal-review]) [data-signal-review] .sg-media-tabs {background:v
 [data-signal-review] .sg-home .sg-index-link:focus-visible,
 [data-signal-review] .sg-home .sg-region-grid a:focus-visible,
 [data-signal-review] .sg-home .sg-next a:focus-visible {outline:3px solid var(--reference-cream);outline-offset:3px;}
+
+/* The shared layout also has list-card styles and dossier panels. Match their
+   priority while leaving true text rows and the list/grid choice untouched. */
+[data-signal-review].page-bg .hub-page-frame .directory-card.sg-record,
+[data-signal-review].page-bg .hub-page-frame .dossier-factcard {
+ border:0;border-radius:var(--reference-card-radius);box-shadow:none;
+}
+[data-signal-review].page-bg .hub-page-frame .directory-card.sg-record.is-list {
+ background:var(--sg-ref-video);
+}
+[data-signal-review].page-bg .hub-page-frame .directory-card.sg-record.is-list:hover {
+ background:var(--sg-ref-raised);
+}
+[data-signal-review].page-bg .hub-page-frame .dossier-factcard {
+ background-color:var(--sg-ref-video);
+}
