@@ -24,15 +24,34 @@ const regions=[
  ['/locations/leonida-keys','Leonida Keys','map'],
  ['/locations/grassrivers','Grassrivers','grassrivers'],
 ];
-const labels={You:'Your Hub'};
-const directoryGroups=[...new Set([...SIDEBAR_NAV.filter(item=>item.children?.length).map(item=>item.label),...GROUPS])].map(label=>{
- const priority=SIDEBAR_NAV.find(item=>item.label===label)?.children||[];
+const directoryPriority=[
+ ['Explore','Map','/map','hero','Places, routes and discoveries'],
+ ['Progress','Progress','/progress','property','Completion and collectibles'],
+ ['Garage','Garage','/garage','car','Vehicles, weapons and comparisons'],
+ ['Story','Story','/story','duo','Missions, characters and crews'],
+ ['Guides','Guides','/guides','guide','Cheats, walkthroughs and tools'],
+ ['Style','Style','/style','style','Clothes, shops and appearance'],
+ ['Media','Media',null,'duo','Videos, screenshots and artwork'],
+ ['News','News',null,'west-coast','Dispatches and updates'],
+ ['You','Your Hub',null,'property','Profile and saved pages'],
+ ['About','About',null,'map','Sources, credits and policies'],
+];
+const firstInSection={
+ Explore:['/map','/map/3d','/locations','/properties','/shops','/activities','/wildlife','/locations/transport','/secrets'],
+ Progress:['/progress','/progress/100-percent','/checklist','/trophies','/collectibles','/challenges'],
+ Garage:['/vehicles','/weapons','/garage/compare','/garage/free-cars','/garage/builds','/garage/collections','/vehicles/scans'],
+ Story:['/missions','/characters','/side-missions','/strangers-and-freaks','/encounters','/gangs','/robberies','/radio'],
+ Guides:['/guides','/cheats','/tools','/money','/answers','/editions'],
+ Style:['/style/clothes','/style/outfits','/style/stores','/style/hair-and-beauty','/style/tattoos'],
+};
+const directoryGroups=directoryPriority.map(([key,label,to,art,note])=>{
+ const priority=SIDEBAR_NAV.find(item=>item.label===key)?.children||[];
  const known=new Set(priority.map(link=>link.to));
- const rest=CANONICAL_PAGES.filter(page=>page.group===label&&!['/','/sitemap'].includes(page.path)&&!known.has(page.path));
- return {label,children:[...priority,...rest.map(page=>({to:page.path,label:pageLabel(page)}))]};
-}).filter(group=>group.children.length);
-
-
+ const rest=CANONICAL_PAGES.filter(page=>page.group===key&&!['/','/sitemap'].includes(page.path)&&!known.has(page.path));
+ const items=[...priority,...rest.map(page=>({to:page.path,label:pageLabel(page)}))];
+ const front=new globalThis.Map((firstInSection[key]||[]).map((path,i)=>[path,i]));
+ return {key,label,to,art,note,children:items.sort((a,b)=>(front.get(a.to)??Infinity)-(front.get(b.to)??Infinity))};
+});
 const photo=(key,sizes,props={})=><img {...stillProps(key,sizes)} alt={still(key).alt} {...props}/>;
 const credit='https://www.rockstargames.com/VI/media/screenshots';
 const cover={
@@ -42,14 +61,6 @@ const cover={
 };
 const officialImage=(file,width)=>`https://www.rockstargames.com/VI/_next/static/media/${file}?akim=1&imdensity=1&imwidth=${width}`;
 const artset=(file)=>[360,640,1024,1440,1920].map(w=>officialImage(file,w)+' '+w+'w').join(', ');
-const navSections=[
- {to:'/',label:'Home'},
- {to:'/media/videos',label:'Screen room',children:[['/media/videos','All videos'],['/media','Featured media']]},
- {to:'/editions',label:'Editions & extras'},
- {to:'/explore',label:'Explore Leonida',children:[['/explore','Explore hub'],['/map','Interactive map'],['/locations','Places'],['/characters','People'],['/vehicles','Garage']]},
- {to:'/media',label:'Media archive',children:[['/media','Media overview'],['/media/screenshots','Screenshot gallery'],['/media/artwork','Official artwork']]},
- {to:'/radio',label:'Radio & music'},
-];
 export function SignalSourceImage({subject,sizes,fallback,decorative=false,className,loading='lazy'}) {
  const [failed,setFailed]=useState(false);
  const image=officialSubject({dossier_subject_still:subject},sizes);
@@ -67,22 +78,18 @@ const nav=[
  ['/','Home',Compass],['/map','Map',Map],['/sitemap','Index',Grid2X2],['/progress','Progress',Flag],
 ];
 export function SignalChrome({onSearch,open,setOpen}){
- const st=useStore();const [group,setGroup]=useState(null);
- const [pane,setPane]=useState('shortcuts');
- const directoryOrigin=useRef(null), directoryPanel=useRef(null), menuBody=useRef(null);
- const switchPane=next=>{setPane(next);setGroup(null);setSection(null);menuBody.current?.scrollTo({top:0});};
- const openDirectorySection=(event,label)=>{
-  directoryOrigin.current=event.currentTarget;setGroup(label);
-  requestAnimationFrame(()=>directoryPanel.current?.focus());
+ const st=useStore();
+ const [group,setGroup]=useState(null), [preview,setPreview]=useState('Explore');
+ const opener=useRef(null), directoryOrigin=useRef(null), submenuBack=useRef(null), menuBody=useRef(null);
+ const active=directoryGroups.find(item=>item.key===group);
+ const scene=active||directoryGroups.find(item=>item.key===preview)||directoryGroups[0];
+ const openDirectorySection=(event,item)=>{
+  directoryOrigin.current=event.currentTarget;setGroup(item.key);setPreview(item.key);
+  menuBody.current?.scrollTo({top:0});requestAnimationFrame(()=>submenuBack.current?.focus({preventScroll:true}));
  };
- const closeDirectorySection=()=>{setGroup(null);requestAnimationFrame(()=>directoryOrigin.current?.focus());};
- const opener=useRef(null), jumpOrigin=useRef(null), submenuBack=useRef(null);
- const [section,setSection]=useState(null);
- const activeSection=navSections.find(item=>item.label===section);
- const openSection=(event,item)=>{jumpOrigin.current=event.currentTarget;setSection(item.label);requestAnimationFrame(()=>submenuBack.current?.focus());};
- const back=()=>{setSection(null);requestAnimationFrame(()=>jumpOrigin.current?.focus());};
+ const back=()=>{setGroup(null);menuBody.current?.scrollTo({top:0});requestAnimationFrame(()=>directoryOrigin.current?.focus());};
  const close=()=>setOpen(false);
- const openMenu=event=>{opener.current=event.currentTarget;switchPane('shortcuts');setOpen(true);};
+ const openMenu=event=>{opener.current=event.currentTarget;setGroup(null);setPreview('Explore');setOpen(true);};
  return <>
  <Link className="sg-sunset-banner" to="/news"><BannerArt/><span>GRAND THEFT AUTO VI <i>·</i> THE COMPANION</span><BannerArt right/></Link>
  <header className="sg-header" data-testid="signal-header">
@@ -99,7 +106,7 @@ export function SignalChrome({onSearch,open,setOpen}){
  </nav>
  <Dialog.Root open={open} onOpenChange={setOpen}><Dialog.Portal>
   <Dialog.Overlay className="sg-veil"/>
-  <Dialog.Content id="site-menu" className="sg-menu sg-menu-refined" data-testid="signal-menu" onCloseAutoFocus={event=>{
+  <Dialog.Content id="site-menu" className="sg-menu sg-menu-cinematic" data-testid="signal-menu" onCloseAutoFocus={event=>{
    event.preventDefault();
    const active=document.activeElement;
    requestAnimationFrame(()=>{if(!document.querySelector('[role=dialog][data-state=open]')&&!document.activeElement?.closest('main')){
@@ -108,56 +115,46 @@ export function SignalChrome({onSearch,open,setOpen}){
      (active?.closest?.('main')?null:source?.getClientRects().length?source:dock?.getClientRects().length?dock:document.querySelector('.sg-menu-button'))?.focus({preventScroll:true});
    }});
   }}>
-   <div className="sg-menu-head"><Dialog.Title className="sr-only">Navigation menu</Dialog.Title><div className="sg-menu-controls"><span><Globe size={17} aria-hidden="true"/> English</span><button type="button" aria-pressed={st.motion==='off'} onClick={()=>st.update('motion',st.motion==='off'?'on':'off')}>Motion <ChevronRight size={17} aria-hidden="true"/></button></div><Dialog.Close asChild><button type="button" className="sg-control" aria-label="Close menu"><X size={25}/></button></Dialog.Close></div>
-   <Dialog.Description className="sr-only">Browse Hub sections and preferences.</Dialog.Description>
-   <div className="sg-menu-modes" role="group" aria-label="Navigation view">
-    <button type="button" aria-pressed={pane==='shortcuts'} onClick={()=>switchPane('shortcuts')}>Highlights</button>
-    <button type="button" aria-pressed={pane==='directory'} onClick={()=>switchPane('directory')}>All sections</button>
+   <Dialog.Title className="sr-only">Navigation menu</Dialog.Title>
+   <Dialog.Description className="sr-only">Browse the Hub’s pages, subcategories and preferences.</Dialog.Description>
+   <div className="sg-cinema-stage" aria-hidden="true">
+    <picture><source media="(min-width: 980px)" sizes="60vw" srcSet={stillProps(scene.art,'60vw').srcSet}/><img src={`${process.env.PUBLIC_URL || ''}/gta-vi-stills/${still(scene.art).local[0].name}`} alt="" loading="lazy" decoding="async"/></picture>
+    <div><small>LEONIDA COMPANION</small><strong>{scene.label}</strong><p>{scene.note}</p></div>
    </div>
-   <div className="sg-menu-body" ref={menuBody}>
-    <div className="sg-menu-identity"><Mark/><span/>Leonida Companion</div>
-    <nav hidden={pane!=='shortcuts'} className="sg-launch-nav sg-menu-level" data-secondary={!!activeSection} aria-label="Explore the Hub">
-     {activeSection?<div id="sg-menu-subpage" role="group" aria-labelledby="sg-menu-subpage-title">
-      <button type="button" ref={submenuBack} className="sg-menu-back" onClick={back}><ArrowRight size={17} aria-hidden="true"/>Main menu</button>
-      <h2 id="sg-menu-subpage-title">{activeSection.label}</h2>
-      {activeSection.children.map(([to,label])=><NavLink to={to} onClick={close} key={to}>{label}<ArrowUpRight size={17} aria-hidden="true"/></NavLink>)}
-     </div>:null}<div className="sg-menu-main-links">{navSections.map(item=><div className="sg-menu-link-row" key={item.to}>
-      <NavLink end={item.to==='/'} to={item.to} onClick={close}>{item.label}</NavLink>
-      {item.children&&<button type="button" aria-label={'Browse '+item.label+' sections'} aria-expanded={section===item.label} onClick={event=>openSection(event,item)}><ChevronRight size={21} aria-hidden="true"/></button>}
-     </div>)}</div>
-    </nav>
-    <div hidden={!!activeSection} className="sg-menu-root-tools">
-    <div className="sg-menu-quick"><button type="button" onClick={onSearch}><Search size={18}/> Search</button><Link to="/sitemap" onClick={close}>Full index <ArrowUpRight size={17}/></Link><Link to="/workspace" onClick={close}>Profile <UserRound size={17}/></Link><Link to="/favorites" onClick={close}>Favorites <Heart size={17}/></Link></div>
-    <nav hidden={pane!=='directory'} className="sg-directory-index" aria-labelledby="sg-directory-heading" data-open={!!group}>
-     <h2 id="sg-directory-heading">All Hub sections</h2>
-     <div className="sg-directory-layout">
-      <div className="sg-directory-categories">
-       {directoryGroups.map(item=>{
-        const active=group===item.label;
-        const id='sg-directory-'+item.label.toLowerCase();
-        return <section className="sg-menu-group" key={item.label}>
-         <button type="button" aria-expanded={active} aria-controls={id} onClick={event=>openDirectorySection(event,item.label)}>
-          <span>{labels[item.label]||item.label}</span><small aria-hidden="true">{item.children.length}</small><ChevronRight size={18} aria-hidden="true"/>
-         </button>
-        </section>;
-       })}
-      </div>
-      {directoryGroups.map(item=>{
-       const active=group===item.label;
-       const id='sg-directory-'+item.label.toLowerCase();
-       return <section key={item.label} id={id} hidden={!active} className="sg-directory-panel" aria-labelledby={id+'-title'}>
-        <button type="button" className="sg-menu-back" onClick={closeDirectorySection}><ArrowRight size={17} aria-hidden="true"/>All sections</button>
-        <h3 id={id+'-title'} ref={active?directoryPanel:undefined} tabIndex={-1}>{labels[item.label]||item.label}</h3>
-        <ul>{item.children.map(link=><li key={link.to}><NavLink end to={link.to} onClick={close}><span>{link.label}</span><ArrowUpRight size={15} aria-hidden="true"/></NavLink></li>)}</ul>
-       </section>;
-      })}
+   <div className="sg-cinema-drawer">
+    <div className="sg-cinema-head">
+     {active?<div className="sg-cinema-crumb"><button type="button" ref={submenuBack} onClick={back}><ArrowRight size={17} aria-hidden="true"/>Back</button><span>{active.label}</span></div>:
+     <Link to="/" className="sg-cinema-brand" onClick={close} aria-label="Hub home"><Mark/><span>Leonida Companion</span></Link>}
+     <Dialog.Close asChild><button type="button" className="sg-control" aria-label="Close menu"><X size={25} aria-hidden="true"/></button></Dialog.Close>
+    </div>
+    <div className="sg-cinema-scroll" ref={menuBody}>
+     <nav className="sg-cinema-primary" hidden={!!active} aria-label="Explore the Hub">
+      {directoryGroups.map(item=><div key={item.key} className="sg-cinema-row" onPointerEnter={()=>setPreview(item.key)} onFocus={()=>setPreview(item.key)}>
+       {item.to?<NavLink to={item.to} onClick={close} end><strong>{item.label}</strong><small>{item.note}</small></NavLink>:
+        <button className="sg-cinema-row-full" type="button" aria-expanded={group===item.key} aria-controls={`sg-cinema-${item.key.toLowerCase()}`} onClick={event=>openDirectorySection(event,item)}><strong>{item.label}</strong><small>{item.note}</small><ChevronRight size={20} aria-hidden="true"/></button>}
+       {item.to&&<button type="button" className="sg-cinema-next" aria-label={`Browse ${item.label} pages`} aria-expanded={group===item.key}
+        aria-controls={`sg-cinema-${item.key.toLowerCase()}`} onClick={event=>openDirectorySection(event,item)}>
+        <ChevronRight size={20} aria-hidden="true"/>
+       </button>}
+      </div>)}
+     </nav>
+     {directoryGroups.map(item=><nav key={item.key} hidden={group!==item.key} className="sg-cinema-sub"
+      id={`sg-cinema-${item.key.toLowerCase()}`} aria-label={`${item.label} pages`}>
+       {item.children.map(link=><NavLink key={link.to} end to={link.to} onClick={close}><span>{link.label}</span><ArrowUpRight size={17} aria-hidden="true"/></NavLink>)}
+     </nav>)}
+    </div>
+    <div className="sg-cinema-tools">
+     <div className="sg-cinema-jumps">
+      <button type="button" onClick={onSearch}><Search size={16} aria-hidden="true"/> Search</button>
+      <Link to="/workspace" onClick={close}>Profile</Link>
+      <Link to="/favorites" onClick={close}>Favorites</Link>
+      <Link to="/sitemap" onClick={close}>Full index</Link>
      </div>
-    </nav>
-    <details className="sg-settings"><summary>Preferences</summary><div>
-     <button type="button" aria-pressed={st.spoilers} data-testid="spoiler-toggle" onClick={()=>st.update('spoilers',!st.spoilers)}>Spoilers {st.spoilers?'shown':'hidden'}</button>
-     <button type="button" aria-pressed={st.motion==='off'} onClick={()=>st.update('motion',st.motion==='off'?'on':'off')}>Reduce motion</button>
-     {['ps5','xbox','pc'].map(value=><button type="button" key={value} aria-pressed={(st.platform||'ps5')===value} onClick={()=>st.update('platform',value)}>{value.toUpperCase()}</button>)}
-    </div></details>
+     <details className="sg-settings"><summary>Preferences</summary><div>
+      <button type="button" aria-pressed={st.spoilers} data-testid="spoiler-toggle" onClick={()=>st.update('spoilers',!st.spoilers)}>Spoilers {st.spoilers?'shown':'hidden'}</button>
+      <button type="button" aria-pressed={st.motion==='off'} onClick={()=>st.update('motion',st.motion==='off'?'on':'off')}>Reduce motion</button>
+      {['ps5','xbox','pc'].map(value=><button type="button" key={value} aria-pressed={(st.platform||'ps5')===value} onClick={()=>st.update('platform',value)}>{value.toUpperCase()}</button>)}
+     </div></details>
     </div>
    </div>
   </Dialog.Content>
