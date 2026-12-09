@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, Check, Copy, FilePenLine } from 'lucide-react';
 import { toast } from 'sonner';
 import { DossierArtwork } from '../components/DossierArtwork';
+import DossierEditorial from '../components/DossierEditorial';
 import GuideHeading from '../components/GuideHeading';
 import { FavButton } from '../components/kit';
 import { RADIO_EDITORIAL } from '../data/radioEditorial.mjs';
@@ -39,6 +40,12 @@ export default function RadioStory({entry,entries}) {
   const record=entries.find(e=>e.slug===slug&&e.published&&!e.retired&&(!e.spoiler||st.spoilers));
   return record?[record]:[];
  });
+ const editorial=entry.editorial_article;
+ const relatedMusic=editorial?(entry.setup_refs||[]).flatMap(slug=>{
+  const record=entries.find(e=>e.slug===slug&&e.published&&!e.retired&&(!e.spoiler||st.spoilers));
+  return record?[record]:[];
+ }):[];
+ const editorialSources=(entry.radio_editorial_sources||[]).filter(([,url])=>url.startsWith('https://')&&entry.sources.includes(url));
  const sameGenre=related.filter(e=>e.radio_filter===entry.radio_filter&&e.radio_group===entry.radio_group);
  const next=[...new Map([...sameGenre,...related.filter(e=>e.radio_group===entry.radio_group)].map(e=>[e.slug,e])).values()].slice(0,3);
  const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);toast.success('Link copied');}catch{toast.error('Copy the link from your address bar.');}};
@@ -55,12 +62,18 @@ export default function RadioStory({entry,entries}) {
     {(trackCount>0||commercial)&&<a href={commercial?'#release-tracklist':'#dossier-tracklist'}>{commercial&&entry.slug==='radio-original-score-justice'?'Singles':'Tracklist'} <ArrowUpRight size={14} aria-hidden="true"/></a>}
     <a href="#dossier-sources">Sources</a><FavButton slug={entry.slug}/>
    </DossierSectionIndex>
-   <div id="dossier-overview" tabIndex={-1} className="radio-story-copy">
-    <p className="radio-story-lede" data-testid="entry-summary">{readWithEmphasis(opening,emphasis)}</p>
-    {followup&&<p id="dossier-facts" tabIndex={-1}>{readWithEmphasis(followup,opening.includes(emphasis)?null:emphasis)}</p>}
+   <div id="dossier-overview" tabIndex={-1} className={editorial?undefined:'radio-story-copy'}>
+    {editorial?<DossierEditorial article={editorial}/>:<>
+     <p className="radio-story-lede" data-testid="entry-summary">{readWithEmphasis(opening,emphasis)}</p>
+     {followup&&<p id="dossier-facts" tabIndex={-1}>{readWithEmphasis(followup,opening.includes(emphasis)?null:emphasis)}</p>}
+    </>}
    </div>
+   {relatedMusic.length>0&&<section className="radio-story-section" data-testid="setup-cross-references">
+    <h2>Related music releases</h2>
+    <ul className="radio-story-related">{relatedMusic.map(record=><li key={record.slug}><Link to={entryPath(record)}>{record.title}<ArrowUpRight size={14} aria-hidden="true"/></Link></li>)}</ul>
+   </section>}
    {entry.radio_group==='Unlockable playlists'&&<section className="radio-story-section"><h2>Finding it in the game</h2><p>{entry.slug==='radio-the-vault-radio'?<>Looking for The Vault rather than another house station? Check its entry in the <Link to="/collectibles/playlists">unlockable playlist guide</Link>.</>:<>The <Link to="/collectibles/playlists">playlist guide</Link> puts The Sniper of La Perle alongside the other unlock without treating either one as a standard frequency.</>}</p></section>}
-   {thisRelease&&entry.radio_release_path&&<section className="radio-story-section">
+   {!editorial&&thisRelease&&entry.radio_release_path&&<section className="radio-story-section">
     <h2>From the radio to a record</h2>
     <p>Rockstar announced Vice City Dreamin’ for March 2027, with “Addicted” by Larry Latenight as the first named single. <Link to={entry.radio_release_path}>Read what the announcement confirmed</Link>, including what it didn’t say about the album tracklist.</p>
    </section>}
@@ -77,6 +90,7 @@ export default function RadioStory({entry,entries}) {
      {mark?.stationLogo&&<> The station mark is from <a href={mark.source} target="_blank" rel="noreferrer">Rockstar’s radio pages</a>.</>}
     </p>
     {commercial&&<p><a href={commercial.source} target="_blank" rel="noreferrer">Rockstar’s release announcement</a> · <a href={MUSIC} target="_blank" rel="noreferrer">Current official music listing</a>.</p>}
+    {editorialSources.length>0&&<ul className="radio-story-related" aria-label="Broadcast sources">{editorialSources.map(([label,url])=><li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{label}<ArrowUpRight size={14} aria-hidden="true"/></a></li>)}</ul>}
     {entry.radio_release_path&&!thisRelease&&<p><Link to={entry.radio_release_path}>Vice City Dreamin’</Link> is covered separately.</p>}
     {entry.checked_at&&<p className="radio-story-byline" data-testid="source-checked-date">Sources reviewed {formatDate(entry.checked_at)}</p>}
    </section>

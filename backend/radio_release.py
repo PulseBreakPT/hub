@@ -78,4 +78,64 @@ def enrich_radio_release(entries,record):
         ("Named single","Addicted by Larry Latenight."),
         ("Current tracklist","The Hub links to 27 in-game station credits, not an ordered album tracklist."),
     ],sources=[NEWS,STATION,CREDITS])
-    return [*entries,article]
+    return enrich_music_editorials([*entries,article])
+
+
+AWARDS_PERFORMANCE = "https://thegameawards.com/news/the-music-of-gtavi-a-special-one-night-only-performance"
+AWARDS_WATCH = "https://thegameawards.com/watch"
+AWARDS_STREAM = "https://www.youtube.com/watch?v=2BzzL39yxYU"
+ORIGINAL_SCORE = "radio-original-score-justice"
+SOUNDTRACK_ALBUM = "radio-gta-vi-the-album"
+
+MUSIC_EDITORIALS = {
+    ORIGINAL_SCORE: (
+        "Justice composed the music that adapts to what Jason and Lucia are doing in the game. The score album collects that work into a fixed listening sequence; it is not the in-game radio library.",
+        (("The live broadcast and the album are separate", "The Game Awards announced a one-night performance of GTA VI music during its December 10 show. The broadcast opens at 19:30 ET on December 10 (00:30 in mainland Portugal on December 11). That is the start of the broadcast, not a confirmed slot for the GTA VI performance. The organizer’s announcement does not name the performers or give a set list."),
+         ("Where to watch", "Use The Game Awards’ official watch page or YouTube stream in the sources below. Justice’s credit as the composer of the game score does not confirm an appearance on the awards stage."),
+         ("The score album is dated December 11", "Rockstar announced 30 tracks on the Original Score, with digital bonuses listed separately. It lists streaming, CD and vinyl for December 11. The singles on the official music page are previews, not the complete release.")),
+        (SOUNDTRACK_ALBUM, RADIO),
+        (AWARDS_PERFORMANCE, AWARDS_WATCH, AWARDS_STREAM),
+    ),
+    SOUNDTRACK_ALBUM: (
+        "Pick this release for the artist-led soundtrack, not for the full adaptive score. The two albums share some music, but they are not interchangeable.",
+        (("Why two Deluxe counts appear", "Rockstar’s November 23 announcement counted 23 bonus tracks. The current official music page shows 27 bonuses after the original 34 tracks, for 61 in all. Use the latter page for the current publisher tracklist; the older announcement records what was listed at launch."),
+         ("Find the version you want", "The official music page separates the album’s streaming link from the Standard Edition shop. For Justice’s complete score or the compilation drawn from CircoLoco Records Radio, open the separate entries below.")),
+        (ORIGINAL_SCORE, ARTICLE),
+        (),
+    ),
+    RADIO: (
+        "CircoLoco Records Radio is the house and techno station you tune into in Leonida. Its credited rotation is not the same list as the standalone compilation announced later.",
+        (("Start with the station credits", "Use the tracklist here to identify music heard in the game. The publisher’s station page is the place to look for official listening options; the Hub’s list records the credit, not a hosted audio file."),
+         ("One title links the two releases", "Larry Latenight’s Addicted is credited on this station and was named as the lead single for Vice City Dreamin’. That overlap does not make the entire game rotation the compilation tracklist.")),
+        (ARTICLE, SOUNDTRACK_ALBUM),
+        (),
+    ),
+    ARTICLE: (
+        "Vice City Dreamin’ is a compilation drawn from CircoLoco Records Radio, announced for March 2027. It is not the December Justice score album or the Deluxe soundtrack release.",
+        (("A first track to look up", "Rockstar named Larry Latenight’s Addicted when it announced the compilation. The same song already appears in the station’s game credits, so you can find it there without treating all of that station’s credits as the album."),
+         ("What the announcement leaves open", "The publisher gave a month, not an exact release day or an ordered tracklist. Use the announcement for the release and the linked station for what is credited in the game.")),
+        (RADIO, ORIGINAL_SCORE),
+        (),
+    ),
+}
+
+
+def enrich_music_editorials(entries):
+    published = {entry["slug"]: entry for entry in entries if entry.get("published") and not entry.get("retired") and not entry.get("spoiler")}
+    for slug, (lede, sections, refs, links) in MUSIC_EDITORIALS.items():
+        row = published[slug]
+        assert row["category"] == ("noticias" if slug == ARTICLE else "radio"), slug
+        assert not row.get("editorial_article") and all(ref in published and ref != slug for ref in refs), slug
+        row["editorial_article"] = {"lede": lede, "sections": [list(section) for section in sections]}
+        row["setup_label"] = "Related music releases"
+        row["setup_sections"] = [("Choose by what you heard", "Open the separate references for the soundtrack album, the score and the radio credits.")]
+        row["setup_refs"] = list(dict.fromkeys([*row.get("setup_refs", ()), *refs]))
+        row["sources"] = list(dict.fromkeys([*row["sources"], *links]))
+        if slug == ORIGINAL_SCORE:
+            row["radio_editorial_sources"] = [
+                ("Game Awards performance announcement", AWARDS_PERFORMANCE),
+                ("Official watch guide", AWARDS_WATCH),
+                ("Official YouTube stream", AWARDS_STREAM),
+            ]
+        row["checked_at"] = "2026-12-09"
+    return entries
