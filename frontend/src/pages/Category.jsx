@@ -399,7 +399,7 @@ missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({l
    {page.wainkCatalogue&&<section className="dossier-factcard" aria-label="Local WAiNK checklist" data-testid="waink-progress">
     <div className="entry-topline"><span>WAiNK CHECKLIST</span><strong aria-live="polite">{Math.min(scanned.length,100)} / 100 for the trophy and 100% completion</strong></div>
     <dl>{scanSets.map(([kind,total])=><div key={kind}><dt>{kind}</dt><dd>{scanned.filter(e=>e.waink_set===kind).length} / {total}</dd></div>)}</dl>
-    <p className="muted">{scans.length} of 108 scans matched in the Hub. {unmatchedTags>0&&`${unmatchedTags} ${unmatchedTags===1?'tag still lacks':'tags still lack'} an individually verified map match. `}Marks stay on this device.</p>
+    <p className="muted">{scans.length} of 108 scans matched in the Hub. {unmatchedTags>0&&`${unmatchedTags} ${unmatchedTags===1?'tag still needs':'tags still need'} location verification. `}Marks stay on this device.</p>
     <Link className="text-link-row" to="/guides/waink-scan-roadmap">How to scan and reach 100 <ArrowUpRight size={16} aria-hidden="true"/></Link>
     <Link className="text-link-row" to="/collectibles/ahol">Separate collection: Ahol Street Art <ArrowUpRight size={16} aria-hidden="true"/></Link>
     <Link className="text-link-row" to="/collectibles/murals">Separate collection: 1010 Murals <ArrowUpRight size={16} aria-hidden="true"/></Link>
