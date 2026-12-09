@@ -5,6 +5,9 @@ from mission_guides import add_evidence
 
 PARKING = "https://gtatown.com/map/parking"
 RENTALS = "https://gtatown.com/map/vehicle-rentals"
+DEXO = "https://gta6.dexo.gg/vehicles/vehicle-rental"
+RENTAL_GUIDE = "https://jeffed.studio/guides/gta-6/vehicle-rental/"
+MUD_RUN = "https://www.youtube.com/watch?v=4ouR4b1styE"
 GUIDE = "parking-and-vehicle-rental-guide"
 EV_HUB = "ev-charger-capri-ha302f94"
 CAPRI_PARK = "leonida-credit-union-car-park"
@@ -16,9 +19,33 @@ RENTAL_NAMES = {
     "vehicle-rental-bayside-ovehiclerental004": "LomBike Rental · Bayside",
     "vehicle-rental-ocean-beach-east-ovehiclerental005": "LomBike Rental · Elliott Design Museum",
 }
+RENTAL_NOTES = {
+    "vehicle-rental-frogswater-ovehiclerental001": (
+        "Dirt-bike rental is shown in a Thrillbillies playthrough. If you are there for a race, check the rental counter before bringing a bike from another district.",
+        (MUD_RUN,), ("locations-thrillbilly-mud-club",)),
+    "vehicle-rental-stockyard-ovehiclerental002": (
+        "Use Deadzombie as the nearby landmark: the source guide puts the rental north of it. Follow the Speedshop rental pin rather than the shop marker.",
+        (RENTAL_GUIDE,), ("deadzombie",)),
+    "vehicle-rental-washington-beach-ovehiclerental003": (
+        "The rental is southeast of Seville Tower in the location guide. Look for the Y Hotel rental marker rather than treating every nearby hotel as a hire point.",
+        (RENTAL_GUIDE,), ()),
+    "vehicle-rental-bayside-ovehiclerental004": (
+        "The GTA$5 label is tied to this marker. It is not the separately mapped LomBike stand near The Shore Club.",
+        (RENTALS,), ()),
+    "vehicle-rental-ocean-beach-east-ovehiclerental005": (
+        "Look northeast of Elliott Design Museum. This is the Ocean Beach East stand, not either of the two southern Ocean Beach references.",
+        (RENTAL_GUIDE,), ()),
+}
 UNMATCHED = [
-    {"name": "LomBike Rental · The Shore Club", "county": "Vice-Dale County", "kind": "Rentals", "note": "Bayside reference"},
-    {"name": "LomBike Rental · Honfleur Restaurant Français", "county": "Vice-Dale County", "kind": "Rentals", "note": "Ocean Beach South reference"},
+    {"name": "LomBike Rental · The Shore Club", "county": "Vice-Dale County", "kind": "Rentals",
+     "note": "Near The Shore Club in Bayside; separate from the GTA$5 map label",
+     "reference": "https://gtatown.com/locations/vehicle-rental-bayside-ovehiclerental006"},
+    {"name": "LomBike Rental · Honfleur Restaurant Français", "county": "Vice-Dale County", "kind": "Rentals",
+     "note": "West of the restaurant in southern Ocean Beach",
+     "reference": "https://gtatown.com/locations/vehicle-rental-ocean-beach-south-ovehiclerental007"},
+    {"name": "LomBike Rental · Large Lure", "county": "Vice-Dale County", "kind": "Rentals",
+     "note": "Near the WAiNK sculpture in southern Ocean Beach; distinct from the Honfleur stand",
+     "reference": "https://gtatown.com/locations/vehicle-rental-ocean-beach-south-ovehiclerental008"},
 ]
 
 
@@ -52,7 +79,14 @@ def enrich_parking_rentals(entries, record):
             facts = [("Rental branch", rental), ("Use", "Temporary access; vehicle selection and availability have not been independently confirmed for this branch.")]
             if slug == "vehicle-rental-bayside-ovehiclerental004":
                 facts.append(("Reported rate", "The map label for this branch shows GTA$5. It is not a universal LomBike price."))
-            add_evidence(e, facts=facts, sources=[RENTALS])
+            note, evidence, related = RENTAL_NOTES[slug]
+            facts.append(("Finding the rental", note))
+            if related:
+                assert all(key in active and not active[key].get("spoiler") for key in related)
+                e["setup_refs"] = list(dict.fromkeys([*e.get("setup_refs", []), *related]))
+                e["setup_label"] = "Find your bearings"
+                e["setup_sections"] = [("Nearby landmark", "Use the linked landmark to get to the right area, then open the rental marker for the final approach. The two locations are not interchangeable.")]
+            add_evidence(e, facts=facts, sources=[RENTALS, *evidence])
         else:
             e["summary"] = f"Mapped parking in {area}, {county}. This marker is not a claim that you can buy, register or permanently store a vehicle here."
             add_evidence(e, facts=[("Use", "Parking reference, not a confirmed property garage."),
@@ -76,11 +110,19 @@ def enrich_parking_rentals(entries, record):
                    "map", "Shopping guides", "community", path="/guides/" + GUIDE, order=1395,
                    published=True, spoiler=False, parking_rental_references=UNMATCHED,
                    parking_rental_totals=[{"kind": "Parking", "mapped": counts["Parking"], "source": PARKING},
-                                          {"kind": "Rentals", "mapped": counts["Rentals"], "reported": 7, "source": RENTALS}])
+                                          {"kind": "Rentals", "mapped": counts["Rentals"], "reported": counts["Rentals"] + len(UNMATCHED), "source": RENTALS}])
     add_evidence(guide, facts=[
         ("Parking", "38 existing Hub markers across four counties. The source layer may count additional places; the Hub does not infer a storage slot or a usable garage from a parking label."),
-        ("Rentals", "Five matches out of seven named rental branches in the cited map. Two remain named references without reconciled Hub pins."),
+        ("Rentals", "Five Hub pins and three linked source-only locations. The community maps currently list eight; that is map coverage, not an official tally or a guarantee of rental availability."),
         ("Owned garages", "Use the property dossiers for purchase or unlock evidence. Parking and rentals are not ownership."),
         ("Charging", "The Leonida Credit Union car park and nearby charger in Capri have separate pins linked by the explicit landmark reference."),
-    ], sources=[PARKING, RENTALS])
+        ("Ocean Beach bike stands", "When looking for LomBike, distinguish Elliott Design Museum, Honfleur and Large Lure. The rental directory gives a separate source-map link for each branch that has no Hub pin."),
+    ], sources=[PARKING, RENTALS, DEXO, RENTAL_GUIDE])
+    guide["setup_label"] = "Choose the right kind of stop"
+    guide["setup_sections"] = [
+        ("Borrow a bike", "For a short ride in Vice Beach, start with the stand closest to your destination. Elliott Design Museum has a Hub pin. For Honfleur and Large Lure, follow the separate source-only links in the directory."),
+        ("Keep a vehicle", "Use the documented property garages if you need a saved vehicle slot. Neither a parking marker nor paying to use a rental gives you that slot."),
+    ]
+    guide["setup_refs"] = ["large-lure-vice-beach", *RENTAL_NAMES]
+    assert all(key in active and not active[key].get("spoiler") for key in guide["setup_refs"])
     return [*entries, guide]
