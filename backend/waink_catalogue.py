@@ -8,6 +8,8 @@ AHOL = BASE + "all-ahol-street-art-locations-geographies-of-trash/"
 MURALS = BASE + "all-1010-mural-locations/"
 TAGS = BASE + "all-no-flusher-tag-utility-markings-locations/"
 BILLBOARDS = BASE + "all-peewees-billboard-locations/"
+TAG_MAP = "https://www.gtabase.com/gta-6/map/?feature=waink-noflusher#waink-curiosity-"
+TAG_FIELD_GUIDE = "https://holdtoreset.com/gta-6-no-flusher-tags-all-15-locations/"
 PC = "https://www.pcgamer.com/games/grand-theft-auto/gta-6-truffade-thrax-andrew-node-no-flusher/"
 ROAD = "waink-scan-roadmap"
 TROPHY = "trofeu-you-wainker"
@@ -117,6 +119,24 @@ TAG_HINTS = (
  "Look at the beach car park north of Marshal’s Jewelry.",
  "Check the northern approach to the Oldby Island junction, opposite the Ron station.",
 )
+# Match existing pins by named landmarks or a shared source ID with corroborating
+# gameplay. The alternate legacy pins remain outside the completion count.
+MATCHED_TAGS = {
+ "no-flusher-tag-01": ("Mariposa Avenue", "Washington Beach",
+                        "Check the sidewalk by the tan-and-teal apartment building.", ()),
+ "tootsie-katz-noflushers-tag-gtab-002": ("Tootsie Katz Shrimp House", "Ocean Beach",
+                                      "Look down at the square utility cover by the outdoor tables on Cabega Street.", ()),
+ "noflushers-tag-utility-markings": ("Jollies", "Ocean Beach",
+                                      "Look beside the parking spaces outside the jewelry shop on Grape Street.",
+                                      ("https://gtatown.com/locations/jollies",)),
+ "noflushers-tag-utility-markings-waink-curiosity-060": ("The Wash Haus", "Washington Beach",
+                                      "Aim at the round cover in the paving outside the building near Northside Avenue.",
+                                      (TAG_MAP+"060","https://gtatown.com/locations/the-wash-haus")),
+ "noflushers-tag-utility-markings-waink-curiosity-066": ("High Tide Hotel", "Washington Beach",
+                                      "Check the sidewalk on the side street off Shorebeach Road beside the hotel.",
+                                      (TAG_MAP+"066","https://gtatown.com/locations/high-tide-hotel")),
+}
+TAG_TOTAL = 15
 BILLBOARD_HINTS = {
  "mariana-county": "At the divided highway east of Richardson Hunting Supplies, scan the west face.",
  "vice-dale": "Find the billboard south of the Balsero highway ramp, northwest of Ron Stop’n’Snack; scan the west face.",
@@ -196,7 +216,18 @@ def enrich_waink(entries, record, slugify):
                [PC,TAGS,OVERVIEW],(TROPHY,),waink_set="No Flusher Tags")
         counts["No Flusher Tags"] += 1
 
-    assert counts=={"Landmarks":31,"Curiosities":35,"Sculptures":23,"Peewees Billboards":4,"No Flusher Tags":10},counts
+    for slug,(landmark,area,hint,extra_sources) in MATCHED_TAGS.items():
+        row = public[slug]
+        assert row.get("source_map") and row.get("waink_set") is None,slug
+        update(row,[("WAiNK collection","No Flusher Tags"),("Nearby landmark",f"{landmark}, {area}"),
+                    ("Where to aim",hint),("How to scan",HOW)],
+               [TAGS,TAG_FIELD_GUIDE,OVERVIEW,*extra_sources],(TROPHY,),waink_set="No Flusher Tags")
+        counts["No Flusher Tags"] += 1
+
+    assert counts=={"Landmarks":31,"Curiosities":35,"Sculptures":23,"Peewees Billboards":4,
+                    "No Flusher Tags":len(TAG_HINTS)+len(MATCHED_TAGS)},counts
+    matched_tags = counts["No Flusher Tags"]
+    assert matched_tags == TAG_TOTAL,counts
     for row in tuple(public.values()):
         slug = row["slug"]
         if row.get("waink_links"):
@@ -231,9 +262,11 @@ def enrich_waink(entries, record, slugify):
                    "Progress guides")
     update(guide,[("You WAiNKer! and 100%","Collect any 100 of the 108 WAiNK Locations."),
                   ("Five sets","31 Landmarks, 35 Curiosities, 23 Sculptures, four Peewees Billboards and 15 No Flusher Tags."),
-                  ("Hub coverage","This checklist verifies 103 identities. Five additional Utility Markings are not yet matched to individually verified pins."),
+                  ("Hub coverage",f"This checklist matches {sum(counts.values())} of 108 scans, including all {TAG_TOTAL} No Flusher Tags."),
+                  ("Finding the No Flusher Tags","Start with the marked sidewalk locations in Ocean Beach and Washington Beach, or use the linked field guide for the full set, including Oldby Island. The ten-tag investigation is separate from collecting all 15."),
+                  ("Check your in-game count","Open Progress → Collections → WAiNK Locations → No Flusher Tags. The game shows your total, not which individual tags you have scanned. Mark each location in the Hub as you go."),
                   ("Fast route","The three named sets total 89. Add the four billboards and at least seven separate tags to reach 100."),
                   ("Phone","Check Progress → Collections → WAiNK Locations after scanning."),
                   ("Separate collections","Ahol has its own 112-piece collection. The five 1010 Murals have a separate, missable trigger.")],
-           [OVERVIEW,TAGS,BILLBOARDS,AHOL,MURALS],(TROPHY,"waink-locations","1010-cheetah"))
+           [OVERVIEW,TAGS,TAG_FIELD_GUIDE,BILLBOARDS,AHOL,MURALS],(TROPHY,"waink-locations","1010-cheetah",*MATCHED_TAGS))
     return entries

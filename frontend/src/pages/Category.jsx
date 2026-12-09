@@ -70,8 +70,10 @@ export default function Category({ page, entries }) {
  const readingsDone=readable.filter(e=>st.checks[e.slug]).length;
  const meditations=page.meditationCatalogue?all.filter(e=>e.meditation_slots?.length&&(!e.spoiler||st.spoilers)):[];
  const medDone=meditations.reduce((n,e)=>n+e.meditation_slots.filter(slot=>st.checks[meditationKey(e,slot)]).length,0);
- const scanSets=[['Landmarks',31],['Curiosities',35],['Sculptures',23],['Peewees Billboards',4],['No Flusher Tags',15]];
+ const totalNoFlusherTags=15;
+ const scanSets=[['Landmarks',31],['Curiosities',35],['Sculptures',23],['Peewees Billboards',4],['No Flusher Tags',totalNoFlusherTags]];
  const scans=page.wainkCatalogue?all.filter(e=>e.waink_set&&(!e.spoiler||st.spoilers)):[];
+ const unmatchedTags=Math.max(0,totalNoFlusherTags-scans.filter(e=>e.waink_set==='No Flusher Tags').length);
  const scanned=scans.filter(e=>st.checks[e.slug]);
  const miniGoals=[['Basketball hoops',90],['Pool opponents',5],['Mini golf',2],['Video games',4]];
  const miniGroups=page.minigameCatalogue?miniGoals.map(([kind,goal])=>{
@@ -397,7 +399,7 @@ missionIndex?[...new Set(shownWindow.map(missionChapter))].sort().map(label=>({l
    {page.wainkCatalogue&&<section className="dossier-factcard" aria-label="Local WAiNK checklist" data-testid="waink-progress">
     <div className="entry-topline"><span>WAiNK CHECKLIST</span><strong aria-live="polite">{Math.min(scanned.length,100)} / 100 for the trophy and 100% completion</strong></div>
     <dl>{scanSets.map(([kind,total])=><div key={kind}><dt>{kind}</dt><dd>{scanned.filter(e=>e.waink_set===kind).length} / {total}</dd></div>)}</dl>
-    <p className="muted">{scans.length} of 108 scans matched in the Hub. Five tags still lack individually verified map matches. Marks stay on this device.</p>
+    <p className="muted">{scans.length} of 108 scans matched in the Hub. {unmatchedTags>0&&`${unmatchedTags} ${unmatchedTags===1?'tag still needs':'tags still need'} location verification. `}Marks stay on this device.</p>
     <Link className="text-link-row" to="/guides/waink-scan-roadmap">How to scan and reach 100 <ArrowUpRight size={16} aria-hidden="true"/></Link>
     <Link className="text-link-row" to="/collectibles/ahol">Separate collection: Ahol Street Art <ArrowUpRight size={16} aria-hidden="true"/></Link>
     <Link className="text-link-row" to="/collectibles/murals">Separate collection: 1010 Murals <ArrowUpRight size={16} aria-hidden="true"/></Link>
