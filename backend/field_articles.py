@@ -189,6 +189,7 @@ def add_field_articles(entries):
     enrich_weapon_variant_references(catalogue)
     enrich_safehouse_editorials(catalogue)
     enrich_arcade_editorials(catalogue)
+    enrich_wyman_register_editorials(catalogue)
     return entries
 
 
@@ -501,3 +502,74 @@ def enrich_arcade_editorials(catalogue):
         row["minigame_references"] = list(dict.fromkeys([*refs, *row.get("minigame_references", ())]))
         row["sources"] = list(dict.fromkeys([*row["sources"], *sources]))
         row["checked_at"] = "2026-12-08"
+
+
+WYMAN_EDITION = "https://www.rockstargames.com/VI/add-ons"
+WYMAN_WRECKS = "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/"
+WYMAN_GAMEPLAY = "https://www.youtube.com/watch?v=XvJk0fiZTyI"
+WYMAN_SALVAGE = "wyman-s-world-auto-salvage-co-east-capri"
+WYMAN_REYNOLDS_PICKUP = "reynolds-revival-kit-car"
+WYMAN_RIATA_PICKUP = "vapid-survivor-riata"
+WYMAN_VEHICLE_NOTES = {
+    "reynolds-kit-car": (
+        "Wyman asks for five Reynolds Kit Car wreck scans in the Ultimate Edition commission. Those scans go towards his restoration request. The car waiting at the yard after the rebuild is called Revival Kit Car, a separate Standout reference.",
+        "If you’re working towards 200 base scans, check the exact Reynolds label under Progress → Vehicles. GTABase lists the plain Reynolds Kit Car as eligible, but the Hub has not confirmed its numbered Sports Cars slot and does not add it to the counter yet.",
+        "https://www.gtabase.com/vehicles/gta-6/kellison-j4",
+    ),
+    "vapid-riata-70": (
+        "Look for the year in the name. The ’70 Riata is the SUV discussed in Wyman’s three-wreck request, not the later Vapid Riata pickup. The restored reward is called Survivor Riata.",
+        "GTABase lists the ’70 SUV separately as a base model, but the Hub has not verified its numbered slot. A wreck scan in Wyman’s collection and a Survivor Riata entry do not confirm a base-model scan.",
+        "https://www.gtabase.com/vehicles/gta-6/riata-classic",
+    ),
+    "survivor-riata": (
+        "After the three ’70 Riata wrecks have been logged for Wyman and he requests the restoration payment, the documented collection point for the finished Survivor Riata is his scrapyard east of Capri.",
+        "Track the finished Survivor as a Standout. Keep it separate from the ’70 Vapid Riata SUV entry and the later Vapid Riata pickup; the Survivor does not add another base scan.",
+        "https://www.gtabase.com/gta-6/vehicles/survivor-riata",
+    ),
+    "wymans-dominator-buggy-67": (
+        "Collect the Dominator Buggy before looking for Wyman’s later rebuilds. The Chapter 2 pickup opens the commission; it is not one of the wreck scans you send him.",
+        "Rockstar lists the buggy and Classic Car Collection as Ultimate Edition upgrade benefits. The buggy belongs to the Hub’s Mudder Standout catalogue and does not add to the 200 base-model goal.",
+        "https://www.rockstargames.com/VI/media/screenshots",
+    ),
+}
+WYMAN_REGISTER_ARTICLES = {
+    "vehicle-scan-roadmap": (
+        "Use **Progress → Vehicles** to confirm the model you registered. A wreck, a restored Standout and a base model can belong to the same car family without filling the same slot.",
+        (("Check the list that actually changed", "During Wyman’s Ultimate Edition commission, WAiNK records the wrecks he asks you to find. That is restoration progress. After a rebuild, check the name and tab of the finished car separately. Survivor Riata and Revival Kit Car are not extra base models just because their donors appear in the commission."),
+         ("Why the Hub shows 275 matched models", "The base-model target is still 200 of 277. GTABase lists the ’70 Vapid Riata and Reynolds Kit Car as eligible, but the Hub has not confirmed the numbered Progress entries for the final SUV and Sports Cars slots. The two entries remain available outside the base counter.")),
+        ("vapid-riata-70", "reynolds-kit-car", WYMAN_SALVAGE),
+    ),
+    WYMAN_SALVAGE: (
+        "Wyman’s yard east of Capri is where the finished rebuilds turn up. Visit it to collect the reward, not to scan all the wrecks for a request.",
+        (("Wait for the collection step", "Once you find the wrecks Wyman asks for, wait for his message and follow the BuckMe payment request. The finished car can then be collected at the scrapyard."),
+         ("Two pickups, not two extra base models", "The ’70 Riata request leads to Survivor Riata; the Reynolds request leads to Revival Kit Car. The Hub’s pickup pins identify the restored variants in the yard. They are separate from the original wreck locations.")),
+        (WYMAN_RIATA_PICKUP, WYMAN_REYNOLDS_PICKUP, "vehicle-scan-roadmap"),
+    ),
+    WYMAN_REYNOLDS_PICKUP: (
+        "This East Capri marker points to the **Revival Kit Car** reward, not one of the Reynolds donor wrecks.",
+        (("Follow the commission before visiting the yard", "Wyman’s request calls for five Reynolds wreck scans in the Ultimate Edition Classic Car Collection. After the scans, wait for the payment request. The pickup guide names the finished reward Revival Kit Car."),
+         ("Keep the base entry separate", "The Revival is handled as a Standout, not as the numbered base Sports Cars entry. Use the separate Reynolds Kit Car dossier for the base model reference.")),
+        (WYMAN_SALVAGE, "reynolds-kit-car", "vehicle-scan-roadmap"),
+    ),
+}
+
+
+def enrich_wyman_register_editorials(catalogue):
+    sources = (WYMAN_EDITION, WYMAN_WRECKS, WYMAN_GAMEPLAY)
+    for slug, (note, distinction, source) in WYMAN_VEHICLE_NOTES.items():
+        row = catalogue[slug]
+        assert row.get("kind") == "vehicles" and row["path"] == f"/vehicles/{slug}", slug
+        row["vehicle_notes"] = list(dict.fromkeys([*row.get("vehicle_notes", ()), note, distinction]))
+        row["sources"] = list(dict.fromkeys([*row["sources"], *sources, source]))
+        row["checked_at"] = "2026-12-09"
+    for slug, (lede, sections, refs) in WYMAN_REGISTER_ARTICLES.items():
+        row = catalogue[slug]
+        assert not row.get("editorial_article") and all(ref != slug and ref in catalogue for ref in refs), slug
+        row["editorial_article"] = {"lede": lede, "sections": [list(section) for section in sections]}
+        row["setup_refs"] = list(dict.fromkeys([*row.get("setup_refs", ()), *refs]))
+        if not row.get("setup_sections"):
+            row["setup_label"] = "Related vehicles and pickup points"
+            row["setup_sections"] = [("Cross-check the names", "Open the separate references for the base model, restored reward and the yard.")]
+        extra = (WYMAN_VEHICLE_NOTES["reynolds-kit-car"][2], WYMAN_VEHICLE_NOTES["vapid-riata-70"][2]) if slug == "vehicle-scan-roadmap" else ()
+        row["sources"] = list(dict.fromkeys([*row["sources"], *sources, *extra]))
+        row["checked_at"] = "2026-12-09"
